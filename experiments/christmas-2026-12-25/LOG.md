@@ -209,3 +209,6 @@ Rules in force:
 - 04:30 **Follow-up on the soundness fixes.** Most of the fixer's fuzzing ran before its last edit, so I repeated it against `main`: 75,000 cases, and one was newly accepted. It was a text inside a comment that
   never ends, which Lean rejects anyway, but the gate must not rely on that. Fixed (an unclosed comment, string or name is refused), test added, 160,000 fresh cases: none newly accepted.
   Full suite: the same 15 failures as `main`, plus a start-up timing test that failed only while all cores were busy; it now takes the fastest of seven runs.
+- 04:33 **Judges no longer accept what they did not read** (F11 of `r1-judges.md`). Statements over 3000 characters lost their end with no mark, proofs under `Proof.` or `PROOF of (a):` landed in another field, and
+  a repeated header dropped the text after it. Now: those headers are read, nothing after a repeated header is lost, a statement is cut only past 6000 characters and says so, proofs are shown up to 60000
+  (was 24000), and a claim with no proof, a cut statement or a cut proof stays `unjudged` whatever the judges say; the next session is told why. F13 was already fixed.

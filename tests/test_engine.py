@@ -1228,6 +1228,48 @@ The first skeleton.
 """
 
 
+class NothingIsCutUnseen(unittest.TestCase):
+    """A judge accepts what it has read. #455's r1s2/C3 was accepted by both judges with an empty proof (2026-12-25)."""
+
+    def claim(self, proof, statement="f(n) >= 3."):
+        return H.parse_claims(f"### C1\nSTATEMENT: {statement}\nSTATUS: PROVED\nTYPE: QUANT\nBEYOND: 2 was known.\n{proof}\n")[0]
+
+    def test_a_proof_is_found_under_every_header_in_use(self):
+        for head in ("PROOF:", "PROOF.", "Proof:", "**Proof.**", "Proof (sketch).", "PROOF of (a):", "**Proof of the bound:**"):
+            c = self.claim(f"{head} Take n large. Done.")
+            self.assertEqual((c["proof"], c["beyond"]), ("Take n large. Done.", "2 was known."), head)
+
+    def test_a_header_that_comes_again_drops_nothing(self):
+        c = self.claim("PROOF of (a): first.\nPROOF of (b): second.\nSTATEMENT (Lemma 2): third.\nProof. fourth.\nAUDIT: fine.\n"
+                       "Proof. fifth.")
+        for part in ("first", "(b): second", "(Lemma 2): third", "Proof. fourth"):
+            self.assertIn(part, c["proof"])
+        self.assertEqual((c["statement"], c["audit"]), ("f(n) >= 3.", "fine.\nProof. fifth."))
+        c = self.claim("EVIDENCE: numbers.\nProof. Only of a special case.")
+        self.assertIn("numbers", c["proof"])
+        self.assertIn("special case", c["proof"])
+
+    def test_what_the_judges_did_not_read_is_not_accepted(self):
+        yes = {"engine-referee": '{"valid": true}', "engine-adversary": '{"broken": false}', "engine-novelty": '{"verdict": "new", "significance": 2}'}
+        for c, why in ((self.claim("PROOF: short."), None), (self.claim(""), "without a proof"),
+                       (self.claim("PROOF: short.", "x " * 4000 + "= 0"), "statement was cut"),
+                       (self.claim("PROOF: " + "x " * 40000), "longer than")):
+            asked = []
+
+            def call(purpose, prompt, *a, **k):
+                asked.append((purpose, prompt))
+                return "```json\n" + yes[purpose] + "\n```", {}
+            v = H.engine_validate(call, H.EngineSettings(), "S", "known", c, H._DiscoverySpend(50))
+            if why is None:
+                self.assertEqual(v["status"], "validated-new")
+                continue
+            self.assertEqual(v["status"], "unjudged", why)
+            self.assertIn(why, v["unseen"][0])
+            self.assertNotIn("engine-novelty", [p for p, _ in asked])
+            self.assertIn(why, H.engine_results_digest([{**c, "validation": v}]))
+        self.assertIn(H.STATEMENT_CUT, self.claim("PROOF: p", "x " * 4000)["statement"])
+
+
 class LiteratureGate(unittest.TestCase):
     """2026-10-15: #1199 was settled by arXiv:2607.17333 in July 2026 while erdosproblems.com still listed it open, and the
     campaign spent $83 on it. The engine now searches the literature before the map, and stops if a paper settles it."""

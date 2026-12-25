@@ -4906,7 +4906,8 @@ def assignment_text(a: dict) -> str:
 
 # `STATEMENT (method barrier):` and `EVIDENCE/MECHANISM:` occur in practice (the #455 deep dive); EVIDENCE stands in for a
 # conjecture's PROOF.
-CLAIM_FIELD_RE = re.compile(r"(?m)^[ \t]*[*_]*(STATEMENT|STATUS|TYPE|BEYOND|USES|PROOF|EVIDENCE|AUDIT|CONCERNS|CERTIFICATE|CHECK)"
+CLAIM_FIELD_RE = re.compile(r"(?m)^[ \t]*[*_]*(STATEMENT|STATUS|TYPE|BEYOND|USES|PROOF|EVIDENCE|AUDIT|CONCERNS|CERTIFICATE|CHECK"
+                            r"|P(?:roof|ROOF)(?: of [^\n:.]{1,60})?)"
                             r"(?:/[A-Z]+)?[*_]*"
                             r"(?:[ \t]*\([^)\n]*\))?[ \t]*[:.][*_]*[ \t]*")
 
@@ -4914,13 +4915,40 @@ CLAIM_FIELD_RE = re.compile(r"(?m)^[ \t]*[*_]*(STATEMENT|STATUS|TYPE|BEYOND|USES
 def _claim_fields(block: str) -> dict:
     """A claim block's fields, each running to the next FIELD header of the five, so a proof keeps every line.
     `section_field` stops at any ALL-CAPS line and needs a colon: on #455 a session wrote `PROOF.` and the whole proof
-    landed in BEYOND, was clipped at 1,500 characters, and the referee failed the claim for a proof that "breaks off"."""
-    marks = list(CLAIM_FIELD_RE.finditer(block))
+    landed in BEYOND, was clipped at 1,500 characters, and the referee failed the claim for a proof that "breaks off".
+    `Proof.` and `PROOF of (a):` did the same on #455, and both judges accepted a claim whose proof they never saw. A
+    header that comes again is text of its field: dropping what followed it lost the rest of a proof unseen."""
     out: dict = {}
-    for i, m in enumerate(marks):
-        end = marks[i + 1].start() if i + 1 < len(marks) else len(block)
-        out.setdefault(m.group(1), block[m.end():end].strip())
+    field, at = None, 0
+    marks = list(CLAIM_FIELD_RE.finditer(block))
+    for m in [*marks, None]:
+        name = m and ("PROOF" if m.group(1)[:5].upper() == "PROOF" else m.group(1))
+        if m and (name == field or name in out and name != "PROOF"):
+            continue
+        if m and m.group(1).startswith("Proof") and {"PROOF", "EVIDENCE"} & {field, *out}:     # a lemma's own proof
+            continue
+        if field:
+            part = block[at:m.start() if m else len(block)].strip()
+            out[field] = f"{out[field]}\n\n{part}" if field in out else part
+        if m:
+            field, at = name, m.end()
     return out
+
+
+STATEMENT_CUT = "[... the rest of this statement was cut ...]"
+STATEMENT_ROOM, PROOF_ROOM = 6000, 60000
+
+
+def clip_statement(st: str) -> str:
+    """A claim's statement, a cut marked. It used to lose its end unmarked, conclusion included."""
+    return st if len(st) <= STATEMENT_ROOM else st[:STATEMENT_ROOM] + "\n" + STATEMENT_CUT
+
+
+def claim_unseen(c: dict) -> list[str]:
+    """What of a claim its judges cannot have read. Whatever they answer, it is then not accepted (`engine_validate`)."""
+    proof = c.get("proof") or ""
+    return [why for why, bad in (("its statement was cut", STATEMENT_CUT in c["statement"]), ("it came without a proof", not proof.strip()),
+                                 (f"its proof is longer than {PROOF_ROOM} characters", len(proof) > PROOF_ROOM)) if bad]
 
 
 def parse_claims(notebook: str) -> list[dict]:
@@ -4949,7 +4977,7 @@ def parse_claims(notebook: str) -> list[dict]:
         if not st:
             continue
         status, ty = _first_word(f.get("STATUS", "")), _first_word(f.get("TYPE", ""))
-        claims.append({"id": cm.group(1), "statement": st[:3000],
+        claims.append({"id": cm.group(1), "statement": clip_statement(st),
                        "status": status if status in ("PROVED", "CONJECTURED", "REFUTED") else "OTHER",
                        "type": ty if ty in ENGINE_TYPES else "OTHER", "beyond": f.get("BEYOND", "")[:1500],
                        "proof": f.get("PROOF") or f.get("EVIDENCE", ""), "audit": f.get("AUDIT", "")[:3000],
@@ -4961,7 +4989,7 @@ def parse_claims(notebook: str) -> list[dict]:
     seen = set()
     out = []
     for c in claims:                                     # the same claim restated later keeps its first block
-        key = (c["id"], " ".join(c["statement"].split())[:200])
+        key = (c["id"], " ".join(c["statement"].split()))
         if key in seen:
             continue
         seen.add(key)
@@ -5307,7 +5335,7 @@ def engine_repair(call, s: "EngineSettings", statement: str, known: str, c: dict
     if _first_word(secs.get("VERDICT", "")) != "REPAIRED" or not secs.get("STATEMENT"):
         return {"verdict": "fatal", "why": (secs.get("VERDICT") or rt)[:600], "cost": round(rc, 4)}
     new = {"id": f"{c.get('id')}r", "session": c.get("session"), "_kind": c.get("_kind"), "status": c.get("status"),
-           "type": c.get("type"), "statement": secs["STATEMENT"][:3000], "beyond": c.get("beyond", ""),
+           "type": c.get("type"), "statement": clip_statement(secs["STATEMENT"]), "beyond": c.get("beyond", ""),
            "proof": secs.get("PROOF", ""), "repaired_from": engine_claim_key(c), "changes": secs.get("CHANGES", "")[:3000],
            "repair_cost": round(rc, 4)}
     new["validation"] = engine_validate(call, s, statement, known, new, spend, lemmas=engine_lemmas(new, ledger or []))
@@ -5551,7 +5579,8 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
     same notebook that the proof cites, shown to both judges as given (each is judged on its own; `engine_resolve`
     joins the verdicts)."""
     claim = _claim_text(c)
-    proof = clip_middle(c.get("proof") or "(no proof given)", 24000) + lemma_context(lemmas) + concerns_context(c)
+    proof = clip_middle(c.get("proof") or "(no proof given)", PROOF_ROOM) + lemma_context(lemmas) + concerns_context(c)
+    unseen = claim_unseen(c)
     with ThreadPoolExecutor(max_workers=2) as ex:
         fr = ex.submit(_discovery_call, call, "engine-referee",
                        CLAIM_REFEREE_PROMPT.format(statement=statement, claim=claim, proof=proof), s.judge_effort, s.judge_budget)
@@ -5572,7 +5601,7 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
             spend.add(c2)
             v["cost"], v["unreadable"] = round(v["cost"] + c2, 4), [*(v.get("unreadable") or []), name]
             v[name] = json_tail_any(t2) if t2 else v[name]
-    if (novelty and v["referee"].get("valid") is True and v["adversary"].get("broken") is False
+    if (novelty and not unseen and v["referee"].get("valid") is True and v["adversary"].get("broken") is False
             and spend.room(2 * s.novelty_budget)):
         # Two judges and the conservative verdict: on #1203 one call called a result new and another, for the same
         # constant by the same route, routine.
@@ -5586,6 +5615,8 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
         v["novelty"] = engine_novelty_panel(judges)
         v["cost"] = round(v["cost"] + cost, 4)
     v["status"] = engine_status(v)
+    if unseen and v["status"] != "broken":
+        v.update({"status": "unjudged", "unseen": unseen})
     if lemmas is not None:
         v["lemma_seen"] = {l["id"]: _text_key(l["statement"]) for l in lemmas}
     if lemmas:
@@ -5734,6 +5765,8 @@ def engine_results_digest(claims: list[dict], room_each: int = 2500) -> str:
         ref, adv, nov = v.get("referee") or {}, v.get("adversary") or {}, v.get("novelty") or {}
         line = (f"[{c.get('session')}/{c.get('id')}] {c.get('status')} {c.get('type')}: {clip_middle(c.get('statement') or '', 900)}\n"
                 f"  status after validation: {v.get('status', 'not validated')}")
+        if v.get("unseen"):
+            line += f"; not accepted, because {' and '.join(v['unseen'])}: state it again in full"
         if ref:
             line += f"; referee valid={ref.get('valid')} ({str(ref.get('first_error') or '')[:300]})"
         if adv:
@@ -7123,7 +7156,7 @@ def parse_program_plan(text: str) -> dict:
             diff = _first_word(f.get("DIFFICULTY", "")).lower()
             out["lemmas"].append({"id": m.group(1) if m else f"L{len(out['lemmas']) + 1}",
                                   "use": use[0].strip("`*.,;()[]") if use else "",
-                                  "statement": (f.get("STATEMENT") or "")[:3000],
+                                  "statement": clip_statement(f.get("STATEMENT") or ""),
                                   "difficulty": diff if diff in DIFFICULTY_RANK else "moderate",
                                   "route": (f.get("ROUTE") or "")[:2000], "test": (f.get("TEST") or "")[:1000]})
         elif head.startswith("GLUE"):
