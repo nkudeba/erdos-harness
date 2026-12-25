@@ -29,8 +29,11 @@ Usage:
 """
 
 import argparse
+import ast
 from solution_review import milestones, fingerprint, environment_snapshot, load_attestations
 from result_feed import export_run, atomic as feed_atomic
+from audit import (drop_axiom_prints, forbidden_constructs, is_axiom_print, lean_spans, lexical_traps, mask_lean,
+                   parse_axioms)
 import hashlib
 import uuid
 import json
@@ -197,6 +200,22 @@ def run_tracked(cmd: list[str], input: str | None = None, timeout: float | None 
     finally:
         with _LIVE_LOCK:
             _LIVE_CHILDREN.discard(proc)
+
+
+def stop_signals() -> list:
+    """The signals that end a run here. Windows has no SIGHUP, and naming it crashed every command, `summary` included."""
+    return [s for s in (signal.SIGTERM, getattr(signal, "SIGHUP", None)) if s is not None]
+
+
+def kill_group(proc: subprocess.Popen, force: bool = True) -> None:
+    """Kill a child started with `start_new_session=True` and everything it started. Windows has no `killpg`."""
+    try:
+        if hasattr(os, "killpg"):
+            os.killpg(proc.pid, signal.SIGKILL if force else signal.SIGTERM)
+        else:
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True)
+    except (ProcessLookupError, PermissionError):
+        pass
 
 
 def terminate_children(signum=None, frame=None) -> None:
@@ -551,21 +570,19 @@ class LeanChecker:
         # which reads as a failed check). Production passes absolute paths; resolve anyway.
         dest = Path(dest).resolve()
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(source)
+        dest.write_text(source, encoding="utf-8")
         # Own process group, killed whole on timeout: `subprocess.run(timeout=)` kills `lake` but not the `lean` it
         # spawned, and orphaned `lean` processes kept running for up to 7 hours after masked #645 finished,
         # competing with every later check (found 2026-09-23).
         argv = ["lake", "env", "lean"] + (["--json"] if positions else []) + [str(dest)]
         proc = subprocess.Popen(argv, cwd=self.project, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, text=True, env=clean_env(), start_new_session=True)
+                                stderr=subprocess.PIPE, text=True, encoding="utf-8", env=clean_env(),
+                                start_new_session=True)
         try:
             out, err = proc.communicate(timeout=self.timeout)
             r = subprocess.CompletedProcess(proc.args, proc.returncode, out, err)
         except subprocess.TimeoutExpired as e:
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except (ProcessLookupError, PermissionError):
-                pass
+            kill_group(proc)
             try:
                 e.stdout, e.stderr = proc.communicate(timeout=10)
             except Exception:                              # noqa: BLE001 - output is a courtesy
@@ -604,6 +621,7 @@ class LeanChecker:
             "infos": [self._fmt(m, 600) for m in infos],
             "sorries": sorries,
             "raw": raw[:20000],
+            "raw_cut": len(raw) > 20000,                 # a cut output may have lost an axiom report
         }
         if positions:
             res["messages"] = [{"line": int(m["line"]), "col": int(m["col"]), "sev": m["sev"], "msg": m["msg"]}
@@ -1366,9 +1384,9 @@ def sandbox_argv(script: Path) -> list[str]:
     folder = SANDBOX_DIR_TOKEN if path == EXPLORE_PLACEHOLDER else str(Path(path).parent)
     prefix = sandbox_prefix(folder)
     if not site:
-        return prefix + [sys.executable, "-I", "-c", PARI_SECURE + f"exec(open({path!r}).read())"]
+        return prefix + [sys.executable, "-I", "-c", PARI_SECURE + f"exec(open({path!r}, encoding='utf-8').read())"]
     return prefix + [sys.executable, "-I", "-c",
-                     PARI_SECURE + f"import sys;sys.path.insert(0,{site!r});exec(open({path!r}).read())"]
+                     PARI_SECURE + f"import sys;sys.path.insert(0,{site!r});exec(open({path!r}, encoding='utf-8').read())"]
 
 
 # PARI/GP (cypari2) can run shell commands and read and write files. Secure mode, set before the script runs, refuses
@@ -2354,6 +2372,21 @@ def unsafe_python(code: str, allowed: set[str] | None = None, extra: re.Pattern 
     return None
 
 
+def unsafe_imports(code: str) -> str | None:
+    """A module outside the exploration list that any `import` statement of the code names, wherever it stands on its line:
+    the screen above reads line starts, so `if 1: from os import popen` passed it (2026-12-25)."""
+    try:
+        nodes = list(ast.walk(ast.parse(code)))
+    except (SyntaxError, ValueError, RecursionError):
+        return "text that is not Python"
+    for n in nodes:
+        mods = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or "."] if isinstance(n, ast.ImportFrom) else []
+        for mod in mods:
+            if mod.split(".")[0] not in EXPLORE_MODULES:
+                return f"import {mod}"
+    return None
+
+
 # -- the exploration sandbox (--explore). The session writes Python and runs it with `./run.sh <script.py>`: the same
 #    static screen as every model-written script, the same `python -I` isolation, plus numpy / sympy / networkx.
 EXPLORE_MODULES = ALLOWED_PY_MODULES | {"numpy", "sympy", "networkx"}
@@ -2612,21 +2645,48 @@ def json_block(text: str) -> dict | None:
     return parsed if isinstance(parsed, dict) else None
 
 
+def judge_answer(text: str, key: str, accept: bool) -> tuple[bool | None, dict, bool]:
+    """(answer, the object holding it, whether that object was read leniently) for a gate judge's boolean `key`.
+
+    The LAST ```json block decides, or with no block a bare object that ends the text. Reading the first block, or any
+    lone `"key": true` in the prose, took a withdrawn draft and an echoed template for an acceptance (2026-12-25). So the
+    answer that lets something through (`accept`) holds only if the text never states the key otherwise, and a last block
+    that cannot be read is no answer."""
+    text = (text or "").strip()
+    blocks = [b.lstrip() for b in text.split("```json")[1:] if b.lstrip().startswith("{")]
+    lenient = False
+    if blocks:
+        got = json_tail_any(text)
+        if not got:                                      # a complete object with junk after it: the masked #16 judge
+            try:
+                got, lenient = json.JSONDecoder(strict=False).raw_decode(blocks[-1])[0], True
+            except ValueError:
+                got = {}
+    else:
+        bare = re.sub(r"\s*`+$", "", text)
+        got = json_last_object(bare) or (_loads_lenient(bare[bare.find("{"):]) if "{" in bare else {})
+    got = got if isinstance(got, dict) else {}
+    value = got.get(key) if isinstance(got.get(key), bool) else None
+    said = re.findall(rf"""["']{re.escape(key)}["']\s*:\s*["']?(\w+)""", text)
+    if value is accept and any(s.lower() != str(accept).lower() for s in said):
+        value = None
+    return value, got, lenient
+
+
 def judge_verdict(text: str) -> dict:
-    """The faithfulness judge's verdict. A well-formed ```json block wins. Otherwise the verdict is read leniently,
-    but only when the response states ONE unambiguous `"faithful": true|false`: the masked #16 judge answered
-    `"faithful": true` with sound issues but a stray `}` before `"verdict"`, and a proof that compiled, was
-    sorry-free on the standard axioms and matched the frozen statement was left `proved_unverified`. Anything
-    ambiguous is still no verdict."""
-    v = json_block(text)
-    if isinstance(v, dict) and "faithful" in v:
-        return v
-    vals = set(re.findall(r'"faithful"\s*:\s*(true|false)', text or ""))
-    if len(vals) != 1:
-        return {"faithful": None, "issues": ["judge returned no JSON"]}
+    """The faithfulness judge's verdict (`judge_answer`), `faithful` always True, False or None. The masked #16 judge
+    answered `"faithful": true` with sound issues but a stray `}` before `"verdict"`, and a proof that compiled, was
+    sorry-free on the standard axioms and matched the frozen statement was left `proved_unverified`: a complete object
+    with junk after it still counts. Anything ambiguous is no verdict."""
+    value, got, lenient = judge_answer(text, "faithful", accept=True)
+    if value is None:
+        return {"faithful": None, "issues": ["the judge contradicted itself or gave no true/false verdict" if got
+                                             else "judge returned no JSON"]}
+    if not lenient:
+        return {**got, "faithful": value}
     verdict = re.search(r'"verdict"\s*:\s*"((?:[^"\\]|\\.)*)"', text)
-    return {"faithful": vals.pop() == "true",
-            "issues": json_array_after(text, "issues") + ["judge JSON was malformed; verdict read leniently"],
+    issues = got.get("issues") if isinstance(got.get("issues"), list) else []
+    return {"faithful": value, "issues": issues + ["judge JSON was malformed; verdict read leniently"],
             "verdict": verdict.group(1) if verdict else None}
 
 
@@ -2662,10 +2722,16 @@ def json_array_after(text: str, key: str) -> list:
     return [text[m.end():].strip()[:1500]]
 
 
+def axioms_command(thm: str) -> str:
+    """The harness's own axiom query. Its trailing comment tells it from a bare one in a proof, which `compose` drops."""
+    return f"\n\n#print axioms {thm} -- asked by the harness\n"
+
+
 def compose_drops(line: str) -> bool:
-    """A body line `compose` leaves out: the header supplies imports and these two options."""
+    """A body line `compose` leaves out: the header supplies imports and these two options, and the harness asks for the
+    axioms itself (`axioms_command`)."""
     s = line.strip()
-    return s.startswith("import ") or s.startswith("set_option maxHeartbeats") or s.startswith("set_option autoImplicit")
+    return is_axiom_print(line) or s.startswith("import ") or s.startswith("set_option maxHeartbeats") or s.startswith("set_option autoImplicit")
 
 
 def strip_imports(src: str) -> str:
@@ -2691,90 +2757,39 @@ def strip_comment_lines(s: str) -> str:
 
     This is lexical screening, not a substitute for checking the elaborated theorem type.
     """
-    out = []
-    i, depth, string = 0, 0, False
-    while i < len(s):
-        if depth:
-            if s.startswith("/-", i):
-                depth += 1
-                out.append("  "); i += 2
-            elif s.startswith("-/", i):
-                depth -= 1
-                out.append("  "); i += 2
-            else:
-                out.append("\n" if s[i] == "\n" else " "); i += 1
-        elif string:
-            if s[i] == "\\" and i + 1 < len(s):
-                out.append("  "); i += 2
-            elif s[i] == '"':
-                string = False
-                out.append(" "); i += 1
-            else:
-                out.append("\n" if s[i] == "\n" else " "); i += 1
-        elif s.startswith("/-", i):
-            depth = 1
-            out.append("  "); i += 2
-        elif s.startswith("--", i):
-            end = s.find("\n", i)
-            end = len(s) if end == -1 else end
-            out.append(" " * (end - i)); i = end
-        elif s[i] == '"':
-            start = i
-            i += 1
-            while i < len(s):
-                if s[i] == "\\":
-                    i += 2
-                elif s[i] == '"':
-                    i += 1
-                    break
-                else:
-                    i += 1
+    out, last = [], 0
+    for kind, a, b in lean_spans(s):
+        if kind == "comment":
+            out += [s[last:a], "".join(c if c == "\n" else " " for c in s[a:b])]
+        elif kind == "string":
             # Preserve literal identity without letting quoted code satisfy a guard.
-            out.append(" __LEAN_STRING_" + hashlib.sha256(s[start:i].encode()).hexdigest() + " ")
+            out += [s[last:a], " __LEAN_STRING_" + hashlib.sha256(s[a:b].encode()).hexdigest() + " "]
         else:
-            out.append(s[i]); i += 1
-    return "".join(out)
+            continue
+        last = b
+    return "".join(out) + s[last:]
 
 
 def blank_comments(s: str, strings: bool = True) -> str:
     """`s` with every comment and string literal blanked to spaces, newlines kept. Unlike `strip_comment_lines`, which
     puts a hash in place of a string, it keeps every character where it was, so an offset into `s` is one into this.
     `strings=False` leaves string literals as they are, still read as strings, so a `--` inside one starts no comment."""
-    out, i, depth, n = list(s), 0, 0, len(s)
+    return mask_lean(s, ("comment", "string", "char") if strings else ("comment",))
 
-    def blank(a: int, b: int) -> None:
-        for t in range(a, min(b, n)):
-            if s[t] != "\n":
-                out[t] = " "
-    while i < n:
-        if s.startswith("/-", i):
-            depth += 1
-            blank(i, i + 2)
-            i += 2
-        elif depth:
-            step = 2 if s.startswith("-/", i) else 1
-            depth -= step == 2
-            blank(i, i + step)
-            i += step
-        elif s.startswith("--", i):
-            end = s.find("\n", i)
-            end = n if end == -1 else end
-            blank(i, end)
-            i = end
-        elif s[i] == '"':
-            j = i + 1
-            while j < n and s[j] != '"':
-                j += 2 if s[j] == "\\" else 1
-            if strings:
-                blank(i, j + 1)
-            i = j + 1
-        else:
-            i += 1
-    return "".join(out)
+
+# What leaves a goal unproved without the word `sorry` (2026-12-25): `apply?` and `stop` end in a `sorry` the text never
+# shows, so a residual step "proved" by either read as certified. One list for every count of holes. A search tactic that
+# did find a proof counts as well: its suggestion belongs in the text, not the search.
+GAP_RE = re.compile(r"\b(?:sorry|sorryAx|admit|admitGoal|proof_wanted)\b|\b(?:apply|exact|rw|have|library_search|hint)\?+"
+                    r"|(?:^|\b(?:by|try|repeat|then|else|do|all_goals|any_goals)\b|=>|<;>|[;·]|[|({](?![\w' \t]*:))[ \t]*stop\b"
+                    r"(?![ \t]*[-:+*/<>=≤≥≠∈,.])", re.M)            # not a field, a binder or a variable of that name
 
 
 def hole_count(source: str) -> int:
-    return len(re.findall(r"\bsorry\b", strip_comment_lines(source)))
+    code = strip_comment_lines(source)
+    # an interpolated string holds code in its braces
+    held = [source[a:b] for kind, a, b in lean_spans(source) if kind == "string" and "{" in source[a:b]]
+    return len(GAP_RE.findall(code)) + sum(len(GAP_RE.findall(t[t.index("{"):t.rindex("}") + 1])) for t in held if "}" in t)
 
 
 def extract_directive_imports(body: str) -> list[str]:
@@ -2857,13 +2872,41 @@ def compose(body: str, imports: list[str]) -> str:
     return f"{header}\n\nset_option maxHeartbeats 1000000\nset_option autoImplicit false\n\n{body}\n"
 
 
+_PROOF_SEP_RE = re.compile(r":=|(?<![\w.'])(?:let|have|letI|haveI)\b|[(\[{⟨⦃‹)\]}⟩⦄›]")
+
+
+def proof_cut(decl: str) -> int:
+    """Index of the `:=` between a theorem's statement and its proof, or -1: the first one outside brackets and not a
+    `let`'s own. It was the text's first `:= by`, so a default value (`(h : 1 = 1 := by rfl)`) or an `instance … := by`
+    above the theorem ended the statement there and the guard never saw the rest (2026-12-25). Never earlier than that
+    old cut, so whatever is compared against the result only grows."""
+    old = decl.find(":= by")
+    old = decl.rfind(":=") if old == -1 else old
+    code = mask_lean(decl, ("comment", "string", "char", "ident"))
+    head = re.search(r"(?<![\w.'])(?:theorem|lemma)\s+\S", code)
+    depth = lets = 0
+    for m in _PROOF_SEP_RE.finditer(code, head.end() if head else 0):
+        t = m.group()
+        if t in "([{⟨⦃‹":
+            depth += 1
+        elif t in ")]}⟩⦄›":
+            depth = max(0, depth - 1)
+        elif depth:
+            continue
+        elif t != ":=":
+            lets += 1
+        elif lets:
+            lets -= 1
+        else:
+            return max(old, m.start())
+    return old
+
+
 def statement_prefix(statement: str) -> str:
-    """Everything up to and including the proof-separating ':=' — the immutable part.
-    Candidates are required to end in ':= by sorry', so look for ':= by' specifically;
-    a bare first-':=' search would truncate inside let-binders or structure literals."""
-    idx = statement.find(":= by")
-    if idx == -1:
-        idx = statement.rfind(":=")
+    """Everything up to and including the proof-separating ':=' — the immutable part. A frozen statement ends in
+    ':= by sorry', so that is the ':=' to look for, whatever its definitions and binders hold; `proof_cut` otherwise."""
+    idx = max([proof_cut(statement)]
+              + [m.start() for m in re.finditer(r":=\s*(?:by\s+)?sorry\b", mask_lean(statement))])
     if idx == -1:
         raise ValueError("frozen statement has no ':='")
     return statement[: idx + 2]
@@ -2964,7 +3007,14 @@ def contains_frozen(attempt: str, frozen_prefix: str) -> bool:
     every attempt on the masked #275 run's descent lemma (three attempts, $4.53, none compiled) for placing a
     helper between the `def`s and the theorem. Each `def` appearing verbatim pins its meaning as well as
     contiguity did (a second definition of the same name is a Lean error), and the theorem header is still
-    required verbatim, so the guard loses no strength."""
+    required verbatim, so the guard loses no strength.
+
+    The text must hold as written and as `compose` leaves it: a line it drops can open or close a comment. Text no scan
+    can be sure of (`lexical_traps`) contains nothing (both 2026-12-25)."""
+    if lexical_traps(attempt):
+        return False
+    if strip_imports(attempt) != attempt and not contains_frozen(strip_imports(attempt), strip_imports(frozen_prefix)):
+        return False
     if contains_frozen_contiguous(attempt, frozen_prefix):
         return True
     body = norm_ws(strip_comment_lines(attempt))
@@ -3115,18 +3165,26 @@ BANNED_RES = [
     (re.compile(r"\bsorryAx\b"), "sorryAx"),
     (re.compile(r"\badmit\b"), "admit"),
     (re.compile(r"\bnative_decide\b"), "native_decide"),
-    (re.compile(r"^\s*(?:private\s+|protected\s+|noncomputable\s+)*axiom\b", re.M), "axiom"),
+    (re.compile(r"\baxiom\b"), "axiom"),              # after any prefix: `open Nat in axiom …` (2026-12-25)
     (re.compile(r"\bunsafe\b"), "unsafe"),
+    (re.compile(r"\blcProof\b"), "lcProof"),
 ]
 
 
 def has_banned(body: str, allow_sorry: bool = False) -> str | None:
-    src = strip_comment_lines(body)  # comments can't introduce axioms; avoid '-- axiom of choice' false positives
-    for rex, name in BANNED_RES:
-        if allow_sorry and name == "sorry":
-            continue
-        if rex.search(src):
-            return name
+    """The first construct that bars `body`, or None. The audit's own list applies here too: a research child is never
+    audited, and Lean runs a file before any audit reads it. The text is scanned as written and as `compose` leaves it:
+    a dropped line can open a comment for the scan alone (both 2026-12-25)."""
+    for text in dict.fromkeys((body, strip_imports(body))):
+        src = strip_comment_lines(text)  # comments can't introduce axioms; avoid '-- axiom of choice' false positives
+        for rex, name in BANNED_RES:
+            if allow_sorry and name == "sorry":
+                continue
+            if rex.search(src):
+                return name
+    for label in forbidden_constructs(strip_imports(body)) + forbidden_constructs(drop_axiom_prints(body)):
+        if not (allow_sorry and label == "sorry/admit"):
+            return label
     return None
 
 
@@ -4553,9 +4611,14 @@ CERTIFICATE: <what the certificate is: the explicit object (embedded as a litera
 deterministically), or the exact range and encoding of an exhaustive search>
 CHECK: <the file name of a checker script in the sandbox, e.g. check_c1.py>
 The checker verifies the claim from scratch, independently of the code that found it: it rebuilds or embeds the object,
-tests every required property directly, and prints the single line CERTIFIED only if all of them hold. Scripts cannot
+tests every required property directly, and prints CERTIFIED as its last line only if all of them hold. Scripts cannot
 read files, so embed the object in the checker. The harness re-runs every checker after your session and shows the
 referee its source and its output. A claim whose checker fails is treated as unproved.
+The harness then corrupts the object embedded in the checker (one entry at a time, then all of it) and runs each copy: the
+checker must REJECT them, by an `assert`, or by ending without CERTIFIED. A checker that still says CERTIFIED for a
+corrupted object, or that crashes on it in any other way, has shown nothing and counts as unproven. So write the object
+as a plain literal (a list, tuple, set or dict of numbers or strings), keep other literals short, and corrupt it yourself
+once to see the checker refuse it. A checker without an object compares what it computes with the claimed value.
 
 LONG COMPUTATIONS. A run is capped (see YOUR TOOLS). When a search needs hours, write it as one self-contained script
 named long_<name>.py: deterministic, printing a progress line at least every few minutes and, at the end, one line
@@ -4880,7 +4943,7 @@ def parse_claims(notebook: str) -> list[dict]:
                        **({"uses": f["USES"][:500]} if f.get("USES") else {}),
                        **({"certificate": f["CERTIFICATE"][:2000]} if f.get("CERTIFICATE") else {}),
                        **({"check": f["CHECK"].split()[0].strip("`'\".,;")[:200]} if f.get("CHECK", "").split() else {})})
-    checks = certificate_check_sections(text)
+    checks = certificate_check_sections(text)            # keyed by claim_key: a verdict belongs to one statement
     seen = set()
     out = []
     for c in claims:                                     # the same claim restated later keeps its first block
@@ -4890,11 +4953,12 @@ def parse_claims(notebook: str) -> list[dict]:
         seen.add(key)
         if proofs.get(c["id"]):
             c["proof"] = (c["proof"] + "\n\n" + proofs[c["id"]]).strip()
-        if checks.get(c["id"]):
+        mine = checks.get(claim_key(c))
+        if mine:
             # the harness's own re-run of the session's checker, so the referee judges the evidence, not the report
-            c["certificate_check"] = checks[c["id"]]["verdict"]
+            c["certificate_check"] = mine["verdict"]
             c["proof"] = (c["proof"] + "\n\nINDEPENDENT CERTIFICATE CHECK (re-run by the harness after the session):\n"
-                          + checks[c["id"]]["text"]).strip()
+                          + mine["text"]).strip()
         out.append(c)
     return out
 
@@ -4902,15 +4966,29 @@ def parse_claims(notebook: str) -> list[dict]:
 CERT_SECTION = "## Certificate checks (re-run by the harness)"
 
 
+def claim_key(c: dict) -> str:
+    """`C1 [digest of its statement]`: a verdict goes to the claim whose checker ran, not to another that reuses its id."""
+    return f"{c['id']} [{hashlib.sha256(' '.join(c['statement'].split()).encode()).hexdigest()[:12]}]"
+
+
+def strip_certificate_section(notebook: str) -> str:
+    """`notebook` without any certificate section, and without the words that mark the harness's own check. Every session's
+    notebook goes through this before anything reads it: a session that wrote the section itself was CERTIFIED with no
+    checker at all (2026-12-25)."""
+    text = re.sub(rf"(?ms)^[ \t]*{re.escape(CERT_SECTION)}.*?(?=^## (?!Certificate checks)|\Z)", "", notebook or "")
+    text = re.sub(r"(?i)re-?run by the harness", "reported by the session", text)
+    return re.sub(r"INDEPENDENT CERTIFICATE CHECK", "the session's own certificate check", text)
+
+
 def certificate_check_sections(notebook: str) -> dict:
-    """{claim id: {verdict, text}} from the section `certificate_checks` appends to a session's notebook."""
-    i = (notebook or "").find(CERT_SECTION)
-    if i < 0:
+    """{claim_key: {verdict, text}} from the section `certificate_checks` appends to a session's notebook, the last one."""
+    at = [m.start() for m in re.finditer(rf"(?m)^{re.escape(CERT_SECTION)}", notebook or "")]
+    if not at:
         return {}
     out = {}
-    for m in re.finditer(r"(?ms)^### (C\d+) certificate: (CERTIFIED|FAILED|MISSING)\n(.*?)(?=^### C\d+ certificate: |\Z)",
-                         notebook[i:]):
-        out[m.group(1)] = {"verdict": m.group(2), "text": f"{m.group(2)}\n{m.group(3).strip()}"[:14000]}
+    for m in re.finditer(r"(?ms)^### (C\d+) certificate: (CERTIFIED|FAILED|MISSING|unproven-checker) (\[\w+\])\n"
+                         r"(.*?)(?=^### C\d+ certificate: |^## |\Z)", notebook[at[-1]:]):
+        out[f"{m.group(1)} {m.group(3)}"] = {"verdict": m.group(2), "text": f"{m.group(2)}\n{m.group(4).strip()}"[:14000]}
     return out
 
 
@@ -4998,39 +5076,152 @@ def computations_text(library: Path | None, oeis: bool = False) -> str:
                 "record; where an entry wants more terms, its next term is the open record:\n" + notes) if notes else ""))
 
 
+def _leaves(node) -> list:
+    """The number and string constants under an `ast` node."""
+    return [x for x in ast.walk(node) if isinstance(x, ast.Constant) and type(x.value) in (int, float, str) and x.value != ""]
+
+
+def _corrupt(value, how: str):
+    """One wrong value of the same type: `step` changes it slightly, `zero` and `negate` are for whole objects."""
+    if isinstance(value, str):
+        if how == "step":
+            c = value[-1]
+            return value[:-1] + (str((int(c) + 1) % 10) if c in "0123456789" else "b" if c == "a" else "a")
+        return "0" * len(value) if how == "zero" else value[::-1]
+    return {"step": value + 1, "zero": 0, "negate": -value}[how]
+
+
+def checker_mutants(src: str) -> list[tuple[str, str]]:
+    """(what was corrupted, source) for copies of a checker whose embedded object is wrong. The objects are its largest
+    literals (a container with at least two numbers or strings, or a long digit string), at most three: one entry at a time, then
+    all of them zeroed, then negated. No entry is dropped, since a bare length check would notice that. A checker with no
+    such literal rebuilds what it checks, so there the constants it is compared with are changed. Text it prints and
+    docstrings are never objects. Empty when there is nothing to corrupt."""
+    tree = ast.parse(src)
+    index = {id(n): i for i, n in enumerate(ast.walk(tree))}       # the walk order is the same in every copy
+    skip = {id(x) for n in ast.walk(tree) if isinstance(n, (ast.JoinedStr, ast.Expr)) or
+            isinstance(n, ast.Call) and getattr(n.func, "id", "") == "print"
+            for x in (ast.walk(n) if not isinstance(n, ast.Expr) else [n.value] if isinstance(n.value, ast.Constant) else [])}
+    objects, inside = [], set()
+    for n in ast.walk(tree):                                       # breadth first, so an outer container comes first
+        if id(n) in skip or id(n) in inside:
+            continue
+        if isinstance(n, (ast.List, ast.Tuple, ast.Set, ast.Dict)) and len(_leaves(n)) >= 2:
+            objects.append((n, _leaves(n)))
+            inside |= {id(x) for x in ast.walk(n)}
+        elif isinstance(n, ast.Constant) and isinstance(n.value, str) and re.fullmatch(r"[\d\s.,;-]{8,}", n.value):
+            objects.append((n, [n]))
+    objects.sort(key=lambda o: -sum(len(x.value) if isinstance(x.value, str) else 1 for x in o[1]))
+
+    def copy(changes: dict) -> str:
+        t = ast.parse(src)
+        nodes = list(ast.walk(t))
+        for i, v in changes.items():
+            nodes[i].value = v
+        return ast.unparse(t)
+
+    out = []
+    for n, leaves in objects[:3]:
+        what = f"the {len(leaves)}-entry literal on line {n.lineno}"
+        for k in sorted({0, len(leaves) // 2, len(leaves) - 1}):
+            out.append((f"entry {k + 1} of {what}", copy({index[id(leaves[k])]: _corrupt(leaves[k].value, "step")})))
+        for how in ("zero", "negate"):
+            out.append((f"all of {what} ({how})", copy({index[id(x)]: _corrupt(x.value, how) for x in leaves})))
+    if not objects:
+        consts = [x for n in ast.walk(tree) if isinstance(n, ast.Compare) and id(n) not in skip
+                  and not all(isinstance(s, ast.Constant) for s in [n.left] + n.comparators)
+                  for s in [n.left] + n.comparators for x in [s] if isinstance(x, ast.Constant)]
+        consts += [n.value for n in ast.walk(tree) if isinstance(n, ast.Assign) and isinstance(n.value, ast.Constant)]
+        for x in [x for x in consts if type(x.value) in (int, float)][:8]:
+            out.append((f"the constant {x.value} on line {x.lineno}", copy({index[id(x)]: x.value + 1})))
+    return [(what, s) for what, s in out if s != ast.unparse(tree)]
+
+
+def run_checker(sb: Path, script: Path, timeout: float) -> tuple[str, str, int | None, str]:
+    """(verdict, stdout, exit code, stderr) of one checker run: `certified` when it exits 0 and CERTIFIED is the last line it
+    prints, `rejected` when it ends by its own decision without that (an assert or SystemExit included), else `crashed`."""
+    try:
+        r = subprocess.run(sandbox_argv(script), cwd=sb, capture_output=True, text=True, timeout=timeout, env=clean_env())
+    except subprocess.TimeoutExpired:
+        return "crashed", f"timed out after {timeout:.0f} s", None, ""
+    out, err = r.stdout or "", r.stderr or ""
+    last = next((l.strip() for l in reversed(out.splitlines()) if l.strip()), "")
+    if r.returncode == 0:
+        return ("certified" if last == "CERTIFIED" else "rejected"), out, 0, err
+    own = r.returncode > 0 and ("Traceback" not in err or re.search(r"(?m)^AssertionError\b", err))
+    return ("rejected" if own else "crashed"), out, r.returncode, err
+
+
+def mutation_check(sb: Path, script: Path, src: str, base_s: float) -> tuple[bool, str]:
+    """(whether the checker refuses a corrupted object, one line saying so). A checker that prints CERTIFIED and tests
+    nothing passed every gate (2026-12-25). What still passes: a checker that tests a true property which is not the
+    claim, or one property out of several, or that compares its literal with a copy of it. So the referee still reads it."""
+    try:
+        mutants = checker_mutants(src)
+    except (SyntaxError, ValueError, RecursionError):
+        mutants = []
+    seen, noticed, t0, room = 0, [], time.time(), max(60.0, 2 * base_s)
+    trial = sb / f"_corrupted_{script.stem}.py"
+    try:
+        for what, text in mutants:
+            left = room - (time.time() - t0)
+            if left <= 0:
+                break
+            trial.write_text(text, encoding="utf-8")
+            seen += 1
+            if run_checker(sb, trial, max(10.0, min(3 * base_s, left)))[0] == "rejected":
+                noticed.append(what)
+    finally:
+        trial.unlink(missing_ok=True)
+    if noticed:
+        return True, (f"MUTATION CHECK: the harness corrupted the object in the checker, and it rejected {len(noticed)} of "
+                      f"{seen} corrupted copies ({'; '.join(noticed[:4])}). Judge from the source whether it tests THIS claim.")
+    why = (f"it did not reject any of {seen} copies whose embedded object the harness had corrupted" if seen
+           else "the harness found no embedded object or compared value to corrupt")
+    return False, (f"UNPROVEN CHECKER: it prints CERTIFIED, but {why}. Its pass is no evidence that it tests anything, so this "
+                   "claim is not certified: rely on the proof alone.")
+
+
 def certificate_checks(sb: Path, notebook: str, timeout: int = 900, oeis: bool = False) -> str:
     """Re-run every claim's CHECK script in the session's sandbox, independently of the session, and return the
-    section to append to its notebook (empty when no claim names a checker). The checker must print CERTIFIED and
-    exit 0. Its source travels with the verdict, so the referee can see whether it really checks the claim. With
-    `oeis`, each such claim's large values are looked up there too, so the judges see a value OEIS already lists."""
+    section to append to its notebook (empty when no claim names a checker). The checker must exit 0 with CERTIFIED as its
+    last line, and must refuse a corrupted copy of its object (`mutation_check`). Its source travels with the verdict, so
+    the referee can see whether it really checks the claim. Everything a checker controls is indented: at a line start,
+    its output once wrote another claim's verdict (2026-12-25). With `oeis`, each such claim's large values are looked up
+    there too, so the judges see a value OEIS already lists."""
+    def quote(text: str) -> str:
+        return "\n".join("    " + line for line in text.splitlines())
     blocks = []
-    for c in parse_claims(re.split(re.escape(CERT_SECTION), notebook or "")[0]):
+    claims = parse_claims(strip_certificate_section(notebook))
+    for c in claims:
         name = c.get("check")
         if not name:
             continue
+        head = f"### {c['id']} certificate: %s {claim_key(c)[len(c['id']) + 1:]}\n"
         script = (sb / name).resolve()
         if sb.resolve() not in script.parents or not script.is_file():
-            blocks.append(f"### {c['id']} certificate: MISSING\nThe claim names `{name}`, which is not a file in the sandbox.")
+            blocks.append(head % "MISSING" + quote(f"The claim names `{name}`, which is not a file in the sandbox."))
             continue
-        src = script.read_text(errors="replace")
-        bad = FORBIDDEN_PY_TOKENS.search(src)
+        src = script.read_text(encoding="utf-8", errors="replace")
+        token = FORBIDDEN_PY_TOKENS.search(src)
+        bad = token.group(0) if token else unsafe_python(src, EXPLORE_MODULES, EXPLORE_FORBIDDEN) or unsafe_imports(src)
         if bad:
-            blocks.append(f"### {c['id']} certificate: FAILED\nThe checker uses `{bad.group(0)}`, which the sandbox forbids.")
+            blocks.append(head % "FAILED" + quote(f"The checker uses `{bad}`, which the sandbox forbids."))
             continue
         t0 = time.time()
-        try:
-            r = subprocess.run(sandbox_argv(script), cwd=sb, capture_output=True, text=True, timeout=timeout,
-                               env=clean_env())
-            out, rc = (r.stdout or "") + (r.stderr or ""), r.returncode
-        except subprocess.TimeoutExpired:
-            out, rc = f"timed out after {timeout} s", -1
-        ok = rc == 0 and any(l.strip() == "CERTIFIED" for l in out.splitlines())
+        verdict, out, rc, err = run_checker(sb, script, timeout)
+        took = time.time() - t0
+        proven, note = mutation_check(sb, script, src, took) if verdict == "certified" else (False, "")
+        shared = [o["id"] for o in claims if o is not c and o.get("check") == name]
+        if shared:
+            note += f"\nThe same checker is named by {', '.join(shared)}: it can hardly test each of these statements."
+        verdict = "FAILED" if verdict != "certified" else "CERTIFIED" if proven else "unproven-checker"
         notes = oeis_notes(c.get("statement") or "") if oeis else ""
-        blocks.append(f"### {c['id']} certificate: {'CERTIFIED' if ok else 'FAILED'}\n"
-                      f"`{name}`: exit {rc}, {time.time() - t0:.1f} s. Last output:\n```\n{out[-1500:]}\n```\n"
-                      f"Checker source ({len(src)} characters):\n```python\n{clip_middle(src, 9000)}\n```"
-                      + (f"\nOEIS LOOKUP of the claim's values (automatic; a value OEIS lists is known, not a record):\n"
-                         f"{notes}" if notes else ""))
+        blocks.append(head % verdict + quote(
+            f"`{name}`: exit {'none' if rc is None else rc}, {took:.1f} s. {note}\nLast output:\n{(out + err)[-1500:]}\n"
+            f"Checker source ({len(src)} characters{', middle cut' if len(src) > 9000 else ''}):\n{clip_middle(src, 9000)}"
+            + (f"\nOEIS LOOKUP of the claim's values (automatic; a value OEIS lists is known, not a record):\n{notes}"
+               if notes else "")))
     return ("\n\n" + CERT_SECTION + "\n\n" + "\n\n".join(blocks) + "\n") if blocks else ""
 
 
@@ -7855,6 +8046,11 @@ class Harness:
                 body, res = repaired, retry
             else:
                 break
+        hidden = hidden_sorries(body, self.imports, res) if res["ok"] and res["sorries"] else []
+        if hidden:
+            res["ok"] = False
+            res["errors"] = [f"`{n}` uses `sorry` although its text shows none: a tactic in it left the goal unproved"
+                             for n in hidden] + res["errors"]
         res["notes"] = [f"harness note: {n}" for n in notes]
         if notes:
             res["infos"] = res["infos"] + res["notes"]
@@ -8278,12 +8474,15 @@ class Harness:
             meta = dict(getattr(backend, "last_meta", {}) or {})
             self.log.event("llm", "response", purpose=purpose, chars=len(text), secs=round(time.time() - t0, 1),
                            cost_usd=meta.get("cost_usd"), turns=meta.get("turns"), tokens=meta.get("tokens"), label=label)
-            notebook = (sb / "NOTEBOOK.md").read_text() if (sb / "NOTEBOOK.md").exists() else ""
+            written = (sb / "NOTEBOOK.md").read_text(errors="replace") if (sb / "NOTEBOOK.md").exists() else ""
+            notebook = strip_certificate_section(written)         # only the section appended here counts
+            if notebook != written:
+                (sb / "NOTEBOOK.md").write_text(notebook)
             if "CHECK" in notebook:
                 section = certificate_checks(sb, notebook, oeis=not (getattr(self.args, "benchmark", False)
                                                                      or getattr(self.args, "masked", False)))
                 if section:
-                    notebook = re.split(re.escape(CERT_SECTION), notebook)[0].rstrip() + section
+                    notebook = notebook.rstrip() + section
                     (sb / "NOTEBOOK.md").write_text(notebook)
                     self.log.event("engine", "certificates_checked", label=label,
                                    verdicts=dict((k, v["verdict"]) for k, v in certificate_check_sections(notebook).items()))
@@ -9132,24 +9331,12 @@ echo "exit=${{PIPESTATUS[0]}}"
     @staticmethod
     def _hole_spans(code: str) -> list[tuple[int, int, bool]]:
         """(start, end, tactic_position) for every `sorry` token outside comments."""
-        spans, i, n = [], 0, len(code)
-        depth = 0
-        while i < n:
-            if code.startswith("/-", i):
-                depth += 1; i += 2; continue
-            if depth and code.startswith("-/", i):
-                depth -= 1; i += 2; continue
-            if depth:
-                i += 1; continue
-            if code.startswith("--", i):
-                j = code.find("\n", i); i = n if j == -1 else j; continue
-            m = re.match(r"\bsorry\b", code[i:])
-            if m and (i == 0 or not (code[i - 1].isalnum() or code[i - 1] in "_.'")):
-                line_start = code.rfind("\n", 0, i) + 1
-                before = code[line_start:i].rstrip()
-                tactic_pos = before == "" or before.endswith("by") or before.endswith("=>") or before.endswith("·") or before.endswith("<;>")
-                spans.append((i, i + 5, tactic_pos)); i += 5; continue
-            i += 1
+        spans, src = [], blank_comments(code)
+        for m in re.finditer(r"(?<![\w.'])sorry\b", src):
+            i = m.start()
+            before = src[src.rfind("\n", 0, i) + 1:i].rstrip()
+            tactic_pos = before == "" or before.endswith("by") or before.endswith("=>") or before.endswith("·") or before.endswith("<;>")
+            spans.append((i, i + 5, tactic_pos))
         return spans
 
     def _substitute(self, code: str, spans, texts: dict) -> str:
@@ -9333,17 +9520,14 @@ echo "exit=${{PIPESTATUS[0]}}"
         self.state.pop("verify", None)
         self.save()  # Interrupted re-verification must not retain a stale success.
         thm = getattr(self, "thm_name", f"erdos_{self.problem['id']}")
-        res = self.check(proof + f"\n\n#print axioms {thm}\n", "final-verify")
-        # `#print axioms` output may lack a file:line prefix, so scan the raw output.
-        m = re.search(rf"'{re.escape(thm)}' depends on axioms:\s*\[([^\]]*)\]", res["raw"])
-        if m:
-            axline = m.group(0)
-            axioms = {t.strip() for t in m.group(1).split(",") if t.strip()}
-        elif re.search(rf"'{re.escape(thm)}' does not depend on any axioms", res["raw"]):
-            axline = f"'{thm}' does not depend on any axioms"
-            axioms = set()
-        else:
-            axline, axioms = "", {"UNKNOWN(#print axioms output not found)"}
+        res = self.check(proof + axioms_command(thm), "final-verify")
+        # `#print axioms` output may lack a file:line prefix, so scan the raw output. Every report for the name counts:
+        # the first match could be a line the proof printed itself, and a cut output may miss one (2026-12-25).
+        axioms = None if res.get("raw_cut") else parse_axioms(res["raw"], thm)
+        axline = "" if axioms is None else (f"'{thm}' depends on axioms: [{', '.join(sorted(axioms))}]" if axioms
+                                            else f"'{thm}' does not depend on any axioms")
+        if axioms is None:
+            axioms = {"UNKNOWN(#print axioms output missing, cut or contradictory)"}
         banned = has_banned(proof)
         frozen_match = contains_frozen(proof, statement_prefix(self.state["statement"]))
         clean = res["ok"] and not res["sorries"] and axioms <= STD_AXIOMS and bool(axline) and not banned and frozen_match
@@ -9716,7 +9900,8 @@ echo "exit=${{PIPESTATUS[0]}}"
             script.write_text(code)
             rc, out = self._run_py(script, cap_s + 15, rdir)
             (rdir / f"check-{i}.out").write_text(out[-8000:])
-            if rc == 0 and "REDUCTION-OK" in out:
+            # the verdict is a line of its own, and a failure anywhere or a bad exit beats it (2026-12-25)
+            if rc == 0 and "REDUCTION-FAIL" not in out and any(l.strip() == "REDUCTION-OK" for l in out.splitlines()):
                 entry["verdict"] = "checked"
                 self._certify_reduction_statement(entry, r.get("lean"), i)
                 verified.append(entry)
@@ -9899,6 +10084,28 @@ for the SAT solver instead of enumerating it.
                 f"recorded kind is 'screen' the range was only excluded by a cheap filter, so an actual "
                 f"decision at the first candidate above it is the valuable thing.")
 
+    @staticmethod
+    def searched_range(out: str, rc: int) -> dict:
+        """What a search script's last `SEARCHED:` line entitles the harness to record: `searched`, the range it
+        covered, or None with the refused claim under `claimed` and the reason under `claim_refused`. Scripts printed the
+        line and then crashed, exited non-zero, ran out of time or said they had stopped early, and the floor was
+        recorded all the same (2026-12-25). A script that ends cleanly after a false claim still gets past this."""
+        lines = out.split("\n[stderr]\n")[0].splitlines()
+        at = next((i for i in range(len(lines) - 1, -1, -1) if lines[i].startswith("SEARCHED:")), None)
+        if at is None:
+            return {"searched": None}
+        try:
+            claim = json.loads(lines[at][len("SEARCHED:"):].strip())
+        except json.JSONDecodeError:
+            claim = None
+        if not isinstance(claim, dict):
+            return {"searched": None}
+        after = next((l for l in lines[at + 1:] if l.strip() not in ("", "NONE")
+                      and not re.match(r"(?:WITNESS|CANDIDATES|ASSERTED):", l)), None)
+        why = f"the script ended with exit code {rc}" if rc != 0 else (
+            f"the script went on after its claim: {after.strip()[:120]}" if after else None)
+        return {"searched": None, "claimed": claim, "claim_refused": why} if why else {"searched": claim}
+
     def escalate_search(self, result: dict, kind: str, sdir: Path, first_code: str) -> dict:
         """One escalation pass: re-ask for a decision procedure when enumeration stalled.
 
@@ -9964,18 +10171,15 @@ for the SAT solver instead of enumerating it.
         t0 = time.time()
         rc, out = self._run_py(script, cap_s + 60, sdir)
         (sdir / "escalate-stdout.txt").write_text(out[-20000:])
-        hit, covered = None, None
+        hit = None
         for line in reversed(out.splitlines()):
             if hit is None and line.startswith("WITNESS:"):
                 try:
                     hit = json.loads(line[len("WITNESS:"):].strip())
                 except json.JSONDecodeError:
                     hit = {"raw": line[len("WITNESS:"):].strip()}
-            if covered is None and line.startswith("SEARCHED:"):
-                try:
-                    covered = json.loads(line[len("SEARCHED:"):].strip())
-                except json.JSONDecodeError:
-                    covered = None
+        ranges = self.searched_range(out, rc)
+        covered = ranges["searched"]
         asserted = None
         for line in reversed(out.splitlines()):
             if line.startswith("ASSERTED:"):
@@ -9984,7 +10188,7 @@ for the SAT solver instead of enumerating it.
                 except json.JSONDecodeError:
                     asserted = {"raw": line[len("ASSERTED:"):].strip()[:200]}
                 break
-        esc = {"status": "found" if hit is not None else "none", "witness": hit, "searched": covered,
+        esc = {"status": "found" if hit is not None else "none", "witness": hit, **ranges,
                "elapsed_s": round(time.time() - t0, 1), "rc": rc, "via": "solver",
                "constraints_available": want, "constraints_asserted": asserted}
         used = set((asserted or {}).get("used") or [])
@@ -10080,16 +10284,9 @@ for the SAT solver instead of enumerating it.
                             except json.JSONDecodeError:
                                 cands = None
                             break
-                    covered = None
-                    for line in reversed(out.splitlines()):
-                        if line.startswith("SEARCHED:"):
-                            try:
-                                covered = json.loads(line[len("SEARCHED:"):].strip())
-                            except json.JSONDecodeError:
-                                covered = None
-                            break
+                    ranges = self.searched_range(out, r.returncode)
                     result = {"status": "found" if hit is not None else "none", "kind": kind, "witness": hit,
-                              "searched": covered, "candidates": cands,
+                              **ranges, "candidates": cands,
                               "elapsed_s": round(time.time() - t0, 1), "rc": r.returncode}
                     if cands:
                         self.log.event("search", "candidate_order", order_by=cands.get("order_by"),
@@ -10104,17 +10301,12 @@ for the SAT solver instead of enumerating it.
                     partial = partial.decode(errors="replace") if isinstance(partial, bytes) else str(partial)
                     if partial:
                         (sdir / "stdout.txt").write_text(partial[-20000:] + "\n[killed after timeout]\n")
-                    covered = None
-                    for line in reversed(partial.splitlines()):
-                        if line.startswith("SEARCHED:"):
-                            try:
-                                covered = json.loads(line[len("SEARCHED:"):].strip())
-                            except json.JSONDecodeError:
-                                covered = None
-                            break
+                    ranges = self.searched_range(partial, -9)        # killed: a claim, never a range
                     result = {"status": "none", "kind": kind, "reason": "timeout", "elapsed_s": cap_s + 30,
-                              "searched": covered, "partial_output_lines": len(partial.splitlines())}
+                              **ranges, "partial_output_lines": len(partial.splitlines())}
         self.state["search"] = result
+        if result.get("claim_refused"):
+            self.log.event("search", "floor_refused", reason=result["claim_refused"], claimed=result.get("claimed"))
         # The cheap part finishing is not the same as the work being done. #273's screen cleared every lcm
         # below 55,440 in 18 seconds, hit the first candidate that could actually host a covering system,
         # and stopped on a timer -- recording a floor one step below where the problem starts. When that
@@ -10125,7 +10317,7 @@ for the SAT solver instead of enumerating it.
         # Only a clean, non-timed-out sweep counts; a truncated one proves nothing about the range it claims.
         covered = (result.get("searched") or {}).get("exhaustive_to")
         if (result.get("status") == "none" and result.get("reason") != "timeout"
-                and isinstance(covered, (int, float)) and covered > 0):
+                and isinstance(covered, (int, float)) and 0 < covered < float("inf")):
             # How the range was cleared matters as much as how big it is: a cheap arithmetic screen and an
             # executed sweep are very different claims, and #273 recorded a screen that read like a search.
             kind = (result.get("searched") or {}).get("kind")
@@ -10333,7 +10525,10 @@ for the SAT solver instead of enumerating it.
         try:
             r = subprocess.run(sandbox_argv(script), capture_output=True, text=True, timeout=timeout,
                                cwd=str(cwd), env={"PATH": "/usr/bin:/bin", "HOME": str(cwd)})
-            return r.returncode, (r.stdout[-30000:] + ("\n[stderr]\n" + r.stderr[-3000:] if r.stderr else ""))
+            kept = r.stdout[-30000:]
+            if "REDUCTION-FAIL" in r.stdout and "REDUCTION-FAIL" not in kept:
+                kept = "REDUCTION-FAIL (printed before the output kept here)\n" + kept
+            return r.returncode, (kept + ("\n[stderr]\n" + r.stderr[-3000:] if r.stderr else ""))
         except subprocess.TimeoutExpired as e:
             # Keep what it printed. A timed-out reduction check, construction or experiment has usually
             # said something useful before the clock ran out, and discarding it made every timeout look
@@ -11296,17 +11491,10 @@ for the SAT solver instead of enumerating it.
         resp = self.ask("refinement", REFINEMENT_PROMPT.format(
             hypothesis=h["statement"], defs=("\n\n".join(defs) or "(none)")[-4000:],
             certified=fmt(certified)[-3000:], open=fmt(opened)[-3000:]))
-        v = json_block(resp)
-        if v is None:
-            m = re.search(r"\{.*\}", resp or "", re.S)
-            try:
-                v = json.loads(m.group(0)) if m else {}
-            except json.JSONDecodeError:
-                v = {}
-        v = v if isinstance(v, dict) else {}
-        if v.get("easier") is True:
+        easier, v, _ = judge_answer(resp, "easier", accept=True)
+        if easier:
             return None
-        if v.get("easier") is False:
+        if easier is False:
             return "judge: " + str(v.get("why") or "not strictly easier")
         return "refinement judge returned no verdict, so the refinement is not spliced"
 
@@ -11320,17 +11508,10 @@ for the SAT solver instead of enumerating it.
         resp = self.ask("circularity", CIRCULARITY_PROMPT.format(
             target=target.rstrip() + " by sorry", defs=defs_txt[-4000:], name=h["name"],
             source=h.get("source") or "(none)", prop=h["statement"]))
-        v = json_block(resp)
-        if v is None:
-            m = re.search(r"\{.*\}", resp, re.S)
-            try:
-                v = json.loads(m.group(0)) if m else {}
-            except json.JSONDecodeError:
-                v = {}
-        v = v if isinstance(v, dict) else {}
-        if v.get("routine") is False:
+        routine, v, _ = judge_answer(resp, "routine", accept=False)
+        if routine is False:
             return None
-        if v.get("routine") is True:
+        if routine:
             return "judge: " + str(v.get("why") or "routine")
         return "circularity judge returned no verdict, so the premise is not accepted"
 
@@ -13022,7 +13203,7 @@ def cmd_regress(args) -> int:
         thm = thm.group(1) if thm else "erdos_?"
         banned = has_banned(strip_imports(src))
         try:
-            res = checker.check(src + f"\n#print axioms {thm}\n", out_dir / path.name)
+            res = checker.check(drop_axiom_prints(src) + axioms_command(thm), out_dir / path.name)
         except BaseException:
             test_state['outcome'] = 'infrastructure_error'
             feed_atomic(test_dir / 'state.json', test_state)
@@ -13030,9 +13211,9 @@ def cmd_regress(args) -> int:
             feed_atomic(test_dir / 'DONE', {'fatal': 'replay infrastructure error'})
             export_run(test_dir)
             raise
-        m = re.search(rf"'{re.escape(thm)}' depends on axioms:\s*\[([^\]]*)\]", res["raw"])
-        axioms = {t.strip() for t in m.group(1).split(",") if t.strip()} if m else set()
-        ok = res["ok"] and not res["sorries"] and not banned and (axioms <= STD_AXIOMS) and (m is not None or "does not depend on any axioms" in res["raw"])
+        reported = None if res.get("raw_cut") else parse_axioms(res["raw"], thm)
+        axioms = reported or set()
+        ok = res["ok"] and not res["sorries"] and not banned and reported is not None and reported <= STD_AXIOMS
         test_state['outcome'] = 'regression_passed' if ok else 'regression_failed'
         test_state['test_result'] = {'passed': bool(ok), 'compiles': res['ok'], 'axioms': sorted(axioms)}
         feed_atomic(test_dir / 'state.json', test_state)
@@ -13321,17 +13502,19 @@ DECL_LINE_RE = re.compile(r"(?m)^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|n
                           r"(?:lemma|theorem|def|abbrev|instance|structure|inductive|namespace|end|section|open)\b")
 
 
-def split_decls(code: str) -> list[str]:
+def split_decls(code: str, lexed: bool = False) -> list[str]:
     """Top-level declaration blocks. Trailing `--` comment lines of a block belong to the NEXT declaration —
-    that is where `-- PUBLISHED:` tags and derivation comments sit — so they are carried forward."""
+    that is where `-- PUBLISHED:` tags and derivation comments sit — so they are carried forward. `lexed` splits only at
+    live code: a line of a block comment that starts with `theorem` starts no block."""
     # A notation or `variable` command starts its own block too. Glued to the declaration above it, the inlined
     # `scoped[EuclideanGeometry] notation "ℝ²"` went wherever that declaration went: #655's negation placed a hypothesis
     # just above it, so every sub-statement lost the notation (2026-10-14).
-    raw = [b for b in re.split(r"\n(?=(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
-                               r"(?:lemma|theorem|def|abbrev|instance|structure|inductive|namespace|end|section|open)\s"
-                               r"|(?:@\[[^\]]*\]\s*)*(?:(?:scoped(?:\[[^\]]*\])?|local)\s+)?"
-                               r"(?:notation\d*|infixl?|infixr|prefix|postfix|variable)\b)",
-                           code) if b.strip()]
+    cuts = [m.start() for m in re.finditer(
+        r"\n(?=(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
+        r"(?:lemma|theorem|def|abbrev|instance|structure|inductive|namespace|end|section|open)\s"
+        r"|(?:@\[[^\]]*\]\s*)*(?:(?:scoped(?:\[[^\]]*\])?|local)\s+)?"
+        r"(?:notation\d*|infixl?|infixr|prefix|postfix|variable)\b)", mask_lean(code) if lexed else code)]
+    raw = [b for b in (code[a:z] for a, z in zip([0] + [c + 1 for c in cuts], cuts + [len(code)])) if b.strip()]
     out, carry = [], ""
     for b in raw:
         lines = b.rstrip("\n").split("\n")
@@ -13355,9 +13538,7 @@ def statement_prop(decl: str) -> str:
     if not m:
         return ""
     rest = m.group(1)
-    idx = rest.find(":= by")
-    if idx == -1:
-        idx = rest.rfind(":=")
+    idx = proof_cut(rest)
     header = (rest[:idx] if idx != -1 else rest).strip()
     if header.startswith(":"):
         header = header[1:]
@@ -13368,6 +13549,51 @@ def prop_complexity(prop: str) -> int:
     """A crude, monotone size proxy for a proposition — quantifiers and connectives plus length. It ORDERS
     residuals (lower = more elementary); it is never a probability and never reported as one."""
     return len(re.findall(r"[∀∃]", prop)) * 3 + len(re.findall(r"[→↔∧∨¬]", prop)) + len(prop) // 60
+
+
+UNIT_HEAD_RE = re.compile(r"(?<![\w.'])(theorem|lemma|def|abbrev|structure|inductive|class|instance|example|notation\d*|"
+                          r"infix[lr]?|prefix|postfix)\b[ \t]*([^\s:({\[]*)")
+
+
+def unfolder(skeleton: str, target: str):
+    """`f(prop)`: `prop` followed by the text of every definition of the skeleton it reaches, for `prop_complexity`. A
+    `def T : Prop := <the target>` made the one hypothesis `T` look trivial and a restatement look like progress
+    (2026-12-25). The frozen vocabulary, the definitions the `target` statement itself reaches, is not unfolded: it costs
+    every residual the same. A name matches generously for a hypothesis and strictly for the target, whose bound
+    variables and Mathlib names (`n`, `Nat.Prime`) an alias could borrow, so a mismatch only makes a residual look harder."""
+    code = blank_comments(skeleton, strings=False)
+    heads = list(UNIT_HEAD_RE.finditer(blank_comments(skeleton)))
+    units = []                                               # (declared name, notation tokens, text)
+    for m, nxt in zip(heads, heads[1:] + [None]):
+        text = code[m.start():nxt.start() if nxt else len(code)]
+        if m.group(1) in ("theorem", "lemma", "example"):
+            continue
+        op = re.match(r"notation|infix|prefix|postfix", m.group(1))
+        units.append(("" if op else m.group(2), [t.strip() for t in re.findall(r'"([^"]*)"', text)] if op else [],
+                      " ".join(text.split())))
+    spaces = re.findall(r"(?m)^\s*namespace\s+(\S+)", code)
+
+    def reach(text: str, uses, out: frozenset = frozenset()) -> set[int]:
+        got, todo = set(), [text]
+        while todo:
+            t = todo.pop()
+            new = [i for i, u in enumerate(units) if i not in got and i not in out and uses(t, u)]
+            got.update(new)
+            todo += [units[i][2] for i in new]
+        return got
+
+    def loose(t, u):
+        return u[0].split(".")[-1] in lean_idents(t) or any(k and k in t for k in u[1])
+
+    def strict(t, u):
+        bound = {w for m in re.finditer(r"(?:[∀∃λ!]|\bfun\b)([^,:(){}\[\]⦃⦄=]*)|[({\[⦃]([^,:(){}\[\]⦃⦄=]*):(?!=)", t)
+                 for w in (m.group(1) or m.group(2) or "").split()}
+        toks = set(re.findall(r"[^\W\d][\w'!?.]*", t)) - bound
+        return any(k and re.search(rf"(?<![\w.']){re.escape(k)}(?![\w'])", t) for k in u[1]) or bool(u[0]) and any(
+            k == u[0] or k.startswith(u[0] + ".") or any(k == f"{s}.{u[0]}" for s in spaces) for k in toks)
+
+    frozen = frozenset(reach(target, strict))
+    return lambda prop: " ".join([prop] + [units[i][2] for i in sorted(reach(prop, loose, frozen))])
 
 
 def parse_residual(skeleton: str, pid, meta: dict | None = None, main: str | None = None) -> dict:
@@ -13383,6 +13609,9 @@ def parse_residual(skeleton: str, pid, meta: dict | None = None, main: str | Non
     meta_h = {h.get("name"): h for h in ((meta or {}).get("hypotheses") or []) if isinstance(h, dict)}
     hyps, glue_holes, main_present = [], 0, False
     seen: dict[str, int] = {}
+    lexed = split_decls(skeleton, lexed=True)
+    main_re = re.compile(rf"\btheorem\s+{re.escape(main)}(?![A-Za-z0-9_'!?])")
+    unfold = unfolder(skeleton, next((statement_prop(d) for d in reversed(lexed) if main_re.search(strip_comment_lines(d))), ""))
     for d in split_decls(skeleton):
         holes = hole_count(d)
         m = HYP_RE.search("\n" + d)
@@ -13404,13 +13633,29 @@ def parse_residual(skeleton: str, pid, meta: dict | None = None, main: str | Non
             diff = str(k.get("difficulty") or "").lower()
             hyps.append({"name": name, "statement": prop, "kind": kind, "open": holes > 0, "holes": holes,
                          "source": src if kind == "published" else None, "derivation": k.get("derivation"),
-                         "use": k.get("use"), "complexity": prop_complexity(prop),
+                         "use": k.get("use"), "complexity": prop_complexity(unfold(prop)),
                          "basis": k.get("basis") if k.get("basis") in ("derived", "empirical") else None,
                          "difficulty": diff if diff in DIFFICULTY_RANK else "unrated"})
         else:
             glue_holes += holes
-            if re.search(rf"\btheorem\s+{re.escape(main)}(?![A-Za-z0-9_'!?])", strip_comment_lines(d)):
+            if main_re.search(strip_comment_lines(d)):
                 main_present = True
+    # A second reading, split at live code only. A keyword at a line start inside a comment handed a hypothesis's `sorry`
+    # to another block, and an indented second theorem hid its own in a hypothesis's (2026-12-25). A hole in either
+    # reading counts, and readings that disagree on the hypotheses are no residual.
+    found: dict[str, int] = {}
+    for d in lexed:
+        holes, code = hole_count(d), blank_comments(d)
+        m = HYP_RE.search("\n" + code)
+        if m and m.group(2) == pid and m.group(1) != main:
+            found[m.group(1)] = holes
+            glue_holes += holes if len(UNIT_HEAD_RE.findall(code)) > 1 else 0
+        else:
+            glue_holes += holes
+    glue_holes += set(found) != set(seen) or bool(lexical_traps(skeleton))
+    for h in hyps:
+        h["holes"] = max(h["holes"], found.get(h["name"], 0))
+        h["open"] = h["holes"] > 0
     open_conj = [h for h in hyps if h["open"] and h["kind"] == "conjecture"]
     metric = {"open_conjectures": len(open_conj),
               "published": sum(1 for h in hyps if h["kind"] == "published" and h["open"]),
@@ -13790,9 +14035,7 @@ def recertify_variants(cand: str, current: str, names: list[str]) -> dict[str, d
         if ns not in blocks or not span:
             continue
         blk = cand[span[0]:span[1]]
-        idx = blk.find(":= by")
-        if idx == -1:
-            idx = blk.rfind(":=")
+        idx = proof_cut(blk)
         if idx == -1:
             continue
         header = blk[:idx].rstrip()
@@ -13804,9 +14047,7 @@ def recertify_variants(cand: str, current: str, names: list[str]) -> dict[str, d
             if ms:
                 start = ms[-1].start()
                 rest = blocks[ns][start:]
-                j = rest.find(":= by")
-                if j == -1:
-                    j = rest.find(":=")
+                j = proof_cut(rest)
                 if j != -1:
                     lead = re.match(r"\s*", rest).group(0)
                     restated = blocks[ns][:start] + lead + header.lstrip() + " " + rest[j:]
@@ -13876,6 +14117,25 @@ def compose_line_map(body: str, imports: list[str]) -> dict[int, int]:
         return {}
     first = src.count("\n", 0, len(src) - len(core) - 1) + 1
     return {first + t: n for t, (n, _) in enumerate(kept)}
+
+
+def hidden_sorries(body: str, imports: list[str], res: dict) -> list[str]:
+    """The declarations Lean reports as using `sorry` whose own text shows no gap (`hole_count`). Every count of a
+    residual's holes reads the text, so a tactic it does not know would certify a step nobody proved (2026-12-25)."""
+    where = compose_line_map(body, imports)
+    code = blank_comments(body)
+    heads = [m for m in UNIT_HEAD_RE.finditer(code)]
+    out = []
+    for w in res.get("warnings") or []:
+        m = re.match(r"line (\d+):\d+: .*declaration uses.*sorry", w, re.S)
+        if not m:
+            continue
+        line = where.get(int(m.group(1)))
+        i = max((k for k, h in enumerate(heads) if line and code.count("\n", 0, h.start()) < line), default=None)
+        end = heads[i + 1].start() if i is not None and i + 1 < len(heads) else len(body)
+        if hole_count(body if i is None else body[heads[i].start():end]) == 0:
+            out.append(heads[i].group(2) or heads[i].group(1) if i is not None else "a declaration")
+    return list(dict.fromkeys(out)) or (["a declaration"] if hole_count(body) == 0 else [])
 
 
 TRY_THIS_RE = re.compile(r"\s*Try th(?:is|ese):?[ \t]*(.*)", re.S)
@@ -14211,9 +14471,7 @@ def hypothesis_substatement(skeleton: str, name: str) -> str | None:
     if not span:
         return None
     blk = skeleton[span[0]:span[1]].rstrip()
-    idx = blk.find(":= by")
-    if idx == -1:
-        idx = blk.rfind(":=")
+    idx = proof_cut(blk)
     if idx == -1:
         return None
     return "\n\n".join(skeleton_context(skeleton, span[0]) + [blk[:idx].rstrip() + " := by\n  sorry"]).strip()
@@ -14254,9 +14512,7 @@ def splice_hypothesis(skeleton: str, name: str, proof_block: str) -> str | None:
     if not any(decl_name(d) == name for d in parts):
         return None
     blk = skeleton[span[0]:span[1]]
-    idx = blk.find(":= by")
-    if idx == -1:
-        idx = blk.rfind(":=")
+    idx = proof_cut(blk)
     if idx == -1:
         return None
     new_blk = (f"namespace {name}_ns\n" + "\n\n".join(parts) + f"\nend {name}_ns\n\n"
@@ -15366,7 +15622,7 @@ def main():
         return campaign_main(sys.argv[2:])
     ap = build_parser()
     args = ap.parse_args()
-    for sig in (signal.SIGTERM, signal.SIGHUP):      # a killed run takes its model sessions with it
+    for sig in stop_signals():                       # a killed run takes its model sessions with it
         signal.signal(sig, terminate_children)
     if args.cmd == "check":
         checker = LeanChecker(FORMAL, args.lean_timeout)
@@ -15404,4 +15660,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if os.name == "nt" and not sys.flags.utf8_mode:      # Windows reads and writes cp1252 unless told otherwise, and Lean is UTF-8
+        sys.exit(subprocess.call([sys.executable, "-X", "utf8"] + sys.argv))
     sys.exit(main())

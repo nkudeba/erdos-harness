@@ -47,18 +47,20 @@ FORBIDDEN = [
     ("native_decide / compiled-code trust", r"\bnative_decide\b|ofReduceBool|ofReduceNat|Lean\.reduceBool"),
     ("implemented_by / extern", r"implemented_by|@\[\s*extern\b|\bextern\b"),
     ("unsafe", r"\bunsafe\b"),
-    ("axiom / opaque declaration", r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*(?:axiom|opaque|constant)\b"),
+    # anywhere in live code, not only at a line start: `open Nat in axiom cheat : False` got past the anchor (2026-12-25)
+    ("axiom / opaque declaration", r"\b(?:axiom|opaque)\b|(?m:^)\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*constant\b"),
     ("kernel bypass option", r"debug\.skipKernelTC|\bskipKernelTC\b"),
-    ("elaboration-time code", r"\brun_cmd\b|\brun_elab\b|\brun_meta\b|\brun_tac\b|#eval\b|#exit\b"),
+    ("elaboration-time code", r"\brun_cmd\b|\brun_elab\b|\brun_meta\b|\brun_tac\b|\bby_elab\b|\binclude_str\b|#eval\b|#exit\b"),
+    # what prints a line of the candidate's choosing, or hides Lean's own; the audit reads Lean's output (2026-12-25)
+    ("output tampering", r"#print\b|#guard\w*|\bwarn\.sorry\b"),
     # A NEW tactic keyword (`elab "prove_search46" : tactic => ...`, the certificate tactic of a Bool-reflected
     # search) is allowed: it can only run where a proof invokes it, the term it builds is kernel-checked, and the
     # kernel replay re-checks any declaration it adds. Everything that can hook EXISTING syntax is not:
     # elab_rules/macro_rules, syntax extensions, and command/term elaborators, any of which could reinterpret the
     # frozen statement or this audit's own `#print axioms`.
-    ("new syntax / elaborators", r"(?m)^\s*(?:@\[[^\]]*\]\s*)?(?:local\s+|scoped\s+)?"
-                                 r"(?:elab_rules|macro_rules|syntax|declare_syntax_cat"
+    ("new syntax / elaborators", r"(?<![\w.])(?:elab_rules|macro_rules|declare_syntax_cat|syntax"
                                  r"|(?:elab|macro)\b(?!\s+\"[A-Za-z_][A-Za-z0-9_']*\"\s*:\s*tactic\b))\b"),
-    ("elaborator attributes", r"@\[\s*(?:command_elab|term_elab|tactic|builtin_\w+|macro)\b"),
+    ("elaborator attributes", r"(?:@|\battribute\s*)\[[^\]]*\b(?:command_elab|term_elab|tactic|builtin_\w+|macro)\b"),
     ("initializers", r"\b(?:builtin_)?initialize\b"),
     ("environment manipulation", r"\baddDecl\b|Environment\.|\bKernel\.|\bmodifyEnv\b|\bsetEnv\b"),
 ]
@@ -68,36 +70,156 @@ def now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def strip_comments(src: str) -> str:
-    """Remove `--` line comments and (nested) `/- -/` block comments, keeping string literals intact."""
-    out, i, depth, n = [], 0, 0, len(src)
-    while i < n:
-        if depth == 0 and src[i] == '"':                      # a string literal: copy it through verbatim
-            j = i + 1
-            while j < n and src[j] != '"':
-                j += 2 if src[j] == "\\" else 1
-            out.append(src[i:j + 1])
-            i = j + 1
-        elif src.startswith("/-", i):
-            depth += 1
+# One lexer for every text scan, here and in harness.py (2026-12-25). Three hand-written strippers read Lean text three
+# ways, none of them Lean's: `/-/- -/`, `'"'`, `«/-»`, `r"\"` and `s!"{"/-"}"` each hid live code from the scans.
+_CHAR_RE = re.compile(r"'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'\n])'", re.S)
+_RAW_RE = re.compile(r'r(#*)"')
+_WORD_RE = re.compile(r"[^\W\d][\w'!?]*|\d+")
+
+
+def _plain_end(src: str, i: int) -> int:
+    """The index after the string literal that opens at `i`, read without interpolation."""
+    i += 1
+    while i < len(src) and src[i] != '"':
+        i += 2 if src[i] == "\\" else 1
+    return min(i + 1, len(src))
+
+
+def _interpolated_end(src: str, i: int, depth: int = 0) -> int:
+    """The same literal read as an interpolated one, whose `{…}` hold code (and so may hold strings)."""
+    i += 1
+    while i < len(src) and src[i] != '"':
+        if src[i] == "\\":
             i += 2
-        elif depth and src.startswith("-/", i):
-            depth -= 1
-            i += 2
-        elif depth:
-            i += 1
-        elif src.startswith("--", i):
-            while i < n and src[i] != "\n":
-                i += 1
+        elif src[i] == "{":
+            i = len(src) if depth > 40 else _scan(src, i + 1, [], depth + 1) + 1
         else:
-            out.append(src[i])
             i += 1
-    return "".join(out)
+    return min(i + 1, len(src))
+
+
+def _scan(src: str, i: int, out: list, depth: int = 0) -> int:
+    """Read code from `i`, adding spans to `out`; inside an interpolation (`depth`), stop at its closing brace."""
+    n, braces, before = len(src), 0, ""                   # `before`: the last character of the token before this one
+    while i < n:
+        a, c = i, src[i]
+        if src.startswith("--", i):
+            i = src.find("\n", i)
+            i = n if i < 0 else i
+            out.append(("comment", a, i))
+            continue
+        if src.startswith("/-", i):
+            nest, i = 1, i + 3                            # Lean skips one character before it looks for nesting
+            while i < n and nest:
+                step = 2 if src.startswith(("-/", "/-"), i) else 1
+                nest += 0 if step == 1 else (-1 if src[i] == "-" else 1)
+                i += step
+            i = min(i, n)
+            out.append(("comment", a, i))
+            continue
+        if c == "«":
+            i = src.find("»", i) + 1 or n
+            out.append(("ident", a, i))
+        elif c == "'" and (m := _CHAR_RE.match(src, i)):
+            i = m.end()
+            out.append(("char", a, i))
+        elif c == "r" and (m := _RAW_RE.match(src, i)):
+            j = src.find('"' + m.group(1), m.end())
+            i = n if j < 0 else j + 1 + len(m.group(1))
+            out.append(("string", a, i))
+        elif c == '"':
+            i = _interpolated_end(src, i, depth) if before == "!" else _plain_end(src, i)
+            out.append(("string", a, i))
+        elif m := _WORD_RE.match(src, i):
+            i = m.end()
+        else:
+            if depth and c == "}" and not braces:
+                return i
+            braces += (c == "{") - (c == "}")
+            i += 1
+        if not src[i - 1].isspace():
+            before = src[i - 1]
+    return i
+
+
+def lean_spans(src: str) -> list[tuple[str, int, int]]:
+    """(kind, start, end) of every comment, string, char literal and «identifier» of Lean source, in order. A string is
+    one span, the code in its `{…}` included. `lexical_traps` names the text this may read otherwise than Lean does."""
+    out: list[tuple[str, int, int]] = []
+    _scan(src, 0, out)
+    return out
+
+
+def mask_lean(src: str, kinds: tuple = ("comment", "string", "char")) -> str:
+    """`src` with those spans blanked to spaces, newlines kept, so an offset into `src` is one into this."""
+    out, last = [], 0
+    for kind, a, b in lean_spans(src):
+        if kind in kinds:
+            out += [src[last:a], "".join(c if c == "\n" else " " for c in src[a:b])]
+            last = b
+    return "".join(out) + src[last:]
+
+
+def lexical_traps(src: str) -> list[str]:
+    """Constructs whose extent depends on the lexer that reads them. No text scan can answer for a file that has one, so
+    both scans refuse it: the shared lexer need not be perfect, and nothing the old strippers refused gets through."""
+    bad = set()
+    spans = lean_spans(src)
+    code = mask_lean(src)
+    tokens = re.search(r"\b(?:notation\d*|infix[lr]?|prefix|postfix|macro|syntax|elab)\b", code)
+    for kind, a, b in spans:
+        text, prev = src[a:b], src[a - 1:a]
+        if kind == "comment":
+            if text.startswith(("/-/-", "/--/")):
+                bad.add("a comment opener that Lean and a reader nest differently")
+            if prev and prev in "<>|/\\*+-=:&^%$#@~.":      # `//-` and `<--` start with the tokens `//` and `<-`
+                bad.add("a comment glued to an operator")
+        elif kind == "string":
+            if text.startswith("r"):
+                same = "#" not in text[:2] and _plain_end(src, a + 1) == b
+            else:
+                same = _plain_end(src, a) == b and ("{" not in text or _interpolated_end(src, a) == b)
+            if not same or prev == "\\" or (prev == "'" and src[a + 1:a + 2] == "'"):
+                bad.add("a string whose end depends on how it is read")
+            body = text.strip('r#"').strip()
+            if tokens and (re.search(r'--|/-|-/|«|\\["xu]', body) or (len(body) > 1 and body[-1:] in ("/", "-"))):
+                bad.add("a comment marker inside a notation token")
+        elif kind == "char" and re.search(r'["«]', text):
+            bad.add("a char literal of a quote")
+        elif kind == "ident" and (prev == "'" or not text.endswith("»") or re.search(r'["\n]|--|/-|-/', text)):
+            bad.add("a «name» that holds a quote or a comment marker")
+    return sorted(bad)
+
+
+def strip_comments(src: str) -> str:
+    """`src` without its comments, string literals intact. Each comment leaves its newlines, or one space, so the tokens
+    on its two sides never join up."""
+    out, last = [], 0
+    for kind, a, b in lean_spans(src):
+        if kind == "comment":
+            out += [src[last:a], "\n" * src.count("\n", a, b) or " "]
+            last = b
+    return "".join(out) + src[last:]
 
 
 def forbidden_constructs(src: str) -> list[str]:
     body = strip_comments(src)
-    return [label for label, pat in FORBIDDEN if re.search(pat, body)]
+    traps = lexical_traps(src)
+    return [label for label, pat in FORBIDDEN if re.search(pat, body)] + [f"unreadable text: {t}" for t in traps]
+
+
+_AXIOM_PRINT_RE = re.compile(r"[ \t]*#print[ \t]+axioms[ \t]+[\w'.!?]+[ \t]*")
+
+
+def is_axiom_print(line: str) -> bool:
+    """A bare `#print axioms <name>` on its own line: a harmless query that 12 of the 58 saved proofs carry."""
+    return _AXIOM_PRINT_RE.fullmatch(line) is not None
+
+
+def drop_axiom_prints(src: str) -> str:
+    """`src` without those lines, blank ones in their place. Every other `#print` is refused, because it can print a line
+    that reads like Lean's own report (2026-12-25). What is left is what gets scanned AND what gets compiled."""
+    return "\n".join("" if is_axiom_print(line) else line for line in src.split("\n"))
 
 
 def import_lines(src: str) -> list[str]:
@@ -180,7 +302,7 @@ run_cmd do
 
 def run_lean(path: Path, timeout: int = LEAN_TIMEOUT) -> tuple[int, str]:
     try:
-        r = subprocess.run(["lake", "env", "lean", str(path)], cwd=FORMAL, capture_output=True, text=True,
+        r = subprocess.run(["lake", "env", "lean", str(path)], cwd=FORMAL, capture_output=True, text=True, encoding="utf-8",
                            timeout=timeout)
         return r.returncode, (r.stdout or "") + (r.stderr or "")
     except subprocess.TimeoutExpired:
@@ -195,24 +317,24 @@ def parse_dump(out: str) -> dict[str, str]:
     d = {}
     for l in out.splitlines():
         m = re.match(r"AUDIT-DUMP (\S+) (.*)$", l.strip())
-        if m:
-            d[m.group(1)] = m.group(2)
+        if m:                                     # two different prints of one name: one of them is not the audit's own
+            v = d.setdefault(m.group(1), m.group(2))
+            d[m.group(1)] = v if v == m.group(2) else "CONFLICTING REPORTS"
     return d
 
 
 def parse_axioms(out: str, name: str) -> set[str] | None:
-    m = re.search(rf"'{re.escape(name)}' depends on axioms: \[([^\]]*)\]", out)
-    if m:
-        return {a.strip() for a in m.group(1).split(",") if a.strip()}
-    if re.search(rf"'{re.escape(name)}' does not depend on any axioms", out):
-        return set()
-    return None
+    """The axioms Lean reports for `name`, or None when there is no report or the reports disagree. The first match used
+    to win, and the first line was one the candidate printed itself (2026-12-25)."""
+    said = {frozenset(a.strip() for a in (m.group(1) or "").split(",") if a.strip())
+            for m in re.finditer(rf"'{re.escape(name)}' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", out)}
+    return set(said.pop()) if len(said) == 1 else None
 
 
 def kernel_replay(candidate: str, tag: str) -> dict:
     """Compile the proof to an .olean and re-check every declaration in it through the kernel with the
     toolchain's `leanchecker` (imports are trusted, the module itself is replayed)."""
-    toolchain = (FORMAL / "lean-toolchain").read_text().strip().replace("/", "--").replace(":", "---")
+    toolchain = (FORMAL / "lean-toolchain").read_text(encoding="utf-8").strip().replace("/", "--").replace(":", "---")
     checker = Path.home() / ".elan" / "toolchains" / toolchain / "bin" / "leanchecker"
     if not checker.exists():
         return {"ok": None, "detail": f"leanchecker not found at {checker}"}
@@ -220,15 +342,15 @@ def kernel_replay(candidate: str, tag: str) -> dict:
     d = AUDIT_DIR / tag
     (d / "olean").mkdir(parents=True, exist_ok=True)
     src = d / f"{mod}.lean"
-    src.write_text(candidate)
+    src.write_text(candidate, encoding="utf-8")
     try:
         r = subprocess.run(["lake", "env", "lean", "-o", str(d / "olean" / f"{mod}.olean"), str(src)], cwd=FORMAL,
-                           capture_output=True, text=True, timeout=LEAN_TIMEOUT)
+                           capture_output=True, text=True, encoding="utf-8", timeout=LEAN_TIMEOUT)
         if r.returncode:
             return {"ok": False, "detail": "compiling to .olean failed: " + ((r.stdout or "") + (r.stderr or ""))[-400:]}
-        lp = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=FORMAL, capture_output=True, text=True).stdout.strip()
-        env = {**os.environ, "LEAN_PATH": f"{d / 'olean'}:{lp}"}
-        r = subprocess.run([str(checker), mod], cwd=FORMAL, capture_output=True, text=True, env=env, timeout=LEAN_TIMEOUT)
+        lp = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=FORMAL, capture_output=True, text=True, encoding="utf-8").stdout.strip()
+        env = {**os.environ, "LEAN_PATH": f"{d / 'olean'}{os.pathsep}{lp}"}
+        r = subprocess.run([str(checker), mod], cwd=FORMAL, capture_output=True, text=True, encoding="utf-8", env=env, timeout=LEAN_TIMEOUT)
     except subprocess.TimeoutExpired:
         return {"ok": False, "detail": "timed out"}
     out = ((r.stdout or "") + (r.stderr or "")).strip()
@@ -242,7 +364,8 @@ def lean_checks(candidate: str, frozen: str, frozen_imports: list[str], tag: str
     main, defs = frozen_names(frozen)
     if not main:
         return {"frozen_statement": {"ok": False, "detail": "no theorem in the frozen statement"}}
-    bad = forbidden_constructs(candidate)
+    candidate = drop_axiom_prints(candidate)            # the text scanned is the text compiled, replayed and compared
+    bad = list(dict.fromkeys(forbidden_constructs(candidate) + forbidden_constructs(strip_imports(candidate))))
     checks["source_scan"] = {"ok": not bad, "detail": ", ".join(bad) or "no sorry, kernel bypass or elaboration-time code"}
     imps = import_lines(candidate)
     untrusted = [m for m in imps if not (m.startswith(TRUSTED_IMPORT_PREFIXES) or m in frozen_imports)]
@@ -253,11 +376,11 @@ def lean_checks(candidate: str, frozen: str, frozen_imports: list[str], tag: str
     roots = [(n, True) for n in defs] + [(main, False)]
     # 1. the proof itself, fresh: compiles, and its axioms, and its fingerprints
     cand_file = d / "Candidate.lean"
-    cand_file.write_text(candidate.rstrip() + "\n" + dump_code(roots) + f"\n#print axioms {main}\n")
+    cand_file.write_text(candidate.rstrip() + "\n" + dump_code(roots) + f"\n#print axioms {main}\n", encoding="utf-8")
     rc, out = run_lean(cand_file)
     errs = lean_errors(out)
     checks["compiles"] = {"ok": rc == 0 and not errs, "detail": (errs[:2] and "; ".join(errs[:2])[:300]) or "no errors"}
-    sorry_warn = [l for l in out.splitlines() if "declaration uses 'sorry'" in l]
+    sorry_warn = [l for l in out.splitlines() if "declaration uses" in l and "sorry" in l]    # the quotes vary
     checks["no_sorry_warning"] = {"ok": not sorry_warn, "detail": f"{len(sorry_warn)} sorry warning(s)"}
     ax = parse_axioms(out, main)
     checks["axioms"] = {"ok": ax is not None and ax <= STD_AXIOMS,
@@ -357,14 +480,14 @@ def comparator_checks(candidate: str, frozen: str, tag: str) -> dict:
     challenge, solution, cfg = comparator_files(candidate, frozen, main, defs, base)
     if tools["nanoda"]:
         cfg["enable_nanoda"] = True
-    (d / "Challenge.lean").write_text(challenge)
-    (d / "Solution.lean").write_text(solution)
-    (d / "config.json").write_text(json.dumps(cfg, indent=1))
+    (d / "Challenge.lean").write_text(challenge, encoding="utf-8")
+    (d / "Solution.lean").write_text(solution, encoding="utf-8")
+    (d / "config.json").write_text(json.dumps(cfg, indent=1), encoding="utf-8")
     env = {**os.environ, "COMPARATOR_LANDRUN": tools["landrun"], "COMPARATOR_LEAN4EXPORT": tools["lean4export"],
            **({"COMPARATOR_NANODA": tools["nanoda"]} if tools["nanoda"] else {})}
     try:
         r = subprocess.run(["lake", "env", tools["comparator"], str(d / "config.json")], cwd=FORMAL, capture_output=True,
-                           text=True, timeout=LEAN_TIMEOUT, env=env)
+                           text=True, encoding="utf-8", timeout=LEAN_TIMEOUT, env=env)
         out = ((r.stdout or "") + "\n" + (r.stderr or "")).replace("WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING", "")
         rc = r.returncode
     except subprocess.TimeoutExpired:
@@ -392,7 +515,7 @@ def comparator_checks(candidate: str, frozen: str, tag: str) -> dict:
 def pool_item(problem: str) -> dict | None:
     if not POOL.exists():
         return None
-    pool = json.loads(POOL.read_text())
+    pool = json.loads(POOL.read_text(encoding="utf-8"))
     items = pool["items"] if isinstance(pool, dict) and "items" in pool else pool
     return next((i for i in items if str(i.get("problem")) == str(problem)), None)
 
@@ -407,7 +530,7 @@ def result_record(run_dir: Path) -> tuple[str | None, dict | None]:
     for f in sorted(RESULTS.glob("*.jsonl")):
         if any(x in f.name for x in (".infra.", ".ideas.", ".progress.", ".aliases.")):
             continue
-        for l in f.read_text().splitlines():
+        for l in f.read_text(encoding="utf-8").splitlines():
             try:
                 r = json.loads(l)
             except ValueError:
@@ -468,7 +591,7 @@ def benchmark_checks(run_dir: Path, state: dict, frozen: str, direction: str | N
     mask = {}
     mf = ROOT / ((item or {}).get("mask") or {}).get("file", "")
     if item and mf.is_file():
-        mask = json.loads(mf.read_text())
+        mask = json.loads(mf.read_text(encoding="utf-8"))
     ref = mask.get("statement_lean") or ""
     direction = direction or rec.get("committed") or "pos"
     if ref and direction == "neg":
@@ -516,7 +639,7 @@ def benchmark_checks(run_dir: Path, state: dict, frozen: str, direction: str | N
     for f in sorted(RESULTS.glob("*.jsonl")):
         if any(x in f.name for x in (".infra.", ".ideas.", ".progress.", ".aliases.")):
             continue
-        for l in f.read_text().splitlines():
+        for l in f.read_text(encoding="utf-8").splitlines():
             try:
                 r = json.loads(l)
             except ValueError:
@@ -538,17 +661,17 @@ def proof_dirs(run_dir: Path) -> list[tuple[Path, str | None]]:
 
 
 def audit_one(run_dir: Path, sub: Path, direction: str | None, benchmark: bool) -> dict:
-    state = json.loads((sub / "state.json").read_text())
+    state = json.loads((sub / "state.json").read_text(encoding="utf-8"))
     finals = sorted((sub / "final").glob("*.lean"))
     rel = lambda p: str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
     report: dict = {"run": rel(sub), "at": now(), "direction": direction}
     if len(finals) != 1:
         report.update({"verdict": "FAIL", "checks": {"final_proof": {"ok": False, "detail": f"{len(finals)} file(s) in final/"}}})
         return report
-    candidate = finals[0].read_text()
+    candidate = finals[0].read_text(encoding="utf-8")
     frozen = state.get("statement") or ""
     pfile = next((p for p in (sub / "problem.json", run_dir / "problem.json") if p.exists()), None)
-    problem = json.loads(pfile.read_text()) if pfile else {}
+    problem = json.loads(pfile.read_text(encoding="utf-8")) if pfile else {}
     frozen_imports = [m for m in (problem.get("imports") or []) if isinstance(m, str)]
     tag = (run_dir.name + (f"-{direction}" if direction else ""))[-44:]
     report["proof"] = {"file": rel(finals[0]), "sha256": hashlib.sha256(candidate.encode()).hexdigest()}
@@ -573,8 +696,8 @@ def audit(run_dir: Path, benchmark: bool = True) -> dict:
     reports = []
     for sub, direction in dirs:
         r = audit_one(run_dir, sub, direction, benchmark)
-        (sub / "AUDIT.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n")
-        (sub / "AUDIT.md").write_text(render_md(r))
+        (sub / "AUDIT.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        (sub / "AUDIT.md").write_text(render_md(r), encoding="utf-8")
         reports.append(r)
     return reports[0] if len(reports) == 1 else {**reports[0], "all": reports,
                                                  "verdict": "FAIL" if any(r["verdict"] != "PASS" for r in reports) else "PASS"}
@@ -620,4 +743,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if os.name == "nt" and not sys.flags.utf8_mode:       # cp1252 cannot even print this file's help text
+        sys.exit(subprocess.call([sys.executable, "-X", "utf8"] + sys.argv))
     sys.exit(main())

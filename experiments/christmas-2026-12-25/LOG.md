@@ -189,3 +189,11 @@ Rules in force:
 - 04:13 New place to look for problems: open questions in papers of the last eight weeks, before others get to them. Three scouts (discrete mathematics; logic, computing and quantum information; science),
   prior art first, each candidate with a machine check and a first experiment (`fresh-questions/BRIEF.md`). **Prediction:** at least one question answered and checked today, with nothing found
   elsewhere: 45%. At least one clear advance: 70%.
+- 04:16 **Soundness fixes reviewed and committed** (eight gaps from `r1-redteam.md`; `harness.py`, `audit.py`, `long_compute.py`, 37 new tests of which 34 failed before). I read the whole diff:
+  every change refuses more, none refuses less. Full suite in WSL, my run: 1236 tests, 15 failures, name for name the same 15 as on `main` (missing solver, submodule page, old git). No real Lean here.
+  - What changed, for the operator's review (stricter gates): a search counts as covering a range only if the script ends cleanly right after saying so; a judge who contradicts themself has not
+    accepted; `apply?`, `stop` and the like count as holes; a certificate must reject corrupted copies of its own object or it reads `unproven-checker`, and a session can no longer write its own
+    certificate section; one lexer reads Lean text everywhere and refuses what it cannot read; every axiom report for a name must agree; a proof may not print.
+  - **Still foolable:** a search script that lies and exits 0; a checker that tests a true but irrelevant property.
+  - **Left for the operator** (each needs a decision or real Lean): program children skip the audit; `audit_passes` accepts a missing kernel replay (pinned by a test); Lean compiles a final proof before
+    the ban scan; sound proofs with over 20000 characters of output fail; `long_compute.py` cannot start on Windows (`fcntl`). To confirm in Lean: `harness.py regress --references`.

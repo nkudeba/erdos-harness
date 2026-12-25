@@ -39,7 +39,7 @@ def prepare(folder: Path, scripts: list[Path], problem: str, scope: str,
         raise ValueError('Positive time budgets and at least one case are required')
     sources = []
     for script in scripts:
-        code = script.read_text()
+        code = script.read_text(encoding='utf-8')
         bad = H.unsafe_python(code, H.EXPLORE_MODULES, H.EXPLORE_FORBIDDEN)
         if bad:
             raise ValueError(f'{script.name}: refused {bad}')
@@ -50,7 +50,7 @@ def prepare(folder: Path, scripts: list[Path], problem: str, scope: str,
     for i, (source, code) in enumerate(sources, 1):
         case = folder / f'case-{i:04d}'
         case.mkdir()
-        (case / 'script.py').write_text(code)
+        (case / 'script.py').write_text(code, encoding='utf-8')
         jobs.append({'id': case.name, 'source': str(source), 'sha256': digest(code)})
     manifest = {'version': 1, 'problem': problem, 'scope': scope, 'order_by': order_by,
                 'seconds': seconds, 'total_seconds': total_seconds, 'jobs': jobs,
@@ -64,7 +64,7 @@ def script_path(folder, job):
     path = folder / job['id'] / 'script.py'
     if path.resolve().parent != folder / job['id'] or not path.is_file():
         raise ValueError('Case script must remain inside its original case directory')
-    code = path.read_text()
+    code = path.read_text(encoding='utf-8')
     if digest(code) != job['sha256']:
         raise ValueError(f"{job['id']}: script changed; prepare a new job instead")
     bad = H.unsafe_python(code, H.EXPLORE_MODULES, H.EXPLORE_FORBIDDEN)
@@ -75,11 +75,11 @@ def script_path(folder, job):
 
 def stop_process(proc):
     if proc.poll() is None:
-        os.killpg(proc.pid, signal.SIGTERM)
+        H.kill_group(proc, force=False)
         try:
             proc.wait(timeout=3)
         except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGKILL)
+            H.kill_group(proc)
             proc.wait()
 
 
@@ -117,7 +117,7 @@ def run(folder: Path, retry_timeouts=False):
         def interrupted(signum, frame):
             raise KeyboardInterrupt
 
-        for sig in (signal.SIGTERM, signal.SIGHUP):
+        for sig in H.stop_signals():
             old_handlers[sig] = signal.signal(sig, interrupted)
         try:
             for job, script in scripts:
