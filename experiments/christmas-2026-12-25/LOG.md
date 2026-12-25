@@ -262,3 +262,7 @@ Rules in force:
 - 17:46 Round 2 of the referee calibration: `calibration/round2.py` deals and scores unpaired sets (hidden, natural, true) and applies the rule fixed at 04:06 and 04:23. Checked on made-up verdicts. Items due 19:15.
 - 17:47 **All nine Lean-backed test files pass with real Lean** (test_audit 15, the seven above including deductive_mode's 112, test_campaign 19: 273 tests). With the 21 replayed proofs and the 16 refused attacks, today's
   gate changes are now confirmed in real Lean and not only on text.
+- 17:50 **Prior art for the (205,12)-arc in PG(2,19): not found** (`arcs/PRIOR-ART.md`). The public record is 204 (Braun, Kohnert, Wassermann 2005; Ball's table of 14 Dec 2026 says 204..210; upper bound 210 from Daskalov 2008).
+  So the claim is "205, one above the best published value we found", not "new". Limits: zbMATH refused, MathSciNet and Google Scholar not searched; Ball's table lags (a Zenodo set of 9 to 12 Dec 2026 is missing from it); that
+  set's repository holds hashes of unpublished files, contents unknown. The [205,3,193] code over GF(19) meets the Griesmer bound, as the 204 one does. Telling the table's keeper is the operator's decision.
+  The agent's own lapses: two requests to one site under 3 s apart; one query with our parameters, blocked before it was sent.
