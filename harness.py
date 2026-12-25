@@ -4269,8 +4269,8 @@ ITS PROOF:
 End with exactly one ```json block:
 {{"broken": true | false, "how": "<the counterexample or the error, precisely, or null>", "severity": "fatal" | "fixable" | "none"}}"""
 
-NOVELTY_PROMPT = """Decide whether a result is NEW. A research team working on an open problem believes it has proved the claim
-below, and two referees found no error. Your only questions are whether it is new and whether it matters.
+NOVELTY_PROMPT = """Decide whether a result is NEW. A research team working on an open problem makes the claim below. Others judge
+its proof, which you are not shown. Suppose the claim is true: your questions are whether it is new and whether it matters.
 
 THE PROBLEM:
 {statement}
@@ -4291,10 +4291,10 @@ Then rate SIGNIFICANCE: 0 trivial, 1 a minor improvement, 2 a solid partial resu
 progress on the problem.
 
 End with exactly one ```json block:
-{{"verdict": "new" | "known" | "routine" | "restatement", "cite": "<source or null>", "significance": 0 | 1 | 2 | 3, "why": "<one or two sentences>"}}"""
+{{"verdict": "new" | "known" | "routine" | "restatement", "cite": "<source or null>", "significance": 0 | 1 | 2 | 3, "why": "<one or two sentences>", "mistake": "<if you can see that the claim itself is false: what is wrong; else null>"}}"""
 
-SETTLES_PROMPT = """Decide whether a claimed theorem ANSWERS a problem completely. Its proof has passed a referee and an
-adversary; do not re-check the proof. Judge only what the claim, if true, says about the problem.
+SETTLES_PROMPT = """Decide whether a claimed theorem ANSWERS a problem completely. Others judge its proof, which you are not
+shown. Judge only what the claim, if true, says about the problem.
 
 THE PROBLEM:
 {statement}
@@ -4313,8 +4313,9 @@ bookkeeping to give the answer does NOT settle it. Small mismatches (n >= 4 agai
 if the cases left over are trivial.
 
 End with exactly one ```json block:
-{{"settles": true | false, "answer": "true" | "false" | null, "why": "<one sentence>"}}
-"answer" is "true" if the claim implies the formal statement, "false" if it implies its negation."""
+{{"settles": true | false, "answer": "true" | "false" | null, "why": "<one sentence>", "mistake": "<what is wrong, or null>"}}
+"answer" is "true" if the claim implies the formal statement, "false" if it implies its negation. "mistake" is for a claim
+that you can see is false; it does not change "settles"."""
 
 
 # The novelty scale, word for word, applied BEFORE any work: what would a correct proof of this target be worth? Round 1
@@ -4463,7 +4464,7 @@ def engine_literature_check(call, search, s: "EngineSettings", statement: str, c
     """For a claim the judges called new: search the literature for it, then ask whether a paper found contains it.
     `search(query) -> [{"title", "year", "abstract"}]` (OpenAlex in the Harness). A search that fails leaves the claim
     unchecked, never "new"."""
-    claim = _claim_text(c)
+    claim = _claim_text(c, pitch=True)
     qt, qc, qerr = _discovery_call(call, "engine-litq", LIT_QUERY_PROMPT.format(statement=statement, claim=claim, k=4),
                                    "medium", 0.3)
     rec: dict = {"cost": round(qc, 4)}
@@ -5326,7 +5327,7 @@ def engine_repair(call, s: "EngineSettings", statement: str, known: str, c: dict
         f"REFEREE: {(v.get('referee') or {}).get('first_error')}" if (v.get("referee") or {}).get("valid") is False else "",
         f"ADVERSARY: {(v.get('adversary') or {}).get('how')}" if (v.get("adversary") or {}).get("broken") is True else "") if x)
     rt, rc, rerr = _discovery_call(call, "engine-repair", REPAIR_PROMPT.format(
-        statement=statement, claim=_claim_text(c), proof=clip_middle(c.get("proof") or "", 20000) + lemma_context(lem),
+        statement=statement, claim=_claim_text(c, pitch=True), proof=clip_middle(c.get("proof") or "", 20000) + lemma_context(lem),
         objections=objections), s.judge_effort, s.repair_budget)
     spend.add(rc)
     if not rt:
@@ -5585,9 +5586,46 @@ def rejections_context(past: list[str]) -> str:
             + "\n".join(f"[{i + 1}] {clip_middle(p, 1200)}" for i, p in enumerate(past[-5:])))
 
 
-def _claim_text(c: dict) -> str:
+def _claim_text(c: dict, pitch: bool = False) -> str:
+    """The claim as judges read it. `pitch` adds what its authors say is new about it: for the judges of novelty and for
+    the authors themselves, never for a judge of its proof (an assembled chain's pitch said that every lemma in it had
+    passed a referee and an adversary; 2026-12-25)."""
     lead = "The following statement is FALSE:\n" if c.get("status") == "REFUTED" else ""
-    return f"{lead}{c['statement']}\n(type {c.get('type')}; the team says it goes beyond the known results as follows: {c.get('beyond') or 'not stated'})"
+    said = f"; the team says it goes beyond the known results as follows: {c.get('beyond') or 'not stated'}" if pitch else ""
+    return f"{lead}{c['statement']}\n(type {c.get('type')}{said})"
+
+
+def _judged_proof(c: dict, lemmas: list[dict] | None, past: list[str]) -> str:
+    return (clip_middle(c.get("proof") or "(no proof given)", PROOF_ROOM) + lemma_context(lemmas) + concerns_context(c)
+            + rejections_context(past))
+
+
+def judge_doubts(judges: list[dict] | None) -> list[str]:
+    """What the judges of another question (is it new, does it settle the problem) say is wrong with the claim itself."""
+    said = (" ".join(str(j.get("mistake") or "").split()) for j in judges or [])
+    return [f"(a judge who was not shown the proof) {m}" for m in said if m.lower().strip(".") not in ("", "null", "none", "no", "n/a", "false")]
+
+
+def engine_recheck(call, s: "EngineSettings", statement: str, c: dict, v: dict, lemmas: list[dict] | None, doubts: list[str],
+                   spend: _DiscoverySpend) -> None:
+    """A doubt from a judge who never saw the proof refutes nothing, and is not dropped either: one more referee reads
+    the claim with the doubt in view and must pass it. A doubt that nobody could examine leaves the claim unjudged."""
+    if not doubts or not _valid_status(v.get("own_status") or v.get("status")):
+        return
+    v["doubts"] = doubts
+    tx, cost, err = None, 0.0, "no budget to examine a doubt"
+    if spend.room(s.judge_budget):
+        tx, cost, err = _discovery_call(call, "engine-referee", CLAIM_REFEREE_PROMPT.format(
+            statement=statement, claim=_claim_text(c), proof=_judged_proof(c, lemmas, [*past_rejections(c), *doubts])),
+            s.judge_effort, s.judge_budget)
+        spend.add(cost)
+    v["cost"] = round((v.get("cost") or 0) + cost, 4)
+    v["undoubted_referee"], v["referee"] = v.get("referee"), json_tail_any(tx) if tx else {"error": err}
+    now_ = engine_status({**v, "novelty": {}})
+    if not now_.startswith("valid"):
+        v["status"] = now_
+        if "own_status" in v:
+            v["own_status"] = now_
 
 
 def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict, spend: _DiscoverySpend,
@@ -5595,10 +5633,8 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
     """A step referee and an adversary, in parallel; a novelty judge only when both pass. `lemmas`: the claims of the
     same notebook that the proof cites, shown to both judges as given (each is judged on its own; `engine_resolve`
     joins the verdicts)."""
-    claim = _claim_text(c)
-    proof = clip_middle(c.get("proof") or "(no proof given)", PROOF_ROOM) + lemma_context(lemmas) + concerns_context(c)
-    unseen, past = claim_unseen(c), past_rejections(c)
-    proof += rejections_context(past)
+    claim, unseen, past = _claim_text(c), claim_unseen(c), past_rejections(c)
+    proof = _judged_proof(c, lemmas, past)
     if past:
         c["rejections"] = past                           # the verdict they came from is about to be replaced
     with ThreadPoolExecutor(max_workers=2) as ex:
@@ -5631,7 +5667,7 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
             and spend.room(2 * s.novelty_budget)):
         # Two judges and the conservative verdict: on #1203 one call called a result new and another, for the same
         # constant by the same route, routine.
-        nprompt = NOVELTY_PROMPT.format(statement=statement, known=known, claim=claim)
+        nprompt = NOVELTY_PROMPT.format(statement=statement, known=known, claim=_claim_text(c, pitch=True))
         with ThreadPoolExecutor(max_workers=2) as ex:
             outs = list(ex.map(lambda _: _discovery_call(call, "engine-novelty", nprompt, s.judge_effort, s.novelty_budget),
                                range(2)))
@@ -5641,6 +5677,7 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
         v["novelty"] = engine_novelty_panel(judges)
         v["cost"] = round(v["cost"] + cost, 4)
     v["status"] = engine_status(v)
+    engine_recheck(call, s, statement, c, v, lemmas, judge_doubts((v.get("novelty") or {}).get("panel")), spend)
     if unseen and v["status"] != "broken":
         v.update({"status": "unjudged", "unseen": unseen})
     if lemmas is not None:
@@ -6235,8 +6272,11 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
     for c in by_rank[: s.settles_max]:
         if not spend.room(2 * s.rate_budget):
             break
-        c["validation"]["settles"] = engine_settles(call, s, statement, lean, c, spend)
+        v = c["validation"]
+        v["settles"] = engine_settles(call, s, statement, lean, c, spend)
+        engine_recheck(call, s, statement, c, v, engine_lemmas(c, ledger), judge_doubts(v["settles"]["judges"]), spend)
         keep()
+    engine_resolve(ledger)                               # a claim that a doubt broke no longer holds up another
     for c in ledger:                                     # a settling claim: new mathematics, or a finding about the statement?
         v = c.get("validation") or {}
         if (s.intent_judges > 0 and (v.get("settles") or {}).get("settles") and "intent" not in v
@@ -6899,7 +6939,7 @@ def engine_gap_phase(call, session, s: "EngineSettings", statement: str, lean: s
             prompt = SESSION_PROMPT.format(
                 statement=statement, lean=lean, frontier=fblock, context=sess_context, teammates="",
                 assignment=GAP_ASSIGNMENT.format(value=_value_text(value(base)), key=engine_claim_key(cur),
-                                                 claim=_claim_text(cur), proof=clip_middle(cur.get("proof") or "(none)", 16000),
+                                                 claim=_claim_text(cur, pitch=True), proof=clip_middle(cur.get("proof") or "(none)", 16000),
                                                  objections=_objection(cur) or "(none recorded)",
                                                  lemmas="\n".join(f"[{l['id']}] {l['statement']}" for l in lem) or "(none)"),
                 modules=", ".join(sorted(EXPLORE_MODULES)), seconds=EXPLORE_SECONDS)
@@ -7112,6 +7152,25 @@ statement already proved above. Fall back to a weaker theorem the line names onl
 theorem have failed, and say so under CHANGES; a target weaker than that wastes the program.""",
     "answer_rule": "ANSWER: TRUE (the target holds) or FALSE (the target fails, and the skeleton proves its negation)",
     "whole": "its target, a theorem on the way to the problem,"}
+
+
+def rung_pieces(rungs: list[dict]) -> dict[str, int]:
+    """How many separately judged arguments each rung rests on: its own, its lemmas', and, when a lemma is an earlier
+    rung, everything under that one. No piece has been through Lean, so the errors add up along the chain."""
+    under: dict[str, set] = {}
+    for r in rungs or []:
+        pieces = {r["key"]}
+        for l in (r.get("skeleton") or {}).get("lemmas") or []:
+            pieces |= under.get(l["by"], {l["by"]}) if l.get("by") else {f"{r['key']}/{l.get('id')}"}
+        under[r["key"]] = pieces
+    return {k: len(v) for k, v in under.items()}
+
+
+def chain_note(n: int | None) -> str:
+    """What a chain of `n` judged pieces is worth if a few accepted pieces are wrong (2026-12-25: a line had 131
+    "established" lemmas and nothing said so)."""
+    return "" if not n else (f"rests on {n} judged piece(s), none checked in Lean: if one accepted piece in 50 is wrong, all of them hold "
+                             f"with chance {0.98 ** n:.0%}; one in 200, {0.995 ** n:.0%}")
 
 
 def program_rungs_text(rungs: list[dict], room: int = 6000) -> str:
@@ -7354,8 +7413,7 @@ def program_assemble(call, s: "EngineSettings", statement: str, known: str, sk: 
            for l in sk["lemmas"]]
     thm = {"session": session, "id": f"C{len(out) + 1}", "statement": sk["target"], "status": "PROVED",
            "type": "REDUCTION", "proof": relabel(sk["glue"]), "_kind": "program",
-           "beyond": "a complete argument assembled by the research program from lemmas each of which passed a referee "
-                     "and an adversary"}
+           "beyond": "a complete argument assembled by the research program from separately judged lemmas"}
     lem = [{"id": idmap[l["id"]], "statement": l["statement"]} for l in sk["lemmas"]]
     thm["validation"] = engine_validate(call, s, statement, known, thm, spend, lemmas=lem)
     return out + [thm]
@@ -7629,14 +7687,15 @@ def engine_program(call, session, s: "EngineSettings", statement: str, lean: str
             break
     claims = [c for cyc in st["cycles"] for att in (cyc.get("attacks") or {}).values() for c in att.get("claims") or []]
     rungs = st.get("rungs") or []
+    pieces = rung_pieces(rungs)
     return {"cycles": len(st["cycles"]), "stop": st.get("stop"), "done": bool(st.get("done")),
             "skeleton": st.get("skeleton"), "refused": st["refused"], "refuted": st["refuted"],
             "spend": round(spend.total - st["start_spend"], 4),
             # lemmas the program's own sessions established, over every cycle: the build track's measure of progress
             "established": sum(1 for c in st["cycles"] for a in (c.get("attacks") or {}).values()
                                if (a.get("verdict") or {}).get("result") == "established"),
-            **({"rungs": [{k: r.get(k) for k in ("key", "cycle", "target", "answer", "valid", "status", "verdict",
-                                                  "significance", "why")} for r in rungs]} if build else {}),
+            **({"rungs": [{**{k: r.get(k) for k in ("key", "cycle", "target", "answer", "valid", "status", "verdict",
+                                                    "significance", "why")}, "pieces": pieces.get(r["key"])} for r in rungs]} if build else {}),
             "claims": claims + [c for r in rungs for c in r.get("final") or []] + list(st.get("final") or [])}
 
 
@@ -7822,10 +7881,11 @@ def engine_report(res: dict, title: str) -> str:
         lines.append(f"\n## Research program\n\n{prog.get('cycles')} cycle(s), ${prog.get('spend')}; stopped: "
                      f"{prog.get('stop') or 'running'}.\n")
         if prog.get("rungs"):
-            lines.append("Build track: the theorems proved on the committed line, each a closed skeleton:\n")
+            lines.append("Build track: the theorems on the committed line whose proofs the judges accepted, each a closed skeleton:\n")
             for r in prog["rungs"]:
                 lines.append(f"- **{r.get('key')}** ({'proved' if r.get('valid') else 'assembled, rejected'}; novelty "
-                             f"{r.get('verdict')}, significance {r.get('significance')}): {r.get('target')}")
+                             f"{r.get('verdict')}, significance {r.get('significance')}): {r.get('target')}"
+                             + (f" *({chain_note(r['pieces'])})*" if r.get("valid") and r.get("pieces") else ""))
             lines.append("")
     if prog.get("skeleton"):
         sk = prog["skeleton"]

@@ -1270,6 +1270,51 @@ class NothingIsCutUnseen(unittest.TestCase):
         self.assertIn(H.STATEMENT_CUT, self.claim("PROOF: p", "x " * 4000)["statement"])
 
 
+class JudgesReadTheClaimNotThePitch(unittest.TestCase):
+    """2026-12-25: every validity judge read the authors' pitch, and an assembled chain's pitch said that its lemmas had
+    "each passed a referee and an adversary"."""
+    NEW, YES = '{"verdict": "new", "significance": 2, "mistake": %s}', '{"valid": true}'
+
+    def run_one(self, referees, mistake="null", budget=50, settles=None):
+        asked, left = [], list(referees)
+
+        def call(purpose, prompt, *a, **k):
+            asked.append((purpose, prompt))
+            ans = {"engine-adversary": '{"broken": false}', "engine-novelty": self.NEW % mistake, "engine-settles": settles}.get(purpose)
+            return "```json\n" + (ans or left.pop(0)) + "\n```", {}
+        c = {"id": "C1", "session": "s", "status": "PROVED", "type": "QUANT", "statement": "x", "proof": "p", "beyond": "OUR PITCH"}
+        c["validation"] = H.engine_validate(call, H.EngineSettings(), "S", "known", c, H._DiscoverySpend(budget))
+        return c, asked, call
+
+    def test_only_the_novelty_judges_see_the_pitch(self):
+        c, asked, call = self.run_one([self.YES], settles='{"settles": true, "answer": "true"}')
+        H.engine_settles(call, H.EngineSettings(), "S", "lean", c, H._DiscoverySpend(50))
+        self.assertEqual({p for p, t in asked if "OUR PITCH" in t}, {"engine-novelty"})
+        self.assertEqual(c["validation"]["status"], "validated-new")
+        for _, text in asked:
+            self.assertNotRegex(text, r"passed a referee|referees found no error")
+
+    def test_a_doubt_from_a_judge_who_saw_no_proof_goes_to_one_more_referee(self):
+        c, asked, _ = self.run_one([self.YES, '{"valid": false, "first_error": "n = 2 fails"}'], '"false for n = 2"')
+        self.assertEqual((c["validation"]["status"], H._objection(c)), ("broken", "REFEREE: n = 2 fails"))
+        self.assertIn("false for n = 2", [t for p, t in asked if p == "engine-referee"][1])
+        c, asked, _ = self.run_one([self.YES, self.YES], '"false for n = 2"')           # a wrong doubt breaks nothing
+        self.assertEqual(c["validation"]["status"], "validated-new")
+        c, asked, _ = self.run_one([self.YES], '"None."')
+        self.assertEqual([p for p, _ in asked].count("engine-referee"), 1)
+
+    def test_a_doubt_nobody_can_examine_withholds_the_claim_and_what_rests_on_it(self):
+        c, _, call = self.run_one([self.YES])
+        top = {"id": "C2", "session": "s", "status": "PROVED", "type": "QUANT", "statement": "y", "proof": "By C1.",
+               "validation": {"status": "valid-unrated"}}
+        H.engine_resolve([c, top])
+        self.assertTrue(H._valid_status(top["validation"]["status"]))
+        H.engine_recheck(call, H.EngineSettings(), "S", c, c["validation"], [], H.judge_doubts([{"mistake": "false"}, {"mistake": "wrong at 0"}]),
+                         H._DiscoverySpend(0))
+        H.engine_resolve([c, top])
+        self.assertEqual((c["validation"]["status"], top["validation"]["status"]), ("unjudged", "conditional"))
+
+
 class JudgedAgain(unittest.TestCase):
     """A claim judged until it passes gets through by luck (2026-12-25)."""
 
@@ -1603,7 +1648,7 @@ class BuildTrack(unittest.TestCase):
                 return FRONTIER
             if purpose == "engine-program-plan":
                 return plans[min(n, len(plans) - 1)]
-            if purpose == "engine-referee" and reject_assembled and "a complete argument assembled" in prompt:
+            if purpose == "engine-referee" and reject_assembled and "(type REDUCTION)" in prompt and "\n[C1] " in prompt:
                 return judge(purpose, valid=False)
             if purpose == "engine-settles":
                 return "```json\n" + json.dumps({"settles": False, "answer": None}) + "\n```"
@@ -1683,6 +1728,15 @@ class BuildTrack(unittest.TestCase):
                          [], H._DiscoverySpend(50.0), ck=ck, search=search)
         self.assertEqual(len(again.prompts("engine-novelty-lit")), 1)
         self.assertEqual(ck["program"]["rungs"][0]["status"], "valid-known")
+
+    def test_a_rung_says_how_many_judged_pieces_it_rests_on(self):
+        rungs = [{"key": "R1", "skeleton": {"lemmas": [{"id": "L1"}, {"id": "L2", "by": "s1/C4"}]}},
+                 {"key": "R2", "skeleton": {"lemmas": [{"id": "L1", "by": "R1"}, {"id": "L2", "by": "s1/C4"}, {"id": "L3"}]}}]
+        self.assertEqual(H.rung_pieces(rungs), {"R1": 3, "R2": 5})           # C4 under both rungs is one piece
+        self.assertIn("61 judged piece(s), none checked in Lean", H.chain_note(61))
+        self.assertIn("chance 29%; one in 200, 74%", H.chain_note(61))
+        report = H.engine_report({"program": {"cycles": 1, "rungs": [{"key": "R1", "valid": True, "target": "T", "pieces": 3}]}}, "t")
+        self.assertIn("rests on 3 judged piece(s)", report)
 
     def test_a_rejected_rung_has_no_key_to_build_on(self):
         call = self._program_call([PLAN_A, PLAN_B], reject_assembled=True)

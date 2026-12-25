@@ -243,3 +243,11 @@ Rules in force:
   mixed; from about 50,000 the TerracedZonal rule (arXiv:2611.15783, November 2026) is better, and near 100,000 two of p32's points almost coincide. Relaxed configurations beat it at all 13 tabulated sizes, as
   they must. Its parts (irregular icosahedral nets, equal-area maps, edge dislocations) are published; the shear flow and unrelaxed strips were not found. So: no claim of a new record, and "0.5522 or
   more for every n from 500" was wrong (0.55205 at 539). `evolve/thomson/PRIOR-ART.md`, `rivals.py`.
+- 17:40 The app was closed at about 17:25 and reopened at 17:37: eleven agents and all WSL processes stopped; files survived; all agents resumed with their context. Usage 19% of the 5-hour window, 38% of the week.
+- 17:40 **All 21 saved proofs still verify in real Lean under today's stricter gates** (`regress --references`: compile, no `sorry`, no banned text, standard axioms only). `test_audit` with real Lean: 15 of 15. The other
+  Lean-backed test files and 17 attack texts are running.
+- 17:40 **Judge finding F6 fixed.** The referee, the adversary and the settles judges no longer read the authors' pitch, nor that others passed the claim (an assembled chain's pitch said that every lemma "passed a
+  referee and an adversary"). A novelty or settles judge who sees that the claim itself is false can now say so ("mistake"): one more referee then reads the claim with that doubt in view and must pass it; with
+  no budget to ask, the claim is `unjudged`. One old test recognised the assembled chain by its pitch, which shows that the judges could too. Whether the leak changed verdicts was never measured.
+- 17:40 **F12 fixed in part:** each rung of the build track now says how many judged pieces it rests on and what that means (61 pieces, one accepted piece in 50 wrong: all hold with chance 29%), and the report no longer calls
+  such theorems "proved". Sending the most reused lemmas to Lean first is not done. F9 had been fixed before today.
