@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/UdPogNBJ5hFf90nnemmd0oSbtkQ</id>
+  <title>arXiv Query: search_query=all:"Owings" AND all:sumset&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-25T08:07:34Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Owings%22+AND+all:sumset&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.18132v2</id>
+    <title>Sharp density conditions for infinite $B+B$ sumsets in abelian groups</title>
+    <updated>2026-08-08T16:33:07Z</updated>
+    <link href="https://arxiv.org/abs/2607.18132v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.18132v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Motivated by recent results \cite{charamaras_kousek_mountakis_radic2025BBingroups} on infinite sumsets of the form $B+B=\{b_1+b_2:b_1,b_2\in B\}$ in large subsets of abelian groups, and an old problem of Owings \cite[Problem E2494]{Owing_problems} about the partition regularity of $B+B$ in $2$ colours, we show the following theorem. Let $(G,+)$ be a countable abelian group such that the subgroup $\{g+g\colon g\in G\}$ has finite index and the doubling map $D: g\mapsto g+g$ has finite kernel. Let also $Φ=(Φ_N)_{N}$ be any Folner sequence in $G$ and $Φ/2=(D^{-1}(Φ_N))_{N}$. Then, if $A\subset G$ is such that $d_Φ(A)+d_{Φ/2}(A)&gt;1$, there is an infinite set $B\subset G$ and some $t\in G$ for which $t+B+B\subset A$.
+  We prove that this result implies the main theorem in \cite{charamaras_kousek_mountakis_radic2025BBingroups}, and construct an example to show the reverse implication does no</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-20T16:24:57Z</published>
+    <arxiv:comment>16 pages. Previous obsolete material replaced by a short appendix</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Ioannis Kousek</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.17333v3</id>
+    <title>An affirmative answer to Owings's sumset question</title>
+    <updated>2026-07-29T17:04:19Z</updated>
+    <link href="https://arxiv.org/abs/2607.17333v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.17333v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We give an affirmative answer to Owings's sumset question: for any $2$-coloring of natural numbers, there is an infinite $B\subseteq\mathbb{N}$ such that $B+B$ is monochromatic. More generally, for every $m,\ell\in\mathbb{N}$ and every $2$-coloring of $\mathbb{N}$, there is an infinite $B\subseteq\mathbb{N}$ such that $$ (m+\ell)B\cup\{mx+\ell y:x,y\in B,\ x&lt;y\} $$ is monochromatic.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-19T16:42:06Z</published>
+    <arxiv:comment>In the newest version, we resolve the weighted form of Owings's sumset question completely</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Wen Huang</name>
+    </author>
+    <author>
+      <name>Zhengxing Lian</name>
+    </author>
+    <author>
+      <name>Song Shao</name>
+    </author>
+    <author>
+      <name>Rongzhong Xiao</name>
+    </author>
+    <author>
+      <name>Leiye Xu</name>
+    </author>
+    <author>
+      <name>Shuhao Zhang</name>
+    </author>
+  </entry>
+</feed>

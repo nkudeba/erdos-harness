@@ -1,0 +1,66 @@
+{
+ "items": [
+  {
+   "tags": [
+    "additive-combinatorics",
+    "sumsets"
+   ],
+   "is_answered": true,
+   "view_count": 321,
+   "accepted_answer_id": 501941,
+   "answer_count": 1,
+   "score": 3,
+   "last_activity_date": 1761132083,
+   "creation_date": 1761120311,
+   "question_id": 501936,
+   "content_license": "CC BY-SA 4.0",
+   "link": "https://mathoverflow.net/questions/501936/a-universal-additive-complement",
+   "title": "A universal additive complement",
+   "body": "<p>Let's say that two subsets of a group are additive complements of each other if their sumset is the whole group. Suppose that the group is finite of prime order. For a fixed <span class=\"math-container\">$\\alpha\\in(0,1)$</span>, what is the smallest subset of the group that is an additive complement of any subset of density <span class=\"math-container\">$\\alpha$</span> at least?</p>\n<p>In other words, what is the (size of the) smallest subset <span class=\"math-container\">$X\\subset C_p$</span> such that <span class=\"math-container\">$A+X=C_p$</span> for any <span class=\"math-container\">$A\\subse"
+  },
+  {
+   "tags": [
+    "ag.algebraic-geometry",
+    "nt.number-theory",
+    "analytic-number-theory",
+    "algebraic-number-theory",
+    "rigid-analytic-geometry"
+   ],
+   "is_answered": false,
+   "view_count": 1330,
+   "answer_count": 0,
+   "score": 36,
+   "last_activity_date": 1541649105,
+   "creation_date": 1541452857,
+   "last_edit_date": 1541649105,
+   "question_id": 314630,
+   "content_license": "CC BY-SA 4.0",
+   "link": "https://mathoverflow.net/questions/314630/is-there-a-rigid-analytic-geometry-proof-of-the-functional-equation-for-the-riem",
+   "title": "Is there a rigid analytic geometry proof of the functional equation for the Riemann zeta function?",
+   "body": "<p>The adèles <span class=\"math-container\">$\\mathbb A$</span> arise naturally when considering the Berkovich space <span class=\"math-container\">$\\mathcal M(\\mathbb Z)$</span> of the integers. Namely, they are the stalk <span class=\"math-container\">$\\mathbb A = (j_\\ast j^{-1} \\mathcal O_\\mathbb Z)_p$</span> where <span class=\"math-container\">$p \\in \\mathcal M(\\mathbb Z)$</span> is the trivial norm, <span class=\"math-container\">$j: U \\to \\mathcal M(\\mathbb Z)$</span> is the inclusion of its complement, and <span class=\"math-container\">$\\mathcal O_\\mathbb Z$</span> is the structure sheaf of analy"
+  },
+  {
+   "tags": [
+    "co.combinatorics",
+    "gr.group-theory",
+    "gt.geometric-topology",
+    "knot-theory"
+   ],
+   "is_answered": true,
+   "view_count": 1225,
+   "accepted_answer_id": 397508,
+   "answer_count": 2,
+   "score": 11,
+   "last_activity_date": 1626289310,
+   "creation_date": 1626248452,
+   "question_id": 397498,
+   "content_license": "CC BY-SA 4.0",
+   "link": "https://mathoverflow.net/questions/397498/knot-groups-with-big-number-of-generators",
+   "title": "Knot groups with big number of generators",
+   "body": "<p>I start by saying that I am not an expert in this field and I apologize if the question is too elementary.</p>\n<p>Let <span class=\"math-container\">$K$</span> be a knot in <span class=\"math-container\">$S^3$</span>. I denote by <span class=\"math-container\">$\\pi_1(K)$</span> the knot group, which is the fundamental group of its exterior:\n<span class=\"math-container\">$$ \\pi_1(K) = \\pi_1(S^3 \\smallsetminus K) .$$</span></p>\n<p>The <em>minimal number of generators</em> of a knot <span class=\"math-container\">$K$</span> is the minimal number of generators of <span class=\"math-container\">$\\pi_1(K)$<"
+  }
+ ],
+ "has_more": true,
+ "quota_max": 300,
+ "quota_remaining": 293
+}

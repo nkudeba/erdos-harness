@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/lbb5TrB93Dfn9BkMuXKvEJKlnWI</id>
+  <title>arXiv Query: search_query=all:"additive complement" AND all:primes&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-25T08:10:23Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22additive+complement%22+AND+all:primes&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1101.1653v3</id>
+    <title>Note on the additive complements of primes</title>
+    <updated>2011-04-28T13:11:19Z</updated>
+    <link href="https://arxiv.org/abs/1101.1653v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1101.1653v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We extend two results of Ruzsa and Vu on the additive complements of primes</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-01-09T16:46:33Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Li-Xia Dai</name>
+    </author>
+    <author>
+      <name>Hao Pan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.14127v3</id>
+    <title>Additive complements to the primes and large gaps between Romanoff numbers</title>
+    <updated>2026-11-01T12:59:13Z</updated>
+    <link href="https://arxiv.org/abs/2610.14127v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.14127v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove that every set $\mathcal{B}\subseteq\mathbb{Z}_{\ge0}$ for which $\mathbb{P}+\mathcal{B}$ contains all sufficiently large integers satisfies $B(X)\gg\log X\log\log X$, where $B(X)=\#(\mathcal{B}\cap[0,X])$ and the implied constant is absolute. This proves a quantitative form of Ruzsa's Conjecture 2 and gives a negative answer to the $O(\log X)$ question in Erdős Problem 32. The bound follows from a more general result: for an arbitrary set $\mathcal{B}\subseteq\mathbb{Z}_{\ge0}$ and sufficiently large $X$, we construct a block of $\lfloor c\log X\log\log X/(B(X)+1)\rfloor$ consecutive integers in $[X/2,X]$ outside $\mathbb{P}+\mathcal{B}$, provided this length is positive. As an application, we obtain $G_{\mathcal R}(X)\gg\log\log X$ for the longest block in $[1,X]$ containing no Romanoff number $p+2^n$, improving the bound $G_{\mathcal R}(X)\gg\log\log X/\log\log\log X$ of Kalm</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T11:08:08Z</published>
+    <arxiv:comment>32 pages. Substantially revised and expanded version of "A lower bound for additive complements to the primes", with a new title. Includes a detailed proof of a large-shift lemma and new results on gaps between Romanoff numbers</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Artyom Radomskii</name>
+    </author>
+  </entry>
+</feed>

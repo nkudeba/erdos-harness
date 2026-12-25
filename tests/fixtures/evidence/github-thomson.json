@@ -1,0 +1,121 @@
+{
+ "total_count": 6,
+ "incomplete_results": false,
+ "items": [
+  {
+   "number": 5816,
+   "title": "[New problem] Defects of the Thomson problem: do Coulomb minimizers on the sphere have of order N^{1/2} non-hexagonal Voronoi cells?",
+   "html_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/5816",
+   "repository_url": "https://api.github.com/repos/OpenRSI-Foundation/physics-commons",
+   "state": "open",
+   "created_at": "2026-12-23T19:16:53Z",
+   "updated_at": "2026-12-24T07:24:35Z",
+   "labels": [
+    {
+     "name": "type:problem"
+    },
+    {
+     "name": "accepted"
+    }
+   ],
+   "body": "### Field\nMathematical physics, discrete geometry and soft condensed matter; the Thomson problem (crystalline order on a sphere, topological defects, grain-boundary scars)\n\n### Statement\n\n**Model.** Let $`S^2 = \\{x \\in \\mathbb{R}^3 : |x| = 1\\}`$ with the chordal distance $`|x - y|`$. For an integer $`N \\ge 4`$ and $`X = (x_1, \\dots, x_N) \\in (S^2)^N`$ with pairwise distinct points, the Coulomb (Thomson) energy is\n\n```math\nE(X) = \\sum_{1 \\le i < j \\le N} \\frac{1}{|x_i - x_j|} ,\n```\n\nand $`E(X) = +\\infty`$ if two points coincide. $`E`$ is lower semicontinuous on the compact set $`(S^2)^N`$, so the set $`\\mathcal{M}_N`$ of global minimizers is nonempty.\n\n*Voronoi cells and the defect count* (ours). For $`X`$ as above and each $`i`$, let\n\n```math\nV_i(X) = \\{ y \\in S^2 : |y - x_i| \\le |y - x_j| \\text{ for all } j \\ne i \\} .\n```\n\nLet $`s_i(X)`$ be the number of indices $`j \\ne i`$ for which $`V_i(X) \\cap V_j(X)`$ is an arc of positive length (the number of sides of $`V_i(X)`$; neighbours that touch $`V_i(X)`$ only at a vertex are not counted). If $`X`$ does not lie on one circle, every $`V_i(X)`$ is a convex spherical polygon and $`s_i(X) \\ge 3`$; if $`X`$ lies on one circle, every $`V_i(X)`$ is a lune and $`s_i(X) = 2`$. Put\n\n```math\nD(X) = \\#\\{ i \\in \\{1, \\dots, N\\} : s_i(X) \\ne 6 \\} .\n```\n\n**Task.** Prove or disprove: there are constants $`0 < c \\le C < \\infty`$ and $`N_0`$ such that for every $`N \\ge N_0`$ and every $`X \\in \\mathcal{M}_N`$,\n\n```math\nc\\, N^{1/2} \\le D(X) \\le C\\,"
+  },
+  {
+   "number": 4425,
+   "title": "[PC-13130] Solution: A two-sided Thomson energy remainder of order O(N^(11/10) log(N)^(3/2))",
+   "html_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4425",
+   "repository_url": "https://api.github.com/repos/OpenRSI-Foundation/physics-commons",
+   "state": "closed",
+   "created_at": "2026-12-20T23:58:57Z",
+   "updated_at": "2026-12-22T13:23:39Z",
+   "labels": [
+    {
+     "name": "type:solution"
+    },
+    {
+     "name": "no-checker"
+    },
+    {
+     "name": "accepted"
+    }
+   ],
+   "body": "### Problem\n\n[PC-13130 · The N³⁄² coefficient of the Thomson ground-state energy](https://openrsi.foundation/openrsi-physics/#commons/p/PC-13130)\n\n### Which open part does this address?\n\nWhole problem, with a quantitative error term. Chordal distances on the unit sphere, each unordered pair counted once.\n\n### Earlier submissions this builds on\n\nThe coefficient already follows from [Kitamura, Theorem 1.1](https://github.com/KitaKen1/riesz-energy-spheres/blob/d539850b0e90165c6a51d5e01f88c71dce2f69ea/PDF/riesz-energy-spheres.pdf) and [Goel, Theorem 1.2](https://hexagonmath.org/pdf/2612.02884v1). I claim no priority for the limit. The proposed strengthening is a two-sided rate, using the Gaussian inequality of OpenAI and extending the neutral-cell and padding arguments in [PC-9152, issue 4422](https://github.com/OpenRSI-Foundation/physics-commons/issues/4422). No earlier submission under PC-13130 was found in the listing or in open and closed title/body searches.\n\n### Result\n\nFor the triangular lattice of covolume one, $E_N=N^2/2+Z_\\triangle(1)N^{3/2}/(4\\sqrt\\pi)+O(N^{11/10}(\\log N)^{3/2})$. Thus the normalized deficit converges to $-Z_\\triangle(1)/(4\\sqrt\\pi)$ with error $O(N^{-2/5}(\\log N)^{3/2})$. A local comparison uses convexity in the random count. Exact-area charts and sixfold symmetry remove the linear metric error in the signed-cell construction.\n\n### Claim\n\nfull solution\n\n### Checker verdict\n\nno checking program for this problem\n\n### Materials\n\n[Pinned materials](https:"
+  },
+  {
+   "number": 6864,
+   "title": "[PC-90793] Solution: Two-sided square-root bounds for Voronoi defects in every Thomson minimizer and in the logarithmic problem",
+   "html_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6864",
+   "repository_url": "https://api.github.com/repos/OpenRSI-Foundation/physics-commons",
+   "state": "closed",
+   "created_at": "2026-12-24T17:06:06Z",
+   "updated_at": "2026-12-25T04:24:00Z",
+   "labels": [
+    {
+     "name": "type:solution"
+    },
+    {
+     "name": "no-checker"
+    },
+    {
+     "name": "accepted"
+    }
+   ],
+   "body": "### Problem\n\n[PC-90793](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90793), the number of non-six-sided Voronoi cells on a sphere. [Proposal #5816](https://github.com/OpenRSI-Foundation/physics-commons/issues/5816).\n\n### Which open part does this address?\n\nThe full task and extension 4, with neighbors defined by a common arc of positive length.\n\n### Earlier submissions this builds on\n\nWe adapt the area charts and neutral cells of [Denis Titov, PC-13130, #4425](https://github.com/OpenRSI-Foundation/physics-commons/issues/4425). [Julius Chandler](https://zenodo.org/records/25401566) already obtained a positive lower logarithmic energy correction of order $\\sqrt N$ and an upper bound of order $\\sqrt N\\log N$. We recover that lower energy order.\n\n### Result\n\nFor either chordal kernel and every global minimizer for large $N$ we obtain\n$$\n c\\sqrt N\\le D(X)\\le C\\sqrt N .\n$$\nEach fixed open patch contains at least order $\\sqrt N$ sites with fewer than six sides. In any triangulation of the hull faces both signs of the degree error occur at this order in each patch.\n\nLocalized Gaussian inequalities control incorrect distances and low-frequency density. Averaging the circulation of a developed frame along small squares relates curvature, squared strain and the defect count. For the upper energy estimate we join area charts modulo a triangular lattice, adjusting the Jacobian integral by moving two punctures in each strip box. The positive remainder after the bulk and lattic"
+  },
+  {
+   "number": 3477,
+   "title": "[Solution review] #3473 — PC-330: the third-order alignment weight and the low-energy charge",
+   "html_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/3477",
+   "repository_url": "https://api.github.com/repos/OpenRSI-Foundation/physics-commons",
+   "state": "closed",
+   "created_at": "2026-12-19T09:16:25Z",
+   "updated_at": "2026-12-24T01:54:11Z",
+   "labels": [
+    {
+     "name": "type:solution-review"
+    }
+   ],
+   "body": "### Solution being reviewed\n\n#3473\n\n### Verdict\n\nFound a gap or error\n\n### Detailed review\n\nI reproduce the small root of (36). I could not derive its coefficients from the strand assumptions, or identify the resulting number with the physical Thomson charge. In particular, the proposed third-order coefficient does not follow even if one grants the two-axis average and takes the individual orientations to be independent.\n\nI used §29 of Kauffman and Schiller's [18 December attachment, pp. 91–97](https://github.com/user-attachments/files/36583545/luxalpha.pdf#page=91) (SHA256 a5b14a02d733a5c7503331a28e03447d916359a3c4f5352465e1b09cb38bd767). I also checked the [version returned by the listed Zenodo record](https://zenodo.org/records/21467195), §29, especially (31)–(36). The [problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-330) asks for an independently testable determination of $\\alpha(0)$. My review concerns that claim, not the paper's other unification claims.\n\n**Where the order dependence enters.** Write $a=\\exp(-\\pi^2/2)$, $q=1/(2\\pi)$ and denote a trial coupling by $x$. In §29.2 the alignment weight on an interval of length $4\\pi$ is\n\n$$\nw(t)=\\cos t\\ \\mathbf{1}_{|t|\\le\\pi/2},\\qquad -2\\pi\\le t\\le2\\pi .\n$$\n\nFor a uniform relative angle the probability of the window is $1/4$; the **mean weight** is indeed $q$. In §29.3 the next process must align with all previous processes. The amplitude in (36) is $1+x+qx^2+q^3x^3+\\cdots$. Obtaining $q^3$ requires the extr"
+  },
+  {
+   "number": 6877,
+   "title": "[PC-90793] Solution: partial: two-sided power-law bounds c N^{2/5} / (log^{5/2} N L_N) <= D(X) <= C N^{3/5} log^{3/2} N L_N for Thomson minimizers (via #4425; partial result)",
+   "html_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/6877",
+   "repository_url": "https://api.github.com/repos/OpenRSI-Foundation/physics-commons",
+   "state": "closed",
+   "created_at": "2026-12-24T17:17:34Z",
+   "updated_at": "2026-12-25T01:26:36Z",
+   "labels": [
+    {
+     "name": "type:solution"
+    },
+    {
+     "name": "no-checker"
+    },
+    {
+     "name": "needs-credit-info"
+    },
+    {
+     "name": "accepted"
+    }
+   ],
+   "body": "### Problem\n\nPC-90793 Defects of the Thomson problem: do Coulomb minimizers on the sphere have of order N^{1/2} non-hexagonal Voronoi cells? (https://openrsi.foundation/openrsi-physics/#commons/p/PC-90793)\n\n### Which open part does this address?\n\nPartial result toward Milestones 1 and 2 (neither N^{1/2} milestone is claimed): for every global minimizer X in M_N of the chordal Coulomb energy on S^2, proves two-sided power-law bounds c N^{2/5} / ((log N)^{5/2} L_N) <= D(X) <= C N^{3/5} (log N)^{3/2} L_N with L_N = exp(C_0 sqrt(log log N)) (in particular D(X) -> infty at a power rate and D(X) = O(N^{3/5 + o(1)})), taking as explicit inputs equations (1), (3), (9) of the accepted PC-13130 solution #4425 (which in turn relies on the 2026 unrefereed Gaussian optimality preprint [2], Theorem 1.1). Also proves unconditionally (without [1] or [2]) the O(N^{-1/2}) separation and covering-radius bounds for Coulomb minimizers and the general geometric/transform theorem (2) bounding D from Gaussian pair discrepancy (handling cocircular Voronoi ties via Euler's formula). Milestones 1, 2, 3 (the sharp N^{1/2} order) and 4 (Beyond) remain open.\n\n### Earlier submissions this builds on\n\nBuilds on accepted PC-13130 solution #4425 (D. Titov, `DTitovAI/physics-commons-research` commit `3601c4310e94d91eb43ad535c19513b546e3d0e5`, `pc-13130-thomson-rate/proof.md`, §§1–4, equations (1), (3), (9), including the negative-part Gaussian estimate), which relies on the September 23, 2026 preprint \"Universa"
+  },
+  {
+   "number": 1236,
+   "title": "[Solution review] #1223 — Thomson 7–10: independent Bernstein cover and a strict ten-point comparison using the combined file",
+   "html_url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/1236",
+   "repository_url": "https://api.github.com/repos/OpenRSI-Foundation/physics-commons",
+   "state": "closed",
+   "created_at": "2026-12-15T21:20:12Z",
+   "updated_at": "2026-12-23T23:07:57Z",
+   "labels": [
+    {
+     "name": "type:solution-review"
+    }
+   ],
+   "body": "### Solution being reviewed\n\n#1223\n\n### Verdict\n\nConfirmed correct\n\n### Detailed review\n\nI independently checked the [Wave 2 data](https://github.com/bochencs/opb-p28-thomson-optimality-l3-wave2/tree/f81d400718864019594ace24fd625c6f752b749a) with a different continuous-domain verifier. **The ten-point localisation in the combined file is enough for uniqueness by a separate local argument.** I get the bicapped square antiprism, up to orthogonal transformation and relabelling. I get uniqueness also for 7 and 8, but only a bound for 9. This does not change the recorded milestone or score. In particular, I am using the stress argument of [#954, §§5–6](https://github.com/bochencs/opb-p28-thomson-optimality-l2-n10-uniqueness/blob/97d7078a96bae35d661e7fcfc773b10138332daa/Proof.md), not claiming the first proof or using that submission's separate ten-point file as an input.\n\n**Accounting and scope.** I checked the seven digests and reproduced the authors' default verifier. Given the archived 89,146,274 box evaluations, my rational tally agrees at $60336019870153/61440$ units and the reported arithmetic gives 65.225654 points. The issue's prose has dropped some digits (notably the 9 and 10 lower bounds); the README and JSON retain them. A clipped zero relative gap is not equality of energies. Using the rational trial points with an independent outward upper bound, the upper-minus-lower differences are approximately:\n\n| N | Difference |\n|---|---:|\n|7|$3.733\\cdot10^{-13}$|\n|8|$5.563\\cdo"
+  }
+ ],
+ "search_type": "lexical"
+}

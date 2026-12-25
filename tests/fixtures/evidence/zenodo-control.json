@@ -1,0 +1,52 @@
+{
+ "hits": {
+  "hits": [
+   {
+    "id": 14600115,
+    "doi_url": "https://doi.org/10.5281/zenodo.14600115",
+    "created": "2025-01-04T23:42:48.135451+00:00",
+    "modified": "2025-01-04T23:42:48.243258+00:00",
+    "metadata": {
+     "title": "SageMath",
+     "publication_date": "2025-01-05",
+     "version": "10.6.beta3",
+     "resource_type": {
+      "title": "Software",
+      "type": "software"
+     },
+     "creators": [
+      {
+       "name": "The SageMath Developers"
+      }
+     ],
+     "description": "SageMath is a free open-source mathematics software system."
+    }
+   },
+   {
+    "id": 17295724,
+    "doi_url": "https://doi.org/10.5281/zenodo.17295724",
+    "created": "2025-10-08T14:08:24.450054+00:00",
+    "modified": "2025-10-08T14:08:24.792039+00:00",
+    "metadata": {
+     "title": "D-Algebra Package for SageMath",
+     "publication_date": "2025-10-08",
+     "version": "v0.0.8",
+     "resource_type": {
+      "title": "Software",
+      "type": "software"
+     },
+     "creators": [
+      {
+       "name": "Jiménez-Pastor, Antonio"
+      },
+      {
+       "name": "Rueda, Sonia L."
+      }
+     ],
+     "description": "Version 1.7.1 of the D-Algebra package containing experiments for the computation of Centralizers with rational, hyperbolic and elliptic coefficients. It contains the code of the package `dalgebra` together with the code and notebooks used for the experiments on the paper `Effective computation of centralizers of ODOs`."
+    }
+   }
+  ],
+  "total": 20
+ }
+}

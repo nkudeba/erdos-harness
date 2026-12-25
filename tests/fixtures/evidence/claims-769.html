@@ -1,0 +1,191 @@
+<html>
+<div id="content">
+Let $c(n)$ be minimal such that if $k\geq c(n)$ then the $n$-dimensional unit cube can be decomposed into $k$ homothetic $n$-dimensional cubes. Give good bounds for $c(n)$ - in particular, is it true that $c(n) \gg n^n$?
+ </div>
+ <div id="problem_id">
+<a href="/769">#769</a>: <a href="#bib-container769" onclick="event.preventDefault();addNewBox('Er74b', '769', true);return false;">[Er74b]</a>
+ </div>
+ <div id="tags">
+<a href="/tags/number theory">number theory</a> | 
+<a href="/tags/geometry">geometry</a>
+ </div>
+</div> 
+<div class="problem-additional-text"> 
+A problem first investigated by Hadwiger, who proved the lower bound\[c(n) \geq 2^n+2^{n-1}.\]It is easy to see that $c(2)=6$. Meier conjectured $c(3)=48$. Burgess and Erdős <a href="#bib-container769" onclick="event.preventDefault();addNewBox('Er74b', '769', true);return false;">[Er74b]</a> proved\[c(n) \ll n^{n+1}.\]Erdős wrote 'I am certain that if $n+1$ is a prime then $c(n)&gt;n^n$.'<br><br>Hudelson <a href="#bib-container769" onclick="event.preventDefault();addNewBox('Hu98', '769', true);return false;">[Hu98]</a> proved that if $(2^n-1,3^n-1)=1$ then $c(n) &lt; 6^n$, and in general $c(n) \ll (2n)^{n-1}$. Connor and Marmorino <a href="#bib-container769" onclick="event.preventDefault();addNewBox('CoMa18', '769', true);return false;">[CoMa18]</a> proved that\[c(n) \geq 2^{n+1}-1\]for all $n\geq 3$,\[c(n) \leq 1.8n^{n+1}\]if $n+1$ is prime, and\[c(n) \leq e^2n^n\]otherwise. 
+ <div id="bib-container769"></div>
+ <div class="image-container" id="image-container769"></div>
+</div>
+<div class="problem-info">
+<details class="problem-info-section problem-info-featured">
+<summary class="problem-info-row" ><span>Expositions (0)</span></summary>
+<div class="problem-info-content problem-expositions">
+If you would like to contribute an exposition of a proof related to this problem, please <a href="https://www.erdosproblems.com/dm/with/moderator">message a moderator</a> or email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b6d3c4d2d9c5c6c4d9d4dad3dbc5d9d8dadfd8d3f6d1dbd7dfda98d5d9db">[email&#160;protected]</a><p>
+ <div class="problem-info-muted">
+ No proof expositions yet.
+ </div>
+ </div>
+</details>
+ <details class="problem-info-section">
+ <summary class="problem-info-row">
+ <span>More information</span>
+ </summary>
+ <div class="problem-info-content">
+<b>Additional thanks to</b>: Alfaiz<br>
+ <div class="problem-info-small">
+This page was last edited 01 October 2025.
+ (<a href="/history/769">View history</a>) (<a href="/latex/769">View the LaTeX source</a>)<p>
+When referring to this problem, please use the original sources of Erd&#337;s. If you wish to acknowledge this website, the recommended citation format is:
+<p>
+T. F. Bloom, Erd&#337;s Problem #769, https://www.erdosproblems.com/769, accessed 2026-12-25
+</div>
+ <div class="problem-info-small">
+From the <a href="https://github.com/teorth/erdosproblems">external database</a>. (You can
+ <a href="https://github.com/teorth/erdosproblems">
+ help update
+ </a> this.)
+ </div>
+ <div class="problem-info-data-row">
+ <span class="problem-info-label">Formalised statement?</span>
+ <span>
+ <a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/769.lean">
+ Yes
+ </a>
+ </span>
+ </div>
+ <div class="problem-info-data-row">
+ <span class="problem-info-label">OEIS</span>
+ <span>
+ <a href="https://oeis.org/A014544"
+ target="_blank"
+ rel="noopener noreferrer">A014544</a>, 
+ possible
+ </span>
+ </div>
+ </div>
+ </details>
+<div class="problem-info-links">
+Archived content: 
+ <a href="/forum/discuss/769">
+ Comments (1)
+ </a>
+ <a href="/forum/thread/769/proof-claims">
+ Proof claims (2)
+ </a>
+</div>
+</div>
+ <div class="problem-additional-text"> 
+ There are 2 proof claims (partial or full) for this problem.
+ <p>
+ <b>Appearing on this page is no guarantee of proof correctness, and does not mean that anyone associated with this site has examined any part of the proof.</b>
+ <p>
+ <a href="/forum/thread/769/submit-proof">
+ Submit your own proof claim
+ </a>
+ </p>
+ <ul class="post-list">
+<article
+ class="proof-claim"
+ id="proof-claim-194"
+>
+ <li class="post depth-1 even" style="border: 3px solid; ">
+ <div class="post-body">
+ <p>
+ <p>
+A proof 
+claimed by Samuel Korsky (using GPT-5.6 Pro).
+</p>
+ <br>
+ <p>
+ <strong>Summary:</strong>
+ We prove for odd $n$ that for every $\varepsilon&#62;0$\[<br>c(n)\le \bigl(C_\varepsilon n^{1/(4\sqrt e) + \varepsilon}\bigr)^n,<br>\]with $n^{1/(4\sqrt e)+\varepsilon}$ replaced by $C(\log n)^2$ under GRH.<br><br>For even $n$, we prove that\[<br>c(n)\ge\left(\left(1-\frac1{\log_2 3}\right)n-\log_2 n-O(1)\right)2^n.<br>\]The upper bounds combine a numerical-semigroup reduction with character-nonresidue estimates and a product amplification inside the subgroup ${x^n=1}\subset\mathbb F_q^\times$. The lower bound uses a $p$-adic congruence obstruction preserved by doubling and deleting unit cubes</p>
+ <br>
+ <p>
+ <strong>Notes:</strong>
+ There is application to Erdős Problem 770; if $P(n)=\max\{p\text{ prime},\,p-1\mid n\}$ and\[<br>h(n)=\min\left\{M&#62;2:\gcd_{2\le m\le M}(m^n-1)=1\right\},<br>\]the argument gives, for every $\varepsilon&#62;0$ and all sufficiently large $n$,\[<br>P(n)\le h(n)\le\max\{P(n),n^{1/(4\sqrt e)+\varepsilon}\},<br>\]and under GRH,\[<br>h(n)\le\max\{P(n),C(\log n)^2\}.<br>\]Consequently $h(n)=P(n)$ whenever $P(n)$ exceeds the corresponding scale; this answers the large-$P(n)$ part of Problem 770 unconditionally above the Burgess exponent and, under GRH, for every fixed positive-power threshold. The </p>
+<p>
+ <br>| 
+ <a
+ href="https://drive.google.com/file/d/1VN_p6Kho46gbZX65Vvi-wbBCNfTHb2iU/view"
+ target="_blank"
+ rel="noopener noreferrer"
+ >
+ External link to proof
+ </a> |
+ </p>
+ <small>
+ Submitted 2026-08-05 22:46:47 by 
+ <a href="/forum/user/x">x</a>
+ </small>
+ </div>
+ <div class="proof-comments" data-claim-id="194">
+ <button
+ type="button"
+ class="proof-comments-toggle"
+ data-comments-url="/forum/proof-claims/194/comments"
+ aria-expanded="false"
+ >
+ <span class="proof-comments-arrow">▶</span>
+ Comments (1)
+ </button>
+ <div
+ class="proof-comments-panel"
+ hidden
+ ></div>
+</div>
+</li>
+</article>
+<article
+ class="proof-claim"
+ id="proof-claim-132"
+>
+ <li class="post depth-1 even" style="border: 3px solid; ">
+ <div class="post-body">
+ <p>
+ <p>
+A proof 
+claimed by Jeffrey Zeng (using an OpenAI internal model).
+</p>
+ <br>
+ <p>
+ <strong>Summary:</strong>
+ AI-assisted, Lean-formalized partial result for #769/#770. All gcds are collective, not pairwise. Let \(P(n)=\max\{p\text{ prime}:p-1\mid n\}\) and \(S(n)=\lfloor\sqrt{4n}\rfloor+1\). For all \(n\ge1\),\[<br>P(n)\le h(n)\le\max\{P(n),S(n)\},\quad P(n)&#62;2\sqrt n\Rightarrow h(n)=P(n).<br>\]For odd \(n\), \(h(n)\le S(n)\) and\[<br>c(n)\le(S(n)-1)(2^n-2)(S(n)^n-1)+1=o(n^n).<br>\]Thus #769’s proposed uniform lower bound \(c(n)\gg n^n\) is false. This is only a partial result for #770: its density, liminf, and general \(\varepsilon&#62;0\) questions remain unresolved. Novelty and priority have no</p>
+ <br>
+ <p>
+ <strong>Notes:</strong>
+ Let \(G(n,M)=\gcd_{2\le a\le M}(a^n-1)\), with \(M=\max\{P(n),S(n)\}\). If \(q\mid G(n,M)\), then \(q&#62;M\), and \(H=\{x\in\mathbf F_q^*:x^n=1\}\) has at most \(n\) elements. If \(q&#62;M^2\), reduced fractions \(a/b\), \(1\le a,b\le M\), inject into \(H\), but their number is at least \(M^2/4+M&#62;n\). If \(q\le M^2\) and \(n\) is even, Dirichlet approximation gives \(x=a/k\), \(1\le k\le M\), \(0&lt;|a|&lt;M\); hence every \(x\ne0\) satisfies \(x^n=1\), forcing \(q-1\mid n\), impossible since \(q&gt;P(n)\). If \(n\) is odd, \(H\) consists of squares and the least quadratic nonresidue is a</p>
+<p>
+ </p>
+ <small>
+ Submitted 2026-07-24 17:04:43 by 
+ <a href="/forum/user/x">x</a>
+ </small>
+ </div>
+ <div class="proof-comments" data-claim-id="132">
+ <button
+ type="button"
+ class="proof-comments-toggle"
+ data-comments-url="/forum/proof-claims/132/comments"
+ aria-expanded="false"
+ >
+ <span class="proof-comments-arrow">▶</span>
+ Comments (0)
+ </button>
+ <div
+ class="proof-comments-panel"
+ hidden
+ ></div>
+</div>
+</li>
+</article>
+</ul>
+</div>
+</div>
+</div>
+<!-- Previewing forum posts -->
+<!-- To handle the search bar -->
+<!-- Handle the dual view link -->
+<!-- Redirect links and searches when in dual view mode -->
+<!-- Different menu on mobile -->
+<!-- For expanding threads -->
+</body>
+</html>

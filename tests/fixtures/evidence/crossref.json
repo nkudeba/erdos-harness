@@ -1,0 +1,139 @@
+{
+ "status": "ok",
+ "message-type": "work-list",
+ "message-version": "1.0.0",
+ "message": {
+  "facets": {},
+  "total-results": 157359,
+  "items": [
+   {
+    "DOI": "10.4064/fm841-12-2019",
+    "title": [
+     "Monochromatic sumset without large cardinals"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "container-title": [
+     "Fundamenta Mathematicae"
+    ],
+    "type": "journal-article",
+    "author": [
+     {
+      "given": "Jing",
+      "family": "Zhang",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "DOI": "10.1016/j.apal.2024.103495",
+    "title": [
+     "Owings-like theorems for infinitely many colours or finite monochromatic sets"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       12
+      ]
+     ]
+    },
+    "container-title": [
+     "Annals of Pure and Applied Logic"
+    ],
+    "type": "journal-article",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0001-8084-055X",
+      "authenticated-orcid": false,
+      "given": "David J.",
+      "family": "Fernández-Bretón",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "given": "Eliseo",
+      "family": "Sarmiento Rosales",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "given": "Germán",
+      "family": "Vera",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "DOI": "10.1017/s0963548309990642",
+    "title": [
+     "Sumset and Inverse Sumset Theory for Shannon Entropy"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2010,
+       1,
+       22
+      ]
+     ]
+    },
+    "container-title": [
+     "Combinatorics, Probability and Computing"
+    ],
+    "type": "journal-article",
+    "author": [
+     {
+      "given": "TERENCE",
+      "family": "TAO",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "abstract": "<jats:p>Let <jats:italic>G</jats:italic> = (<jats:italic>G</jats:italic>, +) be an additive group. The sumset theory of Plünnecke and Ruzsa gives several relations between the size of sumsets <jats:italic>A</jats:italic> + <jats:italic>B</jats:italic> of finite sets <jats:italic>A</jats:italic>, <jats:italic>B</jats:italic>, and related objects such as iterated sumsets <jats:italic>kA</jats:italic> and difference sets <jats:italic>A</jats:italic> − <jats:italic>B</jats:italic>, while the inverse sumset theory of Freiman, Ruzsa, and others characterizes those finite sets <jats:italic>A</jats:italic> for which <jats:italic>A</jats:italic> + <jats:italic>A</jats:italic> is small. In this paper we establish analogous results in which the finite set <jats:italic>A</jats:italic> ⊂ <jats:italic>G</jats:italic> is replaced by a discrete random variable <jats:italic>X</jats:italic> taking values in <jats:italic>G</jats:italic>, and the cardinality |<jats:italic>A</jats:italic>| is replaced by the Shannon entropy <jats:bold>H</jats:bold>(<jats:italic>X</jats:italic>). In particular, we classify those random variables <jats:italic>X</jats:italic> which have small doubling in the sense that <jats:bold>H</jats:bold>(<jats:italic>X</jats:italic><jats:sub>1</jats:sub> + <jats:italic>X</jats:italic><jats:sub>2</jats:sub>) = <jats:bold>H</jats:bold>(<jats:italic>X</jats:italic>) + <jats:italic>O</jats:italic>(1) when <jats:italic>X</jats:italic><jats:sub>1</jats:sub>, <jats:italic>X</jats:italic><jats:sub>2</jats:sub> are independent copies of <jats:italic>X</jats:italic>, by showing that they factorize as <jats:italic>X</jats:italic> = <jats:italic>U</jats:italic> + <jats:italic>Z</jats:italic>, where <jats:italic>U</jats:italic> is uniformly distributed on a coset progression of bounded rank, and <jats:bold>H</jats:bold>(<jats:italic>Z</jats:italic>) = <jats:italic>O</jats:italic>(1).</jats:p><jats:p>When <jats:italic>G</jats:italic> is torsion-free, we also establish the sharp lower bound <jats:inline-graphic xmlns:xlink=\"http://www.w3.org/1999/xlink\" mime-subtype=\"gif\" mimetype=\"image\" xlink:type=\"simple\" xlink:href=\"S0963548309990642_inline1\"><jats:alt-text>$\\Ent(X+X) \\geq \\Ent(X) + \\frac{1}{2} \\log 2 - o(1)$</jats:alt-text></jats:inline-graphic>, where <jats:italic>o</jats:italic>(1) goes to zero as <jats:bold>H</jats:bold>(<jats:italic>X</jats:italic>) → ∞.</jats:p>"
+   }
+  ],
+  "items-per-page": 3,
+  "query": {
+   "start-index": 0,
+   "search-terms": null
+  }
+ }
+}

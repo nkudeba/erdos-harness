@@ -1,0 +1,145 @@
+{
+ "result": [
+  {
+   "contributors": {
+    "authors": [
+     {
+      "name": "Erdős, Paul"
+     },
+     {
+      "name": "Spencer, Joel"
+     }
+    ]
+   },
+   "database": "Zbl",
+   "document_type": {
+    "code": "j",
+    "description": "journal article"
+   },
+   "editorial_contributions": [
+    {
+     "language": "English",
+     "text": "The sumset \\(P(S)\\) is defined to be the set of all finite sums of distinct elements in \\(S\\subset\\mathbb N\\). The number \\(F(k)\\) is defined to be the least \\(n\\) such that if \\(\\{1,\\ldots,n\\}\\) is two coloured then there is a \\(k\\)-set \\(S\\) with \\(P(S)\\subset \\{1,\\ldots,n\\}\\) and \\(P(S)\\) monochromatic. A short proof that \\(F(k)>2^{ck^2/\\log k}\\) is given, and a conjecture related to removing the logarithmic term is posed.",
+     "contribution_type": "review"
+    }
+   ],
+   "id": 4089663,
+   "identifier": "0666.10036",
+   "links": [
+    {
+     "identifier": "10.1016/0097-3165(89)90011-3",
+     "type": "doi",
+     "url": "https://doi.org/10.1016/0097-3165(89)90011-3"
+    }
+   ],
+   "source": {
+    "book": [],
+    "pages": "162-163",
+    "series": [
+     {
+      "acronym": null,
+      "issn": [
+       {
+        "number": "0097-3165",
+        "type": "print"
+       },
+       {
+        "number": "1096-0899",
+        "type": "electronic"
+       }
+      ],
+      "issue": "1",
+      "issue_id": 155001,
+      "parallel_title": null,
+      "part": null,
+      "publisher": "Elsevier (Academic Press), San Diego, CA",
+      "series_id": 479,
+      "short_title": "J. Comb. Theory, Ser. A",
+      "title": "Journal of Combinatorial Theory. Series A",
+      "volume": "50",
+      "year": "1989"
+     }
+    ],
+    "source": "J. Comb. Theory, Ser. A 50, No. 1, 162-163 (1989)."
+   },
+   "title": {
+    "addition": null,
+    "original": null,
+    "subtitle": null,
+    "title": "Monochromatic sumsets"
+   },
+   "year": "1989",
+   "zbmath_url": "https://zbmath.org/4089663"
+  },
+  {
+   "contributors": {
+    "authors": [
+     {
+      "name": "Wen Huang"
+     },
+     {
+      "name": "Zhengxing Lian"
+     },
+     {
+      "name": "Song Shao"
+     },
+     {
+      "name": "Rongzhong Xiao"
+     },
+     {
+      "name": "Leiye Xu"
+     },
+     {
+      "name": "Shuhao Zhang"
+     }
+    ]
+   },
+   "database": "arXiv",
+   "document_type": {
+    "code": null,
+    "description": null
+   },
+   "editorial_contributions": [
+    {
+     "language": null,
+     "text": "Summary: We give an affirmative answer to Owings's sumset question: for any $2$-coloring of natural numbers, there is an infinite $B\\subseteq\\mathbb{N}$ such that $B+B$ is monochromatic. More generally, for every $m,\\ell\\in\\mathbb{N}$ and every $2$-coloring of $\\mathbb{N}$, there is an infinite $B\\subseteq\\mathbb{N}$ such that $$ (m+\\ell)B\\cup\\{mx+\\ell y:x,y\\in B,\\ x<y\\} $$ is monochromatic.",
+     "contribution_type": "summary"
+    }
+   ],
+   "id": 903108654,
+   "identifier": "arXiv:2607.17333",
+   "links": [
+    {
+     "identifier": "2607.17333",
+     "type": "arxiv",
+     "url": "https://arxiv.org/abs/2607.17333"
+    }
+   ],
+   "source": {
+    "book": [],
+    "pages": null,
+    "series": [],
+    "source": "Preprint, arXiv:2607.17333 [math.CO] (2026)"
+   },
+   "title": {
+    "addition": null,
+    "original": null,
+    "subtitle": null,
+    "title": "An affirmative answer to Owings's sumset question"
+   },
+   "year": "2026",
+   "zbmath_url": "https://zbmath.org/903108654"
+  }
+ ],
+ "status": {
+  "execution": "successful request",
+  "execution_bool": true,
+  "internal_code": "ok",
+  "last_id": null,
+  "nr_total_results": 12,
+  "nr_request_results": 10,
+  "query_execution_time_in_seconds": 0.33010411262512207,
+  "status_code": 200,
+  "time_stamp": "2026-12-25T08:16:08Z"
+ }
+}

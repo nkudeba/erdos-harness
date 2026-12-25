@@ -1,0 +1,161 @@
+{
+ "hits": {
+  "hits": [
+   {
+    "id": 25586793,
+    "doi_url": "https://doi.org/10.5281/zenodo.25586793",
+    "created": "2026-12-24T04:42:20.728048+00:00",
+    "modified": "2026-12-24T04:42:21.029482+00:00",
+    "metadata": {
+     "title": "Gruber's Hexagonal Conjecture Holds on Spheres and Fails on Disks",
+     "publication_date": "2026-12-24",
+     "version": "v3",
+     "resource_type": {
+      "title": "Preprint",
+      "type": "publication",
+      "subtype": "preprint"
+     },
+     "creators": [
+      {
+       "name": "Goel, Dave"
+      }
+     ],
+     "description": "<p>Thomson's problem asks how N repelling charges arrange themselves on the sphere S². In 2000 Gruber conjectured that, as N → ∞, the minimizers form an asymptotically regular hexagonal pattern. We prove this conjecture and its analogues in dimensions 8 and 24. Let d ∈ {2, 8, 24} and let M be a nonempty compact smooth d-dimensional submanifold of Euclidean space whose Euclidean symmetries act transitively on it. Nearly optimal N-point configurations for the Riesz s-energy (s &gt; −2, s ≠ 0) or the logarithmic energy on S^d, and for the Riesz s-energy with s ≥ d on every such M, are uniformly distributed and, around all but o(N) points, close to a copy of the triangular, E₈ or Leech lattice, respectively. We also find the N² term of the energy at s = d, conjectured on S^d by Brauchart, Hardin and Saff. Finally, Gruber's analogous conjecture for planar domains fails on the disk.</p><p>Lean"
+    }
+   },
+   {
+    "id": 23595326,
+    "doi_url": "https://doi.org/10.5281/zenodo.23595326",
+    "created": "2026-10-23T12:02:20.827853+00:00",
+    "modified": "2026-10-23T12:02:21.218751+00:00",
+    "metadata": {
+     "title": "Complete confinement of long-range Riesz gases by a planar wall",
+     "publication_date": "2026-10-23",
+     "version": "2.0",
+     "resource_type": {
+      "title": "Preprint",
+      "type": "publication",
+      "subtype": "preprint"
+     },
+     "creators": [
+      {
+       "name": "Li, Yu"
+      },
+      {
+       "name": "Wang, Qihang"
+      }
+     ],
+     "description": "<p>We determine when a quadratically confined Riesz gas in dimension d &ge; 2 becomes completely supported on a planar hard wall. For interaction |x&minus;y|^(&minus;s)/s, with the logarithmic convention at s = 0, we treat &minus;2 &lt; s &le; d&minus;3. The exact threshold wall position is the positive, finite maximum of an explicit function of the height on the normal axis. The confined measure is the known equilibrium in dimension d&minus;1, which is either a Beta law on a ball or a uniform spherical measure. We prove that the axis test controls the variational inequality on the entire half-space, using a positive convolution identity for Beta laws and a concave radial envelope for spherical laws. Together with earlier results, this gives complete confinement at some wall position if and only if s &le; d&minus;2 within the admissible range &minus;2 &lt; s &lt; d. For d &ge; 4 and &min"
+    }
+   },
+   {
+    "id": 25582075,
+    "doi_url": "https://doi.org/10.5281/zenodo.25582075",
+    "created": "2026-12-24T04:06:16.559149+00:00",
+    "modified": "2026-12-24T04:06:16.825550+00:00",
+    "metadata": {
+     "title": "Four-Dimensional Crystallization Holds for Steep Forces, Settling Torquato–Stillinger's (2008) 4D Gaussian-Core Conjecture at Low Density",
+     "publication_date": "2026-12-24",
+     "version": "v3",
+     "resource_type": {
+      "title": "Preprint",
+      "type": "publication",
+      "subtype": "preprint"
+     },
+     "creators": [
+      {
+       "name": "Goel, Dave"
+      }
+     ],
+     "description": "<p>Torquato and Stillinger conjectured in 2008 that the root lattice D4 is a ground state of the Gaussian core model in R^4 at every density, and Cohn, Kumar, and Schürmann supported this with simulations in 2009; we prove it at low density. More generally, we prove that scaled D4 minimizes pair energy globally among all locally finite configurations in R^4 of fixed (or greater) lower density for every sufficiently steep convex decreasing potential, including hypersingular Riesz potentials r^(-s) for large finite s ≥ s_0. Every minimizing periodic set at that density is isometric to scaled D4, and every minimizing simple stationary point process of that intensity is supported almost surely on its rigid motions.\n\nBecause the four-dimensional Cohn–Elkies linear programming bound has a strict gap even for hard spheres, we instead prove a finite-window coercive pressure inequality combining "
+    }
+   },
+   {
+    "id": 25542462,
+    "doi_url": "https://doi.org/10.5281/zenodo.25542462",
+    "created": "2026-12-22T20:48:45.344056+00:00",
+    "modified": "2026-12-22T20:48:45.549659+00:00",
+    "metadata": {
+     "title": "Repelling Points' Energy Correction Solved Beyond Spheres in Dimensions 2, 8 and 24",
+     "publication_date": "2026-12-22",
+     "version": "v2",
+     "resource_type": {
+      "title": "Preprint",
+      "type": "publication",
+      "subtype": "preprint"
+     },
+     "creators": [
+      {
+       "name": "Goel, Dave"
+      }
+     ],
+     "description": "<p>Let M be a compact smooth d-dimensional submanifold of Euclidean space whose Euclidean symmetries act transitively on it, such as a round sphere or a flat torus. When −2 &lt; s &lt; d, the optimal Riesz s-energy of N points on M has leading term I_s(M) N² and next term of order N^{1+s/d}. Given any d ≥ 2 and any covolume-one lattice Γ ⊂ ℝ^d, we use randomly shifted lattices from totally real number fields to build configurations whose energy is at most I_s(M) N² + A^{−s/d} Z_Γ(s) N^{1+s/d} + o(N^{1+s/d}) for 0 &lt; s &lt; d, where A is the volume of M and Z_Γ is the Epstein zeta function. We prove analogous bounds for −2 &lt; s &lt; 0, where we maximize the energy, and for the logarithmic energy. In dimensions 2, 8 and 24, these bounds meet the opposite bounds from universal optimality of A₂, E₈ and the Leech lattice. Thus we determine the second-order term on every such M, as Braucha"
+    }
+   },
+   {
+    "id": 25058836,
+    "doi_url": "https://doi.org/10.5281/zenodo.25058836",
+    "created": "2026-12-10T15:01:32.475175+00:00",
+    "modified": "2026-12-10T15:12:34.584830+00:00",
+    "metadata": {
+     "title": "Energy Retention under Domain Truncation in Fractional Elasticity: Sharp Half-Space Bounds, Well-Posedness on C^1,1 Bodies, and a Corner Obstruction",
+     "publication_date": "2026-12-10",
+     "resource_type": {
+      "title": "Preprint",
+      "type": "publication",
+      "subtype": "preprint"
+     },
+     "creators": [
+      {
+       "name": "Mehennaoui, Sami"
+      }
+     ],
+     "description": "<p>This paper, entitled &ldquo;Energy Retention under Domain Truncation in Fractional Elasticity: Sharp Half-Space Bounds, Well-Posedness on C&sup1;,&sup1; Bodies, and a Corner Obstruction,&rdquo; by Sami Mehennaoui (Universit&eacute; 20 ao&ucirc;t 1955 &ndash; Skikda, Algeria), settles a question left explicitly open by Evgrafov and Bellido concerning the heterogeneous Eringen-type nonlocal elastic model with Riesz kernel. In that model the pointwise stress&ndash;strain law is replaced by a convolution with an attenuation kernel, so that the nonlocal strain of a displacement u is the Riesz potential I_&beta; &epsilon;u of the symmetric gradient &epsilon;u = sym &nabla;u, with &beta; = 1 &minus; s and s &isin; (0,1). The elastic energy is a(u,u) = &int; C(x)[I_&beta; &epsilon;u]:[I_&beta; &epsilon;u] dx, where the outer integration may run over all of ℝⁿ or only over the body &Omega;. Wh"
+    }
+   },
+   {
+    "id": 24907301,
+    "doi_url": "https://doi.org/10.5281/zenodo.24907301",
+    "created": "2026-12-06T21:28:49.606363+00:00",
+    "modified": "2026-12-06T21:46:18.688491+00:00",
+    "metadata": {
+     "title": "Intrinsic Nonlocality via Antisymmetric Kernels: Well-Posedness, Regularity Gain, Exact Spectrum, and Local Limit",
+     "publication_date": "2026-12-06",
+     "resource_type": {
+      "title": "Preprint",
+      "type": "publication",
+      "subtype": "preprint"
+     },
+     "creators": [
+      {
+       "name": "Mehennaoui, Sami"
+      }
+     ],
+     "description": "<p>This article, entitled &ldquo;Intrinsic Nonlocality via Antisymmetric Kernels: Well-Posedness, Regularity Gain, Exact Spectrum, and Local Limit,&rdquo; by Sami Mehennaoui (Universit&eacute; 20 ao&ucirc;t 1955 &mdash; Skikda, Algeria), develops a complete and self-contained mathematical theory of a class of nonlocal operators whose kernels are not postulated phenomenologically but are produced by the exact Green function of the modified Helmholtz (Yukawa) operator &Delta; &minus; &lambda;⁻&sup2;. Two structural features distinguish the construction from classical nonlocal elasticity: the kernel is a derivative of a Yukawa Green function and is therefore odd, which produces antisymmetry and skew-adjointness rather than symmetry and positivity; and the resulting correction to the identity is smoothing of order exactly &minus;1, so nonlocality is a controlled, quantifiable perturbation ra"
+    }
+   },
+   {
+    "id": 25241156,
+    "doi_url": "https://doi.org/10.5281/zenodo.25241156",
+    "created": "2026-12-15T13:47:47.463462+00:00",
+    "modified": "2026-12-15T13:47:48.647311+00:00",
+    "metadata": {
+     "title": "A lower-energy configuration for the Thomson problem at N = 759",
+     "publication_date": "2026-12-15",
+     "resource_type": {
+      "title": "Preprint",
+      "type": "publication",
+      "subtype": "preprint"
+     },
+     "creators": [
+      {
+       "name": "Horton, John Bowen"
+      }
+     ],
+     "description": "<p class=\"p1\"><span class=\"s1\">We report a configuration of 759 unit charges on the unit sphere with Coulomb (Riesz s = </span><span class=\"s1\">1) energy </span><span class=\"s2\">276490.0582366383</span><span class=\"s1\">, lower by </span><span class=\"s2\">0.0261456</span><span class=\"s1\"> than the best value previously known, </span><span class=\"s1\">276490.0843822, listed in the Cambridge Riesz Energy Database (Amore &amp; Wales, J. Chem. Phys. </span><span class=\"s1\">165, 164104, 2026). The energy was recomputed at 40 significant digits. The new structure has a </span>different defect arrangement (25 five-coordinated and 13 seven-coordinated sites, against 24 and 12). It was found by a search that starts from a subdivided smaller configuration (\"nesting\") and then alternates local and global perturbations (an \"ouroboric cycle\"), ideas drawn from the author's philosophical frameworks. Coor"
+    }
+   }
+  ],
+  "total": 22
+ }
+}

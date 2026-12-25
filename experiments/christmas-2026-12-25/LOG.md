@@ -181,3 +181,8 @@ Rules in force:
   - **Limits:** one task, one run an arm; the search arm used about 810k tokens against 255k; its agents also did their own shear calculations offline. So "more thinking per program" may explain part of it.
   - **Mechanism found by all three islands and by the blind arm:** one hexagonal sheet closed on an icosahedral net with only 12 five-fold points, carried over by an exactly equal-area map. p32 adds a shear-reducing flow
     and opens one-spacing dislocation strips above n = 4000. Whether this rule is new is unknown: prior-art check launched before any claim.
+- 04:12 `evidence.py` reviewed and committed, **not wired in yet** (30 edits in `evidence-hooks.md`, for `harness.py` and `resolution.py`, wait for the fixer). 13 sources, each answer is ok, empty, failed or
+  refused, and "nothing found" counts only when a control query still finds what the source must hold. A refusal closes the host for every process until its stated time. Logs carry counts and causes,
+  no names, titles or queries. Rerun by me: 92 tests pass on Windows and on Linux; 40 planted defects were all caught (the builder's report, not rerun by me).
+  - `fetch_forum.py`: a failed refresh keeps the known claims and exits 1. It also no longer poses as Chrome: the site answers the honest User-Agent (tested live on #488).
+  - OpenAlex refused all day (503, then 429); it is beside the point now, because it is no longer the only source.

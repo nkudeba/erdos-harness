@@ -1,0 +1,138 @@
+{
+ "result": [
+  {
+   "contributors": {
+    "authors": [
+     {
+      "name": "Artyom Radomskii"
+     }
+    ]
+   },
+   "database": "arXiv",
+   "document_type": {
+    "code": null,
+    "description": null
+   },
+   "editorial_contributions": [
+    {
+     "language": null,
+     "text": "zbMATH Open Web Interface contents unavailable due to conflicting licenses.",
+     "contribution_type": "summary"
+    }
+   ],
+   "id": 903206673,
+   "identifier": "arXiv:2610.14127",
+   "links": [
+    {
+     "identifier": "2610.14127",
+     "type": "arxiv",
+     "url": "https://arxiv.org/abs/2610.14127"
+    }
+   ],
+   "source": {
+    "book": [],
+    "pages": null,
+    "series": [],
+    "source": "Preprint, arXiv:2610.14127 [math.NT] (2026)"
+   },
+   "title": {
+    "addition": null,
+    "original": null,
+    "subtitle": null,
+    "title": "Additive complements to the primes and large gaps between Romanoff numbers"
+   },
+   "year": "2026",
+   "zbmath_url": "https://zbmath.org/903206673"
+  },
+  {
+   "contributors": {
+    "authors": [
+     {
+      "name": "Mohan"
+     },
+     {
+      "name": "Patil, Bhuwanesh Rao"
+     },
+     {
+      "name": "Pandey, Ram Krishna"
+     }
+    ]
+   },
+   "database": "Zbl",
+   "document_type": {
+    "code": "j",
+    "description": "journal article"
+   },
+   "editorial_contributions": [
+    {
+     "language": "English",
+     "text": "Let \\(\\mathbb{N}\\) be the set of positive integers. Two subsets \\(A,B\\) of \\(\\mathbb{N}\\) are called \\textit{additive complements} if and only if their sumset \\(A+B:=\\{a+b~; a\\in A,b\\in B\\}\\) contains all sufficiently large positive integers. The paper is devoted\n\n1) to the study of additive complements having or not having some specific properties, especially concerning \\(A\\cap B;\\)\n\n2) to the study of analogous properties when one replaces the property ``\\(\\mathbb{N}\\setminus(A+B)\\) is finite'' of additive complements by the property that \\(A+B\\) has prescribed asymptotic density \\(d(A+B)=\\alpha.\\) Here \\(dX\\) is the limit, when \\(n\\) tends to \\(+\\infty,\\) of \\({\\frac{1}{n}}|X\\cap[1,n]|.\\)",
+     "contribution_type": "review"
+    }
+   ],
+   "id": 8049404,
+   "identifier": "1577.11009",
+   "links": [
+    {
+     "identifier": "10.1007/s00009-025-02825-2",
+     "type": "doi",
+     "url": "https://doi.org/10.1007/s00009-025-02825-2"
+    },
+    {
+     "identifier": "2402.03280",
+     "type": "arxiv",
+     "url": "https://arxiv.org/abs/2402.03280"
+    }
+   ],
+   "source": {
+    "book": [],
+    "pages": "Paper No. 57, 17 p.",
+    "series": [
+     {
+      "acronym": null,
+      "issn": [
+       {
+        "number": "1660-5446",
+        "type": "print"
+       },
+       {
+        "number": "1660-5454",
+        "type": "electronic"
+       }
+      ],
+      "issue": "3",
+      "issue_id": 529763,
+      "parallel_title": null,
+      "part": null,
+      "publisher": "Springer International Publishing, Cham",
+      "series_id": 3164,
+      "short_title": "Mediterr. J. Math.",
+      "title": "Mediterranean Journal of Mathematics",
+      "volume": "22",
+      "year": "2025"
+     }
+    ],
+    "source": "Mediterr. J. Math. 22, No. 3, Paper No. 57, 17 p. (2025)."
+   },
+   "title": {
+    "addition": null,
+    "original": null,
+    "subtitle": null,
+    "title": "On additive complements with special structures"
+   },
+   "year": "2025",
+   "zbmath_url": "https://zbmath.org/8049404"
+  }
+ ],
+ "status": {
+  "execution": "successful request",
+  "execution_bool": true,
+  "internal_code": "ok",
+  "last_id": null,
+  "nr_total_results": 11,
+  "nr_request_results": 10,
+  "query_execution_time_in_seconds": 0.3816380500793457,
+  "status_code": 200,
+  "time_stamp": "2026-12-25T08:16:23Z"
+ }
+}

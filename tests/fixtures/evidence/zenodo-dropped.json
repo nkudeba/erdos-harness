@@ -1,0 +1,49 @@
+{
+ "hits": {
+  "hits": [
+   {
+    "id": 1960470,
+    "doi_url": "https://doi.org/10.1007/bf02418551",
+    "created": "2018-12-05T05:58:57.364950+00:00",
+    "modified": "2024-08-01T12:13:41.951377+00:00",
+    "metadata": {
+     "title": "Ein konvergenzsatz für Dirichletsche Reihen",
+     "publication_date": "1916-12-01",
+     "resource_type": {
+      "title": "Journal article",
+      "type": "publication",
+      "subtype": "article"
+     },
+     "creators": [
+      {
+       "name": "Riesz, Marcel"
+      }
+     ],
+     "description": "n/a"
+    }
+   },
+   {
+    "id": 1619088,
+    "doi_url": "https://doi.org/10.1007/bf01445151",
+    "created": "2018-11-28T08:22:33.798590+00:00",
+    "modified": "2024-08-01T22:02:43.513462+00:00",
+    "metadata": {
+     "title": "�ber einen Satz der Analysis Situs",
+     "publication_date": "1904-09-01",
+     "resource_type": {
+      "title": "Journal article",
+      "type": "publication",
+      "subtype": "article"
+     },
+     "creators": [
+      {
+       "name": "Riesz, Friedrich"
+      }
+     ],
+     "description": "n/a"
+    }
+   }
+  ],
+  "total": 5007834
+ }
+}

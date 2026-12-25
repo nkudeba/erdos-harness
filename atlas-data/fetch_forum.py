@@ -8,14 +8,20 @@ whatever this has cached, so a claimed resolution or a published exhaustive chec
     python3 atlas-data/fetch_forum.py --finite-certificate      # every open falsifiable/verifiable/decidable
 
 Cached under atlas-data/forum/<n>.json. Re-fetch with --refresh. Polite by default: one request at a time
-with a pause, browser UA (the site 403s generic fetchers).
+with a pause, and an honest generic User-Agent, which the site accepts (checked 2026-12-25; it used to pose as Chrome).
+
+A refresh that fails never erases what is known. Until 2026-12-25 it wrote empty text over the record, so #769's two
+proof claims became none whenever the site was down, and the campaign would have spent on a claimed problem. A page that
+could not be read now keeps its old text and the date that text was read, and the exit code is 1.
 """
-import argparse, html, json, re, sys, time, urllib.error, urllib.request
+import argparse, contextlib, html, http.client, json, os, re, sys, tempfile, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "atlas-data" / "forum"
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+PARTS = ("thread", "claims")
+CLAIMS_PAGE = re.compile(r"There (?:are|is) \d+ proof claims?|No proof claims have been submitted")
+UA = "Mozilla/5.0 (compatible; literature-lookup/1.0)"      # the one evidence.py sends
 
 
 def text_of(page: str) -> str:
@@ -29,27 +35,62 @@ def fetch(url: str, timeout: int = 30) -> str | None:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read().decode(errors="replace")
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError):
-        return None   # a missing thread is normal; the caller records what it got
+            return r.read().decode("utf-8", errors="replace")
+    except (http.client.HTTPException, OSError):     # URLError, HTTPError and timeouts are OSErrors
+        return None   # not read: the caller keeps what it had
 
 
 def capture(pid: int, pause: float = 1.0) -> dict:
-    thread = fetch(f"https://www.erdosproblems.com/forum/thread/{pid}")
-    time.sleep(pause)
-    claims = fetch(f"https://www.erdosproblems.com/forum/thread/{pid}/proof-claims")
-    time.sleep(pause)
-    record = {"problem": pid, "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-              "thread": text_of(thread)[:200000] if thread else "",
-              "claims": text_of(claims)[:60000] if claims else "",
-              "thread_available": thread is not None, "claims_available": claims is not None}
-    return record
+    """Both pages as text. A page counts as read only if it is this problem's: a login or maintenance page is not, and a
+    claims page always says how many claims there are, or that there are none."""
+    texts = {}
+    for part, path in (("thread", ""), ("claims", "/proof-claims")):
+        page = fetch(f"https://www.erdosproblems.com/forum/thread/{pid}{path}")
+        time.sleep(pause)
+        text = text_of(page) if page else ""
+        shown = re.search(rf"#{pid}(?!\d)", text) and (part == "thread" or CLAIMS_PAGE.search(text))
+        texts[part] = text if shown else None
+    return {"problem": pid, "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "thread": (texts["thread"] or "")[:200000], "claims": (texts["claims"] or "")[:60000],
+            "thread_available": texts["thread"] is not None, "claims_available": texts["claims"] is not None}
+
+
+def keep_known(new: dict, old: dict | None) -> dict | None:
+    """What to store after a fetch: `new`, with each page that was not read taken from `old`. `fetched` is then the older
+    date, so no reader takes old text for today's, and `<page>_fetched` gives each page's own. None when neither page was
+    read: leave the file alone."""
+    if not any(new[f"{p}_available"] for p in PARTS):
+        return None
+    out, dates = dict(new), {}
+    for p in PARTS:
+        if new[f"{p}_available"]:
+            dates[p] = new["fetched"]
+        elif (old or {}).get(p):
+            out.update({p: old[p], f"{p}_available": True})
+            dates[p] = old.get(f"{p}_fetched") or old.get("fetched") or ""
+    if len(set(dates.values())) > 1:
+        out.update({"fetched": min(dates.values()), **{f"{p}_fetched": d for p, d in dates.items()}})
+    return out
+
+
+def write_record(path: Path, record: dict) -> None:
+    """Write beside the file and rename, so an interrupted write cannot leave half a record."""
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
+        os.replace(tmp, path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp)
+        raise
 
 
 def load_cached(pid: int) -> dict | None:
     f = CACHE / f"{pid}.json"
     try:
-        return json.loads(f.read_text())
+        d = json.loads(f.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else None
     except (OSError, ValueError):
         return None
 
@@ -67,7 +108,7 @@ def main() -> int:
     ids = set(args.problems)
     if args.finite_certificate or args.reviewed:
         try:
-            ranked = json.loads((ROOT / "atlas-data" / "rankings.json").read_text())["problems"]
+            ranked = json.loads((ROOT / "atlas-data" / "rankings.json").read_text(encoding="utf-8"))["problems"]
         except (OSError, ValueError, KeyError):
             print("rankings.json is required for --finite-certificate/--reviewed", file=sys.stderr)
             return 2
@@ -75,24 +116,33 @@ def main() -> int:
             ids |= {r["id"] for r in ranked
                     if r["status"] == "Unsolved" and r["state"] in ("falsifiable", "verifiable", "decidable")}
         if args.reviewed:
-            ids |= {int(k) for k in json.loads((ROOT / "atlas-data" / "reviewed.json").read_text())}
+            ids |= {int(k) for k in json.loads((ROOT / "atlas-data" / "reviewed.json").read_text(encoding="utf-8"))}
     if not ids:
         print("nothing to fetch: pass --problems, --finite-certificate or --reviewed", file=sys.stderr)
         return 2
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    fetched = skipped = 0
+    fetched = skipped = failed = 0
     for pid in sorted(ids):
-        if not args.refresh and load_cached(pid):
+        old = load_cached(pid)
+        if not args.refresh and old and all(old.get(f"{p}_available") for p in PARTS):
             skipped += 1
             continue
-        record = capture(pid, args.pause)
-        (CACHE / f"{pid}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
-        fetched += 1
-        flags = "".join(["t" if record["thread"] else "-", "c" if record["claims"] else "-"])
-        print(f"  #{pid} [{flags}] thread {len(record['thread'])}b claims {len(record['claims'])}b", flush=True)
-    print(f"fetched {fetched}, already cached {skipped}; run `python3 atlas-data/rank_problems.py` to use them")
-    return 0
+        new = capture(pid, args.pause)
+        unread = [p for p in PARTS if not new[f"{p}_available"]]
+        record = keep_known(new, old)
+        if record is not None:
+            write_record(CACHE / f"{pid}.json", record)
+            fetched += 1
+            flags = "".join(["t" if record["thread"] else "-", "c" if record["claims"] else "-"])
+            print(f"  #{pid} [{flags}] thread {len(record['thread'])}b claims {len(record['claims'])}b", flush=True)
+        if unread:
+            failed += 1
+            kept = [p for p in unread if (old or {}).get(p)]
+            print(f"  #{pid} NOT READ: {' and '.join(unread)}; " + (f"kept the {' and '.join(kept)} of {(old or {}).get('fetched')}"
+                  if kept else "nothing is known of it"), file=sys.stderr, flush=True)
+    print(f"fetched {fetched}, already cached {skipped}, not fully read {failed}; run `python3 atlas-data/rank_problems.py` to use them")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

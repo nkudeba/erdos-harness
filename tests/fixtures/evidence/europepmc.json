@@ -1,0 +1,37 @@
+{
+ "hitCount": 1573,
+ "resultList": {
+  "result": [
+   {
+    "id": "42961675",
+    "source": "MED",
+    "doi": "10.1007/s00894-026-07031-9",
+    "title": "Identification of broad-spectrum inhibitors for the cryptic binding site of SARS-CoV-2 NSP1 across multiple variants using molecular dynamics simulation.",
+    "authorString": "Lakhera A, Panda SK, Kumar S, Gupta PSS.",
+    "pubYear": "2026",
+    "firstPublicationDate": "2026-10-30",
+    "abstractText": "<h4>Context</h4>Non-structural protein 1 (NSP1) is a critical viral virulence factor expressed early during SARS-CoV-2 infection that facilitates host immune evasion by supressing host gene expression through its interaction with the 40S ribosomal subunit. NSP1 occludes the mRNA entry channel, thereby inhibiting translation of host transcripts while selectively permitting viral mRNA translation. Recent advances in structural biology have revealed previously unrecognized cryptic binding pocket within NSP1, expanding the repertoire of viable drug targets. In this study, we systematically investigated an allosteric pocket of NSP1 as a novel intervention strategy to disrupt NSP1-mRNA interaction"
+   },
+   {
+    "id": "PPR1398351",
+    "source": "PPR",
+    "doi": "10.64898/2026.12.11.773394",
+    "title": "The Cave Behind the Waterfall: Detecting Cryptic Pockets Where Collective Motions Converge",
+    "authorString": "Hawkins M.",
+    "pubYear": "2026",
+    "firstPublicationDate": "2026-12-18",
+    "abstractText": "Roughly 85% of human proteins look undruggable because their static structures show no obvious place for a drug to bind. Many of these proteins contain cryptic pockets that open only as the protein moves. Molecular dynamics can reveal those openings, yet its computational cost rules it out for screening a broad target list. Machine-learning classifiers run quickly, but act as black boxes that flag residues without showing what motion opens the site or exporting open 3D coordinates to seed simulation and design. They can also miss pocket architectures absent from their training data. Here we introduce PocketParser, a transparent, physics-first system that detects cryptic pockets as coordinate"
+   },
+   {
+    "id": "42821008",
+    "source": "MED",
+    "doi": "10.1007/s10822-026-00949-5",
+    "title": "Uncovering hidden druggable sites: computational approaches to allosteric and cryptic pocket discovery-from molecular dynamics to AI.",
+    "authorString": "Lakkaraju SK, Pierce O, Mentes A, Zhang I, Tokarski J, Chalkley M, Kuriappan J, Mukherjee G, Palmeri A, Johnson T, Shanmugasundaram V.",
+    "pubYear": "2026",
+    "firstPublicationDate": "2026-10-01",
+    "abstractText": "Allosteric and cryptic binding pockets represent a vast underexploited frontier in drug discovery, offering routes to biological targets historically considered undruggable. The absence of apparent binding pockets in the global conformations of apo structures, together with limitations in availability of chemical probes and experimental structures for novel targets, makes the identification of allosteric and cryptic sites particularly challenging. Despite their ability to reveal transient and otherwise inaccessible pockets, computational methods remain underutilized for allosteric and cryptic site discovery. In this perspective, we present the current state-of-the-art of computational strate"
+   }
+  ]
+ }
+}

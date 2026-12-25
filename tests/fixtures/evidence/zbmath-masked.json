@@ -1,0 +1,73 @@
+{
+ "result": [
+  {
+   "contributors": {
+    "authors": [
+     {
+      "name": "zbMATH Open Web Interface contents unavailable due to conflicting licenses."
+     }
+    ]
+   },
+   "database": "Zbl",
+   "document_type": {
+    "code": "j",
+    "description": "journal article"
+   },
+   "editorial_contributions": [],
+   "id": 3302088,
+   "identifier": "0189.22904",
+   "links": [
+    {
+     "identifier": "10.2307/2312883",
+     "type": "doi",
+     "url": "https://doi.org/10.2307/2312883"
+    }
+   ],
+   "source": {
+    "book": [],
+    "pages": "zbMATH Open Web Interface contents unavailable due to conflicting licenses.",
+    "series": [
+     {
+      "acronym": null,
+      "issn": [
+       {
+        "number": "0002-9890",
+        "type": "print"
+       }
+      ],
+      "issue": null,
+      "issue_id": 133540,
+      "parallel_title": null,
+      "part": null,
+      "publisher": "Mathematical Association of America (MAA), Washington, D.C.; Taylor \\& Francis, Abingdon, Oxfordshire",
+      "series_id": 20,
+      "short_title": "Am. Math. Mon.",
+      "title": "American Mathematical Monthly",
+      "volume": "70",
+      "year": "1963"
+     }
+    ],
+    "source": "zbMATH Open Web Interface contents unavailable due to conflicting licenses."
+   },
+   "title": {
+    "addition": null,
+    "original": "zbMATH Open Web Interface contents unavailable due to conflicting licenses.",
+    "subtitle": null,
+    "title": "zbMATH Open Web Interface contents unavailable due to conflicting licenses."
+   },
+   "year": "1963",
+   "zbmath_url": "https://zbmath.org/3302088"
+  }
+ ],
+ "status": {
+  "execution": "successful request",
+  "execution_bool": true,
+  "internal_code": "ok",
+  "last_id": null,
+  "nr_total_results": 10,
+  "nr_request_results": 10,
+  "query_execution_time_in_seconds": 0.41208934783935547,
+  "status_code": 200,
+  "time_stamp": "2026-12-25T08:17:01Z"
+ }
+}

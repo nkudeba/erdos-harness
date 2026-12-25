@@ -1,0 +1,28 @@
+{
+ "meta": {
+  "count": 23,
+  "db_response_time_ms": 833,
+  "page": 1,
+  "per_page": 5,
+  "groups_count": null,
+  "cost_usd": 0.001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W7169850962",
+   "title": "An affirmative answer to Owings's sumset question",
+   "publication_date": "2026-07-19"
+  },
+  {
+   "id": "https://openalex.org/W2765879657",
+   "title": "Infinite monochromatic sumsets for colourings of the reals",
+   "publication_date": "2019-03-05"
+  },
+  {
+   "id": "https://openalex.org/W4405541833",
+   "title": "Monochromatic sumsets in countable colourings of abelian groups",
+   "publication_date": "2024-01-01"
+  }
+ ],
+ "group_by": []
+}

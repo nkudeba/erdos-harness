@@ -1,0 +1,71 @@
+{
+ "data": [
+  {
+   "id": "10.5281/zenodo.25618492",
+   "type": "dois",
+   "attributes": {
+    "doi": "10.5281/zenodo.25618492",
+    "titles": [
+     {
+      "title": "Two-Colour Rado Numbers for the Chained Shifted Schur System x1 + x2 + c = z, z + y1 + k = y0"
+     }
+    ],
+    "publicationYear": 2026,
+    "types": {
+     "schemaOrg": "CreativeWork",
+     "resourceTypeGeneral": "Preprint",
+     "citeproc": "article",
+     "bibtex": "misc",
+     "ris": "GEN",
+     "resourceType": ""
+    },
+    "version": "1.0.0",
+    "creators": [
+     {
+      "name": "Jung, Henry Chan"
+     }
+    ],
+    "descriptions": [
+     {
+      "description": "For integers c, k ∈ ℤ, consider the chained shifted Schur system S₃(c, k): x₁ + x₂ + c = z, z + y₁ + k = y₀ over the positive integers, where variables may repeat. Following Bakshi, Chandran, and Nanoti (arXiv:2612.38934v1), the two-colour Rado number R₂(S₃(c, k)) is the least positive integer N such that every red–blue colouring of [N] = {1, …, N} contains a monochromatic solution (x₁, x₂, z, y₁, y₀) ∈ [N]⁵, or ∞ if no such N exists. We prove: (1) R₂(S₃(c, k)) = ∞ whenever c ≢ k (mod 2); (2) on"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10.5281/zenodo.25618493",
+   "type": "dois",
+   "attributes": {
+    "doi": "10.5281/zenodo.25618493",
+    "titles": [
+     {
+      "title": "Two-Colour Rado Numbers for the Chained Shifted Schur System x1 + x2 + c = z, z + y1 + k = y0"
+     }
+    ],
+    "publicationYear": 2026,
+    "types": {
+     "schemaOrg": "CreativeWork",
+     "resourceTypeGeneral": "Preprint",
+     "citeproc": "article",
+     "bibtex": "misc",
+     "ris": "GEN",
+     "resourceType": ""
+    },
+    "version": "1.0.0",
+    "creators": [
+     {
+      "name": "Jung, Henry Chan"
+     }
+    ],
+    "descriptions": [
+     {
+      "description": "For integers c, k ∈ ℤ, consider the chained shifted Schur system S₃(c, k): x₁ + x₂ + c = z, z + y₁ + k = y₀ over the positive integers, where variables may repeat. Following Bakshi, Chandran, and Nanoti (arXiv:2612.38934v1), the two-colour Rado number R₂(S₃(c, k)) is the least positive integer N such that every red–blue colouring of [N] = {1, …, N} contains a monochromatic solution (x₁, x₂, z, y₁, y₀) ∈ [N]⁵, or ∞ if no such N exists. We prove: (1) R₂(S₃(c, k)) = ∞ whenever c ≢ k (mod 2); (2) on"
+     }
+    ]
+   }
+  }
+ ],
+ "meta": {
+  "total": 529
+ }
+}
