@@ -219,3 +219,9 @@ Rules in force:
 - 17:02 **Review of `evolve.py`, `laws.py` and the scheduler is in** (`judges/r2-modules.md`). The worst of it: my law finder chose the winner on points the proposer had seen, so one overfit submission hid a true
   law in 99% of trials; on integer data it reported a rounded median as a law in 72%; on Windows a program could read the answers (WSL: closed by the jail). My blind test's "0 false reports of 3" said
   nothing, since nobody had tried to overfit. All seven fixes accepted; until they are in, `laws.py` is not to be used on real data. The scheduler is sound, parking adds little.
+- 17:12 **Fresh-pairs test launched** (rule and predictions fixed at 04:10: bar 75%, predicted 82% on the 0-3 scale, 90% pairwise, at most 2 of 48 named). 24 papers of November and December 2026, 3 per field;
+  sha256 of the key 88c6f856794d5849e1f4d47c5782b1af216169dc5c67249c4422cc940f04cfb2, of the items 220c3f7acfc181537c073ce4889d601744156b138573a6559625f08d19ddcaf8. Two rating judges see main and
+  side in different packets; two pairwise judges read each pair in opposite orders. `calibration/fresh_pairs.py`, checked on made-up verdicts.
+- 17:12 **Real Lean is in WSL** (v4.32.0-rc1; Mathlib is downloading) and python-sat 1.9.dev27 works. First use: comparing the harness's text scanner with Lean's own lexer on random texts found a real hole. After
+  `λ` or the `¹` of `f⁻¹`, letters to Python but not to Lean, `r"\"` is a complete string to Lean and an open one to the scanner, so `f⁻¹r"\"; sorry --"` hid a `sorry` from the count of holes (the
+  ban list still saw it). Fixed with a refusal, test added; then 48,000 texts, no difference. The comparison is now a tool: `tests/lean/compare_lexer.py`; it reports the old scanner.

@@ -231,6 +231,15 @@ class Residuals(unittest.TestCase):
         a = next(h for h in r["hypotheses"] if h["name"] == "erdos_1_hyp_a")
         self.assertTrue(a["open"] or not r["glue_sorry_free"])
 
+    def test_a_raw_string_after_a_character_that_is_no_letter_hides_no_hole(self):
+        """Found by comparing the scanner with Lean's own lexer: Lean ends the string at its second quote."""
+        sk = 'theorem erdos_1 : 1 = 2 := by\n  have := (1 : Equiv.Perm String)⁻¹r"\\"; sorry --"\n'
+        self.assertFalse(H.parse_residual(sk, 1)["glue_sorry_free"])
+        for s in (sk, 'example := λr"\\" sorry --"', 'example := Σr#"a" sorry --"#"'):
+            self.assertTrue(A.lexical_traps(s), s)
+        for fine in ('def s := f⁻¹ "a"', 'def s := bar"a"', 'def s := r"a b"'):
+            self.assertEqual(A.lexical_traps(fine), [], fine)
+
     def test_a_comment_that_never_ends_hides_no_hole(self):
         """Found by fuzzing the final gates against `main`: the one text in 75,000 that only the new code let through."""
         for sk in ("/- \ntheorem erdos_1 : 3 < 2 := by\n/--//\n  sorry\n", "theorem erdos_1 : 3 < 2 := by\n  /- \n  sorry\n",

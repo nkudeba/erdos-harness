@@ -181,6 +181,9 @@ def lexical_traps(src: str) -> list[str]:
                 same = "#" not in text[:2] and _plain_end(src, a + 1) == b
             else:
                 same = _plain_end(src, a) == b and ("{" not in text or _interpolated_end(src, a) == b)
+                # `λ` and the `¹` of `f⁻¹` are letters here and not in Lean, so the `r` after one starts a raw string
+                raw = re.search(r"r(#*)$", src[max(0, a - 40):a])
+                same = same and not (raw and (raw.group(1) or src.find('"', a + 1) + 1 != b))
             if not same or prev == "\\" or (prev == "'" and src[a + 1:a + 2] == "'"):
                 bad.add("a string whose end depends on how it is read")
             body = text.strip('r#"').strip()
