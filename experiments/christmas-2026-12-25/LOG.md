@@ -276,3 +276,12 @@ Rules in force:
   With Ravsky's formula: L(n) >= 9n-12 for even n >= 8, so L(n) = 9n-12 there, and 9n-13 <= L(n) <= 9n-12 for odd n >= 7. My own exhaustive program agrees with every ingredient: the lemma on all binary words to length 17 (37,739 tight cases, none
   violated), the formula to length 24 (only exception: length 11), and the family for n = 7 to 75. I gave a general lower bound 12% this evening, the agent 4%: both far too low.
 - 18:41 Turn orders: agent reports arXiv:2612.33660's Conjecture 18 false as stated for every n >= 2, and a corrected law with a proof (`turn-orders/`). Being checked.
+- 18:42 **Self-avoiding walks: certified upper bounds below the published ones on all eight Laves lattices** (`saw-laves/RESULTS.md`), closing 27 to 47% of the gap to the estimates; weaker "plain" bounds, which need no cited theorem, also beat all eight.
+  I read the soundness argument (valid states, forgetting, blocked vertices, short cuts, refusal, Collatz-Wielandt) and found no gap. I ran the C++ checker on the Cairo milestone (2.1661127, accepted), on a plain Cairo certificate
+  (2.1668649 against 2.16832, accepted) and on a damaged copy (rejected at the altered state). Still to do: a checker written by someone else from the statement alone, and the large certificates.
+- 18:42 Turn orders: I checked counterexample A, Lemma 1 and Theorem 2 by hand: right, each a few lines. Two agents started: a hostile referee who reads the paper before our text, and a Lean formalisation of Lemma 1, Theorem 2 and counterexample A.
+  Predictions: the refutation stands as stated 88%; the referee finds a gap in Lemma 3 or Theorem 7 20%; Lean proof of all three by 20:45 70%.
+- 18:47 **Red team of the domain module: do not merge yet** (`judges/r3-domain.md`, 20 findings, 6 high). Worst: a proof of the NEGATION was printed as `proved`, exit 0; a checker with its mathematics removed passed its own self-test; held-out support
+  could be had from leaked answers, from a second checkout, or by resuming an uncontained run under full containment. What held: refutation, interval and countermodel checking (12,000 random refutations, none unsound), races for a look.
+  Decisions sent to the author: awards name what was checked; exhaustion is no award; seeds drawn at verdict time; nothing derived from the problem file or artifact in any log, hashes included (organisation rule on personal data).
+- 18:47 The Python checker accepts the Cairo milestone as well (32,111 states, exact fractions): both of the agent's checkers, run by me.
