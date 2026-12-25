@@ -225,3 +225,12 @@ Rules in force:
 - 17:12 **Real Lean is in WSL** (v4.32.0-rc1; Mathlib is downloading) and python-sat 1.9.dev27 works. First use: comparing the harness's text scanner with Lean's own lexer on random texts found a real hole. After
   `λ` or the `¹` of `f⁻¹`, letters to Python but not to Lean, `r"\"` is a complete string to Lean and an open one to the scanner, so `f⁻¹r"\"; sorry --"` hid a `sorry` from the count of holes (the
   ban list still saw it). Fixed with a refusal, test added; then 48,000 texts, no difference. The comparison is now a tool: `tests/lean/compare_lexer.py`; it reports the old scanner.
+- 17:13 Full suite with python-sat installed (WSL, commit c610cac plus the agents' uncommitted files): 1248 tests, 8 not passing, all among the 15 of `main` (test_atlas_pages 3, test_atlas_refresh 4, test_result_feed 1). The seven that
+  needed the solver now pass, as expected.
+- 17:16 **Fresh-pairs test passed: the 0-3 significance scale separates a paper's main theorem from a side result of the same paper.** 24 papers of November and December 2026. Main rated higher in 89.6% of pairs, ties half
+  (20 won, 3 tied, 1 lost; bar 75%, predicted 82%); pairwise 87.5% (predicted 90%), and the two pairwise judges, who read each pair in opposite orders, agreed on all 24. The engine's bar "2 or more" passes
+  79% of the main theorems' ratings and 27% of the side results'. Named by a judge: 7 results (predicted at most 2: **wrong**), mostly an older related theorem with "possibly"; without those 17 pairs
+  give 85.3% and 82.4%.
+  - **By the rule: `park_after` and the significance bar for Lean stay.** Limits: the texts were written by an agent that knew which result was the main one, so its wording may leak the class (length does not:
+    "longer wins" gets 46 to 58%); the test ranks results within one paper, so it says nothing about comparing topics; three pairs that both kinds of judge missed or tied (13, 21, 24) are where the side
+    result reads as well as the main one. Data: `calibration/pairs1/` (hashes match the ones logged before judging). Both sets are spent.
