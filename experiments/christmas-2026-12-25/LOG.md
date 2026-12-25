@@ -106,3 +106,12 @@ Rules in force:
   me: Windows 45, 21 skipped; WSL 45, 8 skipped; all pass. Not tested with numpy, sympy, pysat or cypari2 inside the Linux jail (not installed).
   To wire: `sandbox_prefix` returns `jail.jail_prefix(folder, [solver_site_dir()])`; both `run.sh` writers need `python -I`, because a jailed
   script can plant `subprocess.py` for the uncontained `runner.py` (reproduced by the agent).
+### State at 03:45, for whoever resumes
+- Running agents and what they own: soundness fixer (`harness.py`, `audit.py`, `long_compute.py`, `tests/test_soundness_gates.py`); domain module (`domain.py`, `domain-hooks.md`);
+  evidence module (`evidence.py`, `fetch_forum.py`, `evidence-hooks.md`); calibration items (scratchpad `calib/`); anchors (scratchpad `anchors/`); sphere proof and prior art (`sphere/`);
+  Thomson islands 0 to 2 and the one-shot arm (scratchpad `thomson/`); attacks A, B, C (`percolation/`, `saw-laves/`, `arcs/`).
+- When the fixer reports: review its diff, run the full suite in WSL in parallel parts (baseline: 15 known failures of 933), commit; then the jail hook, the domain hooks, the
+  evidence hooks, each tested and committed alone.
+- When the one-shot arm reports: submit its 15 files with `--arm oneshot --island 0` and the bets from `bets.json`, then `reveal` once all evolve islands are done.
+- When calibration items land: move `key.jsonl` out of the judges' reach, log its SHA-256, have a checker confirm the labels, `packets.py deal`, then 24 judge agents (8 claims each).
+- Log helper: `python <scratchpad>/bin/log.py <file>` from the repository root; it replaces the NOW marker with the clock time. Piped input does not reach Python on this machine.
