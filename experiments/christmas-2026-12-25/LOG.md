@@ -27,9 +27,9 @@ Rules in force:
   - Open: F6 (the prompts tell judges the proof passed), F7 (adversary adds 1 catch in 90), F8 (repeated looks), F11, F12.
   - Not known: whether past ledgers are affected. `runs/` is on the Mac. Re-resolve them there.
 - 03:20 `r1-ideas.md`: 5 of 1,389 claims were rated significance 2 or more, and one of those was already known.
-- 03:22 `evolve.py` written (7 tests): evolves programs `build(n)`; frozen scorer in its own process, held-out sizes never shown, every
+- 03:19 `evolve.py` written (7 tests): evolves programs `build(n)`; frozen scorer in its own process, held-out sizes never shown, every
   submission counted. No task has been run with it yet. Idea from `r1-ideas.md` mechanism 2.
-- 03:24 `r1-redteam.md`: eight confirmed soundness gaps, no sign that a past result is wrong, and no script containment off macOS.
+- 03:19 `r1-redteam.md`: eight confirmed soundness gaps, no sign that a past result is wrong, and no script containment off macOS.
   - Delegated: fixer agent (owns harness.py, audit.py, long_compute.py and their tests; gates may only get STRICTER) and jail agent (owns
     the new `jail.py` and `tests/test_jail.py`; does not touch harness.py, I wire it in).
   - Anything that needs real Lean stays marked unconfirmed until Lean is installed. The operator was asked at 03:05 and has not answered.
@@ -41,3 +41,30 @@ Rules in force:
 - Queue: (1) read generality, evidence and targets reports when they land; (2) wire the jail into `sandbox_prefix`; (3) judge calibration pilot
   (r1-judges.md section 4: 20 bases, tell check, decision rule written first); (4) anchor test of the significance scale (r1-ideas.md 4);
   (5) first evolve task, evolve against one-shot with equal proposals; (6) attack the scout's top targets; (7) round-2 judges on the new code.
+
+## Judge calibration, pilot (rules written 03:21, before any item existed)
+- **Items:** 24 base claims, each as a sound version (lightly edited) and a version with one planted flaw. Mathematics, logic and mathematical
+  science. A writer agent makes them, a separate checker confirms every label, and a base whose labels are disputed is dropped.
+- **Key:** kept in the session scratchpad, outside the repo. Its SHA-256 goes here before judging.
+- **Protocols, all with Opus 5.6 subagents:** A the referee prompt as the engine sends it, no tools; D a verdict for every step and the first
+  wrong line, no tools; F the referee with a Python sandbox, told to test the statement and every numeric claim; B the adversary prompt, no tools.
+  Two judges per protocol; each sees every base once, half sound and half flawed, never both versions of one base.
+- **Score:** false accepts, false rejects, lucky rejects (rejected for something other than the planted flaw), exact intervals.
+- **Decision rule:** a protocol is usable if false accepts are at most 3 of 24 and false rejects at most 4 of 24 (a pilot bar, not the 15% bound,
+  which needs more items). Keep the adversary only if A+B misses at least 2 fewer flaws than A alone. Prefer F over B if it catches at least as
+  many flaws at no more false rejects. If A already misses 0 or 1, the items are too easy to rank judges, and the next set must be harder.
+- **Predictions:** A misses 4 of 24 (range 2-7) and falsely rejects 3; D misses 3; F misses 2; B alone misses 7; the adversary adds 1 catch.
+- 03:22 `r1-generality.md`: Lean is the only verifier; foreign problems are filed under Erdos numbers; certificates are self-graded. Design:
+  `domain.py` plus eight hooks. Builder agent launched (owns domain.py, tests/test_domain.py, problems/examples/). I add the hooks to
+  harness.py after the fixer agent is done.
+- 03:24 first evolve task chosen: Thomson problem, explicit rules `build(N)` for N points on the sphere, low Coulomb energy. Score: the
+  second-order coefficient. Benchmarks: arXiv:1607.04590 section 3 (Fibonacci, generalized spiral) and arXiv:2607.08049 (hexagonal patches,
+  s = 2, July 2026). Points for exact N, no pair optimisation (tight time limit, large held-out N).
+- 03:28 `r1-evidence.md`: a literature search that failed reads as "no works found"; six of seven live OpenAlex calls were refused (429); a failed
+  forum refresh erases cached claims; an `unchecked` claim keeps `validated-new`. arXiv, zbMATH, OEIS, MathOverflow and Lean Zulip answer without
+  a key. Builder agent launched for `evidence.py` (owns it, its tests and `fetch_forum.py`); the harness.py parts wait for the fixer agent.
+- 03:30 Thomson task frozen (`evolve/thomson/`). Train N = 211..4999, held-out 7001, 12289, 20011. Seeds measured on both ranges while testing the
+  scorer: spiral 0.55073 to 0.55118, Fibonacci 0.54932 to 0.55004, conjectured limit 0.55305. Budget: 15 programs an arm. Evolve arm: 3 islands of 5
+  rounds with scores shown. One-shot arm: 3 agents of 5 programs each, no scores and no energy computations.
+  - **Predictions:** evolve's best beats the spiral held-out (85%) and reaches 0.5520 (55%); one-shot's best beats the spiral held-out (55%);
+    evolve ends above one-shot (75%). A locally hexagonal band or patch rule wins (70%).

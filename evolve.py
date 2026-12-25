@@ -32,8 +32,10 @@ from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
 import hashlib
 import json
+import os
 import random
 import secrets
 import subprocess
@@ -96,6 +98,29 @@ def _rows(p: Path) -> list[dict]:
 def _append(p: Path, row: dict) -> None:
     with p.open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+@contextlib.contextmanager
+def _locked(d: Path, wait: float = 60.0):
+    """Islands submit at the same time, and an id is taken from the archive's length. A lock left by a killed run expires."""
+    lock, end = d / "archive.lock", time.time() + wait
+    while True:
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            break
+        except (FileExistsError, PermissionError):          # Windows says "permission" while the other side deletes it
+            with contextlib.suppress(OSError):
+                if time.time() - lock.stat().st_mtime > wait:
+                    lock.unlink()
+                    continue
+            if time.time() > end:
+                raise SystemExit(f"{lock} is held; delete it if no submit is running")
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        with contextlib.suppress(OSError):
+            lock.unlink()
 
 
 def load_task(d: Path) -> dict:
@@ -220,7 +245,7 @@ def submit(d: Path, code: str, island: int, mechanism: str = "", parents: list |
     held-out number, nor whether there was one."""
     check_frozen(d)
     task, rows = load_task(d), archive(d)
-    rec = {"id": f"p{len(rows) + 1}", "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "island": island, "arm": arm,
+    rec = {"id": None, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "island": island, "arm": arm,
            "mechanism": " ".join(mechanism.split())[:400], "parents": parents or [], "chars": len(code), "scores": {}, "aggregate": None}
     why = static_reject(code, task)
     if why is None:
@@ -242,13 +267,16 @@ def submit(d: Path, code: str, island: int, mechanism: str = "", parents: list |
             rec["warning"] = warn
     if why:
         rec["why"] = why
-    (d / "programs").mkdir(exist_ok=True)
-    (d / "programs" / f"{rec['id']}.py").write_text(code, encoding="utf-8", newline="\n")
-    _append(d / "archive.jsonl", rec)
+    with _locked(d):
+        rec["id"] = f"p{len(archive(d)) + 1}"
+        (d / "programs").mkdir(exist_ok=True)
+        (d / "programs" / f"{rec['id']}.py").write_text(code, encoding="utf-8", newline="\n")
+        _append(d / "archive.jsonl", rec)
     if rec["aggregate"] is not None:
         out, note = run_candidate(code, task, task["held"])
         held = score_rows(d, out, task["held"]) if not (note and len(out) < len(task["held"])) else {"scores": {}, "aggregate": None, "why": note}
-        _append(d / "held.jsonl", {"id": rec["id"], **held})
+        with _locked(d):
+            _append(d / "held.jsonl", {"id": rec["id"], **held})
     top = _best(archive(d))
     return {**rec, "rank": next((i for i, r in enumerate(top, 1) if r["id"] == rec["id"]), None), "of": len(top),
             "best": top[0]["aggregate"] if top else None}

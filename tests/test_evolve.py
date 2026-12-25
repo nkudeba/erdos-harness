@@ -4,6 +4,7 @@ import random
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -89,6 +90,14 @@ class Evolve(unittest.TestCase):
         self.assertNotIn("only on island 0", E.brief(self.d, 1))
         self.assertEqual(E.migrate(self.d)["to"], 1)
         self.assertIn(a["id"], E.brief(self.d, 1))
+
+    def test_islands_submitting_at_once_get_their_own_ids(self):
+        progs = [f"def build(n):\n    return list(range(1, n // {k} + 1))\n" for k in (2, 4, 5, 6, 7, 8)]
+        with ThreadPoolExecutor(6) as pool:
+            got = list(pool.map(lambda c: E.submit(self.d, c, 0, "at once"), progs))
+        self.assertEqual({r["id"] for r in got}, {f"p{i}" for i in range(2, 8)})
+        self.assertEqual({r["id"] for r in E._rows(self.d / "held.jsonl")}, {f"p{i}" for i in range(1, 8)})
+        self.assertFalse((self.d / "archive.lock").exists())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,22 @@
+{
+ "title": "Thomson problem: an explicit rule for N points of low Coulomb energy on the sphere",
+ "statement": "Place exactly N points on the unit sphere so that the Coulomb energy E = sum over pairs i<j of 1/|x_i - x_j| is small.\nThe uniform measure gives N^2/2. For the best configurations E - N^2/2 is conjectured to be about -0.55305 N^(3/2), the value of the\nhexagonal (triangular) lattice. The score is minus that coefficient, -(E - N^2/2)/N^(3/2): higher is better, and 0.55305 is the\nconjectured limit of any configuration as N grows. Known explicit rules stop short of it for every N, because they are not locally\nhexagonal: the generalized spiral scores 0.5507 to 0.5512 and the Fibonacci lattice 0.5493 to 0.5500 (arXiv:1607.04590, section 3).\n\nWhat is wanted is an EXPLICIT rule, given for every N, whose score keeps improving with N, ideally towards 0.55305. It must be a formula or a\ndirect assembly (rings, bands, patches, lattices carried over by a map, counting and rounding rules). Not allowed: minimising the\nenergy, moving points iteratively, or tuning constants separately for a given N. Constants that hold for all N are fine.\nThe total must be exactly N, for N that is prime, a square or anything else. The local density must match the uniform measure closely:\na cap or band whose count is off by a constant fraction of a point per lattice spacing already costs energy at the order being scored.",
+ "entry": "build",
+ "output": "a list of exactly n points [x, y, z] on the unit sphere",
+ "train": [
+  211,
+  512,
+  1003,
+  2048,
+  4999
+ ],
+ "held": [
+  7001,
+  12289,
+  20011
+ ],
+ "seconds": 3,
+ "islands": 3,
+ "max_chars": 6000,
+ "target": 0.5525
+}
