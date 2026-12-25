@@ -296,3 +296,5 @@ Rules in force:
 - 18:54 **Shortest binary witness for the sharp palindromic-length bound: a complete proof is written** (`pal-length/PROOF.md`). L(n) = 9n-12 for n = 4 and every n >= 6; L(1), L(2), L(3), L(5) = 1, 7, 14, 32. The paper (arXiv:2612.34732) left the minimum
   length open, with words of length 9n-7. I followed Lemma 1, the lower bound, all seven steps of Proposition 4 and the lengths in Proposition 6 by hand and found no error; the finite trees behind Theorem 2 and Lemma 3 I have not redone.
   Started: a hostile referee (paper first, own programs, own search for shorter words at n = 7, 8, 9) and a Lean formalisation in five stages. Predictions: the theorem survives 93%; the referee finds a repairable gap 30%; Lean reaches the even case tonight 45%, everything 20%.
+- 18:58 Turn orders: the write-up now leads with counterexample B; new Theorem 8 (the law with constant 1 + o(1) for every non-increasing C^1 profile with f'(1) < 0; with some constant for a power-like end). I checked both proofs line by line: right.
+  `turn-orders/NOTE-DRAFT.md` is a draft note to the paper's author for the operator to send or not; nothing was sent.

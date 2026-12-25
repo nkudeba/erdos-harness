@@ -1,10 +1,14 @@
-"""Counterexamples to Conjecture 18 of arXiv:2612.33660v1, in exact rational arithmetic.
+"""Examples for Conjecture 18 of arXiv:2612.33660v1.  Parts B and A are exact (rational arithmetic), part C is numerical.
 
-Run:  python counterexamples.py        (standard library only, a few seconds)
+Run:  python counterexamples.py        (standard library only, about 30 seconds)
+
+B is the counterexample (Theorem 7 in RESULTS.md).  A is a remark on the wording of the hypotheses.
+C is a natural profile of the same kind as B, computed with 400-digit decimals; nothing is proved about it.
 
 Behind-first rule: in every round the players pick in increasing order of current gain, ties by index.
 D_R = largest minus smallest gain after R rounds.  M = n R.  Last spread = v[M-n] - v[M-1].
 """
+from decimal import Decimal as Dec, getcontext
 from fractions import Fraction as F
 
 
@@ -68,6 +72,7 @@ def flat_profile(n, stages):
     rho_j = 2 if, in the game with R_j rounds, the range before the last two rounds is at least half a
     round spread, and rho_j = 1 otherwise.  Rounds before the last two do not depend on rho_j.
     The infinite construction is cut after `stages` stages; below the last knot psi is linear down to psi(0) = 0.
+    The cut does not touch a game with M picks if the last knot is at most 1/M, because all picks have y >= 1/M.
     """
     z, upper, games = F(1), [], []
     for j in range(stages):
@@ -87,9 +92,10 @@ def part_b():
     print("B. convex C^1 profile, f' < 0 on [0,1), f'(1) = 0, no singular part (w = 0)")
     print("   claim: in the game of stage j the ratio is at least eps_j/(2 eps_{j+1}) - 2 = 4^j - 2")
     for n in (2, 3, 5):
-        pieces, games = flat_profile(n, 6)
-        row = []
-        for R, rho, step in games:
+        pieces, games = flat_profile(n, 14)
+        last_knot, row = pieces[0][1], []
+        for R, rho, step in games[:6]:
+            assert last_knot <= F(1, n * R), "the cut must not affect this game"
             v = values(pieces, n, R)
             check_values(v)
             d = [x - y for x, y in zip(v, v[1:])]
@@ -97,10 +103,30 @@ def part_b():
             ratio = final_range(v, n) / (v[-n] - v[-1])
             assert ratio >= step / 2 - 2
             row.append(f"R={R}: {float(ratio):.4g}")
-        print(f"   n={n}  rho={[g[1] for g in games]}  " + "  ".join(row))
+        print(f"   n={n}  " + "  ".join(row) + f"   (rho_j = {sorted({g[1] for g in games})} in all 14 stages)")
+
+
+# ---------------------------------------------------------------- C. a natural profile, numerical only
+def part_c():
+    getcontext().prec = 400
+    print("C. f(x) = exp(-2/(1-x)), numerical, not a proof.  log10 of D_R / (last spread)")
+    for n in (2, 3, 5):
+        row = []
+        for R in (10, 20, 40, 80, 120):
+            M = n * R
+            v = [(Dec(-2 * M) / (M - k)).exp() for k in range(M)]
+            gain = [Dec(0)] * n
+            for start in range(0, M, n):
+                order = sorted(range(n), key=lambda i: (gain[i], i))
+                for place, player in enumerate(order):
+                    gain[player] += v[start + place]
+            ratio = (max(gain) - min(gain)) / (v[-n] - v[-1])
+            row.append(f"R={R}: {float(ratio.log10()):.1f}")
+        print(f"   n={n}  " + "  ".join(row))
 
 
 if __name__ == "__main__":
-    part_a()
     part_b()
+    part_a()
+    part_c()
     print("all assertions passed")

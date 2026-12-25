@@ -1,4 +1,4 @@
-// Second check of the counterexamples in RESULTS.md.  Shares no code and no language with counterexamples.py.
+// Second check of examples B and A in RESULTS.md.  Shares no code and no language with counterexamples.py.
 // Run:  node check_independent.js
 // All values are integers (BigInt): each game is multiplied by a common denominator, which leaves ratios unchanged.
 // The gains are kept as one sorted list. A round adds the values, largest to the smallest gain, and sorts again,
@@ -29,11 +29,13 @@ for (const n of [2, 3, 4, 5, 10]) {
 }
 
 // B. The flat profile, rebuilt from its definition in RESULTS.md for the drop positions z_{j+1} = 2/R_j,
-//    R_j = 3, 5, 8, 12, 18, 27 (this script does not choose them, it only tests the result).
+//    R_{j+1} = ceil(3 R_j / 2) = 3, 5, 8, 12, 18, 27, ... (this script does not choose them, it only tests the result).
+//    14 stages are built and the first 6 games are played: all their picks have y >= 1/M, above the last drop.
 //    psi is known at its corners; f(1-y) - 1 is the area under psi, summed by trapezoids between the corners.
-const Rs = [3, 5, 8, 12, 18, 27];
+const Rs = [3];
+while (Rs.length < 14) Rs.push(Math.ceil((3 * Rs[Rs.length - 1]) / 2));
 for (const n of [2, 3, 5]) {
-  const L = 2n ** 36n;                                       // psi is stored as an integer multiple of 1/L
+  const L = 2n ** 196n;                                      // psi is stored as an integer multiple of 1/L
   const eps = (j) => L / 2n ** BigInt(j * j);
   // corners [numerator, denominator, psi], from y = 0 up to y = 1
   const c = [[0n, 1n, 0n]];
@@ -43,7 +45,8 @@ for (const n of [2, 3, 5]) {
   }
   c.push([1n, 1n, eps(0)]);
   const out = [];
-  Rs.forEach((R, j) => {
+  Rs.slice(0, 6).forEach((R, j) => {
+    need(2 * n * R <= Rs[Rs.length - 1], "the last drop lies below the picks of this game");
     const M = BigInt(n * R);
     let U = M;                                               // common denominator of all corners and picks
     const gcd = (a, b) => (b ? gcd(b, a % b) : a);

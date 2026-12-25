@@ -1,16 +1,20 @@
-# The end-of-game law for the behind-first rule: counterexamples and a corrected law
+# The end-of-game law for the behind-first rule: it fails for profiles that are very flat at the end, and a corrected law
 
 Subject: Conjecture 18 of arXiv:2612.33660v1 (I. J. Lopez Diaz, "Fair turn orders for N players: the Prouhet-Thue-Morse sequence, boundary terms, and when to adapt", 20 December 2026).
 
-**Status, 2026-12-25.** The proofs below are informal. Scripts check them on finite cases. Lemma 1, Theorem 2 and counterexample A, with the conjecture as restated in section 1, are proved in Lean (`lean/`); the rest is not. No human has reviewed any of it. Section 6 says what was searched. No novelty is claimed.
+**Status, 2026-12-25.**
+- The refutation is Theorem 7. Its proof is informal. A referee agent read all the proofs and found no wrong step (`REFEREE.md`). Theorem 8 was written after that: the referee gave the idea of part (a), and the main session then checked both proofs line by line and found no error. No human has reviewed any of it.
+- In Lean (`lean/`): Lemma 1 and Theorem 2, the bound behind the corrected law. Theorems 4 to 8 are not in Lean, so **the refutation is not machine-checked**. The Lean theorem named `conjecture18_false` uses only side example A, so it refutes the literal wording and nothing more.
+- Scripts check finite cases. Section 6 says what was searched. No novelty is claimed.
 
 **Results.**
-- Conjecture 18 is false as stated in the paper, for every n >= 2. Two independent counterexamples:
-  - A, one valuable first item: a two-line proof.
-  - B, a smooth convex profile that is very flat at the end and has no singular part.
-- The law is true once the gaps between consecutive values are bounded below as well as above by the same power law (Theorem 4). This covers all nine profiles on which the paper tested it, for every n. Two of them, with n >= 3, are cases the paper lists as open.
-- For profiles with f' < 0 on [0,1], and for the paper's two singular examples, the constant is 1 + o(1) (Theorem 5).
-- The key step is one line: D_{r+1} <= max(delta_r, D_r - g_r), where g_r is the smallest gap in round r. It sharpens the paper's Lemma 11, and Theorem 2 follows by induction.
+- **The conjecture is false for every n >= 2.** Theorem 7 (example B) gives one C^infinity profile f, positive, convex, with f' < 0 on [0,1), for which D_R/(v_{M-n} - v_{M-1}) is unbounded for every n. It has no singular part, and it is very flat at x = 1. The paper lists convex profiles with f'(1) = 0 as an open case of the conjecture, so it does not exclude them.
+- **Corrected law.** The law holds in these cases, for every n >= 2:
+  - f is C^1 and non-increasing with f'(1) < 0, whatever f does earlier. The constant is 1 + o(1) (Theorem 8a).
+  - f is C^1 and non-increasing, and |f'(x)| is comparable to a power of 1-x near x = 1 (Theorem 8b).
+  - The gaps between consecutive values are bounded above and below by the same power law, singular start included (Theorem 4). This covers all nine profiles tested in the paper. Two of them, exp(-5 sqrt x) and exponential order statistics, are listed as open for n >= 3. For these two the constant is 1 + o(1) (Theorem 5).
+- **Key step, one line:** D_{r+1} <= max(delta_r, D_r - g_r), where g_r is the smallest gap in round r. It sharpens the paper's Lemma 11, and Theorem 2 follows by induction.
+- **Remark on the wording (example A).** As written, the condition beta >= 0 in the conjecture excludes nothing, because (19) bounds w only from above. This is a point about the statement, not about the idea.
 
 ## 1. The conjecture
 
@@ -30,50 +34,29 @@ Read on the page, from the formula source in the arXiv HTML of version 1 (Sectio
 - "Decreasing" is taken as strictly decreasing, the reading that makes a counterexample harder.
 - C may depend on n and on the profile, but not on M. A constant depending on n alone would be a stronger claim, so it is refuted too.
 - After the conjecture the paper lists as open: n >= 3 with a singular part (it names exp(-5 sqrt x) and exponential order statistics); convex profiles with f'(1) = 0; and profiles neither convex nor concave.
-- The abstract calls the law "proved for two players". Proposition 12(ii) proves it for n = 2 under two hypotheses: the margin has been caught up at some round, and delta_{r-1} <= 2 delta_r from then on. Both counterexamples include n = 2 and violate these hypotheses, so they do not contradict Proposition 12. In A the margin is never caught up. In B the spread falls by more than a factor 2 from one round to the next near the end.
+- The abstract calls the law "proved for two players". Proposition 12(ii) proves it for n = 2 under two hypotheses: the margin has been caught up at some round, and delta_{r-1} <= 2 delta_r from then on. Examples A and B include n = 2 and violate these hypotheses, so they do not contradict Proposition 12. In A the margin is never caught up. In B the spread falls by more than a factor 2 from one round to the next near the end.
 
 **The hypotheses, checked one by one.**
 
-| Hypothesis | A: one valuable first item | B: flat convex profile |
+| Hypothesis | B: flat convex profile (the counterexample) | A: one valuable first item (remark on the wording) |
 |---|---|---|
-| positive | v_{M-1} = 1/M > 0 | f >= 1 |
-| strictly decreasing | every gap is 1/M, the first is 1 + 1/M | f' < 0 on [0,1) |
-| f_r in C^1([0,1]), f_r'' in L^1 | f_r(x) = 1 - x | f_r = f is C^infinity |
-| w depends on k only | w(0) = 1, w(k) = 0 for k >= 1 | w = 0 |
-| first differences of w | 1 at k = 0, else 0: C = 1 | 0 |
-| second differences of w | 1 at k = 0, else 0: C = 1 | 0 |
-| 0 <= β < 1 | any such β, for instance 0 | any such β |
-| a_M | 1 | any |
-| every n >= 2, large M | fails for every n and every R >= 2, with ratio > R/(n-1) | fails for every n along infinitely many R |
+| positive | f >= 1 | v_{M-1} = 1/M > 0 |
+| strictly decreasing | f' < 0 on [0,1) | every gap is 1/M, the first is 1 + 1/M |
+| f_r in C^1([0,1]), f_r'' in L^1 | f_r = f is C^infinity | f_r(x) = 1 - x |
+| w depends on k only | w = 0, as in the paper's own tests 1-x and (1-x)^2 | w(0) = 1, w(k) = 0 for k >= 1 |
+| first differences of w | 0 | 1 at k = 0, else 0: C = 1 |
+| second differences of w | 0 | 1 at k = 0, else 0: C = 1 |
+| 0 <= β < 1 | any such β | any such β as written; not if β means the true exponent of w |
+| a_M | any | 1 |
+| every n >= 2, large M | fails for every n along infinitely many R | fails for every n and every R >= 2, with ratio > R/(n-1) |
 
-## 2. Counterexamples
-
-### A. One valuable first item
-
-    v_k = 1 - k/M  for k >= 1,     v_0 = 2.
-
-This is (19) with f_r(x) = 1 - x, a_M = 1, w = (1, 0, 0, ...). The differences of w satisfy the bounds with C = 1 and every β in [0,1), for instance β = 0. The values are positive and strictly decreasing.
-
-**Claim.** For every n >= 2 and R >= 2: D_R > 1/n, while the last spread is (n-1)/(nR). So the ratio exceeds R/(n-1), which is unbounded.
-
-*Proof.* In one round the range falls by at most the spread of that round (Lemma 1 below, or the paper's Proposition 10). Hence
-
-    D_R >= delta_0 - (delta_1 + ... + delta_{R-1}) = 1 + (n-1)/M - (R-1)(n-1)/M = 1/n + 2(n-1)/(nR).
-
-Divide by (n-1)/M. ∎
-
-- For n = 2 everything is explicit: D_R = 1/2 + 1/R and the ratio is exactly R + 2.
-- In words: the first pick is worth 1 more than the rest, and all later rounds together can repay at most (n-1)/n of that.
-- The example also contradicts the remark after Proposition 10 that for β >= 0 the round bound (22) is negative for large M.
-- For even R <= 28 and n <= 7 the script values give D_R = 1/2 + 1/R for every n. I did not prove this for n > 2.
-
-One could object that β was meant to be the true growth exponent of w. Counterexample B has no singular part at all.
+## 2. The counterexample, and a remark on the wording
 
 ### B. A smooth convex profile, flat at the end
 
 **Theorem 7.** There is a positive convex f in C^infinity[0,1] with f' < 0 on [0,1) such that, for v_k = f(k/M) and for every n >= 2, the ratio D_R/(v_{M-n} - v_{M-1}) is unbounded as R grows.
 
-This settles one of the cases the paper lists as open, convex profiles with f'(1) = 0, in the negative for general f. For f' vanishing like a power, Theorem 4 settles it in the positive.
+This settles one of the cases the paper lists as open, convex profiles with f'(1) = 0, in the negative for general f. For f' vanishing like a power, Theorem 8b settles it in the positive.
 
 *Proof.* Work with y = 1 - x and build psi(y) = -f'(1-y) from y = 1 down to y = 0.
 
@@ -99,7 +82,37 @@ This is consistent: z_{j+1} + w_j <= (2 + 1/2)/R_j <= (5/6) z_j. Also z_{j+1} <=
 
 In both cases 0 < delta_{R-1} <= e', so D_R/delta_{R-1} >= e/(2e') - 2 = 4^j - 2 for j >= 1. Each n equals n_j for infinitely many j, and R_j >= 3/z_j -> infinity. ∎
 
-`counterexamples.py` builds the version with chi(t) = t and a single n. That f is C^1, f'' is in L^1, and all values are rational. Its ratios at R = 3, 5, 8, 12, 18, 27 are 23, 697, 1.8e5, 1.3e7, 7.1e8, 2.7e8 for n = 2.
+**Exact values.** `counterexamples.py` builds the version with chi(t) = t and a single n. That f is C^1, f'' is in L^1, and all values are rational. For n = 2:
+
+| R | 3 | 5 | 8 | 12 | 18 | 27 |
+|---|---|---|---|---|---|---|
+| D_R / last spread | 23.2 | 697 | 1.77e5 | 1.34e7 | 5.89e9 | 1.09e13 |
+
+These are the profile's own values. The script builds 14 stages, and the last drop then lies below y = 1/M, where no pick of these games falls. (An earlier version of this file cut the profile after 6 stages, which made the entries at R = 18 and 27 wrong.) The values for n = 3 and 5 are similar.
+
+**A natural example, numerical only.** f(x) = exp(-2/(1-x)) is C^infinity on [0,1], convex and strictly decreasing, and positive on [0,1). Computed with 400 digits for n = 2, log10 of the ratio is 5.6, 12.8, 28.8, 61.9 and 95.0 at R = 10, 20, 40, 80 and 120. For n = 3 and 5 it is nearly the same. I have no proof that the ratio is unbounded for this f. The example was suggested by the referee agent.
+
+### A. Remark on the wording: one valuable first item
+
+    v_k = 1 - k/M  for k >= 1,     v_0 = 2.
+
+As written, this satisfies every hypothesis: f_r(x) = 1 - x, a_M = 1, w = (1, 0, 0, ...), and the differences of w satisfy the bounds with C = 1 and every β in [0,1), for instance β = 0.
+
+**Claim.** For every n >= 2 and R >= 2: D_R > 1/n, while the last spread is (n-1)/(nR). So the ratio exceeds R/(n-1).
+
+*Proof.* In one round the range falls by at most the spread of that round (Lemma 1 below, or the paper's Proposition 10). Hence
+
+    D_R >= delta_0 - (delta_1 + ... + delta_{R-1}) = 1 + (n-1)/M - (R-1)(n-1)/M = 1/n + 2(n-1)/(nR).
+
+Divide by (n-1)/M. ∎
+
+**What this shows, and what it does not.**
+- (19) bounds the differences of w only from above. A w with a smaller true exponent also satisfies (19) with β = 0, so "β >= 0" excludes nothing as written.
+- The paper's own scale-free values (k+1)^(-α) show the same. With a_M = 1 and f_r = 0 their first and second differences are at most α/(k+1) and α(α+1)/(k+1)^2, so they satisfy (19) with β = 0. Yet the paper says that the law fails for them and that β >= 0 is there to exclude them.
+- **The author can fairly answer that A was meant to be excluded**, with β read as the true exponent of w. A shows a gap in the wording and is not evidence against the idea. The refutation rests on B.
+- What A does show about the law: a large first spread has to be repaid by the later rounds, so some lower bound on the later gaps, or some limit on the first spreads, must be a hypothesis.
+
+For n = 2, D_R = 1/2 + 1/R and the ratio is exactly R + 2.
 
 ## 3. The corrected law
 
@@ -179,6 +192,30 @@ Fix n, b >= 0 and 0 < c <= C. For each R let values be given that satisfy (G) wi
 
 The constant 1 cannot be lowered: for v_k = 1 - k/M the picks of consecutive rounds are reversed, so D_r alternates between delta and 0, and D_R = delta_{R-1} for every odd R.
 
+### Theorem 8 (only the end of the profile matters)
+
+Let f be C^1 on [0,1] and non-increasing, let v_k = f(k/M), and fix n >= 2.
+
+**(a)** If f'(1) < 0, then limsup of D_R/(v_{M-n} - v_{M-1}) as R -> infinity is at most 1.
+
+**(b)** Suppose that c(1-x)^(a-1) <= |f'(x)| <= C(1-x)^(a-1) on [1-η, 1], for some a >= 1, 0 < c <= C and 0 < η < 1. Then there is a K depending only on n, a and C/c with D_R <= K (v_{M-n} - v_{M-1}) for all large R.
+
+Nothing is assumed about convexity, and f may be constant on intervals away from x = 1. Part (a) was suggested by the referee agent, together with the principle below. Part (b) is an extension that the referee has not seen.
+
+*Principle.* Let 0 <= r0 < R and K >= 1. If delta_r <= g_{r0} + ... + g_{R-1} for every r < r0, and delta_r <= K delta_{R-1} for every r >= r0, then D_R <= K delta_{R-1}. Indeed, in Theorem 2 the brackets with r < r0 are <= 0, because the subtracted sum contains g_{r0}, ..., g_{R-1}. The others are at most delta_r <= K delta_{R-1}.
+
+*Proof of (a).* Let m = |f'(1)|, B = max|f'| and J = ceil(2(n-1)B/m). Take r0 = R - J with R > J.
+- The picks of rounds r >= r0 have x >= 1 - J/R. For large R, |f'| >= m/2 on [1 - J/R, 1], by continuity. So g_r >= m/(2M) for these J rounds, and g_{r0} + ... + g_{R-1} >= Jm/(2M) >= (n-1)B/M.
+- Every round has delta_r <= (n-1)B/M, by the mean value theorem. So the first condition holds.
+- For r >= r0, delta_r = (n-1)|f'(ξ_r)|/M with ξ_r in [1 - J/R, 1]. So K_R = max over r >= r0 of delta_r/delta_{R-1} tends to 1, and the second condition holds with K = K_R >= 1. ∎
+
+*Proof of (b).* Let B = max|f'| and r0 = ceil((1-η)R), with R large enough that r0 < R. For a round r >= r0 put q = R - r.
+- *Gaps.* A gap inside round r is |f'(ξ)|/M with (M-k-1)/M <= 1 - ξ <= (M-k)/M and n(q-1) + 2 <= M - k <= nq. So q/M <= 1 - ξ <= nq/M, and ξ >= r0/R >= 1 - η. Since a >= 1, the gap lies between c q^(a-1) M^(-a) and C (nq)^(a-1) M^(-a). Hence g_r >= c q^(a-1) M^(-a), delta_r <= (n-1) C (nq)^(a-1) M^(-a), and delta_{R-1} >= (n-1) c M^(-a).
+- *Rounds r >= r0.* The bracket of Theorem 2 is at most (n-1) C (nq)^(a-1) M^(-a) - c M^(-a) (1^(a-1) + ... + (q-1)^(a-1)), and the last sum is at least (q-1)^a/a. If the bracket is positive and q >= 2, then q <= 2(q-1) gives q - 1 < Λ := (n-1) a (2n)^(a-1) C/c. So a positive bracket has q <= Q := 1 + Λ, and it is at most delta_r <= K delta_{R-1} with K = (C/c)(nQ)^(a-1).
+- *Rounds r < r0.* Here delta_r <= (n-1)B/M, which tends to 0. The subtracted sum contains g_{r0} + ... + g_{R-1} >= c M^(-a) (R - r0)^a/a >= c M^(-a) (ηR - 1)^a/a, which tends to c (η/n)^a/a > 0. So these brackets are negative for all large R. ∎
+
+The constant 1 in (a) cannot be lowered, as 1 - x shows. Part 4 of `test_theorem.py` checks Theorem 2 and shows the ratios for three profiles that are neither convex nor concave, two of them constant on an interval.
+
 ### Which profiles are covered
 
 | Profile (all nine tested in the paper) | Gap v_k - v_{k+1} | (a, b) | Law | limsup <= 1 |
@@ -186,16 +223,15 @@ The constant 1 cannot be lowered: for v_k = 1 - k/M the picks of consecutive rou
 | 1-x | 1/M | (1, 1) | yes | yes |
 | exp(-x), exp(-5x) | \|f'(ξ)\|/M | (1, 1) | yes | yes |
 | 1-x^2 | (2k+1)/M^2 | (1, 2) | yes | yes |
-| sqrt(1-x) | between 1/2 and 1 times (M-k)^(-1/2) M^(-1/2) | (1/2, 1) | yes | yes, see below |
+| sqrt(1-x): **not of the form (19)**, since f' is unbounded at x = 1 | between 1/2 and 1 times (M-k)^(-1/2) M^(-1/2) | (1/2, 1) | yes | yes, by concavity, see below |
 | (1-x)^2 | (2(M-k)-1)/M^2 | (2, 1) | yes | no: 4/3 at n = 2 |
 | (1+cos πx)/2 | sin(π/2M) sin((k+1/2)π/M) | (2, 2) | yes | see the paper's Proposition 17 |
 | exp(-5 sqrt x) | between constants times (M(k+1))^(-1/2) | (1, 1/2) | yes | yes |
 | exponential order statistics, H_M - H_k | 1/(k+1) | (1, 0) | yes | yes |
 
 - *Cosine:* for 0 <= θ <= π, θ(π-θ)/π <= sin θ <= 4θ(π-θ)/π^2. With θ = (k+1/2)π/M, the gap is between constants times (k+1/2)(M-k-1/2)/M^3 for M >= 2. For k <= M-2 the product (k+1/2)(M-k-1/2) is between 3/8 and 1 times (k+1)(M-k).
-- *sqrt(1-x):* the spreads increase with r, so D_R <= delta_{R-1} follows from Theorem 2 alone. The same holds for all concave values.
-- *General C^1 profiles.* If v_k = f(k/M) with f in C^1[0,1] and f' < 0 on [0,1], then (G) holds with a = b = 1, c = min|f'|, C = max|f'|, λ = 1/M, and Theorem 5 applies. No convexity or concavity is needed.
-- *Convex end with f'(1) = 0.* If |f'(x)| lies between two positive multiples of (1-x)^(a-1) for some a > 1, then (G) holds with b = 1, because 1 - ξ lies between (M-k-1)/M >= (M-k)/(2M) and (M-k)/M for k <= M-2.
+- *sqrt(1-x):* the paper tested this profile, but it is not C^1 at x = 1, so the conjecture does not speak about it. Theorem 4 still applies. The spreads increase with r, so D_R <= delta_{R-1} follows from Theorem 2 alone. The same holds for all concave values.
+- *General C^1 profiles* are covered by Theorem 8. If f' < 0 on all of [0,1], then (G) holds with a = b = 1, c = min|f'|, C = max|f'| and λ = 1/M, and Theorem 5 applies too.
 - *(1-x)^2 with n = 2.* In units of 1/M^2 the round j places before the last has delta = g = 4j + 3. The bracket of Theorem 2 is 3 + 3j - 2j^2, that is 3, 4, 1 and then negative. So **D_R <= (4/3) delta_{R-1} for every R >= 1**. Equality holds at R = 2 (values 16, 9, 4, 1: D_2 = 4, last spread 3), and exact computation shows it at every R = 2 mod 4 up to 398. This proves the constant 4/3 that the paper observed for this profile at n = 2.
 
 ### Theorem 6 (a version without gaps, for rounds with equal values)
@@ -218,7 +254,7 @@ So the law of Theorem 4 also holds, with another constant, if (G) is replaced by
 
 ## 4. Where the hypotheses are sharp
 
-- **Lower bounds on the gaps are needed.** Counterexample A satisfies (G) with a = b = 1, λ = 1/M, c = 1 and C = M + 1. So K must grow with C/c, and an upper bound alone gives nothing.
+- **Lower bounds on the gaps are needed in Theorem 4.** Example A satisfies (G) with a = b = 1, λ = 1/M, c = 1 and C = M + 1. So K must grow with C/c, and an upper bound alone gives nothing.
 - **b >= 0 is needed.** For any b < 0 and n >= 2 take gaps (k+1)^(b-1) for k >= 1 and first gap ζ(1-b). This satisfies (G) with a = 1, λ = c = 1, C = ζ(1-b). By the lower bound D_R >= ζ(1-b) - Σ_{k>=1} (k+1)^(b-1) >= 1, while the last spread tends to 0. This is the paper's scale-free regime.
 - **b = 0 is included.** The sum of 1/k diverges, so the first rounds are repaid in the end, but this can take a number of rounds exponential in C/c.
 - **The end exponent a must stay bounded.** For n = 2, R = 2 and (1-x)^a the ratio is (4^a - 3^a)/(2^a - 1) - 1, which tends to infinity with a. Theorem 7 is the limiting case.
@@ -226,12 +262,12 @@ So the law of Theorem 4 also holds, with another constant, if (G) is replaced by
 
 ## 5. What is still open
 
-1. The exact condition on the end of a convex profile with f'(1) = 0. Power behaviour suffices (Theorem 4), and some infinitely flat profiles fail (Theorem 7). I have not shown that every infinitely flat one fails.
+1. The exact condition at the end when f'(1) = 0. Power behaviour suffices (Theorem 8b), and some infinitely flat profiles fail (Theorem 7). I have not shown that every infinitely flat one fails, not even exp(-2/(1-x)).
 2. Best constants when a > 1. For (1-x)^2, Theorem 2 gives 2.5 at n = 3 and 4.67 at n = 5. The largest ratios seen for R = 97 to 128 are 1.00 and 1.04.
 3. How large M must be in Theorem 5. The proof charges only the smallest gap of a round for the repayment, so it starts late. For exponential order statistics with n = 5, the bound of Theorem 2 is 186 last spreads at R = 128, 3728 at R = 10^4 and 1 at R = 10^5, while the true ratio near R = 128 is 0.50. For exp(-5 sqrt x) it reaches 1 by R = 1024 for n = 3 and 5 (floating point). The constant K of Theorem 4 is explicit but far too large to be useful.
 4. The size of D_R when b < 0, beyond the round bound.
 5. The paper's statements about random values (its Proposition 19 and Section IV) are not touched here.
-6. Independent human review, above all of section 1 against the paper's page. Theorems 4 to 7 are not in Lean.
+6. Independent human review, above all of section 1 against the paper's page. Theorems 4 to 8 are not in Lean.
 
 ## 6. Related work, and what was searched
 
@@ -259,9 +295,12 @@ All on 2026-12-25. Pages other than the paper itself were read through a page to
 
 ## 7. Files and checks
 
-- `counterexamples.py`: both counterexamples in exact rational arithmetic, standard library, about 2 seconds.
-- `check_independent.js`: the same claims in JavaScript with integers only. It shares no code with the Python script and represents the game differently (a sorted list of gains, no players). For counterexample B it takes the drop positions (rho = 2 at every stage) as given and tests the result.
-- `test_theorem.py`: about 15 seconds.
+- `counterexamples.py`: examples B and A in exact rational arithmetic, and exp(-2/(1-x)) with 400-digit decimals. Standard library, about 30 seconds.
+- `check_independent.js`: examples B and A again, in JavaScript with integers only. It shares no code with the Python script and represents the game differently (a sorted list of gains, no players). For example B it takes the drop positions (rho = 2 at every stage) as given and tests the result.
+- `test_theorem.py`: about 20 seconds.
   - Lemma 1, Theorem 2 and Theorem 6 on 60,000 random games with ties: 391,353 rounds, no violation.
   - The nine profiles for n = 2, 3, 5 and R = 97 to 128. The ratios agree with those the paper reports for R in (512, 1024].
   - Lemma 3, steps 1 and 2, on random exponents.
+  - Three non-increasing profiles of the kind in Theorem 8, in exact arithmetic.
+- `REFEREE.md`: report of the referee agent on the version of 18:41. This version follows it.
+- `lean/`: Lemma 1, Theorem 2 and example A.

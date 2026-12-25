@@ -8,6 +8,7 @@ ties between players are broken at random.  Checked after every round r, with sp
 Part 2.  The nine profiles on which the paper tested the law: largest D_R/(last spread) over a range of R,
 and the bound of Theorem 2 divided by the last spread.
 Part 3.  Lemma 3, steps 1 and 2, in floating point: whenever H(p) > S/Lam, then R <= rho p, and q <= Q if a >= 1.
+Part 4.  Theorem 8: profiles that are only non-increasing and C^1, with a flat stretch or f' = 0 before the end.
 """
 import math
 import random
@@ -122,7 +123,54 @@ def part3(trials=4000):
     print(f"part 3: {hits} pairs (R, p) with H(p) > S/Lam in {trials} trials, no violation")
 
 
+def part4():
+    """Largest D_R/(last spread) and largest bound of Theorem 2/(last spread), exact fractions, R in three windows."""
+    from fractions import Fraction as F
+
+    def bump(x):            # f' = -(2x-1)^2: zero at 1/2, f'(1) = -1; neither convex nor concave
+        return 1 - (2 * x - 1) ** 3 / 6
+
+    def shelf(x):           # constant on [1/4, 3/4], f' = -(4x-3) after it and -4(1-4x) before it
+        if x <= F(1, 4):
+            return 2 + (1 - 4 * x) ** 2 / 2
+        return F(2) if x <= F(3, 4) else 2 - (4 * x - 3) ** 2 / 8
+
+    def cubic(x):           # f' = -(1-x)^2 near the end (a = 3) after a shelf on [1/4, 1/2]
+        if x <= F(1, 4):
+            return 1 + (1 - 4 * x) ** 2
+        return F(1) if x <= F(1, 2) else 1 - smooth(x)
+
+    def smooth(x):          # integral from 1/2 to x of (2t-1)(1-t)^2
+        G = lambda t: -(1 - t) ** 3 / 3 + (1 - t) ** 4 / 2
+        return G(x) - G(F(1, 2))
+
+    print("part 4: worst D_R/last spread | worst bound/last spread, for R in 20..29, 100..104, 400..401")
+    for name, f in (("f'(1/2) = 0", bump), ("shelf", shelf), ("shelf, cubic end", cubic)):
+        for n in (2, 3, 5):
+            row = []
+            for window in (range(20, 30), range(100, 105), range(400, 402)):
+                worst, wb = F(0), F(0)
+                for R in window:
+                    M = n * R
+                    v = [f(F(k, M)) for k in range(M)]
+                    assert all(x >= y for x, y in zip(v, v[1:]))
+                    gain, rounds = [F(0)] * n, []
+                    for r in range(R):
+                        w = v[n * r: n * r + n]
+                        for place, i in enumerate(sorted(range(n), key=lambda i: (gain[i], i))):
+                            gain[i] += w[place]
+                        rounds.append((w[0] - w[-1], min(a - b for a, b in zip(w, w[1:]))))
+                    D, tail, bound = max(gain) - min(gain), F(0), F(0)
+                    for d, g in reversed(rounds):
+                        bound, tail = max(bound, d - tail), tail + g
+                    assert D <= bound
+                    worst, wb = max(worst, D / rounds[-1][0]), max(wb, bound / rounds[-1][0])
+                row.append(f"{float(worst):.3f} | {float(wb):.3f}")
+            print(f"   {name:17s} n={n}  " + "    ".join(row))
+
+
 if __name__ == "__main__":
     part1()
     part2()
     part3()
+    part4()
