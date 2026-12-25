@@ -68,4 +68,15 @@ Rules in force:
   rounds with scores shown. One-shot arm: 3 agents of 5 programs each, no scores and no energy computations.
   - **Predictions:** evolve's best beats the spiral held-out (85%) and reaches 0.5520 (55%); one-shot's best beats the spiral held-out (55%);
     evolve ends above one-shot (75%). A locally hexagonal band or patch rule wins (70%).
-
+- 03:31 `resolution.py`: value-gated build passes (`r1-ideas.md` mechanism 1). `next_build` ranks lines by significance times `line_odds` (P_WEEK
+  as two passes of evidence, plus hits and misses) over mean pass cost; a started line has no preference; every fourth pass goes to an
+  untried line; two passes in a row with no rung at the bar park the line (`build --problem N` unparks). On #873's recorded passes this
+  parks after pass 4 ($97.6 of $242.1) and loses R46. A replay on the one history it was designed from is not evidence that it helps.
+  It trusts the judges' significance ratings, which are unmeasured: if the anchor test fails, set `park_after` to 0.
+  Not done: the same rule inside `harness.engine_program` (`stall`), which waits for the fixer agent. 69 campaign tests pass in WSL.
+- 03:32 `sphere/sketch.md`: a side product of preparing the Thomson task. A short argument suggests that the hexagonal constant is an UPPER bound for
+  the second-order Riesz energy on the sphere for all 0 < s < 2 (Coulomb included), with a power-saving error, for every N; arXiv:2607.08049 has
+  s = 2 only. The new step is that a cell whose point is placed at random costs nothing on average, so patch boundaries need no care.
+  One agent writes the full proof and tests it numerically, another looks for prior art. **Prediction:** the proof survives with some
+  exponent (80%); the o() version for s = 0 is known (90%) and for 0 < s < 2 is known or an accepted remark (65%); the rate is not
+  found (50%).
