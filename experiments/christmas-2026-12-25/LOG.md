@@ -101,3 +101,8 @@ Rules in force:
   A bond percolation bounds on the degree-5 Archimedean lattices (`percolation/`; bounds unchanged since 2003); B self-avoiding walk bounds on the eight Laves lattices
   (`saw-laves/`; Alm 2005); C larger (n,r)-arcs in PG(2,19) and PG(2,16) (`arcs/`). Others post in this area daily, so collisions are likely.
   **Predictions:** A improves at least one bound (75%); B at least one upper bound (75%); C at least one arc (20%).
+- 03:45 `jail.py` reviewed and committed, not wired in yet (harness.py is with the fixer agent). Linux: namespaces, private root, seccomp, limits; refuses to run
+  a script it cannot contain. Windows: partial (no child processes, memory and CPU limits; reads and network are NOT blocked). Tests rerun by
+  me: Windows 45, 21 skipped; WSL 45, 8 skipped; all pass. Not tested with numpy, sympy, pysat or cypari2 inside the Linux jail (not installed).
+  To wire: `sandbox_prefix` returns `jail.jail_prefix(folder, [solver_site_dir()])`; both `run.sh` writers need `python -I`, because a jailed
+  script can plant `subprocess.py` for the uncontained `runner.py` (reproduced by the agent).
