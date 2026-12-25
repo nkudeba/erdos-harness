@@ -197,3 +197,6 @@ Rules in force:
   - **Still foolable:** a search script that lies and exits 0; a checker that tests a true but irrelevant property.
   - **Left for the operator** (each needs a decision or real Lean): program children skip the audit; `audit_passes` accepts a missing kernel replay (pinned by a test); Lean compiles a final proof before
     the ban scan; sound proofs with over 20000 characters of output fail; `long_compute.py` cannot start on Windows (`fcntl`). To confirm in Lean: `harness.py regress --references`.
+- 04:23 **Referee calibration, round 2: smaller set, fixed before any item was judged.** The number-theory writer delivered nothing: the session's automatic safety check blocked its first script, and it
+  stopped. Its share is not reassigned. Set H is now up to 18 false and 9 true items (combinatorics, analysis, logic/computing), so number theory is untested in this round. Usable: false accepts <= 15% and
+  false rejects <= 2 of 9. The rule for changing the referee keeps its margin of 3 fewer false accepts, which is harder to reach with fewer items. Predictions scale: A accepts 3 of 18, D 2, F 1, B 4.
