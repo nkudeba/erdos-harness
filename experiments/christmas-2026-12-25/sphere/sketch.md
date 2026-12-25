@@ -1,6 +1,8 @@
 # Sketch: the hexagonal constant is an upper bound for the second term, 0 < s < 2, with a power saving
 
-Written by the loop's main agent, 2026-12-25 03:32. Status: SKETCH, unrefereed. Novelty unknown.
+Written by the loop's main agent, 2026-12-25 03:32. Status: KNOWN, dropped the same morning (`prior-art.md`). Never proved in full here.
+The same construction with the same N^(11/10) error at s = 1 was posted on 20 Dec 2026 (Physics Commons issue 4425), and issue 6864 (24 Dec)
+claims O(N), better than the stretch below. The o() version for all 0 < s < 2 is claimed by two preprints of Oct and Dec 2026.
 
 Setting. S^2, normalised area sigma. For s in (0, 2) let k(x, y) = |x - y|^(-s); for s = 0 let k = log(1/|x - y|).
 E_s(N) = min over N-point sets of the sum of k(x_i, x_j) over ordered pairs i != j. I_s = the energy of sigma.
