@@ -167,3 +167,17 @@ Rules in force:
     **Prediction:** 82% with the 0-3 scale, 90% with pairwise choice, at most 2 of 48 items named.
 - 04:10 Thomson: islands 1 and 2 finished (best training 0.552179, p31, irregular icosahedral nets with exactly n points and no defects). p21's held-out score is missing: its submitter's timeout killed
   the run after the training score. `evolve.py` must be able to fill such gaps; to do with the module review's findings. Ruling on p31: choosing the net by edge lengths is allowed (no energy).
+- 04:11 **Thomson program search: the loop with scores beats the same number of blind programs, held out.** Winner of each arm chosen on training sizes (211 to 4999), then opened on 7001, 12289, 20011:
+  | arm | programs | winner | training | held out |
+  |---|---|---|---|---|
+  | search, 3 islands | 15 (14 valid) | p32 | 0.552211 | **0.552573** |
+  | one shot, no scores shown | 15 | p25 | 0.552043 | 0.552300 |
+  | seed spiral | | p2 | 0.550936 | 0.551153 |
+  Conjectured limit 0.553051. The gap to it falls from 0.0019 (spiral) to 0.0005 (p32).
+  - **Not blind to the sizes:** island 0, which made p32, had read the list of held-out sizes in `task.json` (it says it neither ran nor tuned at them). So `fresh_sizes.py` drew 12 new sizes from
+    the clock (seed 1798189855, 339 to 15526) after all programs were frozen, and scored them with an energy routine written apart from `score.py`: means p32 0.552317, p31 0.552281, p25 0.552200, spiral 0.551059.
+    p32 beats the spiral at 12 of 12. Fix for `evolve.py`: `task.json` must not show the held-out sizes to proposers.
+  - **Predictions:** beats the spiral held out (85%) yes; reaches 0.5520 (55%) yes; one-shot beats the spiral (55%) yes; search above one-shot (75%) yes; a locally hexagonal rule wins (70%) yes.
+  - **Limits:** one task, one run an arm; the search arm used about 810k tokens against 255k; its agents also did their own shear calculations offline. So "more thinking per program" may explain part of it.
+  - **Mechanism found by all three islands and by the blind arm:** one hexagonal sheet closed on an icosahedral net with only 12 five-fold points, carried over by an exactly equal-area map. p32 adds a shear-reducing flow
+    and opens one-spacing dislocation strips above n = 4000. Whether this rule is new is unknown: prior-art check launched before any claim.
