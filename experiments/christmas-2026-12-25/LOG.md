@@ -260,3 +260,5 @@ Rules in force:
 - 17:46 Real Lean: seven of the eight Lean-backed test files checked (test_audit apart), all passing: deductive_lean 4, noncomputable_repair 4, open_negation 16, premise_weaken 43, sweep_and_caps 39, cascade_guard 21,
   deductive_mode 112 (its last line is not "OK"; being read). test_campaign is running.
 - 17:46 Round 2 of the referee calibration: `calibration/round2.py` deals and scores unpaired sets (hidden, natural, true) and applies the rule fixed at 04:06 and 04:23. Checked on made-up verdicts. Items due 19:15.
+- 17:47 **All nine Lean-backed test files pass with real Lean** (test_audit 15, the seven above including deductive_mode's 112, test_campaign 19: 273 tests). With the 21 replayed proofs and the 16 refused attacks, today's
+  gate changes are now confirmed in real Lean and not only on text.
