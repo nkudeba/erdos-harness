@@ -212,3 +212,10 @@ Rules in force:
 - 04:33 **Judges no longer accept what they did not read** (F11 of `r1-judges.md`). Statements over 3000 characters lost their end with no mark, proofs under `Proof.` or `PROOF of (a):` landed in another field, and
   a repeated header dropped the text after it. Now: those headers are read, nothing after a repeated header is lost, a statement is cut only past 6000 characters and says so, proofs are shown up to 60000
   (was 24000), and a claim with no proof, a cut statement or a cut proof stays `unjudged` whatever the judges say; the next session is told why. F13 was already fixed.
+- 17:02 **The session was down from 04:35 to 17:00.** All agents stopped with it; files on disk survived. A new 5-hour window started with 1% used (resets 21:50). The user approved installing Lean, Mathlib and
+  python-sat in WSL: running (elan's official installer, the versions pinned in `formal/`, `~/formal`; python-sat 1.9.dev27 from PyPI in the user site).
+- 17:02 **Judges see earlier rejections** (F8 of `r1-judges.md`). A claim could be judged again after each repair until it passed, and no judge knew. Now every rejection travels with the claim and its later
+  versions, the next referee and adversary must say whether each is answered, and from the third look two referees must pass it. The same holds for a program's lemma from cycle to cycle.
+- 17:02 **Review of `evolve.py`, `laws.py` and the scheduler is in** (`judges/r2-modules.md`). The worst of it: my law finder chose the winner on points the proposer had seen, so one overfit submission hid a true
+  law in 99% of trials; on integer data it reported a rounded median as a law in 72%; on Windows a program could read the answers (WSL: closed by the jail). My blind test's "0 false reports of 3" said
+  nothing, since nobody had tried to overfit. All seven fixes accepted; until they are in, `laws.py` is not to be used on real data. The scheduler is sound, parking adds little.

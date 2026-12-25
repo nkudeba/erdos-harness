@@ -1270,6 +1270,51 @@ class NothingIsCutUnseen(unittest.TestCase):
         self.assertIn(H.STATEMENT_CUT, self.claim("PROOF: p", "x " * 4000)["statement"])
 
 
+class JudgedAgain(unittest.TestCase):
+    """A claim judged until it passes gets through by luck (2026-12-25)."""
+
+    def validate(self, c, referees):
+        asked, left = [], list(referees)
+
+        def call(purpose, prompt, *a, **k):
+            asked.append((purpose, prompt))
+            ans = {"engine-adversary": '{"broken": false}', "engine-novelty": '{"verdict": "new", "significance": 2}'}.get(purpose)
+            return "```json\n" + (ans or left.pop(0)) + "\n```", {}
+        c["validation"] = H.engine_validate(call, H.EngineSettings(), "S", "known", c, H._DiscoverySpend(50))
+        return asked
+
+    def test_the_next_judges_see_what_was_held_against_it_and_the_third_look_needs_two(self):
+        no, yes = '{"valid": false, "first_error": "step %d fails", "fixable": true}', '{"valid": true}'
+        c = {"id": "C1", "session": "s", "status": "PROVED", "type": "QUANT", "statement": "x", "proof": "p"}
+        asked = self.validate(c, [no % 1])
+        self.assertNotIn("EARLIER REJECTIONS", asked[0][1])
+        c2 = {**c, "id": "C1r", "rejections": H.past_rejections(c)}
+        c2.pop("validation")
+        asked = self.validate(c2, [no % 2])
+        self.assertTrue(all("[1] REFEREE: step 1 fails" in p for _, p in asked))
+        c3 = {**c2, "id": "C1g1", "rejections": H.past_rejections(c2)}
+        c3.pop("validation")
+        self.assertEqual(len(c3["rejections"]), 2)
+        asked = self.validate(dict(c3), [yes, no % 3])
+        self.assertIn("[2] REFEREE: step 2 fails", asked[0][1])
+        self.assertEqual([p for p, _ in asked].count("engine-referee"), 2)
+        self.assertNotIn("engine-novelty", [p for p, _ in asked])
+        c4 = dict(c3)
+        self.validate(c4, [yes, no % 3])
+        self.assertEqual((c4["validation"]["status"], c4["validation"]["first_referee"]["valid"]), ("broken", True))
+        c5 = dict(c3)
+        self.validate(c5, [yes, yes])
+        self.assertEqual(c5["validation"]["status"], "validated-new")
+
+    def test_one_claim_judged_again_keeps_its_history(self):
+        no = '{"valid": false, "first_error": "lemma 2 is not stated"}'
+        c = {"id": "C1", "session": "s", "status": "PROVED", "type": "QUANT", "statement": "x", "proof": "p"}
+        self.validate(c, [no])
+        asked = self.validate(c, [no])
+        self.assertIn("lemma 2 is not stated", asked[0][1])
+        self.assertEqual(H.past_rejections(c), ["REFEREE: lemma 2 is not stated"])      # the same objection counts once
+
+
 class LiteratureGate(unittest.TestCase):
     """2026-10-15: #1199 was settled by arXiv:2607.17333 in July 2026 while erdosproblems.com still listed it open, and the
     campaign spent $83 on it. The engine now searches the literature before the map, and stops if a paper settles it."""

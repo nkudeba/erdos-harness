@@ -5337,7 +5337,7 @@ def engine_repair(call, s: "EngineSettings", statement: str, known: str, c: dict
     new = {"id": f"{c.get('id')}r", "session": c.get("session"), "_kind": c.get("_kind"), "status": c.get("status"),
            "type": c.get("type"), "statement": clip_statement(secs["STATEMENT"]), "beyond": c.get("beyond", ""),
            "proof": secs.get("PROOF", ""), "repaired_from": engine_claim_key(c), "changes": secs.get("CHANGES", "")[:3000],
-           "repair_cost": round(rc, 4)}
+           "repair_cost": round(rc, 4), "rejections": past_rejections(c)}
     new["validation"] = engine_validate(call, s, statement, known, new, spend, lemmas=engine_lemmas(new, ledger or []))
     if search is not None and new["validation"]["status"] == "validated-new" and spend.room(s.novelty_budget + 0.3):
         lit = engine_literature_check(call, search, s, statement, new)
@@ -5568,6 +5568,23 @@ def concerns_context(c: dict) -> str:
     return "\n\nTHE AUTHORS' OWN UNRESOLVED CONCERNS (decide each one):\n" + clip_middle(str(c.get("concerns")), 2000)
 
 
+def past_rejections(c: dict) -> list[str]:
+    """What the judges held against this claim, or an earlier version of it, each time they rejected it."""
+    past = list(c.get("rejections") or [])
+    now_ = _objection(c)
+    return past + [now_] if now_ and now_ not in past else past
+
+
+def rejections_context(past: list[str]) -> str:
+    """Earlier rejections, for the next judges. A claim that is judged until it passes gets through by luck: a judge who
+    misses one error in ten misses it once in four tries a third of the time (2026-12-25)."""
+    if not past:
+        return ""
+    return ("\n\nEARLIER REJECTIONS of this claim or of an earlier version of it. Say of each one whether the text above now "
+            "answers it. One that still stands is an error:\n"
+            + "\n".join(f"[{i + 1}] {clip_middle(p, 1200)}" for i, p in enumerate(past[-5:])))
+
+
 def _claim_text(c: dict) -> str:
     lead = "The following statement is FALSE:\n" if c.get("status") == "REFUTED" else ""
     return f"{lead}{c['statement']}\n(type {c.get('type')}; the team says it goes beyond the known results as follows: {c.get('beyond') or 'not stated'})"
@@ -5580,7 +5597,10 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
     joins the verdicts)."""
     claim = _claim_text(c)
     proof = clip_middle(c.get("proof") or "(no proof given)", PROOF_ROOM) + lemma_context(lemmas) + concerns_context(c)
-    unseen = claim_unseen(c)
+    unseen, past = claim_unseen(c), past_rejections(c)
+    proof += rejections_context(past)
+    if past:
+        c["rejections"] = past                           # the verdict they came from is about to be replaced
     with ThreadPoolExecutor(max_workers=2) as ex:
         fr = ex.submit(_discovery_call, call, "engine-referee",
                        CLAIM_REFEREE_PROMPT.format(statement=statement, claim=claim, proof=proof), s.judge_effort, s.judge_budget)
@@ -5601,6 +5621,12 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
             spend.add(c2)
             v["cost"], v["unreadable"] = round(v["cost"] + c2, 4), [*(v.get("unreadable") or []), name]
             v[name] = json_tail_any(t2) if t2 else v[name]
+    if len(past) >= 2 and not unseen and engine_status(v).startswith("valid"):      # the third look: two referees must pass it
+        t2, c2, e2 = _discovery_call(call, "engine-referee", CLAIM_REFEREE_PROMPT.format(statement=statement, claim=claim, proof=proof),
+                                     s.judge_effort, s.judge_budget)
+        spend.add(c2)
+        v["cost"] = round(v["cost"] + c2, 4)
+        v["first_referee"], v["referee"] = v["referee"], json_tail_any(t2) if t2 else {"error": e2}
     if (novelty and not unseen and v["referee"].get("valid") is True and v["adversary"].get("broken") is False
             and spend.room(2 * s.novelty_budget)):
         # Two judges and the conservative verdict: on #1203 one call called a result new and another, for the same
@@ -6895,6 +6921,7 @@ def engine_gap_phase(call, session, s: "EngineSettings", statement: str, lean: s
             new = {**pick, "id": f"{base.get('id')}g{r}", "session": base.get("session"), "_kind": "gap",
                    "repaired_from": engine_claim_key(cur), "gap_cost": round(float(cost or 0.0), 4)}
             if pick["status"] == "PROVED":
+                new["rejections"] = past_rejections(cur)
                 new["supersedes"] = base.get("id")       # a refutation never stands in for the lemma it refutes
             else:
                 new["refutes"] = base.get("id")
@@ -7289,6 +7316,8 @@ def program_judge_lemma(call, s: "EngineSettings", statement: str, known: str, s
     if "session_statement" not in pick:
         pick["session_statement"] = pick.get("statement")
         pick["statement"] = lemma["statement"]
+        if pick["status"] == "PROVED":                   # each cycle's attack is another look at the same lemma
+            pick["rejections"] = [f["why"] for f in lemma.get("failures") or [] if re.match(r"REFEREE:|ADVERSARY:", str(f.get("why")))]
     engine_resolve(claims)
     est = [{"id": l["id"], "statement": l["statement"]} for l in sk["lemmas"] if l.get("status") == "established"]
     for c in engine_with_lemmas([pick], claims, s.validate_max):
