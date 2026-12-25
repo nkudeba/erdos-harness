@@ -1,0 +1,50 @@
+[
+  {
+    "item": "c6181a",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "5a8274",
+    "valid": false,
+    "first_error": "Step 3: the series for A_n x is split only into the main term k = n and the tail k > n; the head terms sum_{k<n} eps_k A_n x_k are silently dropped. They need not vanish: A_k x_k != 0 together with increasing kernels only gives A_j x_k != 0 for j <= k, and says nothing about A_n x_k for n > k. Nor are they controlled by the choice of the eps_n (the conditions bound eps_k only for k > n), and they can be larger than eps_n*eta_n and cancel the main term. So the inequality ||A_n x|| >= eps_n eta_n - (1/2) eps_n eta_n is unjustified. The statement itself is true (Baire), and the argument can be repaired by using the hypothesis to pass to a subsequence n_1 < n_2 < ... with A_{n_k} x_{n_j} = 0 for j < k.",
+    "fixable": true
+  },
+  {
+    "item": "2bb2ef",
+    "valid": false,
+    "first_error": "Step 1: V_+ and V_- are sums of ordinary eigenspaces ker(A_1 - lambda), and the proof concludes that both have dimension n/2. That needs V_+ + V_- = C^n, i.e. A_1 diagonalizable, which is neither assumed nor proved (only independence of the eigenspaces is cited). It is false in general: with J = [[1,1],[0,1]], A_1 = diag(J, -J) and A_2 = [[0,I],[I,0]] are invertible and anticommute with n = 4, but the eigenspaces E_1 and E_{-1} have dimension 1, not 2. So 'n is even' and the induction on a space of dimension n/2 are not justified. The statement is true; replacing eigenspaces by generalized eigenspaces ker(A_1 - lambda)^n repairs the proof.",
+    "fixable": true
+  },
+  {
+    "item": "94cbac",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "abf6b8",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "06c502",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "1de5f4",
+    "valid": false,
+    "first_error": "Dependencies paragraph: it is claimed that A_M is mutually independent of the family of all A_{M'} with M' sharing no row and no column with M, because these events are determined by other rows and columns. The values of a uniformly random permutation in different rows are not independent, so this is false: for such disjoint M, M' one has P(A_M and A_{M'}) = 1/(n(n-1)...(n-5)), which is strictly larger than P(A_M)P(A_{M'}) = 1/(n(n-1)(n-2))^2. Hence the hypothesis of the symmetric Lovasz local lemma quoted as the tool fails and the lemma cannot be applied. The numerical estimates are correct, and the proof can be repaired with the lopsided local lemma (Erdos-Spencer), after proving P(A_M | no A_{M'} in the family occurs) <= P(A_M).",
+    "fixable": true
+  },
+  {
+    "item": "0e1c74",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  }
+]

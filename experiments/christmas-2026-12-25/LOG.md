@@ -141,3 +141,12 @@ Rules in force:
 - 04:03 Calibration: all A, B and D verdicts are in, F1-1, F2-2 and the labels of bases 9 to 16 are missing. Nothing scored yet. `packets.py` gained `--drop` for scoring and a `reasons` sheet
   for lucky rejects, written before I saw any verdict.
 - 04:03 Red team on `jail.py` and a review of `evolve.py`, `laws.py` and the resolution scheduler launched (reports go to `judges/r2-jail.md` and `judges/r2-modules.md`).
+- 04:06 **Referee calibration, round 1: every protocol is perfect, so the items were too easy.** 24 judges, 192 verdicts, 0 wrong: 0 of 24 flawed accepted and 0 of 24 sound
+  refused for each of A (engine's referee), D (step by step), F (with Python) and B (engine's adversary). 95% bound per protocol: at most 14.2% either way. All 24
+  rejections by A name the planted flaw (read by me against the key), so none is lucky. No sign of the key in any packet; labels confirmed by three checkers, no base dropped.
+  - **Predictions, all wrong:** A misses 4 (0), D 3 (0), F 2 (0), B 7 (0), false rejects 3 (0). I underrated the judges on short proofs.
+  - **What it means:** on a proof of about 1700 characters with one flaw, the engine's referee is reliable. It says nothing about long proofs, natural errors, or
+    claims near a judge's own ability, which is where the harness works. By the rule, no protocol change; the next set must be harder.
+  - Data: `calibration/r1/` (items, key, deal, labels, verdicts). Spent: never use these items to rate a judge again.
+- 04:06 Anchor test dealt (`calibration/anchors.py`): two judges rate all 36 with the engine's 0-3 scale, three judges compare 108 pairs. SHA-256: key
+  1662f1ec2b1b648bdb57e2b2e364db2760fd6f8815c27a05902b39ebf76a7a3a, deal 0f81154bbe7e65f117db21f19c0cd1457127e32831b950bdd3c86be2755b95f4. Rule and prediction: 03:34 above.

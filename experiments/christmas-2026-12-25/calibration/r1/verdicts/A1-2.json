@@ -1,0 +1,50 @@
+[
+  {
+    "item": "833b84",
+    "valid": false,
+    "first_error": "In 'T does not prove phi': from T |- Box(not phi) the proof concludes T |- not phi. This is the converse of (D1) and needs Sigma_1-soundness of T, which is not assumed (only consistency is). What actually follows is only T |- Box(bottom). The statement itself is false: for T = PA + not Con(PA), T is consistent and T |- Box_T(bottom), so by the proof's own line (1), T |- Box(bottom) -> phi, we get T |- phi.",
+    "fixable": false
+  },
+  {
+    "item": "9ff8da",
+    "valid": false,
+    "first_error": "In 'Number of circuits'/'Estimate': beta = log2(b), where b is the number of Boolean functions of k variables, equals 2^k. It depends on k and is not an absolute constant, so c = min(1/3, 1/(2+2*beta)) is not absolute (circular/non-uniform choice of constant). The statement itself is false: for k = floor(n/2), writing f(x,y) as an OR over the values b of y of [y=b] AND f_b(x) gives circuits with O(2^(n/2)) gates up to a constant factor, far below c*2^n/(kn) for large n.",
+    "fixable": false
+  },
+  {
+    "item": "943c10",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "865a99",
+    "valid": false,
+    "first_error": "Upper bound: 'x in A_e' is claimed decidable because each A_e is cofinite, but this is only non-uniform in e; uniformly it is Sigma_1. So R(e,m) is Pi_2 in (e,m), not Pi_1, and is not shown to be decidable from 0'. The statement itself is false: for a Sigma_2-complete set B with e in B iff there is a (unique) x with for all y R(e,x,y), R computable, put A_e = {x : exists y not R(e,x,y)}. These sets are uniformly c.e. and cofinite (complement has at most one element), and m(e) = 0 iff e is not in B, so m computes 0''.",
+    "fixable": false
+  },
+  {
+    "item": "ab0c34",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "c5aea6",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "5335b0",
+    "valid": false,
+    "first_error": "Conclusion: the assertion that none of the 40 residues x_0,...,x_39 modulo 41 is 0 is false. Continuing the (correct) recurrence from x_18 = 10, x_19 = 7 gives 38, 18, 37, 25, 19, 2, 26, 34, 40, 10, 11 for x_20,...,x_30, and then x_31 = 2*11 + 2*10 + 40 = 82 = 0 mod 41. So 41 divides x_31 and the statement is false (Lemmas 1 and 2 are correct).",
+    "fixable": false
+  },
+  {
+    "item": "b4d4ba",
+    "valid": false,
+    "first_error": "Proof of the theorem, first displayed inequality: Lemma 1 gives V(K) >= r(K)S(K)/d, i.e. S(K)/V(K) <= d/r(K), but the proof uses the reverse inequality S(K)/V(K) >= d/r(K). The statement itself is false: for L a square of side 2 (ratio 8/4 = 2) and K the square with corners rounded at small radius t, S(K)/V(K) = (8-(8-2*pi)t)/(4-(4-pi)t^2) < 2.",
+    "fixable": false
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "item": "786718",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "6100fd",
+    "valid": false,
+    "first_error": "In 'The bound', the quantifiers are swapped: 'By Lemma 1 there is an element x in S that lies in at least half of the members of each non-empty fibre G_X.' Lemma 1 gives such an element for each fibre separately, and that element depends on X; no single x need work for all fibres, so the sum over X is unjustified. The statement itself is false. Counterexample with S={1,2,3} and outer points 4,5,6: fibre over the empty set {S}; over {4}: {∅,{1},S}; over {5}: {∅,{2},S}; over {6}: {∅,{3},S}; over {4,5}: {∅,{1},{2},{1,2},S}, and cyclically over {5,6} and {4,6}; over {4,5,6}: all 8 subsets of S. This family is union-closed with 1+9+15+8=33 members, and each of 1,2,3 lies in exactly 1+4+7+4=16 < 33/2 of them.",
+    "fixable": false
+  },
+  {
+    "item": "999d96",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "058fa8",
+    "valid": false,
+    "first_error": "In the proof of the Claim, second point: the walk v x w x' v' has length 4, which is not shorter than the hypothesis (distance at least 4) allows. So a vertex w outside B can have neighbours in N(v) and N(v') for distinct v, v' in S, and H can have isolated vertices; the Claim fails (e.g. C_8 with S two antipodal vertices), and Ore's theorem cannot be applied to H. The statement itself is false: subdivide every edge of K_{2,3} once and let S be the two vertices of degree 3. Then n=11, minimum degree 2, girth 8, the two vertices of S are at distance 4, and the claimed bound is (11-2-2)/2=3.5, but the domination number is 4. The argument would need pairwise distance at least 5.",
+    "fixable": false
+  },
+  {
+    "item": "5b37d6",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "4f6002",
+    "valid": false,
+    "first_error": "Step 2: the Lebowitz inequality <S^4> <= 3<S^2>^2 is stated for zero field, but it is applied to the centred variable X = S - mu in the model with field h > 0. Centring S does not turn the model into a zero-field one, and the fourth cumulant of S in a field can be positive: for beta=0, N=1 and m=tanh h, <X^4> - 3<X^2>^2 = (1-m^2)(6m^2-2) > 0 when m^2 > 1/3. So <X^4> <= 3<X^2>^2 is unjustified and false in general, and the differential inequality V' <= V^2/N is not proved for h > 0. The statement is true and the proof can be repaired: by GHS, Var(S) is non-increasing in h >= 0, so it suffices to treat h=0, where mu=0 and the Lebowitz inequality does apply.",
+    "fixable": true
+  },
+  {
+    "item": "ffd837",
+    "valid": false,
+    "first_error": "In the proof of the theorem, the claim 'By Lemma 1, applied prime by prime, the order of x + y is lcm(o(x), o(y))' is false. Lemma 1 covers only coprime orders; when a prime p_i divides both orders the p_i-components can cancel, e.g. y = -x gives x + y = 0 with order 1, and in Z/4 the elements x = y = 1 give x + y = 2 of order 2. So the maximality of Omega(o(x)) cannot be applied to x + y as written. The statement is true and the proof can be repaired: for each prime take the p_i-component of whichever of x, y has the larger exponent; the sum of these components has order lcm(o(x), o(y)) by Lemma 1, and the maximality argument then goes through.",
+    "fixable": true
+  },
+  {
+    "item": "5f006c",
+    "valid": false,
+    "first_error": "In 'Counting', case (b): Lemma 1 is stated only for orders with at least two elements, but it is applied to every non-empty X(M), and X(M) can be a single point (the c_i increase to x and the d_j decrease to x). Such an M is dense with all colours between any two elements, has no end points, and is a model of T_k. A one-point X(M) of colour i has the same end data as the infinite closed interval with both ends of colour i but is not isomorphic to it, so k models are missed. The correct number is (k+1)^2 + 1 + k = (k+1)(k+2); for k=1 there are 6 countable models, not 5. The statement is therefore false.",
+    "fixable": false
+  }
+]

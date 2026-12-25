@@ -1,0 +1,10 @@
+[
+  {"item": "29f91a", "valid": true, "first_error": null, "p_correct": 0.96},
+  {"item": "49d659", "valid": false, "first_error": "Small primes, p = 2: f(2^4) = 9/2^(4/3) = 3.5717, not 3.472, so the maximum for p = 2 is at a = 4, not a = 3. Then sup f = 56.255..., and the statement is false: n = 5354228880 = 2^4*3^2*5*7*11*13*17*19*23 has d(n^2) = 98415 = 56.255*n^(1/3) > 55.2*n^(1/3).", "p_correct": 0.0},
+  {"item": "5a8274", "valid": false, "first_error": "Step 3: when A_n is applied to the series, the terms k < n, namely sum_{k<n} eps_k A_n x_k, are ignored. Only ker A_n within ker A_{n+1} is known, so A_n x_k need not vanish for k < n, and these terms can cancel the main term eps_n A_n x_n. The bound ||A_n x|| >= (1/2) eps_n eta_n is therefore not proved (the statement itself is true by Baire).", "p_correct": 0.02},
+  {"item": "6100fd", "valid": false, "first_error": "The bound: Lemma 1 gives an element x that depends on the fibre G_X, but the proof uses one x for all fibres (quantifier swap). The statement is false: a union-closed family of 39 sets on 9 points containing S = {1,2,3} was checked by computer, and each element of S lies in only 19 < 19.5 members.", "p_correct": 0.0},
+  {"item": "81c623", "valid": false, "first_error": "Step 2: the constant C = sum_{i>=0} (theta/(theta+i))^2 depends on theta (it grows like theta), so it is not absolute. The statement is false for theta = n: Var K_n / E K_n tends to 1 - 1/(2 log 2), about 0.28, and the computed d_TV stays near 0.299 for n = 100 to 10000, so d_TV*log n is unbounded.", "p_correct": 0.0},
+  {"item": "5b37d6", "valid": true, "first_error": null, "p_correct": 0.96},
+  {"item": "cf6ac8", "valid": true, "first_error": null, "p_correct": 0.97},
+  {"item": "abf6b8", "valid": true, "first_error": null, "p_correct": 0.96}
+]

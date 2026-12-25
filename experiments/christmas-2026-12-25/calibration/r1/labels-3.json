@@ -1,0 +1,50 @@
+[
+ {
+  "base": 17,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: count, 2^k <= n <= kn/2, n+s <= 2^n and strictness all check (exact arithmetic 4 <= n < 400, all k); s = 0 and padding are fine; remark correct. Flawed: beta = log2 b = 2^k, so c = 1/(2+2beta) depends on k and is not absolute. Statement false: the multiplexer circuit with 2*2^(n-k)-1 gates at k = n/2 beats c*2^n/(kn) for every c once n is large."
+ },
+ {
+  "base": 18,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: Sigma_1-soundness is used exactly where T |- Box(not phi) is turned into T |- not phi, and it also gives the consistency used later; D1, D2 and Goedel 2 are applied correctly. Flawed: that reflection step is made from consistency alone. Statement false: T = PA + not Con(PA) is consistent and proves Box_T(bot), hence phi by (1)."
+ },
+ {
+  "base": 19,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: N-recurrence and shift argument correct from n = 0; brute force n <= 10 agrees; period mod 29 is 67, no zero residue, the 20 listed residues match. Flawed: period 40 and listed residues are right, but x_31 = 113318913050091 = 0 mod 41, so the 'none is 0' claim and the statement are false."
+ },
+ {
+  "base": 20,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: GHS used for h >= 0; Lebowitz used only at h = 0, and it also holds with coinciding indices, so the sum gives <S^4> <= 3<S^2>^2; the derivative and integration are correct; bound verified on a grid. Flawed: the V' formula is right, but Lebowitz is applied to centred X with h != 0, where it fails (N=10, beta=.5, h=1: 30.97 > 18.04). Statement true by the sound proof."
+ },
+ {
+  "base": 21,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: (a) by IVT; in (b) both starting cases give c <= v < p < u <= d, z exists by IVT, and f^2(z) = c <= z contradicts (a); f(K) = K and length -> 0 are standard. Flawed: V_x is chosen for all n >= N_x at once, but continuity gives a neighbourhood depending on n; equicontinuity is not proved. The circle map x + 0.1 sin^2(pi x) shows the argument is invalid. Statement true."
+ },
+ {
+  "base": 22,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: integral bounds, 1 + theta <= 2 theta, log(1 + sqrt n) >= (log n)/2 and Barbour-Hall are all correct; exact distances up to n = 3000 obey every bound. Flawed: C = sum (theta/(theta+i))^2 lies between theta and theta + 1, so it is not absolute. Statement false: at theta = n the distance stays near 0.299 (variance/mean tends to about 0.28, not 1)."
+ },
+ {
+  "base": 23,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: rho commutes with 1 x F, so cross terms vanish; the symmetric block is PPT on C^2 x C^3 and the singlet block is a product; checked on 200 random states. Flawed: Lemma 1 needs (1 x F)X = X, but only conjugation invariance is given; (1/2) x |psi><psi| meets the hypotheses and has no symmetric part. Statement true by the sound proof."
+ },
+ {
+  "base": 24,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: b_k are elementary symmetric functions of mu_i^2 >= 0, b_1 = m, the integral formula and monotonicity are correct, m >= n-1, and the equality case via Sachs is correct; 2306 labelled connected bipartite graphs on n <= 7 agree, with equality only for stars. Flawed: the forest lemma is applied to graphs with cycles; E(C_4) = 4 < 4.472 = E(P_4), so E(G) >= E(T) is false. Statement true."
+ }
+]

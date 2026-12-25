@@ -1,0 +1,50 @@
+[
+  {
+    "item": "4f6002",
+    "valid": false,
+    "first_error": "Step 2: the Lebowitz inequality <S^4> <= 3<S^2>^2 is quoted (and true) only in zero field, but it is applied to the centred variable X = S - mu at field h > 0. Centring does not turn the model into a zero-field one, and <X^4> <= 3<X^2>^2 fails in general: for beta = 0 (or N = 1) with m = tanh h the fourth cumulant is N(1-m^2)(6m^2-2), which is positive when m^2 > 1/3. So the differential inequality V' <= V^2/N is not proved for h > 0. (The statement itself is true, e.g. by using GHS to reduce to h = 0, but the proof does not do this.)",
+    "p_correct": 0.02
+  },
+  {
+    "item": "865a99",
+    "valid": false,
+    "first_error": "Upper bound, the claim that R(e,m) is Pi^0_1: each A_e is computable individually, but not uniformly in e; 'x in A_e' is only Sigma^0_1 uniformly, so R(e,m) is Pi^0_2 and 0' need not decide it. The statement is false: for a Sigma^0_2 set W = {e : exists y forall z R(e,y,z)}, let A_e omit only the code <y,s> where y is the least witness and s is the exact stage at which all smaller y' have been refuted; these A_e are uniformly c.e. and cofinite, and (after shifting codes) m(e) > 0 iff e in W, so m can compute 0''.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "2bb2ef",
+    "valid": false,
+    "first_error": "Step 1: 'the two have the same dimension n/2' assumes that the ordinary eigenspaces E_lambda = ker(A_1 - lambda) span C^n, i.e. that A_1 is diagonalizable. This is not given and can fail (A_1 = diag(J, -J) with J a nontrivial invertible Jordan block, A_2 the block swap, are invertible and anticommute). Then dim V_+ + dim V_- < n, so neither the evenness of n nor the induction on n/2 follows. Generalized eigenspaces would be needed; the statement is true but the proof is not.",
+    "p_correct": 0.03
+  },
+  {
+    "item": "7155f8",
+    "valid": false,
+    "first_error": "Lemma 1: the probability that a given 2m-set induces a matching is taken as 2^{-m(2m-1)}, which is the probability for one fixed perfect matching; the factor (2m-1)!! = (2m)!/(2^m m!) for the choice of the matching on the 2m vertices is missing. Correctly log2 E X = m(2L - 2m - log2 m + O(1)), which gives m_0(n) = log2 n - (1/2) log2 log2 n + O(1), so the stated theorem is false.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "a92bde",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "5f006c",
+    "valid": false,
+    "first_error": "Counting, case (b): Lemma 1 requires at least two elements, but X(M) can be a single point (the common limit of the c_i and d_j), of any of the k colours. A one-point X(M) has a least and a greatest element of colour i, the same end data as an infinite middle part with both ends of colour i, yet is not isomorphic to it. These k further models are missed, so the number is (k+1)^2 + 1 + k (6 for k = 1, not 5), and the statement is false.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "14bae1",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "6100fd",
+    "valid": false,
+    "first_error": "'The bound': Lemma 1 gives for each fibre G_X some element x of S lying in at least half of its members, but this x depends on X. The proof takes one x that works for every non-empty fibre simultaneously, an unjustified exchange of quantifiers, and the sum over X then does not follow. The statement is in fact false: there are known union-closed families with a 3-element member none of whose elements lies in half of the sets.",
+    "p_correct": 0.01
+  }
+]

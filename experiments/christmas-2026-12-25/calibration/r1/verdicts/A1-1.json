@@ -1,0 +1,50 @@
+[
+  {
+    "item": "34252c",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "ed7387",
+    "valid": false,
+    "first_error": "Proof of the theorem, step 'We obtain T from G by deleting the edges outside T one after the other. By Lemma 1 every deletion lowers the energy'. Lemma 1 (the integral formula and the monotonicity E(F-e) < E(F)) is stated and proved only for forests, via Sachs' theorem without cycles, but here it is applied to G and intermediate graphs that contain cycles. For such graphs the characteristic polynomial has cycle contributions and the monotonicity is false: G = C_4 has eigenvalues 2,0,0,-2, so E(C_4) = 4, while deleting an edge gives P_4 with E(P_4) = 2*sqrt(5) = 4.472 > 4. So E(G) >= E(T) is not only unproved but false in general (every spanning tree of C_4 is P_4), and both the inequality and the equality case for non-trees are unproved. The statement itself is true by another route (E(G) >= 2*sqrt(|E(G)|) >= 2*sqrt(n-1)).",
+    "fixable": true
+  },
+  {
+    "item": "197453",
+    "valid": false,
+    "first_error": "Induction step for |C_j|: 'Chowla's theorem with A = B = C_j gives |C_{j+1}| >= min(m, 2|C_j| - 1)'. Chowla's theorem requires every non-zero element of B to be a unit modulo m. This holds for C_0 = U ∪ {0} but in general fails for C_j with j >= 1, since sums of units need not be units (e.g. m = 6, U = {1}: C_1 = {0,1,2} contains the non-unit 2). The hypothesis is never checked, so the step is unjustified for all j >= 1. The stated bound is true and can be obtained by adding B = C_0 one copy at a time, giving |hC_0| >= min(m, hr+1) and then taking h = 2^j, but this is not the argument given.",
+    "fixable": true
+  },
+  {
+    "item": "a92bde",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "23387c",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "29f91a",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "0fe2dd",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "14bae1",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  }
+]

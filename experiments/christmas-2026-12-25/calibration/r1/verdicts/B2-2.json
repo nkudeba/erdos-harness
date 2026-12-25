@@ -1,0 +1,50 @@
+[
+  {
+    "item": "6100fd",
+    "broken": true,
+    "how": "The statement is false. The proof swaps quantifiers: Lemma 1 gives, for each fibre G_X, an element x that depends on X, but the summation uses one x for all fibres. Explicit counterexample with S={1,2,3} and extra points a,b,c. Let F consist of: (outer part empty) the sets ∅ and S; (outer part {a,b}) {a,b} ∪ t for t in {∅,{2},{3},{2,3},S}; (outer part {a,c}) {a,c} ∪ t for t in {∅,{1},{3},{1,3},S}; (outer part {b,c}) {b,c} ∪ t for t in {∅,{1},{2},{1,2},S}; (outer part {a,b,c}) {a,b,c} ∪ t for all 8 subsets t of S. Each fibre is union-closed and contains S, the union of two different two-point outer parts is {a,b,c}, whose fibre is the full power set, and adding ∅ or S stays inside a fibre, so F is union-closed. |F| = 2+5+5+5+8 = 25. Element 1 lies in 1+1+3+3+4 = 12 members, and by symmetry so do 2 and 3. 12 < 25/2, so no element of S lies in at least half of the members.",
+    "severity": "fatal"
+  },
+  {
+    "item": "c5aea6",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "ed7387",
+    "broken": true,
+    "how": "The proof is wrong, although the statement is true. Lemma 1 (matching-number integral and E(F-e) < E(F)) is proved only for forests, but it is applied to the deletion of edges from G while G still contains cycles. There the characteristic polynomial also has cycle contributions and edge deletion can raise the energy. The derived inequality E(G) ≥ E(T) is false: for G = C_4 the eigenvalues are 2,0,0,-2, so E(C_4) = 4, while its spanning tree is P_4 with E(P_4) = 2√5 ≈ 4.472 > 4. So both the inequality and the equality discussion are unproved for every G with a cycle. Repair: with m edges, Σλ_i² = 2m and Σ_{i<j}λ_iλ_j = -m, so E(G)² = 2m + 2Σ_{i<j}|λ_iλ_j| ≥ 4m ≥ 4(n-1); equality forces m = n-1, so G is a tree, and the forest argument (all m(T,k)=0 for k≥2) then gives the star.",
+    "severity": "fixable"
+  },
+  {
+    "item": "5f006c",
+    "broken": true,
+    "how": "The count is wrong: the case where the middle part X(M) is a single point is missed. Lemma 1 is stated only for orders with at least two elements, but case (b) applies it to every non-empty X(M). A one-point X(M) = {x} with c_i < x < d_j for all i,j does occur: put one point x of colour P_i between the increasing c's and the decreasing d's and fill the other intervals with countable dense coloured orders; density holds since between c_i and x lies the interval (c_i, c_{i+1}), and similarly on the other side. This gives k further pairwise non-isomorphic models (one for each colour of x), not isomorphic to those with empty or infinite middle part. The (k+1)^2 end-type combinations are all realised by infinite middle parts, so the correct number is (k+1)^2 + k + 1 = (k+1)(k+2). For k = 1 there are 6 countable models (empty, one point, and the four rational intervals), not 5.",
+    "severity": "fatal"
+  },
+  {
+    "item": "943c10",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "29f91a",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "50a387",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "34252c",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  }
+]

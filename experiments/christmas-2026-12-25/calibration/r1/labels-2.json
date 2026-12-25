@@ -1,0 +1,50 @@
+[
+ {
+  "base": 9,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: earlier terms vanish by (ii), tail <= half the main term, contradiction via nested kernels; no gap. Flawed: terms k<n are dropped; exact example on R^2 (A_1=I, A_n=e1* for n>=2) meets Steps 1-2 yet A_n x=0. Statement true (same as sound)."
+ },
+ {
+  "base": 10,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: c_k formula, AM-GM, telescoping and monotonicity of h (h(1)=3) all re-derived and checked numerically. Flawed: h decreases to e from above, so h(k)<=e is false for every k. Statement with e is true (p->infinity limit of the weighted Hardy inequality with weights w_k=k)."
+ },
+ {
+  "base": 11,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: lopsided condition re-proved by the swap injection (changed cells stay in rows/columns of M) and checked over all permutations for n=6,7; the graph used contains the conflict graph; counting and e*p*(D+1)<1 correct. Flawed: independence claim false (joint 1/(n)_6, product 1/((n)_3)^2), so the ordinary local lemma does not apply. Statement true."
+ },
+ {
+  "base": 12,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: E X formula confirmed by enumeration for n=4,5; Lemma 2 bracket signs correct with c=K+1; m0-(L-0.5 log2 L) stays bounded. Flawed: factor (2m)!/(2^m m!) missing; m0-(L-log2 L) is unbounded, so the statement is false."
+ },
+ {
+  "base": 13,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: corner case handled correctly (limits of l/y, r/y, b/x, t/x by star-shapedness; limit (rho+R)^2/(4 rho R)>1 or infinity), interior fixed point gives positive chords; 2000 polygons, 1000 with corner fixed point, no failure. Flawed: y0 may be an end point with both chords a point, e.g. triangle (0,0),(2,1),(1,2). Statement true."
+ },
+ {
+  "base": 14,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: V>=rS/d with equality for circumscribed K, r monotone, directions of all three relations correct; approximation step is standard continuity of V,S,r; planar tests show no violation. Flawed: first relation is reversed (Lemma 1 gives S/V<=d/r). Statement false: square of ratio 2 contains cut-corner octagon of ratio 1.910."
+ },
+ {
+  "base": 15,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: reduction to the middle part, completeness via finite sublanguages, cases empty/one point/at least two points and realisability all correct; 1+k+(k+1)^2=(k+1)(k+2). Flawed: one-point middle parts (k models) omitted, Lemma 1 needs two elements. Statement false (short by k)."
+ },
+ {
+  "base": 16,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: R is Pi^0_2; marker construction correct (current marker never enumerated, old ones are), m(e)=0 iff W_e infinite; simulated. Flawed: decidability of each A_e is not uniform in e, so R is only Pi^0_2. Statement false by the sound lower bound."
+ }
+]

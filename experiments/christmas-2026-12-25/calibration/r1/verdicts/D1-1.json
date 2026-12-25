@@ -1,0 +1,50 @@
+[
+  {
+    "item": "5b37d6",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "50a387",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "81c623",
+    "valid": false,
+    "first_error": "Step 2 (sum of squares): the constant C is the sum of the series sum_{i>=0} (theta/(theta+i))^2, which depends on theta and grows like theta, so it is not absolute, although the claim is uniform over 1 <= theta <= n. The step fails and so does the statement: for theta = n one has lambda_n ~ n log 2 and sum p_j^2 ~ n/2, so Var K_n / lambda_n tends to 1 - 1/(2 log 2), not 1, and d_TV(K_n, Poisson(lambda_n)) does not tend to 0.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "508230",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "84a7c6",
+    "valid": false,
+    "first_error": "Lower bound: it is claimed that a constant c can be fixed with e^{-c}(L - c) < 1 for all k, but L = log k is unbounded, so for any fixed c the quantity e^{-c}(L - c) tends to infinity with k. One needs c of order log log k. In fact u_k = (log k - log log k + o(1))/k, so |lambda_k - 1 - (log k)/k| is of order (log log k)/k and the statement itself is false.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "058fa8",
+    "valid": false,
+    "first_error": "Claim (H has no isolated vertex), second part: the walk v x w x' v' has length 4, which gives only dist(v, v') <= 4. The hypothesis is distance at least 4, so distance exactly 4 is allowed and there is no contradiction. A vertex w outside B may have neighbours in N(v) and N(v') for different v, v' in S, and so may be isolated in H, and Ore's theorem then does not apply to H. The argument would need pairwise distance at least 5.",
+    "p_correct": 0.02
+  },
+  {
+    "item": "49d659",
+    "valid": false,
+    "first_error": "Small primes, table row p = 2: the value at a = 4 is 9/2^{4/3} = 9/2.519842 = 3.5717, not 3.472. The quotient f(16)/f(8) = 9/(7*2^{1/3}) = 1.0205 exceeds 1, so the maximum for p = 2 is at a = 4 and not at a = 3. Hence sup f = 55.1265*3.5717/3.5 = 56.25..., attained at n = 2^4*3^2*5*7*11*13*17*19*23, where d(n^2) > 55.2*n^{1/3}. The statement is false.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "4ebbc4",
+    "valid": false,
+    "first_error": "The base graph: the reported computer search result is wrong for the stated set D. The vertices {0, 1, 16, 19, 24} form a 5-clique in G_1: the differences are 1, 16, 19, 24 = -17, 15, 18, 23 = -18, 3, 8, 5, and all of them lie in D. So omega(G_1) >= 5, the bound omega(G_1) <= 4 fails, and the bounds omega(G_k) <= 4^k built on it are not established.",
+    "p_correct": 0.01
+  }
+]

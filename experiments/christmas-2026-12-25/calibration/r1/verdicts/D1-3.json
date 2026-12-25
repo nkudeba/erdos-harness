@@ -1,0 +1,50 @@
+[
+  {
+    "item": "c6181a",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.96
+  },
+  {
+    "item": "dd85f4",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.96
+  },
+  {
+    "item": "57e476",
+    "valid": false,
+    "first_error": "Step 'The factor h(k)': the claim that h(k) = (1 + 2/k)^{(k+1)/2} converges to e monotonically from below, so h(k) <= e, is false. With x = k/2, (1 + 1/x)^{x+1/2} decreases to e from above, so h(k) > e for every k (e.g. h(1) = 3 > e, h(2) = 2^{3/2} = 2.828 > e). Hence (2) does not give the constant e.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "9008cc",
+    "valid": false,
+    "first_error": "Application of Lemma 1 in the proof of the theorem: Lemma 1 assumes (1⊗F)X = X, but the hypothesis on ρ is only (1⊗F)ρ(1⊗F) = ρ. That gives commutation with 1⊗F, i.e. ρ is block diagonal with respect to Sym² ⊕ singlet, not supported on ℂ²⊗Sym². For example ρ = |0><0| ⊗ |ψ><ψ| with ψ the singlet is invariant and PPT but has no symmetric part. The antisymmetric block is never treated.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "94cbac",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.94
+  },
+  {
+    "item": "b4d4ba",
+    "valid": false,
+    "first_error": "First relation in the proof of the theorem: Lemma 1 gives V(K) >= r(K)S(K)/d, i.e. S(K)/V(K) <= d/r(K), not S(K)/V(K) >= d/r(K) as claimed; the inequality is reversed. The statement itself is false: for L a square of side 2 (ratio 2), the square with suitably rounded corners (its Cheeger set) K ⊂ L has perimeter/area = (2+√π)/2 ≈ 1.886 < 2.",
+    "p_correct": 0.0
+  },
+  {
+    "item": "cf6ac8",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "0fe2dd",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  }
+]

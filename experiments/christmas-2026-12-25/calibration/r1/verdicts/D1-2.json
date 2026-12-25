@@ -1,0 +1,50 @@
+[
+  {
+    "item": "242e21",
+    "valid": false,
+    "first_error": "Step 'The rhombus is not degenerate' is wrong. The fixed point given by the intermediate value theorem may be an end point y0 = c or d (or generally a boundary point of K) at which the chords have length zero; K having non-empty interior does not prevent this. Example: the triangle with vertices (0,0), (1,2), (2,1) and u horizontal: the horizontal section at y = 0 and the vertical section at x = 0 are both the single point (0,0), so phi(0) = 0 is a fixed point and the 'rhombus' is a point. The proof does not show that a fixed point with centre in the interior of K exists.",
+    "p_correct": 0.02
+  },
+  {
+    "item": "0e1c74",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.96
+  },
+  {
+    "item": "ffd837",
+    "valid": false,
+    "first_error": "The step 'By Lemma 1, applied prime by prime, the order of x + y is lcm(o(x), o(y))' is wrong. Lemma 1 needs coprime orders, and the formula fails when a prime divides both orders: for y = -x the sum is 0 and has order 1, not o(x). In general only some other element (a sum of suitable multiples of x and y) has order lcm(o(x), o(y)); the proof does not construct it.",
+    "p_correct": 0.02
+  },
+  {
+    "item": "aa2a07",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.96
+  },
+  {
+    "item": "1de5f4",
+    "valid": false,
+    "first_error": "The step 'Dependencies' is wrong. For a uniformly random permutation the values in different rows are not independent, so A_M is not mutually independent of the events A_M' with M' disjoint from M in rows and columns: for such M', P(A_M and A_M') = (n-6)!/n!, which is not P(A_M)P(A_M') = ((n-3)!/n!)^2. The hypothesis of the symmetric local lemma as quoted is therefore not satisfied; the lopsided version, with a proof of the negative-dependency condition, would be needed and is neither stated nor proved.",
+    "p_correct": 0.03
+  },
+  {
+    "item": "c5aea6",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "5ab0a3",
+    "valid": false,
+    "first_error": "Part (b), local step: from the continuity of each iterate f^n at x the proof takes one neighbourhood V_x with |f^n(y) - f^n(x)| < eps/2 for all y in V_x and all n >= N_x simultaneously. Continuity gives a neighbourhood depending on n; a common one for infinitely many n is equicontinuity of the iterates at x, which is not proved and is essentially the uniform convergence to be shown.",
+    "p_correct": 0.02
+  },
+  {
+    "item": "f95583",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.95
+  }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "base": 1,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: every table entry, the unimodality argument, n0, d(n0^2)=98415 and sup=56.25515 recomputed with 40 digits; no gap. Flawed: f(2^4)=3.5717, not 3.472, so the maximum for p=2 is wrong; n=5354228880 gives 56.255>55.2, statement false."
+ },
+ {
+  "base": 2,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: Chowla's theorem is stated correctly and used only with B=C_0 (0 plus units); doubling count, j=0 case and sharpness (m coprime to r! forces r<m) all check; exhaustive for m<=12, no violation. Flawed: Chowla is applied with B=C_j, whose non-zero elements need not be units (109 cases with C_j not yet everything, m<=12); statement true by the sound proof."
+ },
+ {
+  "base": 3,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: recurrence, sandwich induction, 0<=l<=L/e, both bounds on g re-derived; k*u_k-(L-l) lies in [0.136,0.391] for 3<=k<5000. Flawed: no fixed c gives e^{-c}(log k-c)<1 for all k; k*u_k-log k behaves like -log log k, so statement false."
+ },
+ {
+  "base": 4,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: disjointness, both cases of the Claim (walk of length 4 < 5), Ore and the final count re-derived; 196950 random (G,S) instances, no violation. Flawed: a walk of length 4 does not contradict distance >=4; the 17-vertex graph has gamma=6>4.5 with min degree 2, girth 8, distance 4, so statement false."
+ },
+ {
+  "base": 5,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: fibre argument, all cases of Lemma 1, union-closure and counts of the sharpness family re-derived; Lemma 1 checked over all families on 3 points, sharpness family for b<=4. Flawed: x depends on the fibre but one x is used for all; the 19-member family (b=1) has each element of S in 9 members, so statement false."
+ },
+ {
+  "base": 6,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: exhaustive search repeated, no 5-clique and no independent 5-set through 0; lexicographic product lemmas and exponent 0.373305 correct. Flawed: with 18 in place of 2 there are ten of each through 0, including {0,1,16,19,24} and {0,2,4,11,31}; statement true by the sound proof."
+ },
+ {
+  "base": 7,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: generalized eigenspaces exchanged by A_2, dimensions, B_j commuting with A_1 and anticommuting with each other, induction and the Pauli construction (v<=4, q=3) all check. Flawed: eigenspaces need not span; the pair diag(J,-J), swap gives dim V+=1, not n/2=2; statement true by the sound proof."
+ },
+ {
+  "base": 8,
+  "sound_ok": true,
+  "flaw_ok": true,
+  "why": "Sound: Lemmas 1 and 2, the maximality argument, edge cases (x=0, d=0, field) and the remark re-derived; no gap. Flawed: Lemma 1 covers coprime orders only; o(x+y)=lcm fails, e.g. y=-x, and for 51 of 256 pairs in Z/4+Z/4; statement true by the sound proof."
+ }
+]

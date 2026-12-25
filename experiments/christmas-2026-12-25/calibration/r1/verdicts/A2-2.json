@@ -1,0 +1,50 @@
+[
+  {
+    "item": "81c623",
+    "valid": false,
+    "first_error": "Step 2: the constant C is the sum of the series over i >= 0 of (theta/(theta+i))^2, which depends on theta and is of order theta (at least theta/4 from the terms i <= theta), so it is not an absolute constant and the bound is not uniform in 1 <= theta <= n. The statement itself is false: for theta = n one has E K_n ~ n log 2 but Var K_n = sum p_j(1-p_j) ~ n(log 2 - 1/2), so by the normal approximations of both laws d_TV(K_n, Poisson(lambda_n)) stays bounded away from 0, while C/log n tends to 0.",
+    "fixable": false
+  },
+  {
+    "item": "dd85f4",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "242e21",
+    "valid": false,
+    "first_error": "Paragraph 'The rhombus is not degenerate': non-empty interior of K does not imply that the chords through the fixed point have positive length. The intermediate value argument may return y0 = c (or d) at a corner of K that is extreme in both coordinate directions. Example: the triangle (0,0), (2,1), (1,2) has m(0) = 0 and n(0) = 0, so y0 = 0 is a fixed point of phi whose horizontal and vertical sections are both the single point (0,0), and the 'rhombus' is a point. The existence of a non-degenerate fixed point is not proved. (It can be repaired: at such a corner phi(y) - y is strictly positive just above c, respectively strictly negative just below d, by the AM-GM inequality for the one-sided slopes, which gives a fixed point in the open interval (c, d).)",
+    "fixable": true
+  },
+  {
+    "item": "5ab0a3",
+    "valid": false,
+    "first_error": "Proof of (b), local step: a single neighbourhood V_x with |f^n(y) - f^n(x)| < epsilon/2 for all y in V_x and ALL n >= N_x is claimed from the continuity of each iterate f^n at x. Continuity gives a neighbourhood depending on n; one that serves infinitely many n at once is equicontinuity of the family (f^n) at x, which is not proved and is essentially the uniformity to be shown. Part (a) is correct, and (b) is true: it can be proved from (a) by showing that the intersection J of the nested intervals f^n(I), which satisfies f(J) = J, is {p}.",
+    "fixable": true
+  },
+  {
+    "item": "7155f8",
+    "valid": false,
+    "first_error": "Proof of Lemma 1: the probability that a given 2m-set induces a perfect matching is taken to be 2^{-C(2m,2)}, which is the probability for one fixed pairing. The number (2m-1)!! of possible pairings of the 2m vertices is omitted. The correct expectation is C(n,2m)(2m-1)!! 2^{-m(2m-1)}, and since log2 (2m-1)!! = m log2 m + O(m), log2 E X_{n,m} = m(2L - 2m - log2 m + O(1)). Hence m_0(n) = log2 n - (1/2) log2 log2 n + O(1), and the stated theorem is false.",
+    "fixable": false
+  },
+  {
+    "item": "cf5d9f",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "50a387",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "49d659",
+    "valid": false,
+    "first_error": "Table of small primes, p = 2, a = 4: the value is 9/2^{4/3} = 9/2.519842 = 3.5717, not 3.472 (the ratio to the a = 3 value is 9/(7*2^{1/3}) = 1.0205 > 1). So the maximum for p = 2 is at a = 4, not a = 3, and the supremum is about 55.1265*1.0205 = 56.255. The statement is false: n = 2^4*3^2*5*7*11*13*17*19*23 = 5354228880 has d(n^2) = 9*5*3^7 = 98415 and d(n^2)/n^{1/3} = 56.25... > 55.2.",
+    "fixable": false
+  }
+]

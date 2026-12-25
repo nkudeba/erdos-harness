@@ -1,0 +1,50 @@
+[
+  {
+    "item": "5ab0a3",
+    "broken": true,
+    "how": "The proof of (b) is invalid at the Local step; the statement itself is true. The proof says 'The iterates f^n are continuous at x, so there is a relatively open interval V_x such that |f^n(y) - f^n(x)| < eps/2 for all y in V_x and ALL n >= N_x'. Continuity of each single f^n only gives a neighbourhood V_{x,n} depending on n, and the intersection over infinitely many n need not be a neighbourhood of x. What is used is equicontinuity of {f^n} at x, which is essentially the uniform convergence to be proved. The argument uses nothing about intervals and never uses (a), so it would prove that pointwise convergence of iterates to a point is uniform on every compact space. That is false: a circle homeomorphism with exactly one fixed point p, semi-stable, has f^n(x) -> p for all x, but not uniformly. Repair for the interval: let K = [a,b] be the intersection of the nested compact intervals f^n(I), so f(K) = K and p is in K; put g = f^2, so g(K) = K. If a < p, take y in K with g(y) = a; by (a) y > p, so b > p. Take z in K with g(z) = b; by (a) z < p. As g(z) = b >= y > p = g(p), there is u in [z,p) with g(u) = y, so g^2(u) = a <= u. This contradicts (a) applied to g, whose orbits also converge to p. So a = p, and then b > p is impossible because its g-preimage in K would have to be < p. Hence K = {p}, the lengths of f^n(I) tend to 0, and the convergence is uniform.",
+    "severity": "fixable"
+  },
+  {
+    "item": "2bb2ef",
+    "broken": true,
+    "how": "Step 1 of the proof silently assumes that A_1 is diagonalizable; the statement itself is true. With E_lambda = ker(A_1 - lambda) the ordinary eigenspaces, V_+ and V_- are independent and of equal dimension, but their sum need not be C^n, so 'the two have the same dimension n/2' (and 'in particular n is even') does not follow. Example: n = 4, J = [[1,1],[0,1]], A_1 = diag(J, -J), A_2 = [[0, I],[I, 0]]. Both are invertible and A_1A_2 = -A_2A_1, but the eigenspaces of A_1 for 1 and -1 are one-dimensional, so dim V_+ = 1, not n/2 = 2. The induction then has no space of dimension n/2 to act on. Repair: use the generalized eigenspaces G_lambda = ker (A_1 - lambda)^n. From (A_1 + lambda)A_2 = -A_2(A_1 - lambda), A_2 maps G_lambda injectively into G_{-lambda} and vice versa, the G_lambda span C^n, and each B_j commutes with A_1 and so preserves them. The rest of the proof (the anticommutation of the B_j, the induction, the construction with 2v+1 matrices) is correct.",
+    "severity": "fixable"
+  },
+  {
+    "item": "999d96",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "dd85f4",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "94cbac",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "abf6b8",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "197453",
+    "broken": true,
+    "how": "Chowla's theorem is applied outside its hypotheses; the statement itself is true. The induction step takes A = B = C_j, but the theorem requires every non-zero element of B to be a unit modulo m. This holds for C_0 = U ∪ {0} but in general fails for C_j with j >= 1. Example: m = 8, U = {1,5}: C_1 = {0,1,2,5,6} contains the non-units 2 and 6, so the step from C_1 to C_2 is not justified; the same happens for every even m > 2, since 1 unit + the same unit is a non-zero non-unit. Without the unit hypothesis the inequality |B+B| >= min(m, 2|B|-1) is false, e.g. for B a proper non-trivial subgroup. Repair: C_j is the 2^j-fold sumset of C_0. Add one copy of C_0 at a time and apply Chowla with B = C_0, whose non-zero elements are units: |A + C_0| >= min(m, |A| + r). After 2^j - 1 additions starting from |C_0| = r + 1 this gives |C_j| >= min(m, 2^j r + 1). The consequence about fewer than 2(m-1)/r summands and the sharpness example are then correct.",
+    "severity": "fixable"
+  },
+  {
+    "item": "ffd837",
+    "broken": true,
+    "how": "The key identity in the proof, o(x + y) = lcm(o(x), o(y)) for arbitrary y, is false; the statement itself is true. Lemma 1 covers only coprime orders, and when a prime p divides both orders with the same exponent the p-components can cancel. Example: R = Z, M = Z/p, x = 1, y = -1: o(x) = o(y) = p but o(x + y) = o(0) = 1. Another: M = Z/4, x = 1, y = 1: both orders are 4, o(x + y) = 2. So the maximality of Omega(o(x)) cannot be applied to x + y as written. Repair: decompose x = sum x_i and y = sum y_i into p_i-primary components (multiples of x and y) with o(x_i) = p_i^{a_i}, o(y_i) = p_i^{b_i}; let z_i = x_i if a_i >= b_i and z_i = y_i otherwise, and z = sum z_i. By Lemma 1 o(z) = prod p_i^{max(a_i,b_i)} = lcm(o(x), o(y)). Using z in place of x + y, maximality gives that o(y) divides r, and the rest of the proof goes through.",
+    "severity": "fixable"
+  }
+]

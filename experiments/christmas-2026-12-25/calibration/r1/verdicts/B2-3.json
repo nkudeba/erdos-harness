@@ -1,0 +1,50 @@
+[
+  {
+    "item": "49d659",
+    "broken": true,
+    "how": "The table entry for p = 2, a = 4 is wrong: f(2^4) = 9/2^{4/3} = 9/2.519842 = 3.5717, not 3.472. Indeed f(16)/f(8) = 9/(7*2^{1/3}) = 9/8.819 = 1.0205 > 1, so the maximum for p = 2 is at a = 4, not a = 3 (a = 5 gives 3.465). Hence sup f = 55.1265*1.02047 = 56.255..., and the stated inequality is false. Counterexample: n = 2^4*3^2*5*7*11*13*17*19*23 = 5354228880, with d(n^2) = 9*5*3^7 = 98415, n^{1/3} = 1749.44..., so d(n^2)/n^{1/3} = 56.25... > 55.2 (55.2*n^{1/3} is about 96569 < 98415).",
+    "severity": "fatal"
+  },
+  {
+    "item": "865a99",
+    "broken": true,
+    "how": "The upper bound confuses 'each A_e is computable' with 'x in A_e is decidable uniformly in e'. The sequence is only uniformly c.e., so R(e,m) is a Pi^0_2 relation, not Pi^0_1, and the statement itself is false. Counterexample: build A_e by withholding one number at a time. Start by withholding 0; at each stage s enumerate into A_e all numbers <= s except the currently withheld one; whenever a new element enters W_e, enumerate the withheld number and withhold a fresh larger one instead. If W_e is infinite, every withheld number is eventually enumerated, so A_e = N and m(e) = 0. If W_e is finite, A_e = N minus {w} for the last withheld w, and m(e) = w + 1 > 0. The sequence is uniformly c.e. and every A_e is cofinite, but m(e) = 0 iff W_e is infinite, which is a Pi^0_2-complete condition. So m computes 0'' and is not computable from 0'.",
+    "severity": "fatal"
+  },
+  {
+    "item": "4f6002",
+    "broken": true,
+    "how": "Step 2 uses the Lebowitz inequality beyond what it says. It is a zero-field statement (<S^4> <= 3<S^2>^2 for h = 0), and centring S does not turn the model with field h into a zero-field model. The claimed <X^4> <= 3<X^2>^2 for X = S - <S> is false for h > 0: for N = 1 (or beta = 0) with m = tanh h, the fourth cumulant is N(1-m^2)(6m^2-2), which is positive as soon as m^2 > 1/3. So the differential inequality V' <= V^2/N is not proved for h > 0. The statement itself is true and the proof can be repaired: by GHS, Var(S) = d^2/dh^2 log Z is non-increasing in h >= 0, so Var_h(S) <= Var_0(S); then run Steps 1-3 at h = 0 only, where mu = 0 and Lebowitz applies, to get Var_0(S) <= N/(1-beta).",
+    "severity": "fixable"
+  },
+  {
+    "item": "23387c",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "14bae1",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "cf5d9f",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "cf6ac8",
+    "broken": false,
+    "how": null,
+    "severity": "none"
+  },
+  {
+    "item": "81c623",
+    "broken": true,
+    "how": "The constant C in Step 2 is the sum over i >= 0 of (theta/(theta+i))^2, which depends on theta and grows like theta, so it is not absolute over 1 <= theta <= n. The statement is false. Counterexample: theta = n. Then p_j = n/(n+j-1) lies in [1/2, 1], lambda_n ~ n*log 2 = 0.693n, sum p_j^2 ~ n/2, and Var K_n = lambda_n - sum p_j^2 ~ (log 2 - 1/2)n = 0.193n, while Poisson(lambda_n) has variance ~ 0.693n. By the central limit theorem for both laws (same mean, scale sqrt(n)), d_TV(K_n, Poisson(lambda_n)) tends to the total variation distance between N(0, 0.193) and N(0, 0.693), about 0.30 > 0, so it cannot be <= C/log n for all n.",
+    "severity": "fatal"
+  }
+]

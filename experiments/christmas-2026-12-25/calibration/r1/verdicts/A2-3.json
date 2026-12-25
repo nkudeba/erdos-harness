@@ -1,0 +1,50 @@
+[
+  {
+    "item": "9008cc",
+    "valid": false,
+    "first_error": "Proof of the theorem, the step 'By Lemma 1 it is supported on C^2 ⊗ Sym^2(C^2)'. Lemma 1 needs the one-sided invariance (1⊗F)X = X, but the hypothesis is only invariance under conjugation, (1⊗F)ρ(1⊗F) = ρ. Conjugation invariance only gives the block form ρ = (1⊗Π₊)ρ(1⊗Π₊) + (1⊗Π₋)ρ(1⊗Π₋), with a possibly non-zero singlet block. Example: ρ = (1/2)·1 ⊗ |ψ><ψ| satisfies all hypotheses, but (1⊗F)ρ = -ρ and ρ is not supported on C^2 ⊗ Sym^2. The antisymmetric part is never treated. (The statement is true: the singlet block has the form σ ⊗ |ψ><ψ|, which is separable, and the symmetric block is PPT on C^2 ⊗ C^3.)",
+    "fixable": true
+  },
+  {
+    "item": "cf6ac8",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "f95583",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "508230",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "aa2a07",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "57e476",
+    "valid": false,
+    "first_error": "Section 'The factor h(k)': the claim that h(k) = (1+2/k)^{(k+1)/2} = (1+1/x)^{x+1/2} converges to e monotonically from below, hence h(k) ≤ e, is false. This sequence decreases to e from above: h(1) = 3 > e, h(2) = 2^{3/2} = 2.828 > e, and log h(k) = 1 + 1/(3k^2) + ... > 1. So (2) does not give the constant e. (The statement itself is true, and the loss can be recovered from the slack in replacing n by n+1 in the inner sum: the sum of n/(W_n W_{n+1}) over n ≥ k is smaller than 1/W_k by a factor of about 1 - 2/(3k).)",
+    "fixable": true
+  },
+  {
+    "item": "84a7c6",
+    "valid": false,
+    "first_error": "Lower bound, the step 'we can fix c so large that the right-hand side e^{-c}(L - c) is less than 1'. Here L = log k is unbounded, so for any fixed c the quantity e^{-c}(log k - c) tends to infinity with k; c would have to grow like log log k, so it is not an absolute constant. The statement itself is false: from u(1+u)^k = 1 one gets k·u_k = log k - log log k + o(1), so |λ_k - 1 - (log k)/k| is of order (log log k)/k, which is not O(1/k).",
+    "fixable": false
+  },
+  {
+    "item": "4ebbc4",
+    "valid": false,
+    "first_error": "The base graph: the reported result of the exhaustive search, ω(G₁) ≤ 4, is false for the given set D. The set {0, 17, 18, 33, 36} is a 5-clique: its differences are 17, 18, 33 ≡ -8, 36 ≡ -5, 1, 16, 19, 15, 18, 3, all in D. Moreover 9·D is the complementary set of non-zero residues mod 41, so multiplying by 9 gives the independent 5-set {0, 30, 39, 10, 37}, and α(G₁) ≤ 4 fails too. The induction therefore has no valid base. (The lexicographic product part is correct; the argument would work with a correct connection set, since circulant graphs on 41 vertices with no clique and no independent set of size 5 are known to exist.)",
+    "fixable": true
+  }
+]

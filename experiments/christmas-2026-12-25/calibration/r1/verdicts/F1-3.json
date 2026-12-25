@@ -1,0 +1,10 @@
+[
+  {"item": "cf5d9f", "valid": true, "first_error": null, "p_correct": 0.98},
+  {"item": "aa2a07", "valid": true, "first_error": null, "p_correct": 0.97},
+  {"item": "197453", "valid": false, "first_error": "Induction step for |C_{j+1}|: Chowla's theorem is applied with A = B = C_j, but it requires every non-zero element of B to be a unit mod m. For j >= 1 and composite m, C_j = C_{j-1} + C_{j-1} generally contains non-zero non-units (e.g. m = 4, U = {1}: C_1 = {0,1,2} contains 2), so the hypothesis fails and |C_{j+1}| >= min(m, 2|C_j| - 1) is not justified. The statement itself passed all tests, but the given proof does not establish it.", "p_correct": 0.02},
+  {"item": "4ebbc4", "valid": false, "first_error": "Base graph: the claimed computer result omega(G_1) <= 4 and alpha(G_1) <= 4 is false for the given D. {0,1,16,19,24} is a 5-clique (differences 1,16,19,17,15,18,18,3,8,5 up to sign, all in D) and {0,2,4,11,31} is an independent set of size 5; exhaustive search gives omega = alpha = 5. So the construction does not give the bound 4^k.", "p_correct": 0.01},
+  {"item": "84a7c6", "valid": false, "first_error": "Lower bound: 'we can fix c so large that e^{-c}(L - c) < 1' is impossible with c independent of k, since L = log k is unbounded; c must grow like log log k. The statement is itself false: u_k e^{k u_k} is about 1, so k u_k = log k - log log k + o(1), and k(u_k - (log k)/k) tends to -infinity (numerically -1.65 at k = 10^3, -2.75 at 10^8, -3.74 at 10^20).", "p_correct": 0.01},
+  {"item": "f95583", "valid": true, "first_error": null, "p_correct": 0.96},
+  {"item": "dd85f4", "valid": true, "first_error": null, "p_correct": 0.97},
+  {"item": "9008cc", "valid": false, "first_error": "Proof of the theorem, application of Lemma 1: the lemma requires (1 x F)X = X, but the hypothesis is only (1 x F)rho(1 x F) = rho. The latter does not imply support on C^2 x Sym^2(C^2): the maximally mixed state 1/8 and (1/2) x |psi><psi| are invariant and PPT but have a singlet component. The block 1 x Pi_- is never treated, so the proof covers only states supported on the symmetric subspace.", "p_correct": 0.02}
+]

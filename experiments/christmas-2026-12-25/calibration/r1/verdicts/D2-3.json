@@ -1,0 +1,50 @@
+[
+  {
+    "item": "5335b0",
+    "valid": false,
+    "first_error": "Conclusion (inspection of the 40 residues): the assertion that none of x_0,...,x_39 is 0 mod 41 is false. Lemma 1 and the period 40 are correct, but continuing the recurrence from x_18=10, x_19=7 gives x_20..x_31 = 38, 18, 37, 25, 19, 2, 26, 34, 40, 10, 11, 0 (x_31 = 2*11 + 2*10 + 40 = 82 = 2*41). So 41 divides x_31 and the statement itself is false. (Continuing, x_32..x_42 = 32, 34, 9, 36, 1, 1, 40, 1, 1, 3, 9, which confirms the period 40 and the computation.)",
+    "p_correct": 0.01
+  },
+  {
+    "item": "ed7387",
+    "valid": false,
+    "first_error": "Step 'By Lemma 1 every deletion lowers the energy, so E(G) >= E(T)': Lemma 1 is proved only for forests, but G and the intermediate graphs contain cycles, where the characteristic polynomial is not given by matching numbers alone. The inequality used is actually false: for G = C_4 and T = P_4, E(C_4) = 4 < 2*sqrt(5) = E(P_4). The equality discussion rests on the same step.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "abf6b8",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.96
+  },
+  {
+    "item": "943c10",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.93
+  },
+  {
+    "item": "197453",
+    "valid": false,
+    "first_error": "Induction step for |C_{j+1}|: Chowla's theorem is applied with A = B = C_j, but it requires every non-zero element of B to be a unit modulo m. This holds for C_0 = U ∪ {0}, but for j >= 1 the set C_j generally contains non-zero non-units (e.g. m = 4, U = {1}: 2 is in C_1), so the hypothesis is not satisfied and |C_{j+1}| >= min(m, 2|C_j| - 1) is not justified. (The bound could be obtained by adding C_0 repeatedly, but the proof does not do this.)",
+    "p_correct": 0.02
+  },
+  {
+    "item": "833b84",
+    "valid": false,
+    "first_error": "Step 'T does not prove φ': from T ⊢ □¬φ the proof concludes T ⊢ ¬φ. This needs Σ_1-soundness of T, while only consistency is assumed. The statement is in fact false for consistent T with T ⊢ □⊥ (e.g. T = PA + ¬Con(PA)): there T ⊢ □¬φ, so T ⊢ □ⁿφ → □¬φ and hence T ⊢ φ.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "34252c",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "786718",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  }
+]

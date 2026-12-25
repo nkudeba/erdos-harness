@@ -1,0 +1,50 @@
+[
+  {
+    "item": "5ab0a3",
+    "valid": false,
+    "first_error": "Proof of (b), Local step: from continuity of each single iterate f^n at x it is inferred that one neighbourhood V_x works for all n >= N_x simultaneously (|f^n(y)-f^n(x)| < eps/2 for all y in V_x and all n >= N_x). That is equicontinuity of the family of iterates, which is not implied by continuity of each iterate plus pointwise convergence and is not proved; it is essentially the whole content of (b).",
+    "p_correct": 0.02
+  },
+  {
+    "item": "1de5f4",
+    "valid": false,
+    "first_error": "Dependencies paragraph: for a uniformly random permutation, A_M is not mutually independent of the events A_{M'} with M' sharing no row or column with M. The values of pi in disjoint rows are dependent: P(A_M and A_{M'}) = 1/(n(n-1)...(n-5)), which is not P(A_M)P(A_{M'}) (checked for n=8). So the hypothesis of the symmetric local lemma as cited fails; a lopsided (negative dependency) version would be needed and is neither stated nor justified.",
+    "p_correct": 0.03
+  },
+  {
+    "item": "ab0c34",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.98
+  },
+  {
+    "item": "5335b0",
+    "valid": false,
+    "first_error": "Conclusion: the claim that none of the 40 residues x_0,...,x_39 modulo 41 is 0 is false. x_31 = 113318913050091 = 41 * 2763875928051, so 41 divides x_31 (and x_{31+40j} for all j). The statement itself is false.",
+    "p_correct": 0.0
+  },
+  {
+    "item": "50a387",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "14bae1",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "ffd837",
+    "valid": false,
+    "first_error": "Proof of the theorem, the formula o(x+y) = lcm(o(x), o(y)) 'by Lemma 1, applied prime by prime': Lemma 1 covers only coprime orders, and the formula fails when some prime occurs with equal positive exponents a_i = b_i (e.g. y = -x gives o(x+y) = 1; in Z/4 + Z/2, x=(1,0), y=(1,1) have order 4 but x+y has order 2). The element x+y therefore need not have order a multiple of r, and the maximality argument is not justified as written.",
+    "p_correct": 0.03
+  },
+  {
+    "item": "242e21",
+    "valid": false,
+    "first_error": "Section 'The rhombus is not degenerate': the fixed point given by the intermediate value theorem may be y_0 = c or d with both chords reduced to a point, and non-empty interior of K does not exclude this. For the triangle (0,0),(2,1),(1,2) with u horizontal, phi(0) = 0 is a fixed point with m(0) = 0, and both sections through (0,0) are single points, so the rhombus is degenerate. The existence of a fixed point giving positive area is not proved.",
+    "p_correct": 0.03
+  }
+]
