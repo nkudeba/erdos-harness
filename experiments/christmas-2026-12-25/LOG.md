@@ -186,3 +186,6 @@ Rules in force:
   no names, titles or queries. Rerun by me: 92 tests pass on Windows and on Linux; 40 planted defects were all caught (the builder's report, not rerun by me).
   - `fetch_forum.py`: a failed refresh keeps the known claims and exits 1. It also no longer poses as Chrome: the site answers the honest User-Agent (tested live on #488).
   - OpenAlex refused all day (503, then 429); it is beside the point now, because it is no longer the only source.
+- 04:13 New place to look for problems: open questions in papers of the last eight weeks, before others get to them. Three scouts (discrete mathematics; logic, computing and quantum information; science),
+  prior art first, each candidate with a machine check and a first experiment (`fresh-questions/BRIEF.md`). **Prediction:** at least one question answered and checked today, with nothing found
+  elsewhere: 45%. At least one clear advance: 70%.
