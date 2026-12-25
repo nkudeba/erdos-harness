@@ -97,3 +97,7 @@ Rules in force:
   - Limits: every law here is a textbook one that the model can name. This tests the scoring, not discovery of an unknown law. One set each, 1 submission.
   - Blinding: the key lay next to the proposers' folder for the first minutes. The agent that saw the file name says it did not open it. Keys now live elsewhere.
 - 03:41 Usage 24%, rising about 1% a minute with 13 agents. Expected: 88% around 04:45, then local work until the 07:40 reset.
+- 03:44 `r1-targets.md`: 14 candidates outside Erdos, with sources read today. Three attacks launched, each with its own folder, exact second checkers and venue checks:
+  A bond percolation bounds on the degree-5 Archimedean lattices (`percolation/`; bounds unchanged since 2003); B self-avoiding walk bounds on the eight Laves lattices
+  (`saw-laves/`; Alm 2005); C larger (n,r)-arcs in PG(2,19) and PG(2,16) (`arcs/`). Others post in this area daily, so collisions are likely.
+  **Predictions:** A improves at least one bound (75%); B at least one upper bound (75%); C at least one arc (20%).
