@@ -4,7 +4,7 @@ inside the jail, on files, ports and variables this test creates for the purpose
 
 Linux has the full jail. Windows has a partial one, and its tests also pin what it does NOT contain. macOS keeps the
 Seatbelt profile (tests/test_sandbox_pari.py)."""
-import importlib.util, json, os, signal, socket, statistics, subprocess, sys, tempfile, textwrap, time, unittest
+import importlib.util, json, os, signal, socket, subprocess, sys, tempfile, textwrap, time, unittest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -162,7 +162,7 @@ class NormalScripts(Base):
             return time.perf_counter() - t
         plain = [sys.executable, "-I", "-c", "pass"]
         prefix = jail.jail_prefix(self.folder)
-        extra = statistics.median(seconds(prefix + plain) for _ in range(7)) - statistics.median(seconds(plain) for _ in range(7))
+        extra = min(seconds(prefix + plain) for _ in range(7)) - min(seconds(plain) for _ in range(7))
         self.assertLess(extra, 0.3)                                 # 0.03 s on Linux, 0.06 s on Windows when idle
 
 
@@ -346,6 +346,37 @@ print('children', n)
             """, 9)
         self.assertEqual([(self.folder / n).read_text() for n in ("runner.py", "run.sh")], ["original"] * 2)
 
+    def test_a_folder_that_ignores_case_is_refused(self):
+        """The bind protects one spelling of a name. A second name for the file stands in for a Windows or Mac disk."""
+        (self.folder / "run.sh").write_text("original")
+        os.link(self.folder / "run.sh", self.folder / "RUN.SH")
+        r = self.run_code("print('ran')")
+        self.assertEqual((r.returncode, r.stdout), (jail.REFUSED, ""))
+        self.assertIn("ignores case", r.stderr)
+        with patch.object(jail, "_has_other_name", return_value=True), self.assertRaisesRegex(jail.JailUnavailable, "ignores case"):
+            jail.ensure(self.folder)                                        # said before a model call is paid for
+        jail.ensure(self.folder)
+        self.assertEqual(sorted(p.name for p in self.folder.iterdir()), ["RUN.SH", "run.sh", "s.py"])
+        (self.folder / "RUN.SH").unlink()
+        (self.folder / "RUN.SH").write_text("another file")
+        self.assertEqual(self.run_code("print('ran')").stdout, "ran\n")
+
+    def test_it_dies_with_the_process_that_called_it(self):
+        (self.folder / "s.py").write_text("import time\nwhile True:\n    open('beat', 'a').write('x'); time.sleep(.02)\n")
+        argv = jail.jail_prefix(str(self.folder)) + [sys.executable, "-I", str(self.folder / "s.py")]
+        caller = subprocess.Popen([sys.executable, "-c", "import subprocess, sys; subprocess.run(sys.argv[1:])", *argv])
+        self.addCleanup(caller.kill)
+        beat = self.folder / "beat"
+        end = time.time() + 20
+        while not (beat.exists() and beat.stat().st_size) and time.time() < end:
+            time.sleep(.05)
+        caller.kill()
+        caller.wait()
+        time.sleep(.5)
+        size = beat.stat().st_size
+        time.sleep(.5)
+        self.assertEqual((size > 0, beat.stat().st_size), (True, size))
+
     def test_limits_on_files(self):
         out = self.blocked(f"""
             f = open('big', 'wb')
@@ -424,6 +455,18 @@ print('execveat', r, ctypes.get_errno())
 """)
         self.assertEqual(out.count("BLOCKED"), 2, out)
         self.assertIn("execveat -1 9", out)                                 # EBADF: the descriptor is gone for good
+
+    @unittest.skipUnless(X86, "x86_64 system call numbers")
+    def test_an_exec_by_absolute_path_stays_in_the_jail(self):
+        inner = HEAD + "import socket\nattempt('fork', os.fork)\nattempt('network', socket.socket)\nprint('second')"
+        out = self.ok(f"""
+import ctypes, os, sys
+argv = (ctypes.c_char_p * 5)(sys.executable.encode(), b'-I', b'-c', {inner!r}.encode(), None)
+ctypes.CDLL(None).syscall(ctypes.c_long(322), ctypes.c_long({jail.EXEC_FD}), os.path.realpath(sys.executable).encode(), argv, None, ctypes.c_long(0))
+print('no exec')
+""")
+        self.assertIn("second", out)
+        self.assertEqual((out.count("BLOCKED"), out.count("ALLOWED")), (2, 0), out)
 
     @unittest.skipUnless(X86, "x86_64 system call numbers")
     def test_other_system_call_tables_kill_the_script(self):

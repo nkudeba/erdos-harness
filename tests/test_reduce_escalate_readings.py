@@ -25,7 +25,7 @@ class SandboxReachesTheSolver(unittest.TestCase):
 
     def test_argv_names_the_solver_path_when_one_exists(self):
         argv = H.sandbox_argv(Path("/tmp/x.py"))
-        i = argv.index(H.sys.executable)                 # after the Seatbelt prefix on macOS (sandbox_prefix)
+        i = len(argv) - 1 - argv[::-1].index(H.sys.executable)      # after the prefix that contains it (sandbox_prefix)
         self.assertEqual(argv[i:i + 3], [H.sys.executable, "-I", "-c"])
         if H.SOLVER_AVAILABLE:
             self.assertIn("sys.path.insert", argv[i + 3])

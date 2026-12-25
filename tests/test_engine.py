@@ -1800,6 +1800,44 @@ class Panel(unittest.TestCase):
 class Literature(unittest.TestCase):
     QUERIES = "1. convex prime sequence gaps Richter\n2. primes nondecreasing gaps growth\n3. x\n4. arithmetic progressions of primes least prime"
 
+    def test_a_failed_gate_is_asked_again_and_the_map_is_told(self):
+        def call_script(purpose, prompt, n):
+            if purpose == "engine-literature-queries":
+                return "QUERY: Owings sumset question\nQUERY: monochromatic sumset\n"
+            return FRONTIER if purpose == "engine-frontier" else judge(purpose)
+        call, ck, asked = FakeCall(call_script, cost=0.05), {}, []
+
+        def broken(q):
+            asked.append(q)
+            raise OSError("network down")
+        s = H.EngineSettings(sessions=0, literature_scan=True)
+        H.engine_run(call, FakeSession(lambda l, p: ""), "PROBLEM", LEAN, s, checkpoint=ck, lit_search=broken)
+        self.assertNotIn("literature", ck)
+        self.assertIn("did not finish", ck["literature_failed"]["verdict"]["why"])
+        self.assertIn("THE LITERATURE SEARCH DID NOT FINISH", call.prompts("engine-frontier")[0])
+        H.engine_run(call, FakeSession(lambda l, p: ""), "PROBLEM", LEAN, s, checkpoint=ck,
+                     lit_search=lambda q: asked.append(q) or [])
+        self.assertEqual((len(asked), ck["literature"]["verdict"]["why"]), (4, "no works found"))
+        self.assertNotIn("literature_failed", ck)
+
+    def test_an_unchecked_claim_is_not_new_until_a_resume_checks_it(self):
+        sess = FakeSession(lambda label, prompt: notebook(("PROVED", "QUANT", "liminf >= 0.54")))
+        paper = [{"title": "Richter", "year": "1976", "abstract": "0.352"}]
+        state = {"down": True}
+
+        def search(q):
+            if state["down"] and "arithmetic" in q:      # one query of three fails, the others find a paper
+                raise OSError("network down")
+            return paper
+        s, ck = H.EngineSettings(sessions=1, rounds=1, total_budget=50), {}
+        res = H.engine_run(self._call("new"), sess, "PROBLEM", LEAN, s, search=search, checkpoint=ck)
+        self.assertEqual(res["ledger"][0]["validation"]["status"], "validated-unchecked")
+        self.assertEqual(res["validated"], [])
+        self.assertTrue(H._valid_status("validated-unchecked"))
+        state["down"] = False
+        res = H.engine_run(self._call("new"), sess, "PROBLEM", LEAN, s, search=search, checkpoint=json.loads(json.dumps(ck)))
+        self.assertEqual([c["validation"]["status"] for c in res["validated"]], ["validated-new"])
+
     def _call(self, lit_verdict):
         def script(purpose, prompt, n):
             if purpose == "engine-frontier":

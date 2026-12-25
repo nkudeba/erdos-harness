@@ -231,6 +231,16 @@ class Residuals(unittest.TestCase):
         a = next(h for h in r["hypotheses"] if h["name"] == "erdos_1_hyp_a")
         self.assertTrue(a["open"] or not r["glue_sorry_free"])
 
+    def test_a_comment_that_never_ends_hides_no_hole(self):
+        """Found by fuzzing the final gates against `main`: the one text in 75,000 that only the new code let through."""
+        for sk in ("/- \ntheorem erdos_1 : 3 < 2 := by\n/--//\n  sorry\n", "theorem erdos_1 : 3 < 2 := by\n  /- \n  sorry\n",
+                   'theorem erdos_1 : 3 < 2 := by\n  exact f "\n  sorry\n'):
+            r = H.parse_residual(sk, 1)
+            self.assertFalse(r["glue_sorry_free"] and r["main_present"], sk)
+            self.assertIsNotNone(H.has_banned(sk, True), sk)
+        for fine in ("theorem t : True := trivial -- the end", "theorem t : True := trivial\n/- closed -/", 'def s := "x"'):
+            self.assertEqual(A.lexical_traps(fine), [], fine)
+
     def test_the_compilers_sorry_warning_overrules_the_text(self):
         with tempfile.TemporaryDirectory() as tmp:
             h = H.Harness.__new__(H.Harness)

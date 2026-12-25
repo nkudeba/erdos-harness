@@ -32,7 +32,7 @@ class Base(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
         for name, val in (("site_claims", lambda n: 0),          # the real forum cache must not decide a test
-                          ("refresh_forum", lambda n: None),       # no network in a test
+                          ("refresh_forum", lambda n: True),       # no network in a test
                           ("refresh_sources", lambda cfg, every_hours=6.0: False),
                           ("FRESH", d / "fresh"), ("SURVEY", d / "survey.json")):
             p = patch.object(R, name, val)
@@ -427,7 +427,7 @@ class ClaimedProblems(Base):
             (forum / "11.json").write_text(json.dumps({"claims": "No proof claims yet."}))
             with patch.object(R, "ROOT", Path(tmp)):
                 # Base stubs R.site_claims; the real function is the one captured at import
-                self.assertEqual([ORIGINAL_SITE_CLAIMS(n) for n in (9, 10, 11, 12)], [3, 1, 0, 0])
+                self.assertEqual([ORIGINAL_SITE_CLAIMS(n) for n in (9, 10, 11, 12)], [3, 1, 0, None])      # 12 has no record: not known, not none
 
     def test_the_queue_leaves_claimed_problems_out(self):
         with patch.object(R, "site_claims", lambda n: 2 if n == 8 else 0), patch.object(R, "prescreen", lambda: {}), \

@@ -233,17 +233,17 @@ def prescreen() -> dict[int, float]:
 CLAIMS_RE = re.compile(r"There (?:are|is) (\d+) proof claims?")
 
 
-def site_claims(n) -> int:
-    """How many proof claims (partial or full) erdosproblems.com's claims page lists, from the cached forum fetch; 0
-    when nothing is cached. The operator's rule since 2026-10-15: a claimed problem is skipped. Attacking one mostly
+def site_claims(n) -> int | None:
+    """How many proof claims (partial or full) erdosproblems.com's claims page lists, from the cached forum fetch; None
+    when that is not known, because the page was never read. The operator's rule since 2026-10-15: a claimed problem is skipped. Attacking one mostly
     rediscovers the claim. #769's Lean-verified disproof was a weaker form of two claims posted months before, which
     the engine never saw, and 6 of the first 16 campaign problems carried claims."""
     try:
-        d = json.loads((ROOT / "atlas-data" / "forum" / f"{int(n)}.json").read_text())
+        text = json.loads((ROOT / "atlas-data" / "forum" / f"{int(n)}.json").read_text(encoding="utf-8")).get("claims") or ""
     except (OSError, ValueError):
-        return 0
-    m = CLAIMS_RE.search(d.get("claims") or "")
-    return int(m.group(1)) if m else 0
+        return None
+    m = CLAIMS_RE.search(text)
+    return int(m.group(1)) if m else 0 if re.search(r"No proof claims (?:have been submitted|yet)", text) else None
 
 
 def skip_claimed(n, p: dict, k: int) -> None:
@@ -304,7 +304,8 @@ def newest_problems_db() -> Path | None:
     return max(FRESH.glob("problems-*.yaml"), default=None) if FRESH.exists() else None
 
 
-OPENISH = ("open", "open (Lean)", "falsifiable", "decidable", "verifiable")
+OPENISH = ("open", "falsifiable", "decidable", "verifiable")
+OPENISH += tuple(f"{s} (Lean)" for s in OPENISH)
 
 
 def fresh_targets(cfg: dict, now: datetime | None = None) -> list[int]:
@@ -363,10 +364,27 @@ def refresh_sources(cfg: dict, every_hours: float = 6.0) -> bool:
     return True
 
 
-def refresh_forum(n: int) -> None:
-    """The problem's page, thread and proof claims, fetched fresh: a claim posted after the screen must stop the spend."""
-    subprocess.run([sys.executable, str(ROOT / "atlas-data" / "fetch_forum.py"), "--refresh", "--problems", str(n)],
-                   cwd=ROOT, capture_output=True, timeout=300)
+def refresh_forum(n: int) -> bool:
+    """The problem's page, thread and proof claims, fetched fresh: a claim posted after the screen must stop the spend.
+    False when the site did not answer; the old record is then still there, and says nothing about today."""
+    try:
+        return subprocess.run([sys.executable, str(ROOT / "atlas-data" / "fetch_forum.py"), "--refresh", "--problems", str(n)],
+                              cwd=ROOT, capture_output=True, timeout=300).returncode == 0
+    except subprocess.TimeoutExpired:
+        return False
+
+
+def site_silent(n: int, p: dict, action: str) -> bool:
+    """The site did not say whether #n is claimed, so nothing is spent on it now: wait 15 minutes and come back to the same
+    stage. After two hours of silence it counts as an error, so one broken page cannot hold up the campaign for good."""
+    waits = int(p.get("site_waits") or 0) + 1
+    p.update({"next": action, "site_waits": waits % 8})
+    if waits >= 8:
+        p["errors"] = int(p.get("errors") or 0) + 1
+    save_problem(n, p)
+    log(f"#{n}: {action} held: erdosproblems.com did not answer, so its proof claims are not known")
+    time.sleep(900)
+    return True
 
 
 def queue(state: dict, cfg: dict) -> list[int]:
@@ -1126,11 +1144,12 @@ def step(cfg: dict) -> bool:
             if info.get("part"):
                 p.update({"part": info["part"], "parts_open": info["parts_open"]})
                 log(f"#{n}: no main theorem; attacking its open part `{info['part']}` (open: {', '.join(info['parts_open'])})")
-        else:
-            refresh_forum(n)                             # a scout of a problem screened days ago
         p.setdefault("lane", QUEUE_LANE.get(int(n), "settle"))
         p.setdefault("kind", LANE_KIND.get(p["lane"], "settle"))
-        k = site_claims(n)                               # the forum was just refreshed
+        k = site_claims(n) if refresh_forum(n) else None
+        if k is None:
+            return site_silent(n, p, action)
+        p.pop("site_waits", None)
         if k:
             skip_claimed(n, p, k)
             return True
@@ -1155,8 +1174,10 @@ def step(cfg: dict) -> bool:
             log(f"#{n}: a {p.get('kind')} problem: its research-program pass runs as a deep pass")
             action = "deep"
             p["next"] = "deep"
-        refresh_forum(n)
-        k = site_claims(n)
+        k = site_claims(n) if refresh_forum(n) else None
+        if k is None:
+            return site_silent(n, p, action)
+        p.pop("site_waits", None)
         if k:                                            # a claim posted after the scout, or a scout run before the rule
             skip_claimed(n, p, k)
             return True

@@ -45,6 +45,8 @@ TMP_BYTES = 256 << 20
 TASKS = 256                                 # threads: numpy's BLAS starts one per core
 OPEN_FILES = 200
 EXEC_FD = 250                               # above OPEN_FILES on purpose, see _seccomp_filter
+ANY_CASE = ("ignores case in file names, so a script could rewrite a protected file under another spelling. Use a disk that "
+            "tells upper from lower case (in WSL: a folder under your home, not under /mnt)")
 PROTECTED = ("runner.py", "run.sh", "check.sh")          # files in a session's folder that run OUTSIDE the jail
 PASS_ENV = ("LANG", "LC_ALL", "LC_CTYPE", "TZ", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")
 
@@ -146,12 +148,19 @@ def jail_status(refresh: bool = False) -> dict:
             "override": _STATUS["contained"] == "no" and os.environ.get(OVERRIDE) == "1"}
 
 
-def ensure() -> dict:
-    """`jail_status()`, or JailUnavailable when every script would be refused. Call it before paying for a model call."""
+def ensure(folder=None) -> dict:
+    """`jail_status()`, or JailUnavailable when every script would be refused, for `folder` in particular: the directory
+    the sessions' folders will lie in. Call it before paying for a model call."""
     s = jail_status()
     if s["contained"] == "no" and not s["override"]:
         raise JailUnavailable(f"model-written scripts cannot be contained here: {s['error']}. "
                               f"Set {OVERRIDE}=1 to run them without containment.")
+    if folder and sys.platform == "linux" and s["contained"] != "no":
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix=".jail-probe-", dir=folder) as tmp:
+            open(os.path.join(tmp, "run.sh"), "w").close()
+            if _has_other_name(os.path.join(tmp, "run.sh")):
+                raise JailUnavailable(f"{folder} {ANY_CASE}")
     return s
 
 
@@ -336,6 +345,16 @@ def _resolve(path: str) -> tuple[str, list[tuple[str, str]]]:
     return done, links
 
 
+def _has_other_name(path: str) -> bool:
+    """Whether the same file answers to its name in the other case, as on a Windows or Mac disk. The read-only bind covers
+    one spelling: `RUNNER.PY` reached the file beside it, and the harness then ran what the script wrote (2026-12-25)."""
+    folder, name = os.path.split(path)
+    try:
+        return name.swapcase() != name and os.path.samestat(os.lstat(path), os.lstat(os.path.join(folder, name.swapcase())))
+    except FileNotFoundError:
+        return False
+
+
 def _linux(folder, ro, protect, mem, cpu, cmd):
     global _libc
     import ctypes, pwd, resource, signal
@@ -387,6 +406,8 @@ def _linux(folder, ro, protect, mem, cpu, cmd):
     for name in protect:
         p = os.path.join(folder, name)
         if os.path.isfile(p) and not os.path.islink(p):
+            if _has_other_name(p):
+                refuse(f"{folder} {ANY_CASE}")
             seen[p] = "ro"
     here = os.path.realpath(os.getcwd())
     cwd = here if _inside(here, folder) else folder
@@ -413,6 +434,7 @@ def _linux(folder, ro, protect, mem, cpu, cmd):
     for s in (signal.SIGINT, signal.SIGPIPE, signal.SIGXFSZ):       # Python changes these, and children inherit it
         signal.signal(s, signal.SIG_DFL)
     r, w = os.pipe()
+    caller = os.getppid()
     pid = os.fork()
     if pid == 0:
         try:
@@ -422,6 +444,9 @@ def _linux(folder, ro, protect, mem, cpu, cmd):
             refuse(f"{type(e).__name__}: {e}")
         os._exit(REFUSED)
     os.close(w)
+    _call("prctl", 1, 9, 0, 0, 0)                                   # and this process dies with the one that called it
+    if os.getppid() != caller:                                      # which was gone before that line
+        os.kill(os.getpid(), signal.SIGKILL)
     _, st = os.waitpid(pid, 0)
     status = os.read(r, 16)                                         # the script's own wait status, sent by init
     if status:
@@ -615,7 +640,9 @@ def _seccomp_filter() -> list[tuple[int, int, int, int]]:
     this list was checked against (449); later ones answer ENOSYS, as an older kernel would.
 
     exec is refused, yet this process has to exec the interpreter once. The filter lets execveat through for one descriptor
-    number, EXEC_FD, which closes on that exec. RLIMIT_NOFILE is below that number, so the script can never open it again."""
+    number, EXEC_FD, which closes on that exec. RLIMIT_NOFILE is below that number, so the script can never open it again.
+    A script can still exec by absolute path, for which the kernel ignores the descriptor: a file of SYSTEM, since its own
+    folder is noexec. It gains nothing: the filter, the namespaces and the limits outlive an exec."""
     LD, JEQ, JGE, JSET, RET = 0x20, 0x15, 0x35, 0x45, 0x06
     ALLOW, EPERM, ENOSYS, KILL = 0x7FFF0000, 0x00050001, 0x00050026, 0x80000000
     NR, ARCH, ARG0, ARG1 = 0, 4, 16, 24                             # offsets; the low half of an argument

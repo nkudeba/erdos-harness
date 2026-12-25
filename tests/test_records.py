@@ -112,9 +112,16 @@ class Oeis(unittest.TestCase):
         (self.lib / "COMPUTE.md").write_text(COMPUTE)
         self.asked = []
 
-        def fake(value, timeout=20.0):
+        import evidence as E
+
+        def fake(value, linked=None):
             self.asked.append(value)
-            return None if value == 1234567 else HITS.get(value, [])
+            if value == 1234567:
+                return E.manual("oeis", str(value), "failed", error="HTTP 500")
+            recs = [E._record("oeis", h["a"], h["name"], "", text=f"{value} is its term a({h['index']}), "
+                              f"{'the LAST' if h['last'] else 'not the last'} listed. {h['terms']} terms listed from a(0).")
+                    for h in HITS.get(value, [])]
+            return E.manual("oeis", str(value), "ok" if recs else "empty", records=recs)
         p = unittest.mock.patch.object(H, "oeis_search", fake)
         p.start()
         self.addCleanup(p.stop)
@@ -123,7 +130,7 @@ class Oeis(unittest.TestCase):
         text = H.computations_text(self.lib, oeis=True)
         self.assertIn("RESULT: P(20)=7242080052479", text)
         self.assertIn("64750853277599 is KNOWN to OEIS: A082449", text)
-        self.assertIn("the LAST listed term; the entry is marked 'more'", text)
+        self.assertIn("the LAST listed. 21 terms listed", text)
         self.assertEqual(sorted(self.asked), [7242080052479, 64750853277599])   # no witness list, no round bound
         self.assertNotIn("OEIS LOOKUP", H.computations_text(self.lib, oeis=False))   # a benchmark run never looks
         self.assertEqual(H.computations_text(None), "")

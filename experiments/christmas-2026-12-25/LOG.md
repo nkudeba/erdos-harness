@@ -200,3 +200,12 @@ Rules in force:
 - 04:23 **Referee calibration, round 2: smaller set, fixed before any item was judged.** The number-theory writer delivered nothing: the session's automatic safety check blocked its first script, and it
   stopped. Its share is not reassigned. Set H is now up to 18 false and 9 true items (combinatorics, analysis, logic/computing), so number theory is untested in this round. Usable: false accepts <= 15% and
   false rejects <= 2 of 9. The rule for changing the referee keeps its margin of 3 fewer false accepts, which is harder to reach with fewer items. Predictions scale: A accepts 3 of 18, D 2, F 1, B 4.
+- 04:30 **Jail wired in, after its red team** (`judges/r2-jail.md`). One real escape, reproduced by the reviewer: on a disk that ignores case (Windows, also `/mnt/c` in WSL) a jailed script could rewrite
+  `runner.py` as `RUNNER.PY`, and the harness then ran it outside the jail. Fix: such a folder is refused, at start-up (before a model call is paid for) and again by the jail. **Consequence for the operator:
+  in WSL the harness must live under the home folder, not under `/mnt/c`.** Also fixed: a killed harness left its jailed script running; now the script dies with it. The claim "exec works once" was false
+  but gives nothing; text and test corrected. Kept: scripts may use threads, not processes. I suspected a symlink route (`NOTEBOOK.md` pointing outside) and tested it: already blocked.
+- 04:30 **Evidence module wired in** (30 edits). A literature gate that did not finish is asked again on the next resume; a claim whose check failed is `validated-unchecked`, not new; arXiv, zbMATH and
+  OpenAlex are all asked; a silent claims page holds a paid stage (15 minutes, after two hours an error); OEIS answers expire. Logs get counts and source names only, never a query, title or author.
+- 04:30 **Follow-up on the soundness fixes.** Most of the fixer's fuzzing ran before its last edit, so I repeated it against `main`: 75,000 cases, and one was newly accepted. It was a text inside a comment that
+  never ends, which Lean rejects anyway, but the gate must not rely on that. Fixed (an unclosed comment, string or name is refused), test added, 160,000 fresh cases: none newly accepted.
+  Full suite: the same 15 failures as `main`, plus a start-up timing test that failed only while all cores were busy; it now takes the fastest of seven runs.

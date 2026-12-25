@@ -28,7 +28,8 @@ from atomic import atomic_write_json          # noqa: E402
 OEIS = HERE / "oeis"
 OUT = HERE / "survey.json"
 UA = "Mozilla/5.0 (erdos-harness research survey)"
-OPENISH = ("open", "open (Lean)", "falsifiable", "decidable", "verifiable")
+OPENISH = ("open", "falsifiable", "decidable", "verifiable")
+OPENISH += tuple(f"{s} (Lean)" for s in OPENISH)
 CLAIMS_RE = re.compile(r"There (?:are|is) (\d+) proof claims?")
 TABLE_RE = re.compile(r"Table of n, a\(n\) for n = (-?\d+)\.\.(\d+)")
 # A result known for large n with the rest unchecked: the explicit track. Each pattern names what it signals.

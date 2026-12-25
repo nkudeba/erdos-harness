@@ -167,6 +167,8 @@ def lexical_traps(src: str) -> list[str]:
     spans = lean_spans(src)
     code = mask_lean(src)
     tokens = re.search(r"\b(?:notation\d*|infix[lr]?|prefix|postfix|macro|syntax|elab)\b", code)
+    if spans and not src[spans[-1][1]:].startswith("--") and lean_spans(src + "x")[-1][2] > len(src):
+        bad.add("a comment, string or name that never ends")          # it hid a `sorry` from the count of holes
     for kind, a, b in spans:
         text, prev = src[a:b], src[a - 1:a]
         if kind == "comment":

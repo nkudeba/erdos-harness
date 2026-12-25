@@ -35,6 +35,7 @@ from result_feed import export_run, atomic as feed_atomic
 from audit import (drop_axiom_prints, forbidden_constructs, is_axiom_print, lean_spans, lexical_traps, mask_lean,
                    parse_axioms)
 import hashlib
+import jail
 import uuid
 import json
 import os
@@ -1398,7 +1399,7 @@ SANDBOX_DIR_TOKEN = "/__SANDBOX_DIR__"
 
 
 def sandbox_prefix(folder: str) -> list[str]:
-    """`sandbox-exec -p <profile>` on macOS, else nothing. The static screen reads the script's text, so it cannot see a
+    """`sandbox-exec -p <profile>` on macOS, else the jail (jail.py: full on Linux, partial on Windows). The static screen reads the script's text, so it cannot see a
     name built at runtime: `pari("read" + "str(...)")` reads any file, and so did `np.loadtxt(path)` before the screen
     named it. The profile is enforced by the kernel:
     - no network;
@@ -1409,7 +1410,7 @@ def sandbox_prefix(folder: str) -> list[str]:
     Measured 2026-10-08: PARI and numpy work inside it; a read of the repository, a write to the home directory and a
     network connection all fail."""
     if sys.platform != "darwin" or not Path("/usr/bin/sandbox-exec").exists():
-        return []
+        return jail.jail_prefix(folder, [solver_site_dir()])
     home = str(Path.home())
     profile = "\n".join([
         "(version 1)",
@@ -4432,12 +4433,30 @@ End with exactly one ```json block:
 
 
 class LiteratureSearch:
-    """The engine's literature search: OpenAlex when called, plus `.web`, a web-enabled caller or None."""
-    def __init__(self, search, web=None):
-        self.search, self.web = search, web
+    """The engine's literature search. `look(queries) -> (works, report)` asks several sources and says whether they answered
+    (`evidence.look`); a plain `search(query) -> works` is one source. `.web` is a web-enabled caller or None."""
+    def __init__(self, search=None, web=None, look=None):
+        self.search, self.web, self.look = search, web, look
 
     def __call__(self, query):
         return self.search(query)
+
+
+def literature_look(search, queries: list[str]) -> tuple[list[dict], dict]:
+    """(works, report). `report["complete"]` is True only when everything that had to answer did. Without it, finding nothing
+    means nothing."""
+    if getattr(search, "look", None):
+        return search.look(queries)
+    works, errors = {}, []
+    for q in queries:
+        try:
+            for w in search(q) or []:
+                works.setdefault(str(w.get("title") or "").strip().lower(), w)
+        except Exception as e:                    # noqa: BLE001 - network: a query nobody answered
+            errors.append(type(e).__name__)
+    works.pop("", None)
+    return list(works.values()), {"complete": bool(queries) and not errors, "errors": errors,
+                                  "line": f"{len(queries) - len(errors)} of {len(queries)} queries answered"}
 
 
 def engine_literature_check(call, search, s: "EngineSettings", statement: str, c: dict) -> dict:
@@ -4451,28 +4470,21 @@ def engine_literature_check(call, search, s: "EngineSettings", statement: str, c
     queries = [re.sub(r"^\s*(?:\d+[.)]|[-*])\s*", "", l).strip().strip('"') for l in (qt or "").splitlines()]
     queries = [q for q in queries if 2 <= len(q.split()) <= 12][:4]
     rec["queries"] = queries
-    seen, papers = set(), []
-    for q in queries:
-        try:
-            hits = search(q) or []
-        except Exception as e:                    # noqa: BLE001 - network: the check is skipped, not passed
-            rec.setdefault("search_errors", []).append(f"{q}: {repr(e)[:160]}")
-            continue
-        for w in hits[:6]:
-            key = (w.get("title") or "").strip().lower()
-            if key and key not in seen:
-                seen.add(key)
-                papers.append(w)
-    rec["papers"] = [{"title": w.get("title"), "year": w.get("year")} for w in papers][:24]
+    papers, report = literature_look(search, queries)
+    papers = papers[:40]
+    rec["sources"] = report["line"]
+    if report["errors"]:
+        rec["search_errors"] = report["errors"]
+    rec["papers"] = [{"title": w.get("title"), "year": w.get("year")} for w in papers]
     if papers:
-        body = "\n\n".join(f"[{i}] {w.get('title')} ({w.get('year')})\n{clip_middle(w.get('abstract') or '(no abstract)', 1500)}"
-                           for i, w in enumerate(papers[:24], 1))
+        body = "\n\n".join(f"[{i}] {w.get('title')} ({w.get('year')})\n{clip_middle(w.get('abstract') or '(no abstract)', 1200)}"
+                           for i, w in enumerate(papers, 1))
         jt, jc, jerr = _discovery_call(call, "engine-novelty-lit", LIT_NOVELTY_PROMPT.format(claim=claim, papers=body),
                                        s.judge_effort, s.novelty_budget)
         rec["cost"] = round(rec["cost"] + jc, 4)
         j = json_tail_any(jt) if jt else {"error": jerr}
         rec.update({k: j.get(k) for k in ("verdict", "cite", "nearest", "error") if j.get(k) is not None})
-    rec.setdefault("verdict", "unchecked")
+    rec.setdefault("verdict", "unchecked" if papers else "new")
     # The web (2026-10-20, operator: the judges call recalled results "known" and miss claims; "there's a pretty easy
     # way to fix that, no?"). OpenAlex gives titles and abstracts only, and nothing of the site's forum and claims
     # pages, where AI-assisted results appear first. A claim worth significance 2 or more gets one web-enabled search,
@@ -4488,6 +4500,8 @@ def engine_literature_check(call, search, s: "EngineSettings", statement: str, c
                       "nearest": w.get("nearest"), "searched": searched[:8], "fetched": (w.get("fetched") or [])[:8]}
         if searched and w.get("verdict") in ("known", "routine"):
             rec.update({"verdict": w["verdict"], "cite": w.get("cite"), "source": "web"})
+    if rec["verdict"] == "new" and not (report["complete"] and (rec.get("web") or {}).get("verdict") != "unchecked"):
+        rec["verdict"] = "unchecked"              # a paper nobody could look for is not a paper that does not exist
     return rec
 
 
@@ -4995,59 +5009,34 @@ def certificate_check_sections(notebook: str) -> dict:
 # OEIS lookups (2026-10-16). The record track computes values, and a value OEIS already lists is a known result. #695's
 # exhaustive search found P(21) = 64750853277599 and reported it as a record; it is the last listed term of A082449
 # (and of A056637), while A082449's next term, which OEIS marks as wanted, is open. Nothing in the run knew either fact.
-OEIS_CACHE = Path(__file__).resolve().parent / "tmp" / "oeis-search"
+OEIS_LINK_RE = re.compile(r"\bA\d{6}\b")
 BIG_INT_RE = re.compile(r"(?<!\d)(?<!\d\.)\d{7,40}(?!\d)(?!\.\d)")   # not a decimal's digits; a full stop may follow
 
 
-def oeis_search(value: int, timeout: float = 20.0) -> list[dict] | None:
-    """The OEIS entries that list `value` (the public search, cached under tmp/): each with its A-number, name, keywords,
-    number of data terms, the value's index a(i) in the data (None when it appears elsewhere in the entry) and whether it
-    is the last listed term. None when the lookup failed, so a failure never reads as "not in OEIS"."""
-    f = OEIS_CACHE / f"{value}.json"
-    if f.is_file():
-        try:
-            return json.loads(f.read_text())
-        except ValueError:
-            pass
-    try:
-        req = urllib.request.Request(f"https://oeis.org/search?q={value}&fmt=json", headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            d = json.loads(r.read().decode() or "null")
-    except Exception:                                    # noqa: BLE001 - network: unchecked, never "not found"
-        return None
-    out = []
-    for e in (d if isinstance(d, list) else ((d or {}).get("results") or []))[:6]:
-        terms = [t.strip() for t in str(e.get("data") or "").split(",") if t.strip()]
-        off = int((str(e.get("offset") or "0").split(",")[0] or "0").strip() or 0)
-        i = terms.index(str(value)) if str(value) in terms else None
-        out.append({"a": f"A{int(e.get('number') or 0):06d}", "name": str(e.get("name") or "")[:200],
-                    "keywords": str(e.get("keyword") or ""), "terms": len(terms), "index": None if i is None else i + off,
-                    "last": i is not None and i == len(terms) - 1})
-    OEIS_CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(out))
-    return out
+def oeis_search(value: int, linked=None):
+    """OEIS on `value`, as an `evidence.Answer`. `linked`: the problem's sequences, whose b-files are read too, because
+    A061092 holds a value there that no entry shows."""
+    import evidence as E
+    return E.ask("oeis", E.Query(str(value), linked=linked))
 
 
-def oeis_notes(text: str, limit: int = 8) -> str:
+def oeis_notes(text: str, limit: int = 8, linked=None) -> str:
     """One line for each large integer (7+ digits) in `text`: the OEIS entries that list it, where, and whether the entry
     wants more terms. Empty when the text has none. Bracketed lists (a witness chain) and round numbers ending in 0000 (a
     search bound) are skipped, so the values a result asserts come first: #695's witness chains held 40 integers."""
     clean = re.sub(r"\[[^\]]*\]", " ", text or "")
     lines = []
     for v in [x for x in dict.fromkeys(BIG_INT_RE.findall(clean)) if not x.endswith("0000")][:limit]:
-        hits = oeis_search(int(v))
-        if hits is None:
-            lines.append(f"- {v}: the OEIS lookup failed, so this value is unchecked.")
-        elif not hits:
-            lines.append(f"- {v}: in no OEIS entry (searched {datetime.now(timezone.utc).date()}).")
+        a = oeis_search(int(v), linked)
+        if a.status in ("failed", "refused"):
+            lines.append(f"- {v}: the OEIS lookup failed, so this value is unchecked ({a.error}).")
+        elif a.status == "empty":
+            read = f"the b-files of {', '.join(linked)} read too" if linked else "no b-file was read"
+            lines.append(f"- {v}: in no OEIS entry (searched {a.searched_on}, {read}).")
         else:
-            parts = []
-            for h in hits[:3]:
-                where = (f"its term a({h['index']}), {'the LAST listed term' if h['last'] else 'not its last term'}"
-                         if h["index"] is not None else "mentioned in the entry, not in its data")
-                more = "; the entry is marked 'more' (more terms wanted)" if "more" in h["keywords"].split(",") else ""
-                parts.append(f"{h['a']} ({h['name'][:120]}): {where}{more}")
-            lines.append(f"- {v} is KNOWN to OEIS: " + " | ".join(parts))
+            lines.append(f"- {v} is KNOWN to OEIS: " + " | ".join(
+                f"{r.id} ({r.title[:120]}): {r.text.split(' Keywords:')[0]}" for r in a.records[:3])
+                + f" (searched {a.searched_on})")
     return "\n".join(lines)
 
 
@@ -5069,7 +5058,9 @@ def computations_text(library: Path | None, oeis: bool = False) -> str:
         results += res
     if not out:
         return ""
-    notes = oeis_notes("\n".join(results)) if (oeis and results) else ""
+    digest = library / "DIGEST.md"
+    seqs = OEIS_LINK_RE.findall(digest.read_text(encoding="utf-8", errors="replace")) if digest.is_file() else []
+    notes = oeis_notes("\n".join(results), linked=tuple(dict.fromkeys(seqs))[:6]) if (oeis and results) else ""
     return ("COMPUTATIONS THE CAMPAIGN RAN FOR THIS PROBLEM (no model calls; a completed process is evidence, not a "
             "result):\n" + "\n".join(out)
             + (("\nOEIS LOOKUP of the values they report (automatic). A value OEIS lists is a KNOWN result, not a "
@@ -5241,10 +5232,28 @@ def verdict_contradiction(ref: dict, adv: dict) -> str | None:
 def literature_demote(v: dict, lit: dict) -> None:
     """A literature find overrides the judges' "new" for good. `engine_resolve` rebuilds `status` from `own_status`, so a
     demotion written to `status` alone was undone by the next resolve."""
-    if (lit or {}).get("verdict") in ("known", "routine"):
-        v["status"] = f"valid-{lit['verdict']}"
+    verdict, was = (lit or {}).get("verdict"), v.get("own_status") or v.get("status")
+    if verdict in ("known", "routine") or (verdict == "unchecked" and was == "validated-new"):
+        v["status"] = "validated-unchecked" if verdict == "unchecked" else f"valid-{verdict}"
         if "own_status" in v:
             v["own_status"] = v["status"]
+
+
+def literature_recheck(call, s: "EngineSettings", statement: str, claims: list[dict], search, spend) -> int:
+    """Search again for every claim whose literature check did not finish. Its judges' verdicts stand."""
+    n = 0
+    for c in claims:
+        v = c.get("validation") or {}
+        if (v.get("own_status") or v.get("status")) != "validated-unchecked" or not spend.room(s.novelty_budget + 0.3):
+            continue
+        v["literature"] = engine_literature_check(call, search, s, statement, c)
+        spend.add(v["literature"].get("cost"))
+        v["status"] = v["own_status"] = "validated-new"
+        literature_demote(v, v["literature"])
+        n += 1
+    if n:
+        engine_resolve(claims)
+    return n
 
 
 def engine_status(v: dict) -> str:
@@ -5369,7 +5378,7 @@ def claim_citations(c: dict, ids: set, keys: set = frozenset()) -> list[str]:
 
 
 def _valid_status(st) -> bool:
-    return st == "validated-new" or str(st or "").startswith("valid-")
+    return st in ("validated-new", "validated-unchecked") or str(st or "").startswith("valid-")
 
 
 def _session_index(ledger: list[dict]) -> dict:
@@ -5805,29 +5814,21 @@ def engine_literature(call, s: "EngineSettings", statement: str, lean: str, sear
     spend.add(qc)
     cost += qc
     queries = [m.group(1).strip().strip("`\"'") for m in re.finditer(r"(?m)^\s*QUERY:\s*(.+)$", qt or "")][:5]
-    works, seen = [], set()
-    for q in queries:
-        try:
-            hits = search(q) or []
-        except Exception:                                # noqa: BLE001 - one failed search costs one query, not the gate
-            continue
-        for w in hits:
-            key = re.sub(r"\W+", " ", str(w.get("title") or "")).strip().lower()
-            if key and key not in seen:
-                seen.add(key)
-                works.append({"title": str(w.get("title") or "")[:300], "year": str(w.get("year") or ""),
-                              "abstract": " ".join(str(w.get("abstract") or "").split())[:900], "query": q})
-    text = "\n".join(f"- {w['title']} ({w['year']})" + (f"\n  {w['abstract']}" if w["abstract"] else "")
-                     for w in works[:24])
-    verdict = {"settled": False, "why": "no works found"}
+    found, report = literature_look(search, queries)
+    works = [{"title": str(w.get("title") or "")[:300], "year": str(w.get("year") or ""), "source": w.get("source") or "",
+              "abstract": " ".join(str(w.get("abstract") or "").split())[:600]} for w in found[:60]]
+    text = "\n".join(f"- {w['title']} ({', '.join(x for x in (w['year'], w['source']) if x)})"
+                     + (f"\n  {w['abstract']}" if w["abstract"] else "") for w in works)
+    verdict = {"settled": False, "why": "no works found" if report["complete"] else "not established: the search did not finish"}
     if works:
         vt, vc, _ = _discovery_call(call, "engine-literature-verdict", LITERATURE_VERDICT_PROMPT.format(
-            statement=statement, lean=lean, works=clip_middle(text, 14000)), "medium", 0.8)
+            statement=statement, lean=lean, works=clip_middle(text, 45000)), "medium", 0.8)
         spend.add(vc)
         cost += vc
         verdict = json_tail_any(vt or "") or {"settled": False, "why": "the verdict gave no JSON"}
-    return {"queries": queries, "works": works[:24], "text": clip_middle(text, 9000), "verdict": verdict,
-            "cost": round(cost, 4)}
+    return {"queries": queries, "works": works, "text": clip_middle(text, 9000), "verdict": verdict, "cost": round(cost, 4),
+            "complete": report["complete"] and "settled" in verdict and verdict["why"] != "the verdict gave no JSON",
+            "sources": report["line"]}
 
 
 def literature_settled(lit: dict | None, floor: float) -> bool:
@@ -5865,10 +5866,15 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
                 save(ck)
             except Exception:                            # noqa: BLE001 - a checkpoint write must not cost the run
                 pass
-    if s.literature_scan and lit_search is not None and not isinstance(ck.get("literature"), dict):
-        ck["literature"] = engine_literature(call, s, statement, lean, lit_search, spend)
-        keep()
     lit = ck.get("literature") if isinstance(ck.get("literature"), dict) else None
+    if s.literature_scan and lit_search is not None and not (lit and lit.get("complete", bool(lit.get("works")))):
+        # A gate that did not finish is recorded, and the next resume asks again. It was once saved as done, so a search
+        # that had only failed read "no works found" for good.
+        lit = engine_literature(call, s, statement, lean, lit_search, spend)
+        for k in ("literature", "literature_failed"):
+            ck.pop(k, None)
+        ck["literature" if lit["complete"] or literature_settled(lit, s.literature_stop) else "literature_failed"] = lit
+        keep()
     if lit and literature_settled(lit, s.literature_stop):
         # not an error: a finding, and the run ends before it buys a map
         return {"stopped": "resolved in the literature", "literature": lit, "spend": round(spend.total, 4), "rounds": [],
@@ -5876,8 +5882,11 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
                 "settings": s.as_dict()}
     parts = []
     if lit and lit.get("text"):
-        parts.append("LITERATURE SEARCH (OpenAlex, titles and abstracts found today; unverified; check whether any of it "
-                     "already settles or advances the problem):\n" + lit["text"])
+        parts.append("LITERATURE SEARCH (titles and abstracts found by search; unverified; check whether any of it already "
+                     "settles or advances the problem):\n" + lit["text"])
+    if lit and not lit.get("complete", True):
+        parts.append(f"THE LITERATURE SEARCH DID NOT FINISH ({lit['sources']}). That it shows no paper on something says "
+                     "nothing about whether one exists: call nothing new on that ground.")
     if s.blackboard.strip():
         parts.append("CAMPAIGN BLACKBOARD: what earlier runs on this problem learned. Items marked [Lean] were machine-checked; "
                      "everything else is unverified.\n" + s.blackboard.strip())
@@ -5942,6 +5951,10 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
         for x in ck.get("probes") or []:
             x["score"] = round(probe_score(x), 3)
         keep()
+    if search is not None:
+        old = list({id(c): c for c in _ck_claims(ck)}.values())
+        if literature_recheck(call, s, statement, old, search, spend):
+            keep()
     rounds = list(ck.get("rounds") or [])
     ledger = [c for r in rounds for x in r.get("sessions") or [] for c in x.get("claims") or []]
     meta = ck.get("meta")
@@ -6172,6 +6185,11 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
             v["intent"] = engine_intent(call, s, statement, lean, fblock,
                                         f"{_claim_text(c)}\n\nPROOF:\n{clip_middle(c.get('proof') or '', 8000)}", spend)
             keep()
+    if search is not None:
+        for c in ledger:
+            if "literature" not in (c.get("validation") or {}):
+                literature_demote(c.get("validation") or {}, {"verdict": "unchecked"})
+        engine_resolve(ledger)
     validated = [c for c in ledger if (c.get("validation") or {}).get("status") == "validated-new"]
     ans, conf = f.get("answer"), f.get("confidence")
     decision = {"answer": ans, "share": conf or 0.0, "score": {}, "best": None,
@@ -7333,9 +7351,12 @@ def engine_program(call, session, s: "EngineSettings", statement: str, lean: str
         """A rung judged new gets the literature check a round's claim gets (outside benchmarks): until 2026-10-18 only
         the judges' memory stood behind #873's significance-2 Theorem D."""
         v = thm.get("validation") or {}
-        if (search is None or v.get("status") != "validated-new" or "literature" in v
+        again = (v.get("own_status") or v.get("status")) == "validated-unchecked"
+        if (search is None or not (again or (v.get("status") == "validated-new" and "literature" not in v))
                 or not spend.room(s.novelty_budget + 0.3)):
             return
+        if again:
+            v["status"] = v["own_status"] = "validated-new"
         lit = engine_literature_check(call, search, s, statement, thm)
         spend.add(lit.get("cost"))
         v["literature"] = lit
@@ -7695,7 +7716,8 @@ def engine_settles(call, s: "EngineSettings", statement: str, lean: str, c: dict
 def engine_report(res: dict, title: str) -> str:
     """IDEAS.md: every claim with its verdicts, validated ones first; then the frontier map's targets and angles."""
     led = res.get("ledger") or []
-    order = {"validated-new": 0, "valid-restatement": 1, "valid-unrated": 2, "valid-routine": 3, "valid-known": 4,
+    order = {"validated-new": 0, "validated-unchecked": 0.5,
+             "valid-restatement": 1, "valid-unrated": 2, "valid-routine": 3, "valid-known": 4,
              "conditional": 4.5, "unjudged": 5, "broken": 6}
     led = sorted(led, key=lambda c: (order.get((c.get("validation") or {}).get("status"), 7), c.get("session") or ""))
     lines = [f"# Research engine: {title}", "",
@@ -8450,7 +8472,7 @@ class Harness:
             sb.mkdir(parents=True, exist_ok=True)
             (sb / "runner.py").write_text(explore_runner_source(seconds or EXPLORE_SECONDS))
             run_sh = sb / "run.sh"
-            run_sh.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$(dirname "$0")/runner.py" "$@"\n')
+            run_sh.write_text(f'#!/bin/sh\nexec "{sys.executable}" -I "$(dirname "$0")/runner.py" "$@"\n')
             run_sh.chmod(0o755)
             if not (keep_notebook and (sb / "NOTEBOOK.md").exists()):     # a continuation leg keeps its own notebook
                 (sb / "NOTEBOOK.md").write_text("## Result\n(not yet)\n")
@@ -8503,31 +8525,28 @@ class Harness:
         papers from after its cutoff, and this search has no cutoff."""
         if getattr(self.args, "benchmark", False):
             return None
-        import library as L
-
-        def search(query):
-            hits = L.search(query, datetime.now(timezone.utc).date() + timedelta(days=1), per_page=8)
-            return [{"title": w.get("title"), "year": (w.get("publication_date") or "")[:4], "abstract": L.abstract_of(w)}
-                    for w in hits]
         # --engine-web-check on: the claim checks' search also carries a web-enabled caller (`.web`), used on claims
         # worth significance 2 or more. It was first attached to the literature GATE's search, which the claim checks
         # never see, so #691's significance-2 rung was checked against OpenAlex alone (2026-10-21).
         on = getattr(self.args, "engine_web_check", "off") == "on" and not getattr(self.args, "masked", False)
-        return LiteratureSearch(search, self._web_caller() if on else None)
+        return LiteratureSearch(web=self._web_caller() if on else None, look=self._evidence_look)
+
+    def _evidence_look(self, queries):
+        """Every query to arXiv, zbMATH and OpenAlex, and for a computed record or mathematical physics to the open registries
+        too (evidence.py). Never on a benchmark or masked run. The log gets counts and causes, never a query or a name."""
+        import evidence as E
+        works, report = E.look(queries, self.problem,
+                               record=getattr(self.args, "engine_objective", "") in ("record", "explicit"))
+        self.log.event("engine", "literature_sources", complete=report["complete"], answered=report["line"],
+                       sources=report["sources"])
+        return works, report
 
     def _literature_search(self):
         """OpenAlex, mathematics papers only, for the literature gate; None on a benchmark or masked run, where a paper
         could reveal the published answer to the item."""
         if getattr(self.args, "benchmark", False) or getattr(self.args, "masked", False):
             return None
-        import library as L
-
-        def search(query):
-            hits = L.search(query, datetime.now(timezone.utc).date() + timedelta(days=1), per_page=8,
-                            extra_filter="primary_topic.field.id:26")
-            return [{"title": w.get("title"), "year": (w.get("publication_date") or "")[:4], "abstract": L.abstract_of(w)}
-                    for w in hits]
-        return search
+        return LiteratureSearch(look=self._evidence_look)
 
     def _web_caller(self):
         """`web(purpose, prompt, budget) -> (text, cost)`: one WebSearch/WebFetch call (ClaudeCliBackend.complete_web),
@@ -8649,6 +8668,8 @@ class Harness:
             st = v.get("status")
             if st == "validated-new":
                 lines.append(f"- NEW, refereed informally, not Lean-checked ({c.get('type')}): {c['statement'][:400]}")
+            elif st == "validated-unchecked":
+                lines.append(f"- refereed informally; whether it is new was NOT checked, a search failed: {c['statement'][:400]}")
             elif st == "broken":
                 why = (v.get("referee") or {}).get("first_error") or (v.get("adversary") or {}).get("how") or ""
                 lines.append(f"- broken claim: {c['statement'][:240]} -- {str(why)[:240]}")
@@ -10799,7 +10820,7 @@ for the SAT solver instead of enumerating it.
         sb.mkdir(parents=True, exist_ok=True)
         (sb / "runner.py").write_text(explore_runner_source())
         run_sh = sb / "run.sh"
-        run_sh.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$(dirname "$0")/runner.py" "$@"\n')
+        run_sh.write_text(f'#!/bin/sh\nexec "{sys.executable}" -I "$(dirname "$0")/runner.py" "$@"\n')
         run_sh.chmod(0o755)
         (sb / "NOTEBOOK.md").write_text("## Verdict\n(not yet)\n")
         focus = EXPLORE_FOCUS.format(hypothesis=hypothesis, failures=failures or "(none recorded)") if hypothesis else ""
@@ -13653,6 +13674,7 @@ def parse_residual(skeleton: str, pid, meta: dict | None = None, main: str | Non
         else:
             glue_holes += holes
     glue_holes += set(found) != set(seen) or bool(lexical_traps(skeleton))
+    main_present = main_present and any(main_re.search(strip_comment_lines(d)) for d in lexed)     # not in a comment
     for h in hyps:
         h["holes"] = max(h["holes"], found.get(h["name"], 0))
         h["open"] = h["holes"] > 0
@@ -15643,7 +15665,13 @@ def main():
         return cmd_summary(args)
     if args.cmd == "reverify":
         return cmd_reverify(args)
+    try:                                             # scripts that cannot be contained are refused: say so before paying
+        RUNS.mkdir(parents=True, exist_ok=True)
+        contained = jail.ensure(RUNS)
+    except jail.JailUnavailable as e:
+        sys.exit(f"error: {e}")
     h = Harness(args)
+    h.log.event("sandbox", "checked", contained=contained["contained"], mechanism=contained["mechanism"])
     rc = 1
     try:
         rc = h.run()
