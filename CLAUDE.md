@@ -1278,6 +1278,13 @@ First use on OPEN problems: `experiments/open-discovery-2026-10-02/REPORT.md`.
   - a build pass resumes the screen's run: no sessions, no deep dive, 8 cycles, $80 of program budget;
   - build passes take at most 60% of the daily cap while screens wait;
   - another pass follows while a pass proves a rung or establishes a lemma, up to 4 passes and $400 a problem.
+- **Which line gets the next pass (2026-12-25, `next_build`).** The index is significance × `line_odds` over the line's mean pass
+  cost. `line_odds` counts the judges' P_WEEK as two passes of evidence and adds the passes so far.
+  - A pass is a hit if it adds a rung or claim rated new at `build.min_significance`. A new lemma or a small rung is not one.
+  - `park_after` (2) misses in a row park the line; `build --problem N` starts a parked line again.
+  - Every `explore_every`-th (4) pass goes to a line that has had none. A started line gets no preference.
+  - Why: #873 took 10 passes ($242) for two such rungs while four rated lines had no pass at all.
+  - It trusts the judges' significance scale, which nobody has measured yet. `park_after: 0` turns parking off.
 - `python3 resolution.py build --problem N` sends an old screened-out problem to the track. It rates the lines first,
   by resuming the problem's screen run (about $1).
 - A rung is informal until its Lean run passes the audit. A partial result on an open problem is never a resolution.
@@ -1285,10 +1292,14 @@ First use on OPEN problems: `experiments/open-discovery-2026-10-02/REPORT.md`.
 - **The line-rating judges read the literature gate's papers**, and a target a paper claims is known. #32's line was
   rated new at significance 3 while arXiv:2610.14127 (9 Oct 2026) claimed it; #32's build is held
   (`status: build-held`).
+  - That paper is now version 3 (1 Nov 2026): new title, revised proof, new results. The hold rests on version 1, so read
+    version 3 before dropping or resuming the build.
 
 **OEIS lookups for computed values (2026-10-16).**
 - **Why.** #695's exhaustive search reported P(21) = 64750853277599 as a record. It is the last listed term of A082449
   and A056637, both marked "more", so the open record is the next term. Nothing in the run looked.
+  - A082449 has since gained a(21) = 866284735109723 and a(22) = 2957807053316399 (18 Oct 2026), so the next open term is
+    a(23). Check the entry before any run that aims at a record.
 - `computations_text` turns COMPUTE.md into a compact block, with an OEIS lookup of the values its RESULT lines assert
   (witness lists and round search bounds are skipped). The block reaches the lead, the sessions and the judges, after
   the screen, which still reads the map alone.

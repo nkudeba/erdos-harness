@@ -43,3 +43,14 @@ that the self terms of good cells vary only at second order in the strain togeth
 
 Possible extensions: S^d with 0 < s < d and any lattice whose shape is critical; s = d; other surfaces of constant equilibrium density.
 Low-angle grain boundaries instead of independent patches might lower the error to about N^(1/2 + s/2) (up to a logarithm).
+
+## Stretch: error N^((1+s)/2) log N (added 03:43, sketch only)
+
+Independent patches pay O(1) for every boundary cell. Aligned ones need not. Take rows along circles of latitude, in bands of m = N^(1/4) rows
+with a constant number of points per row inside a band and half-shifts between rows.
+- Inside a band the strain from the change of sin(theta) is O(m N^(-1/2)) = O(N^(-1/4)); its square costs O(N^(-1/2)) relative.
+- Between bands the count changes by O(N^(1/4)), one dislocation every N^(1/4) spacings. A displacement field that locks the two lattices
+  away from the cores has strain about (spacing / distance to the core), so each dislocation costs O(log N) cells, plus O(1) bad cells.
+- There are O(N^(1/2)) dislocations in all, so the excess is O(N^(1/2) log N) cells' worth: N^((1+s)/2) log N.
+To do: an area-preserving displacement field with these dislocations (compression couples to the long range for s < 2), and the poles.
+Without locking, the same bands cost N^(1+s/2-1/3) at best (m = N^(1/3)), which is worse than independent patches.

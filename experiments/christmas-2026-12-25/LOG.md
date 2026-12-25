@@ -80,3 +80,9 @@ Rules in force:
   One agent writes the full proof and tests it numerically, another looks for prior art. **Prediction:** the proof survives with some
   exponent (80%); the o() version for s = 0 is known (90%) and for 0 < s < 2 is known or an accepted remark (65%); the rate is not
   found (50%).
+- 03:40 Calibration dealer and scorer written before any item exists (`calibration/packets.py`): two judges a protocol, each base once per judge, exact
+  95% intervals. Protocols A and B use the engine's prompts unchanged; D and F also give a probability of correctness.
+- 03:41 Anchor test of the significance scale started: 36 items (12 solid, 12 minor, 12 exercise), written with a hidden key. Rule, fixed now:
+  if blind judges separate solid from minor with AUC below 0.75, significance is not a usable gate (`park_after` 0, no Lean gating on it).
+  **Prediction:** AUC 0.80; the engine's 0-3 prompt gives a solid anchor 2 or more in 60% of cases.
+- 03:42 CLAUDE.md corrected: A082449 now has two more terms (#695), and #32's blocking paper is at version 3. Both checked at the source.
