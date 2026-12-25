@@ -577,6 +577,10 @@ class Dependencies(unittest.TestCase):
         c9 = claim("C9", "the whole problem", "from C7 and C1", vstat="valid-restatement")
         res = {"ledger": [c1, c7, g, c9]}
         H.engine_resolve(res["ledger"])
+        self.assertIsNone(H.engine_complete(res))                         # C7g1 restates C7, and C9's judges read C7
+        c9["validation"] = {"status": "valid-restatement", "lemma_seen": {
+            l["id"]: H._text_key(l["statement"]) for l in H.engine_lemmas(c9, res["ledger"])}}
+        H.engine_resolve(res["ledger"])
         self.assertIs(H.engine_complete(res), c9)
         text = H.engine_chain_text(c9, res["ledger"])
         self.assertLess(text.index("LEMMA C1"), text.index("LEMMA C7 (its corrected version C7g1)"))

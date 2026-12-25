@@ -3442,12 +3442,28 @@ class DiscoverySettings:
 
 # ---------------------------------------------------------------- small helpers ----------------------------------------
 
-def json_tail_any(text: str) -> dict:
-    for b in reversed(re.findall(r"```json\s*(\{.*?\})\s*```", text or "", re.S)):
+def _loads_lenient(src: str):
+    """`json.loads`, then once more with lone backslashes escaped and raw newlines allowed: a judge that explains an error
+    in LaTeX writes `\\sum` inside a JSON string. None when it still does not parse."""
+    for fix in (lambda t: t, lambda t: re.sub(r'\\(["\\/bfnrt]|u[0-9a-fA-F]{4})?', lambda m: m.group(0) if m.group(1) else r"\\", t)):
         try:
-            return json.loads(b)
+            return json.loads(fix(src), strict=False)
         except ValueError:
             continue
+    return None
+
+
+def json_tail_any(text: str) -> dict:
+    """The LAST ```json object in the text, or {}. It never falls back past a last object it cannot read: an acceptance
+    (`"first_error": null`) always parses while a rejection has to describe an error, so falling back to an earlier
+    example block turned a rejection into an acceptance (2026-12-25)."""
+    for body in reversed((text or "").split("```json")[1:]):
+        body = body.lstrip()
+        if not body.startswith("{"):
+            continue                                     # an array or an empty block is not the verdict
+        m = re.match(r"(\{.*?\})\s*```", body, re.S)
+        got = _loads_lenient(m.group(1)) if m else None
+        return got if isinstance(got, dict) else {}
     return {}
 
 
@@ -4134,6 +4150,7 @@ STATEMENT: <precise and self-contained>
 STATUS: PROVED | CONJECTURED | REFUTED
 TYPE: QUANT | SPECIAL | CONDITIONAL | STRUCTURE | ANALOGUE | NEGATIVE | REDUCTION | OTHER
 BEYOND: <the item of KNOWN it improves, and why it is new>
+USES: <the id of every other claim this proof relies on, such as C2 or r1s1/C4, or NONE>
 PROOF: <for PROVED, the complete proof; for REFUTED, the explicit counterexample and how you checked it; for
 CONJECTURED, the evidence and the mechanism>
 AUDIT: <the dependency chain and the checks above, briefly>
@@ -4812,7 +4829,7 @@ def assignment_text(a: dict) -> str:
 
 # `STATEMENT (method barrier):` and `EVIDENCE/MECHANISM:` occur in practice (the #455 deep dive); EVIDENCE stands in for a
 # conjecture's PROOF.
-CLAIM_FIELD_RE = re.compile(r"(?m)^[ \t]*[*_]*(STATEMENT|STATUS|TYPE|BEYOND|PROOF|EVIDENCE|AUDIT|CONCERNS|CERTIFICATE|CHECK)"
+CLAIM_FIELD_RE = re.compile(r"(?m)^[ \t]*[*_]*(STATEMENT|STATUS|TYPE|BEYOND|USES|PROOF|EVIDENCE|AUDIT|CONCERNS|CERTIFICATE|CHECK)"
                             r"(?:/[A-Z]+)?[*_]*"
                             r"(?:[ \t]*\([^)\n]*\))?[ \t]*[:.][*_]*[ \t]*")
 
@@ -4860,6 +4877,7 @@ def parse_claims(notebook: str) -> list[dict]:
                        "type": ty if ty in ENGINE_TYPES else "OTHER", "beyond": f.get("BEYOND", "")[:1500],
                        "proof": f.get("PROOF") or f.get("EVIDENCE", ""), "audit": f.get("AUDIT", "")[:3000],
                        "concerns": f.get("CONCERNS", "")[:2000],
+                       **({"uses": f["USES"][:500]} if f.get("USES") else {}),
                        **({"certificate": f["CERTIFICATE"][:2000]} if f.get("CERTIFICATE") else {}),
                        **({"check": f["CHECK"].split()[0].strip("`'\".,;")[:200]} if f.get("CHECK", "").split() else {})})
     checks = certificate_check_sections(text)
@@ -5016,12 +5034,36 @@ def certificate_checks(sb: Path, notebook: str, timeout: int = 900, oeis: bool =
     return ("\n\n" + CERT_SECTION + "\n\n" + "\n\n".join(blocks) + "\n") if blocks else ""
 
 
+NO_ERROR_RE = re.compile(r"(?i)^\W*(null|none|n/?a|nothing|no\b|not? (error|gap)|minor|cosmetic|harmless|typo|trivial|only a (minor|typo))")
+
+
+def verdict_contradiction(ref: dict, adv: dict) -> str | None:
+    """A verdict that accepts and names a real error at once. It is no verdict: neither side of it can be trusted."""
+    err = str(ref.get("first_error") or "").strip()
+    if ref.get("valid") is True and err and not NO_ERROR_RE.match(err):
+        return "the referee says valid and names an error"
+    if adv.get("broken") is False and str(adv.get("severity") or "").lower() == "fatal":
+        return "the adversary says not broken and rates the error fatal"
+    return None
+
+
+def literature_demote(v: dict, lit: dict) -> None:
+    """A literature find overrides the judges' "new" for good. `engine_resolve` rebuilds `status` from `own_status`, so a
+    demotion written to `status` alone was undone by the next resolve."""
+    if (lit or {}).get("verdict") in ("known", "routine"):
+        v["status"] = f"valid-{lit['verdict']}"
+        if "own_status" in v:
+            v["own_status"] = v["status"]
+
+
 def engine_status(v: dict) -> str:
     """broken < unjudged < valid-* < validated-new. Only `validated-new` counts as a new result."""
     ref, adv, nov = v.get("referee") or {}, v.get("adversary") or {}, v.get("novelty") or {}
     if ref.get("valid") is False or adv.get("broken") is True:
         return "broken"
     if ref.get("valid") is not True or adv.get("broken") is not False:
+        return "unjudged"
+    if verdict_contradiction(ref, adv):
         return "unjudged"
     verdict = str(nov.get("verdict") or "").lower()
     if verdict == "new":
@@ -5045,16 +5087,19 @@ def engine_fixable(c: dict) -> bool:
                 (adv.get("broken") is True and str(adv.get("severity") or "").lower() == "fixable"))
 
 
-def engine_repair(call, s: "EngineSettings", statement: str, known: str, c: dict, spend: _DiscoverySpend, search=None) -> dict:
+def engine_repair(call, s: "EngineSettings", statement: str, known: str, c: dict, spend: _DiscoverySpend, search=None,
+                  ledger: list[dict] | None = None) -> dict:
     """One repair of a fixable claim, then the full validation again. Returns the repaired claim (validated), or a
-    record of why there is none. A repaired claim keeps its session and gets id `<id>r`."""
+    record of why there is none. A repaired claim keeps its session and gets id `<id>r`. The lemmas its proof cites are
+    shown to the author and to the judges: without them #152's C9 was broken for lemmas "never stated"."""
     v = c.get("validation") or {}
+    lem = engine_lemmas(c, ledger or [])
     objections = "\n".join(x for x in (
         f"REFEREE: {(v.get('referee') or {}).get('first_error')}" if (v.get("referee") or {}).get("valid") is False else "",
         f"ADVERSARY: {(v.get('adversary') or {}).get('how')}" if (v.get("adversary") or {}).get("broken") is True else "") if x)
     rt, rc, rerr = _discovery_call(call, "engine-repair", REPAIR_PROMPT.format(
-        statement=statement, claim=_claim_text(c), proof=clip_middle(c.get("proof") or "", 20000), objections=objections),
-        s.judge_effort, s.repair_budget)
+        statement=statement, claim=_claim_text(c), proof=clip_middle(c.get("proof") or "", 20000) + lemma_context(lem),
+        objections=objections), s.judge_effort, s.repair_budget)
     spend.add(rc)
     if not rt:
         return {"error": rerr, "cost": round(rc, 4)}
@@ -5065,42 +5110,70 @@ def engine_repair(call, s: "EngineSettings", statement: str, known: str, c: dict
            "type": c.get("type"), "statement": secs["STATEMENT"][:3000], "beyond": c.get("beyond", ""),
            "proof": secs.get("PROOF", ""), "repaired_from": engine_claim_key(c), "changes": secs.get("CHANGES", "")[:3000],
            "repair_cost": round(rc, 4)}
-    new["validation"] = engine_validate(call, s, statement, known, new, spend)
+    new["validation"] = engine_validate(call, s, statement, known, new, spend, lemmas=engine_lemmas(new, ledger or []))
     if search is not None and new["validation"]["status"] == "validated-new" and spend.room(s.novelty_budget + 0.3):
         lit = engine_literature_check(call, search, s, statement, new)
         spend.add(lit.get("cost"))
         new["validation"]["literature"] = lit
-        if lit.get("verdict") in ("known", "routine"):
-            new["validation"]["status"] = f"valid-{lit['verdict']}"
+        literature_demote(new["validation"], lit)
     return new
 
 
-CITE_RE = re.compile(r"\bC(\d+)\b")
+CITE_RE = re.compile(r"(?:(?P<sess>[A-Za-z][\w-]*)/)?\bC(?P<a>\d+)\b(?:\s*(?:-|\u2013|\u2014|to|through)\s*C(?P<b>\d+)\b)?")
+CLAIM_WORD_RE = re.compile(r"\b[Cc]laims?\s+(\d+(?:\s*(?:,\s*and|,|and|&)\s*\d+)*)\b")
 
 
 def _claim_supersedes(c: dict) -> str | None:
-    """The id of the claim this one replaces: a gap-closing version (`supersedes`) or a one-shot repair (`<id>r`)."""
+    """The id of the claim this one replaces: a gap-closing version (`supersedes`) or a one-shot repair (`<id>r`). None
+    for a refutation. The gap phase records `repaired_from` on a refutation too, which made it a version of the lemma it
+    refutes: an accepted "C5 is false" then validated everything resting on C5 (2026-12-25)."""
+    if c.get("refutes"):
+        return None
     return c.get("supersedes") or ((c.get("repaired_from") or "").split("/")[-1] or None)
 
 
+def _claim_base(c: dict) -> str | None:
+    """The claim this one is about: what it replaces, or what it refutes. Naming it is not resting on it."""
+    return c.get("refutes") or _claim_supersedes(c)
+
+
 PROOF_END_RE = re.compile(r"∎|□|■|\bQ\.?E\.?D\b\.?")
+COMMENTARY_RE = re.compile(r"\s*[#*_(\[]*\s*(?:[A-Z]{3,}\b|(?:Remark|Note|Comment|Remaining|Status|Caveat)\b)")
 
 
-def claim_citations(c: dict, ids: set) -> list[str]:
-    """The ids of the claims in the same notebook that a claim's proof cites (`C5`, `C5(b)`, `by C6`), in order, never
-    its own or the one it supersedes. Text after the proof's last end mark (∎, □, QED) is commentary, not proof: #152's
-    C7 ended "∎ REMAINING CASE (now CLOSED by C9)", and reading that as a citation made C7 and C9, which really cites
-    C7, depend on each other, so neither could ever count."""
-    own, base = str(c.get("id") or ""), _claim_supersedes(c)
+def claim_citations(c: dict, ids: set, keys: set = frozenset()) -> list[str]:
+    """The claims a claim's proof rests on, in order, never its own or the one it is about. `ids` are the claims of its
+    own notebook (`C5`, `C5(b)`, `C1-C3`, `Claim 2`); `keys` are every claim's full key, so `r1s1/C2` names another
+    notebook's claim and comes back in that form. The ids on its USES line count too.
+    Text after the proof's last end mark (∎, □, QED) is commentary when it is short or headed as such: #152's C7 ended
+    "∎ REMAINING CASE (now CLOSED by C9)", and reading that as a citation made C7 and C9, which really cites C7, depend
+    on each other. A long tail is the rest of the proof after an inner end mark, and its citations count."""
+    own, base = str(c.get("id") or ""), _claim_base(c)
     proof = c.get("proof") or ""
     ends = list(PROOF_END_RE.finditer(proof))
     if ends:
-        proof = proof[: ends[-1].start()]
+        tail = proof[ends[-1].end():]
+        if len(tail) <= 300 or COMMENTARY_RE.match(tail):
+            proof = proof[: ends[-1].start()]
+    text = f"{c.get('uses') or ''}\n{proof}\n{c.get('statement') or ''}"
+    sessions = {k.split("/")[0] for k in keys}
+    found: list[tuple] = []
+    for m in CITE_RE.finditer(text):
+        lo, hi = int(m.group("a")), int(m.group("b") or m.group("a"))
+        sess = m.group("sess")
+        for k in range(lo, hi + 1) if lo <= hi <= lo + 60 else (lo, hi):
+            found.append((m.start(), k, sess if sess in sessions and sess != c.get("session") else None))
+    for m in CLAIM_WORD_RE.finditer(text):
+        for k in re.findall(r"\d+", m.group(1)):
+            # "Claim 2." opening a sub-argument of this proof is its own, not the notebook's C2
+            if not re.search(rf"(?m)(?:^|[*_]{{1,2}})\s*[Cc]laim\s+{k}\s*[.:(]", text):
+                found.append((m.start(), int(k), None))
     out: list[str] = []
-    for m in CITE_RE.finditer(f"{proof}\n{c.get('statement') or ''}"):
-        cid = f"C{m.group(1)}"
-        if cid in ids and cid not in (own, base) and cid not in out:
-            out.append(cid)
+    for _, k, sess in sorted(found, key=lambda f: f[0]):
+        cid = f"C{k}"
+        ref = f"{sess}/{cid}" if sess else cid
+        if (ref in keys if sess else cid in ids and cid not in (own, base)) and ref not in out:
+            out.append(ref)
     return out
 
 
@@ -5115,25 +5188,74 @@ def _session_index(ledger: list[dict]) -> dict:
     return by
 
 
+def _cite_home(session, cid: str) -> tuple:
+    """(notebook, id) of a citation: `r1s1/C2` names its notebook, a bare `C2` is in the citing claim's own."""
+    return tuple(cid.split("/", 1)) if "/" in cid else (session, cid)
+
+
 def _versions(by: dict, session, cid: str) -> list[dict]:
-    """Every version of claim `cid` in one notebook: the original first, then what superseded it, newest last."""
+    """Every version of a cited claim: the original first, then what superseded it, newest last. Never a refutation."""
+    session, cid = _cite_home(session, cid)
     cs = by.get(session) or []
     return [c for c in cs if c.get("id") == cid] + [c for c in cs if _claim_supersedes(c) == cid]
 
 
+def _refutations(by: dict, session, cid: str) -> list[dict]:
+    session, cid = _cite_home(session, cid)
+    return [c for c in by.get(session) or [] if c.get("refutes") == cid]
+
+
+def _ledger_ids(by: dict) -> tuple:
+    """({notebook: its claim ids}, every full key), for `claim_citations`."""
+    ids = {k: {x for c in cs for x in (c.get("id"), _claim_base(c)) if x} for k, cs in by.items()}
+    return ids, {f"{k}/{x}" for k, xs in ids.items() for x in xs}
+
+
+def _best_version(vs: list[dict]) -> dict:
+    return next((d for d in reversed(vs) if _valid_status((d.get("validation") or {}).get("status"))), vs[-1])
+
+
+def _lemma_view(by: dict, session, cid: str) -> str:
+    """A cited claim's statement as its judges must read it. A claim proved FALSE says so: until 2026-12-25 a REFUTED
+    claim's statement was shown to the judges as given, so an argument "by C2" passed on a C2 the team had refuted."""
+    vs = _versions(by, session, cid)
+    if not vs:
+        return ""
+    best = _best_version(vs)
+    st = best.get("statement") or ""
+    dead = best.get("status") == "REFUTED" or any(
+        _valid_status((r.get("validation") or {}).get("status")) for r in _refutations(by, session, cid))
+    return f"This statement is FALSE (the team refuted it), so only its falsity may be used: {st}" if dead else st
+
+
+def _text_key(text: str) -> str:
+    return hashlib.sha256(" ".join(str(text or "").split()).encode()).hexdigest()[:12]
+
+
+def _lemma_changed(c: dict, by: dict, cid: str) -> bool:
+    """The claim was judged against another statement of this lemma than the one now standing. `lemma_seen` records what
+    its judges read; a verdict without it saw the original's statement at most."""
+    now = _lemma_view(by, c.get("session"), cid)
+    seen = (c.get("validation") or {}).get("lemma_seen")
+    if isinstance(seen, dict):
+        return cid in seen and seen[cid] != _text_key(now)
+    vs = _versions(by, c.get("session"), cid)
+    return bool(vs) and _text_key(vs[0].get("statement")) != _text_key(now)
+
+
 def engine_resolve(ledger: list[dict]) -> None:
-    """Dependency-aware statuses, in place. A claim's proof may cite other claims of its notebook. Each claim keeps its
-    own verdict in `own_status`, and `status` becomes `conditional` (with `pending`) while anything it cites, directly or
-    through a lemma, is not valid. Only an unconditional chain counts.
+    """Dependency-aware statuses, in place. A claim's proof may cite other claims. Each claim keeps its own verdict in
+    `own_status`, and `status` becomes `conditional` (with `pending`) while anything it cites, directly or through a
+    lemma, is not valid, was refuted (`refuted_lemmas`), or now says something other than what the claim's judges read
+    (`changed_lemmas`). Only an unconditional chain counts.
     Why: on #152's hard step a would-be proof of the whole problem (C9) cited C1, C5, C6 and C7. The referee saw C9's
     text alone and broke it for lemmas "never stated", and nothing tracked that C5, under it, was broken for a real
-    error. A cited lemma resolves to its best version, so a gap-closing repair of C5 lifts every claim above it."""
+    error. A cited lemma resolves to its best version, so a gap-closing repair of C5 lifts every claim above it, provided
+    the repair kept the statement: a lemma narrowed from "n >= 1" to "n >= 10^6" used to lift a proof that used n = 1."""
     by = _session_index(ledger)
-    for cs in by.values():
-        ids = {c.get("id") for c in cs} | {_claim_supersedes(c) for c in cs}
-        ids.discard(None)
-        for c in cs:
-            c["cites"] = claim_citations(c, ids)
+    ids, keys = _ledger_ids(by)
+    for c in ledger:
+        c["cites"] = claim_citations(c, ids.get(c.get("session")) or set(), keys)
     memo: dict = {}
 
     def final(c: dict, stack: frozenset) -> tuple:
@@ -5141,46 +5263,65 @@ def engine_resolve(ledger: list[dict]) -> None:
             return memo[id(c)]
         v = c.get("validation") or {}
         if not v:
-            return ("unvalidated", [])
+            return ("unvalidated", [], [])
         v.setdefault("own_status", v.get("status"))
         own = v["own_status"]
         if not _valid_status(own):
-            res = (own, [])
+            res = (own, [], [])
         else:
-            pending = []
+            pending, dead = [], []
+
+            def holds(d: dict) -> bool:
+                return id(d) not in stack and _valid_status(final(d, stack | {id(c)})[0])
             for cid in c.get("cites") or []:
+                key = "/".join(_cite_home(c.get("session"), cid))
+                if any(d is not c and holds(d) for d in _refutations(by, c.get("session"), cid)):
+                    dead.append(key)
                 vs = _versions(by, c.get("session"), cid)
-                if vs and not any(id(d) not in stack and _valid_status(final(d, stack | {id(c)})[0]) for d in vs):
-                    pending.append(f"{c.get('session')}/{cid}")
-            res = (own if not pending else "conditional", pending)
+                if key in dead or (vs and not any(holds(d) for d in vs)):
+                    pending.append(key)
+            res = (own if not pending else "conditional", pending, dead)
         memo[id(c)] = res
         return res
 
-    for c in ledger:
-        v = c.get("validation")
-        if not v:
-            continue
-        st, pending = final(c, frozenset())
+    judged = [c for c in ledger if c.get("validation")]
+    for c in judged:
+        st, pending, dead = final(c, frozenset())
+        v = c["validation"]
         v["status"] = st
-        if pending:
-            v["pending"] = pending
-        else:
-            v.pop("pending", None)
+        for name, val in (("pending", pending), ("refuted_lemmas", dead)):
+            if val:
+                v[name] = val
+            else:
+                v.pop(name, None)
+        v.pop("changed_lemmas", None)
+    # A changed lemma holds up its own readers and everything above them. The best version is settled by the pass above.
+    changed = {id(c): [cid for cid in c.get("cites") or [] if _lemma_changed(c, by, cid)]
+               for c in judged if _valid_status(c["validation"]["status"])}
+    grew = True
+    while grew:
+        grew = False
+        for c in judged:
+            v = c["validation"]
+            if not _valid_status(v["status"]):
+                continue
+            ch = ["/".join(_cite_home(c.get("session"), x)) for x in changed.get(id(c)) or []]
+            wait = ["/".join(_cite_home(c.get("session"), x)) for x in c.get("cites") or []
+                    if (vs := _versions(by, c.get("session"), x))
+                    and not any(_valid_status((d.get("validation") or {}).get("status")) for d in vs)]
+            if ch or wait:
+                v["status"], v["pending"], grew = "conditional", list(dict.fromkeys(ch + wait)), True
+                if ch:
+                    v["changed_lemmas"] = ch
 
 
 def engine_lemmas(c: dict, ledger: list[dict]) -> list[dict]:
-    """The lemmas a claim's proof cites, each as its best version (a valid supersedor's statement when there is one)."""
+    """The lemmas a claim's proof cites, each as its best version (a valid supersedor's statement when there is one), and
+    marked FALSE when the team refuted it."""
     by = _session_index(ledger)
-    ids = {x.get("id") for x in by.get(c.get("session")) or []} | {_claim_supersedes(x) for x in by.get(c.get("session")) or []}
-    ids.discard(None)
-    out = []
-    for cid in claim_citations(c, ids):
-        vs = _versions(by, c.get("session"), cid)
-        if not vs:
-            continue
-        best = next((d for d in reversed(vs) if _valid_status((d.get("validation") or {}).get("status"))), vs[-1])
-        out.append({"id": cid, "statement": best.get("statement") or ""})
-    return out
+    ids, keys = _ledger_ids(by)
+    return [{"id": cid, "statement": _lemma_view(by, c.get("session"), cid)}
+            for cid in claim_citations(c, ids.get(c.get("session")) or set(), keys) if _versions(by, c.get("session"), cid)]
 
 
 def lemma_context(lemmas: list[dict] | None) -> str:
@@ -5220,6 +5361,17 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
     spend.add(rc + ac)
     v: dict = {"referee": json_tail_any(rt) if rt else {"error": rerr},
                "adversary": json_tail_any(at) if at else {"error": aerr}, "cost": round(rc + ac, 4)}
+    for name, prompt, text, field in (("referee", CLAIM_REFEREE_PROMPT, rt, "valid"), ("adversary", CLAIM_ADVERSARY_PROMPT, at, "broken")):
+        # An answer that arrived but cannot be read, or that contradicts itself, is asked for once more. It carried no
+        # verdict, so this is not a second chance at a rejection.
+        bad = text and (not isinstance(v[name].get(field), bool)
+                        or verdict_contradiction(*((v[name], {}) if name == "referee" else ({}, v[name]))))
+        if bad and spend.room(s.judge_budget):
+            t2, c2, _ = _discovery_call(call, f"engine-{name}", prompt.format(statement=statement, claim=claim, proof=proof),
+                                        s.judge_effort, s.judge_budget)
+            spend.add(c2)
+            v["cost"], v["unreadable"] = round(v["cost"] + c2, 4), [*(v.get("unreadable") or []), name]
+            v[name] = json_tail_any(t2) if t2 else v[name]
     if (novelty and v["referee"].get("valid") is True and v["adversary"].get("broken") is False
             and spend.room(2 * s.novelty_budget)):
         # Two judges and the conservative verdict: on #1203 one call called a result new and another, for the same
@@ -5234,6 +5386,8 @@ def engine_validate(call, s: EngineSettings, statement: str, known: str, c: dict
         v["novelty"] = engine_novelty_panel(judges)
         v["cost"] = round(v["cost"] + cost, 4)
     v["status"] = engine_status(v)
+    if lemmas is not None:
+        v["lemma_seen"] = {l["id"]: _text_key(l["statement"]) for l in lemmas}
     if lemmas:
         v["lemmas"] = [l["id"] for l in lemmas]
     return v
@@ -5253,6 +5407,34 @@ def engine_novelty_panel(judges: list[dict]) -> dict:
     sigs = [j.get("significance") for j in answered if isinstance(j.get("significance"), (int, float))]
     return {"verdict": verdict, "significance": min(sigs) if sigs else None, "cite": worst.get("cite"),
             "why": worst.get("why"), "panel": judges}
+
+
+def engine_rejudge_changed(call, s: EngineSettings, statement: str, known: str, ledger: list[dict], spend: _DiscoverySpend,
+                           search=None, keep=None, cap: int = 6) -> int:
+    """Judge again, with the lemmas as they now stand, the claims held up only because a lemma under them was restated.
+    Each claim gets this once per set of lemma statements. Returns how many were judged."""
+    keep, n = keep or (lambda: None), 0
+    while n < cap:
+        engine_resolve(ledger)
+        c = next((x for x in sorted(ledger, key=_claim_rank, reverse=True)
+                  if (v := x.get("validation") or {}).get("changed_lemmas") and set(v["pending"]) == set(v["changed_lemmas"])
+                  and not v.get("refuted_lemmas")), None)
+        if c is None or not spend.room(2 * s.judge_budget):
+            break
+        old = c["validation"]
+        lem = engine_lemmas(c, ledger)
+        c["validation"] = engine_validate(call, s, statement, known, c, spend, lemmas=lem)
+        c["validation"].update({"lemma_hash": _lemma_hash(lem), "rejudged_for": old["changed_lemmas"],
+                                **({k: old[k] for k in ("settles", "intent") if k in old})})
+        if search is not None and c["validation"]["status"] == "validated-new" and spend.room(s.novelty_budget + 0.3):
+            lit = engine_literature_check(call, search, s, statement, c)
+            spend.add(lit.get("cost"))
+            c["validation"]["literature"] = lit
+            literature_demote(c["validation"], lit)
+        n += 1
+        keep()
+    engine_resolve(ledger)
+    return n
 
 
 REACH_RANK = {"low": 0, "medium": 1, "high": 2}
@@ -5705,7 +5887,7 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
             if not spend.room(2 * s.judge_budget):
                 c["validation"] = {"status": "unjudged", "skipped": "engine budget"}
                 continue
-            lem = engine_lemmas(c, claims)
+            lem = engine_lemmas(c, ledger + claims)
             c["validation"] = engine_validate(call, s, statement, known, c, spend, lemmas=lem)
             c["validation"]["lemma_hash"] = _lemma_hash(lem)
             seen_judging, seen_judged = seen_judging + float(c["validation"].get("cost") or 0.0), seen_judged + 1
@@ -5713,8 +5895,7 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
                 lit = engine_literature_check(call, search, s, statement, c)
                 spend.add(lit.get("cost"))
                 c["validation"]["literature"] = lit
-                if lit.get("verdict") in ("known", "routine"):
-                    c["validation"]["status"] = f"valid-{lit['verdict']}"
+                literature_demote(c["validation"], lit)
             keep()
         engine_resolve(claims)
         ledger += claims
@@ -5774,7 +5955,7 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
     for c in sorted(fixable, key=_claim_rank, reverse=True)[: max(0, s.repair_max - len(repairs))]:
         if not spend.room(s.repair_budget + 2 * s.judge_budget + 2 * s.novelty_budget):
             break
-        repairs[engine_claim_key(c)] = engine_repair(call, s, statement, known, c, spend, search)
+        repairs[engine_claim_key(c)] = engine_repair(call, s, statement, known, c, spend, search, ledger=ledger)
         keep()
     ledger = ledger + [r for r in repairs.values() if isinstance(r, dict) and r.get("statement")]
     ledger = ledger + [g for g in (ck.get("gaps") or {}).get("claims") or [] if not any(g is x for x in ledger)]
@@ -5782,7 +5963,7 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
     if s.gap_rounds > 0 and ledger:
         gaps = engine_gap_phase(call, session, s, statement, lean, fblock, sess_context, known, ledger, spend, search,
                                 ck=ck, keep=keep, workers=workers)
-    engine_resolve(ledger)
+    engine_rejudge_changed(call, s, statement, known, ledger, spend, search, keep=keep, cap=s.validate_max)
     by_rank = sorted((c for c in ledger if c.get("status") in ("PROVED", "REFUTED") and _valid_status((c.get("validation") or {}).get("status"))
                       and "settles" not in (c.get("validation") or {})),
                      key=lambda c: (str(((c.get("validation") or {}).get("novelty") or {}).get("verdict")) in ("restatement", "known"),
@@ -5895,8 +6076,7 @@ def engine_rejudge(call, s: "EngineSettings", statement: str, known: str, droppe
             lit = engine_literature_check(call, search, s, statement, c)
             spend.add(lit.get("cost"))
             c["validation"]["literature"] = lit
-            if lit.get("verdict") in ("known", "routine"):
-                c["validation"]["status"] = f"valid-{lit['verdict']}"
+            literature_demote(c["validation"], lit)
         n += 1
         keep()
     engine_resolve(claims)
@@ -6043,8 +6223,7 @@ def _validate_some(call, s, statement, known, claims, cap, spend, search=None, k
             lit = engine_literature_check(call, search, s, statement, c)
             spend.add(lit.get("cost"))
             c["validation"]["literature"] = lit
-            if lit.get("verdict") in ("known", "routine"):
-                c["validation"]["status"] = f"valid-{lit['verdict']}"
+            literature_demote(c["validation"], lit)
         keep()
     engine_resolve(claims)
 
@@ -6241,8 +6420,7 @@ def engine_deep_dive(call, session, s: "EngineSettings", statement: str, lean: s
             lit = engine_literature_check(call, search, s, statement, c)
             spend.add(lit.get("cost"))
             c["validation"]["literature"] = lit
-            if lit.get("verdict") in ("known", "routine"):
-                c["validation"]["status"] = f"valid-{lit['verdict']}"
+            literature_demote(c["validation"], lit)
         keep()
     engine_resolve(claims)
     return {**dp, "claims": len(claims),
@@ -6402,8 +6580,7 @@ def engine_gap_phase(call, session, s: "EngineSettings", statement: str, lean: s
             r = engine_literature_check(call, search, s, statement, c)
             spend.add(r.get("cost"))
             c["validation"]["literature"] = r
-            if r.get("verdict") in ("known", "routine"):
-                c["validation"]["status"] = f"valid-{r['verdict']}"
+            literature_demote(c["validation"], r)
 
     def judge(c: dict, lem: list[dict]) -> None:
         c["validation"] = engine_validate(call, s, statement, known, c, spend, lemmas=lem)
@@ -6522,7 +6699,8 @@ def engine_gap_phase(call, session, s: "EngineSettings", statement: str, lean: s
             if vs and not any(_valid_status((d.get("validation") or {}).get("status")) for d in vs):
                 settle(vs[0], depth + 1, visited)
         lem = engine_lemmas(c, ledger)
-        if lem and _valid_status(v.get("own_status")) and v.get("lemma_hash") and v.get("lemma_hash") != _lemma_hash(lem):
+        if lem and _valid_status(v.get("own_status")) and any(
+                _lemma_changed(c, _session_index(ledger), cid) for cid in c.get("cites") or []):
             key = f"{engine_claim_key(c)}@{_lemma_hash(lem)}"
             if key not in rec["rejudged"] and spend.room(2 * s.judge_budget + 2 * s.novelty_budget):
                 rec["rejudged"].append(key)
@@ -6694,8 +6872,19 @@ def program_plan_prompt(statement: str, lean: str, frontier: str, established: s
 DIFFICULTY_RANK = {"elementary": 0, "moderate": 1, "hard": 2}
 
 
+STATEMENT_WORDS = tuple((re.compile(p), f" {w} ") for p, w in (
+    (r"\\leq?\b|≤|<=", "le"), (r"\\geq?\b|≥|>=", "ge"), (r"\\neq?\b|≠|!=", "ne"), (r"<", "lt"), (r">", "gt"), (r"=", "eq"),
+    (r"∀|\\forall\b", "forall"), (r"∃|\\exists\b", "exists"), (r"¬|\\neg\b", "not"), (r"∉|\\notin\b", "notin"), (r"∈|\\in\b", "in"),
+    (r"⊆|⊂|\\subseteq\b|\\subset\b", "subset"), (r"\+", "plus"), (r"(?<=\w)\s*[-−]\s*(?=\d)|(?<![\w-])[-−](?=\w)", "minus")))
+
+
 def _norm_statement(text: str) -> str:
-    return " ".join(re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).split())
+    """A statement up to case, spacing and punctuation. Relations, quantifiers and signs are kept as words: without them
+    "f(n) ≤ 3" read as the refuted "f(n) < 3", and a plan with the corrected lemma was refused as already refuted."""
+    t = str(text or "").lower()
+    for rx, word in STATEMENT_WORDS:
+        t = rx.sub(word, t)
+    return " ".join(re.sub(r"[\W_]+", " ", t).split())
 
 
 def _named_fields(body: str, names: tuple) -> dict:
@@ -6959,8 +7148,7 @@ def engine_program(call, session, s: "EngineSettings", statement: str, lean: str
         lit = engine_literature_check(call, search, s, statement, thm)
         spend.add(lit.get("cost"))
         v["literature"] = lit
-        if lit.get("verdict") in ("known", "routine"):
-            v["status"] = f"valid-{lit['verdict']}"
+        literature_demote(v, lit)
 
     def closed(sk: dict | None) -> bool:
         return sk is not None and not program_open(sk) and not any(l.get("status") == "refuted" for l in sk["lemmas"])
@@ -6991,6 +7179,7 @@ def engine_program(call, session, s: "EngineSettings", statement: str, lean: str
             return True
         if "final" not in st and room(2 * s.judge_budget + 2 * s.novelty_budget):
             st["final"] = program_assemble(call, s, statement, known, sk, spend)
+            literature_check(st["final"][-1])            # the claim that says the problem is solved needs it most
             st["done"] = True
             st["stop"] = "every lemma established"
             keep()
@@ -7247,13 +7436,14 @@ def engine_chain_text(c: dict, ledger: list[dict]) -> str:
         for cid in x.get("cites") or []:
             vs = _versions(by, x.get("session"), cid)
             if vs:
-                visit(next((d for d in reversed(vs) if _valid_status((d.get("validation") or {}).get("status"))), vs[-1]))
+                visit(_best_version(vs))
         order.append(x)
     visit(c)
     parts = []
     for x in order:
         base = _claim_supersedes(x)
-        label = f"{base} (its corrected version {x.get('id')})" if base else str(x.get("id"))
+        nb = "" if x.get("session") == c.get("session") else f"{x.get('session')}/"
+        label = f"{nb}{base} (its corrected version {x.get('id')})" if base else f"{nb}{x.get('id')}"
         head = "THEOREM" if x is c else "LEMMA"
         parts.append(f"=== {head} {label}\nSTATEMENT: {x.get('statement')}\nPROOF:\n{x.get('proof') or ''}")
     return "\n\n".join(parts)
