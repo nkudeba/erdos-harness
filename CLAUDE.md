@@ -1353,7 +1353,7 @@ gate reads through it. `audit.lexical_traps` refuses text whose extent depends o
 that ends elsewhere when read raw or as an interpolation.
 - Do not add another comment stripper. Three hand-written ones each hid live code.
 - After any change to it run `python3 tests/lean/compare_lexer.py [seed] [texts]` (needs `lean`, not Mathlib). It compares the
-  scanner with Lean's own lexer; its first run found that `f⁻¹r"\"; sorry --"` hid a `sorry`.
+  scanner with Lean's own lexer; its first run found that `(try (have := (1 : ℕ) ×ˢr"\")); sorry --"` hid a `sorry`.
 
 **What else counts as a gap or a fraud.**
 - Lean's own "declaration uses `sorry`" warning overrules the text (`hidden_sorries`).

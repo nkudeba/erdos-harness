@@ -233,7 +233,7 @@ class Residuals(unittest.TestCase):
 
     def test_a_raw_string_after_a_character_that_is_no_letter_hides_no_hole(self):
         """Found by comparing the scanner with Lean's own lexer: Lean ends the string at its second quote."""
-        sk = 'theorem erdos_1 : 1 = 2 := by\n  have := (1 : Equiv.Perm String)⁻¹r"\\"; sorry --"\n'
+        sk = 'theorem erdos_1 : 1 = 2 := by\n  (try (have := (1 : ℕ) ×ˢr"\\")); sorry --"\n'        # compiles, with a sorry
         self.assertFalse(H.parse_residual(sk, 1)["glue_sorry_free"])
         for s in (sk, 'example := λr"\\" sorry --"', 'example := Σr#"a" sorry --"#"'):
             self.assertTrue(A.lexical_traps(s), s)
