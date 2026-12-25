@@ -239,3 +239,7 @@ Rules in force:
   I read theirs): 205 distinct points, all 381 lines, largest secant 12, both counting identities hold, and a second count through pairs of points agrees. Points: `arcs/found/q19_r12_n205.txt`.
   Equivalent to a [205,3,193] code over GF(19). "New" is not claimed: a literature search beyond the table is running. Everything else in PG(2,19) and PG(2,16) equals the table or falls short (RESULTS.md).
 - 17:20 Referee items, analysis: only 1 false and 1 true item so far (the outage); the writer has until 19:00 for the rest.
+- 17:21 **Sphere rule, prior-art verdict: a variant, and good only in a range.** p32 beats every explicit published rule the agent could run at all 300+ sizes from 500 to 37,511 points; between 40,000 and 45,000 results are
+  mixed; from about 50,000 the TerracedZonal rule (arXiv:2611.15783, November 2026) is better, and near 100,000 two of p32's points almost coincide. Relaxed configurations beat it at all 13 tabulated sizes, as
+  they must. Its parts (irregular icosahedral nets, equal-area maps, edge dislocations) are published; the shear flow and unrelaxed strips were not found. So: no claim of a new record, and "0.5522 or
+  more for every n from 500" was wrong (0.55205 at 539). `evolve/thomson/PRIOR-ART.md`, `rivals.py`.
