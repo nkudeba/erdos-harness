@@ -60,10 +60,10 @@ Rules in force:
 - 03:24 first evolve task chosen: Thomson problem, explicit rules `build(N)` for N points on the sphere, low Coulomb energy. Score: the
   second-order coefficient. Benchmarks: arXiv:1607.04590 section 3 (Fibonacci, generalized spiral) and arXiv:2607.08049 (hexagonal patches,
   s = 2, July 2026). Points for exact N, no pair optimisation (tight time limit, large held-out N).
-- 03:28 `r1-evidence.md`: a literature search that failed reads as "no works found"; six of seven live OpenAlex calls were refused (429); a failed
+- 03:26 `r1-evidence.md`: a literature search that failed reads as "no works found"; six of seven live OpenAlex calls were refused (429); a failed
   forum refresh erases cached claims; an `unchecked` claim keeps `validated-new`. arXiv, zbMATH, OEIS, MathOverflow and Lean Zulip answer without
   a key. Builder agent launched for `evidence.py` (owns it, its tests and `fetch_forum.py`); the harness.py parts wait for the fixer agent.
-- 03:30 Thomson task frozen (`evolve/thomson/`). Train N = 211..4999, held-out 7001, 12289, 20011. Seeds measured on both ranges while testing the
+- 03:26 Thomson task frozen (`evolve/thomson/`). Train N = 211..4999, held-out 7001, 12289, 20011. Seeds measured on both ranges while testing the
   scorer: spiral 0.55073 to 0.55118, Fibonacci 0.54932 to 0.55004, conjectured limit 0.55305. Budget: 15 programs an arm. Evolve arm: 3 islands of 5
   rounds with scores shown. One-shot arm: 3 agents of 5 programs each, no scores and no energy computations.
   - **Predictions:** evolve's best beats the spiral held-out (85%) and reaches 0.5520 (55%); one-shot's best beats the spiral held-out (55%);
@@ -80,9 +80,9 @@ Rules in force:
   One agent writes the full proof and tests it numerically, another looks for prior art. **Prediction:** the proof survives with some
   exponent (80%); the o() version for s = 0 is known (90%) and for 0 < s < 2 is known or an accepted remark (65%); the rate is not
   found (50%).
-- 03:40 Calibration dealer and scorer written before any item exists (`calibration/packets.py`): two judges a protocol, each base once per judge, exact
+- 03:33 Calibration dealer and scorer written before any item exists (`calibration/packets.py`): two judges a protocol, each base once per judge, exact
   95% intervals. Protocols A and B use the engine's prompts unchanged; D and F also give a probability of correctness.
-- 03:41 Anchor test of the significance scale started: 36 items (12 solid, 12 minor, 12 exercise), written with a hidden key. Rule, fixed now:
+- 03:34 Anchor test of the significance scale started: 36 items (12 solid, 12 minor, 12 exercise), written with a hidden key. Rule, fixed now:
   if blind judges separate solid from minor with AUC below 0.75, significance is not a usable gate (`park_after` 0, no Lean gating on it).
   **Prediction:** AUC 0.80; the engine's 0-3 prompt gives a solid anchor 2 or more in 60% of cases.
-- 03:42 CLAUDE.md corrected: A082449 now has two more terms (#695), and #32's blocking paper is at version 3. Both checked at the source.
+- 03:34 CLAUDE.md corrected: A082449 now has two more terms (#695), and #32's blocking paper is at version 3. Both checked at the source.

@@ -44,7 +44,7 @@ that the self terms of good cells vary only at second order in the strain togeth
 Possible extensions: S^d with 0 < s < d and any lattice whose shape is critical; s = d; other surfaces of constant equilibrium density.
 Low-angle grain boundaries instead of independent patches might lower the error to about N^(1/2 + s/2) (up to a logarithm).
 
-## Stretch: error N^((1+s)/2) log N (added 03:43, sketch only)
+## Stretch: error N^((1+s)/2) log N (added 03:34, sketch only)
 
 Independent patches pay O(1) for every boundary cell. Aligned ones need not. Take rows along circles of latitude, in bands of m = N^(1/4) rows
 with a constant number of points per row inside a band and half-shifts between rows.
