@@ -129,3 +129,8 @@ Rules in force:
   items d1aad663e5794936000a294e1f9b0daf3c44ecadea86b0c414acd6e0a694b186, deal da9ba4ef37257d89b061508036553c550a37b5fd1408430301edcbc09526cfca.
   Judges see only packets. Checkers who see the key but no verdict confirm the labels at the same time; disputed bases are dropped before scoring.
   The writer warns: within a pair, layout alone picks the flawed one 80% of the time, so no judge sees both; leave-one-out tell check AUC 0.49 to 0.57.
+- 03:58 Judges launched on protocols A, D and F (18 packets) and three label checkers. Everything about the calibration:
+  - Judges' folder `scratchpad/review/` (packets, `instructions-<A|B|D|F>.md`, verdicts in `out/<packet>.json`). Key, items, deal and `labels-<1..3>.json` in
+    `scratchpad/zz-private/calib/`. STILL TO LAUNCH: protocol B, packets B1-1 to B2-3 (same prompt as the others, `instructions-B.md`).
+  - When all are in: copy `review/out/*.json` to `zz-private/calib/verdicts/`, drop the bases a checker disputes (add their numbers to `packets.py`'s scoring), run
+    `packets.py score`, compare each rejection's reason with the planted flaw (lucky rejects), then apply the decision rule written at 03:21.
