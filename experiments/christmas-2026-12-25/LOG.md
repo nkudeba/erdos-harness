@@ -150,3 +150,10 @@ Rules in force:
   - Data: `calibration/r1/` (items, key, deal, labels, verdicts). Spent: never use these items to rate a judge again.
 - 04:06 Anchor test dealt (`calibration/anchors.py`): two judges rate all 36 with the engine's 0-3 scale, three judges compare 108 pairs. SHA-256: key
   1662f1ec2b1b648bdb57e2b2e364db2760fd6f8815c27a05902b39ebf76a7a3a, deal 0f81154bbe7e65f117db21f19c0cd1457127e32831b950bdd3c86be2755b95f4. Rule and prediction: 03:34 above.
+- 04:06 **Referee calibration, round 2, rules fixed before any item exists.** Four writers, 9 items each: 24 false statements whose counterexample only a computer finds, each with a long
+  proof (900 to 1800 words) that hides one error as well as the writer can, and 12 true statements with sound proofs of the same look. Truth is a script, not an opinion.
+  - *Set H (hidden):* the writers' false proofs. *Set N (natural):* separate provers without a computer get the same false statements, told only "prove it, or say it is false"; a "proof"
+    they return is a natural error. Then protocols A, D, F, B as in round 1, two judges each, mixed classes, no judge told the rate.
+  - **Rule:** a protocol is usable at false accepts of at most 15% on H and N together and false rejects of at most 3 of 12. The engine's referee changes to D or F if that protocol
+    accepts at least 3 fewer false proofs than A without more than 1 extra false reject. The adversary stays only if A+B accepts at least 3 fewer than A.
+  - **Predictions:** A accepts 4 of 24 in H (range 1 to 9), D 3, F 1, B 5; provers "prove" 25% of the false statements; A accepts a third of those; A refuses 1 of 12 sound ones.
