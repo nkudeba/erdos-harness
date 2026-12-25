@@ -234,3 +234,8 @@ Rules in force:
   - **By the rule: `park_after` and the significance bar for Lean stay.** Limits: the texts were written by an agent that knew which result was the main one, so its wording may leak the class (length does not:
     "longer wins" gets 46 to 58%); the test ranks results within one paper, so it says nothing about comparing topics; three pairs that both kinds of judge missed or tied (13, 21, 24) are where the side
     result reads as well as the main one. Data: `calibration/pairs1/` (hashes match the ones logged before judging). Both sets are spent.
+- 17:20 **A (205,12)-arc in PG(2,19): one point more than the 204 in the table of arcs** (S. Ball's page, read by the agent at 17:32: 204 to 210, dated 14 December 2026). Found by the arcs agent by leaving the symmetry: the
+  exact optimum of a group of order 12 has 204 points; swapping single points without symmetry gave 205 in under a second. **Checked by me with a separate program** (`arcs/check_independent.py`, written before
+  I read theirs): 205 distinct points, all 381 lines, largest secant 12, both counting identities hold, and a second count through pairs of points agrees. Points: `arcs/found/q19_r12_n205.txt`.
+  Equivalent to a [205,3,193] code over GF(19). "New" is not claimed: a literature search beyond the table is running. Everything else in PG(2,19) and PG(2,16) equals the table or falls short (RESULTS.md).
+- 17:20 Referee items, analysis: only 1 false and 1 true item so far (the outage); the writer has until 19:00 for the rest.

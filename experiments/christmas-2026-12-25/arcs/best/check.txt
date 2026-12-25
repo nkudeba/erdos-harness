@@ -1,0 +1,31 @@
+best/q19_r10_n172.txt: q=19 n=172 distinct=True lines=381 max_on_line=10 hist={0: 19, 1: 1, 9: 171, 10: 190} -> PASS (n,10)-arc
+best/q19_r11_n191.txt: q=19 n=191 distinct=True lines=381 max_on_line=11 hist={1: 20, 10: 171, 11: 190} -> PASS (n,11)-arc
+best/q19_r12_n205.txt: q=19 n=205 distinct=True lines=381 max_on_line=12 hist={0: 2, 1: 3, 2: 11, 3: 1, 9: 21, 10: 65, 11: 103, 12: 175} -> PASS (n,12)-arc
+best/q19_r13_n225.txt: q=19 n=225 distinct=True lines=381 max_on_line=13 hist={0: 9, 9: 9, 10: 27, 11: 81, 12: 57, 13: 198} -> PASS (n,13)-arc
+best/q19_r14_n244.txt: q=19 n=244 distinct=True lines=381 max_on_line=14 hist={1: 7, 7: 6, 10: 19, 11: 15, 12: 46, 13: 108, 14: 180} -> PASS (n,14)-arc
+best/q19_r15_n266.txt: q=19 n=266 distinct=True lines=381 max_on_line=15 hist={0: 5, 10: 5, 11: 15, 12: 25, 13: 30, 14: 100, 15: 201} -> PASS (n,15)-arc
+best/q19_r16_n285.txt: q=19 n=285 distinct=True lines=381 max_on_line=16 hist={0: 4, 12: 22, 14: 78, 15: 88, 16: 189} -> PASS (n,16)-arc
+best/q19_r17_n305.txt: q=19 n=305 distinct=True lines=381 max_on_line=17 hist={1: 4, 13: 4, 15: 72, 16: 153, 17: 148} -> PASS (n,17)-arc
+best/q19_r18_n324.txt: q=19 n=324 distinct=True lines=381 max_on_line=18 hist={0: 2, 14: 6, 15: 20, 16: 57, 17: 144, 18: 152} -> PASS (n,18)-arc
+best/q19_r2_n20.txt: q=19 n=20 distinct=True lines=381 max_on_line=2 hist={0: 171, 1: 20, 2: 190} -> PASS (n,2)-arc
+best/q19_r3_n31.txt: q=19 n=31 distinct=True lines=381 max_on_line=3 hist={0: 99, 1: 71, 2: 84, 3: 127} -> PASS (n,3)-arc
+best/q19_r4_n52.txt: q=19 n=52 distinct=True lines=381 max_on_line=4 hist={0: 31, 1: 100, 2: 6, 3: 48, 4: 196} -> PASS (n,4)-arc
+best/q19_r5_n68.txt: q=19 n=68 distinct=True lines=381 max_on_line=5 hist={0: 48, 1: 8, 2: 40, 4: 153, 5: 132} -> PASS (n,5)-arc
+best/q19_r6_n86.txt: q=19 n=86 distinct=True lines=381 max_on_line=6 hist={0: 11, 1: 40, 2: 15, 3: 25, 4: 40, 5: 85, 6: 165} -> PASS (n,6)-arc
+best/q19_r7_n105.txt: q=19 n=105 distinct=True lines=381 max_on_line=7 hist={0: 12, 1: 9, 2: 30, 3: 12, 4: 18, 5: 48, 6: 81, 7: 171} -> PASS (n,7)-arc
+best/q19_r8_n126.txt: q=19 n=126 distinct=True lines=381 max_on_line=8 hist={0: 3, 1: 9, 2: 21, 3: 18, 5: 36, 6: 27, 7: 63, 8: 204} -> PASS (n,8)-arc
+best/q19_r9_n147.txt: q=19 n=147 distinct=True lines=381 max_on_line=9 hist={0: 18, 2: 3, 5: 9, 6: 45, 7: 27, 8: 81, 9: 198} -> PASS (n,9)-arc
+best/q16_r10_n142.txt: q=16 n=142 distinct=True lines=273 max_on_line=10 hist={0: 10, 2: 1, 6: 7, 8: 50, 9: 80, 10: 125} -> PASS (n,10)-arc
+best/q16_r11_n159.txt: q=16 n=159 distinct=True lines=273 max_on_line=11 hist={3: 9, 5: 9, 7: 18, 9: 51, 11: 186} -> PASS (n,11)-arc
+best/q16_r12_n180.txt: q=16 n=180 distinct=True lines=273 max_on_line=12 hist={0: 3, 8: 45, 12: 225} -> PASS (n,12)-arc
+best/q16_r13_n195.txt: q=16 n=195 distinct=True lines=273 max_on_line=13 hist={5: 13, 11: 65, 13: 195} -> PASS (n,13)-arc
+best/q16_r14_n210.txt: q=16 n=210 distinct=True lines=273 max_on_line=14 hist={10: 63, 14: 210} -> PASS (n,14)-arc
+best/q16_r15_n231.txt: q=16 n=231 distinct=True lines=273 max_on_line=15 hist={11: 42, 15: 231} -> PASS (n,15)-arc
+best/q16_r2_n18.txt: q=16 n=18 distinct=True lines=273 max_on_line=2 hist={0: 120, 2: 153} -> PASS (n,2)-arc
+best/q16_r3_n28.txt: q=16 n=28 distinct=True lines=273 max_on_line=3 hist={0: 63, 1: 56, 2: 42, 3: 112} -> PASS (n,3)-arc
+best/q16_r4_n52.txt: q=16 n=52 distinct=True lines=273 max_on_line=4 hist={0: 52, 4: 221} -> PASS (n,4)-arc
+best/q16_r5_n65.txt: q=16 n=65 distinct=True lines=273 max_on_line=5 hist={1: 65, 5: 208} -> PASS (n,5)-arc
+best/q16_r6_n78.txt: q=16 n=78 distinct=True lines=273 max_on_line=6 hist={2: 78, 6: 195} -> PASS (n,6)-arc
+best/q16_r7_n93.txt: q=16 n=93 distinct=True lines=273 max_on_line=7 hist={2: 50, 5: 25, 6: 30, 7: 168} -> PASS (n,7)-arc
+best/q16_r8_n120.txt: q=16 n=120 distinct=True lines=273 max_on_line=8 hist={0: 18, 8: 255} -> PASS (n,8)-arc
+best/q16_r9_n129.txt: q=16 n=129 distinct=True lines=273 max_on_line=9 hist={1: 17, 7: 64, 9: 192} -> PASS (n,9)-arc

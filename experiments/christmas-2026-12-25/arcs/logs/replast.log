@@ -1,0 +1,30 @@
+rep_q19_r3_n31_g00074.txt END q=19 r=3 bestN=0 lastTarget=32 bestV=3 it=1223680 secs=75.0
+rep_q19_r3_n31_g00075.txt END q=19 r=3 bestN=0 lastTarget=32 bestV=4 it=1572864 secs=75.0
+rep_q19_r4_n52_g00055.txt END q=19 r=4 bestN=0 lastTarget=53 bestV=19 it=507904 secs=75.0
+rep_q19_r4_n50_g00071.txt END q=19 r=4 bestN=0 lastTarget=53 bestV=18 it=557056 secs=75.1
+rep_q19_r5_n68_g00069.txt END q=19 r=5 bestN=0 lastTarget=69 bestV=15 it=364544 secs=75.1
+rep_q19_r5_n68_g00066.txt END q=19 r=5 bestN=0 lastTarget=69 bestV=10 it=415744 secs=75.1
+rep_q19_r6_n86_g00071.txt END q=19 r=6 bestN=0 lastTarget=88 bestV=14 it=620544 secs=75.1
+rep_q19_r6_n86_g00069.txt END q=19 r=6 bestN=0 lastTarget=88 bestV=15 it=498688 secs=75.2
+rep_q19_r7_n105_h003.txt END q=19 r=7 bestN=0 lastTarget=106 bestV=11 it=408576 secs=75.1
+rep_q19_r7_n105_h002.txt END q=19 r=7 bestN=0 lastTarget=106 bestV=12 it=390144 secs=75.0
+rep_q19_r8_n126_g00062.txt END q=19 r=8 bestN=0 lastTarget=127 bestV=16 it=402432 secs=75.1
+rep_q19_r8_n125_g00069.txt END q=19 r=8 bestN=0 lastTarget=127 bestV=17 it=430080 secs=75.0
+rep_q19_r9_n147_g00069.txt END q=19 r=9 bestN=0 lastTarget=148 bestV=4 it=506880 secs=75.2
+rep_q19_r9_n147_g00061.txt END q=19 r=9 bestN=0 lastTarget=148 bestV=3 it=409600 secs=75.1
+rep_q19_r12_n204_g00055.txt FOUND q=19 r=12 n=205 it=4336 secs=0.4
+rep_q19_r12_n204_g00055.txt FOUND q=19 r=12 n=205 it=4336 secs=0.5
+rep_q19_r12_n204_g00055.txt END q=19 r=12 bestN=205 lastTarget=206 bestV=21 it=163840 secs=35.4
+rep_q19_r12_n204_g00066.txt END q=19 r=12 bestN=0 lastTarget=205 bestV=9 it=71680 secs=35.5
+rep_q19_r13_n225_g00062.txt END q=19 r=13 bestN=0 lastTarget=226 bestV=8 it=100352 secs=35.3
+rep_q19_r13_n222_g00069.txt END q=19 r=13 bestN=0 lastTarget=226 bestV=10 it=88064 secs=35.3
+rep_q19_r14_n244_g00067.txt END q=19 r=14 bestN=0 lastTarget=245 bestV=6 it=100352 secs=35.3
+rep_q19_r14_n242_g00066.txt END q=19 r=14 bestN=0 lastTarget=245 bestV=5 it=210944 secs=35.1
+rep_q19_r15_n266_g00059.txt END q=19 r=15 bestN=0 lastTarget=268 bestV=8 it=135168 secs=35.3
+rep_q19_r15_n265_g00071.txt END q=19 r=15 bestN=0 lastTarget=268 bestV=8 it=156672 secs=35.3
+rep_q19_r16_n285_g00074.txt END q=19 r=16 bestN=0 lastTarget=287 bestV=4 it=205824 secs=35.1
+rep_q19_r16_n285_g00071.txt END q=19 r=16 bestN=0 lastTarget=287 bestV=3 it=160768 secs=35.1
+rep_q19_r17_n305_g00074.txt END q=19 r=17 bestN=0 lastTarget=306 bestV=1 it=589824 secs=35.0
+rep_q19_r17_n305_g00066.txt END q=19 r=17 bestN=0 lastTarget=306 bestV=1 it=720896 secs=35.0
+rep_q19_r18_n324_g00076.txt END q=19 r=18 bestN=0 lastTarget=326 bestV=2 it=501760 secs=35.1
+rep_q19_r18_n324_g00075.txt END q=19 r=18 bestN=0 lastTarget=326 bestV=2 it=838656 secs=35.0
