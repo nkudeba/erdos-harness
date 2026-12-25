@@ -2,7 +2,8 @@
 """Referee calibration: deal items to judges, and score the verdicts against the key.
 
     python packets.py deal  <calib dir> [--drop 3,17]     # writes packets/<judge>-<part>.md and deal.json
-    python packets.py score <calib dir>                    # reads verdicts/<judge>-<part>.json
+    python packets.py score <calib dir> [--drop 3,17]     # reads verdicts/<judge>-<part>.json
+    python packets.py reasons <calib dir> [--drop 3,17]   # writes reasons.jsonl: each rejection of a flawed item beside its planted flaw
 
 Each protocol has two judges. Judge 1 sees 12 bases sound and 12 flawed, judge 2 the opposite versions, so a protocol sees every
 item once and no judge sees both versions of a base. The packets carry no sign of the key."""
@@ -58,14 +59,31 @@ def interval(k: int, n: int, conf: float = 0.95) -> tuple[float, float]:
     return (0.0 if k == 0 else solve(lambda p: tail(p, k, n) < a)), (1.0 if k == n else solve(lambda p: tail(p, 0, k) > a))
 
 
-def score(d: Path) -> dict:
+def load(d: Path, drop: set[int]) -> tuple[dict, dict]:
+    """The key, and {protocol: {item: verdict or None}} without the dropped bases."""
     key, dealt = {r["item"]: r for r in rows(d / "key.jsonl")}, json.loads((d / "deal.json").read_text(encoding="utf-8"))
     acc: dict = {p: {} for p in PROTOCOLS}
     for name, ids in dealt.items():
         f = d / "verdicts" / f"{name}.json"
         got = {str(v["item"]): v for v in json.loads(f.read_text(encoding="utf-8"))} if f.exists() else {}
         for i in ids:
-            acc[name[0]][i] = got.get(i)
+            if int(key[i]["base"]) not in drop:
+                acc[name[0]][i] = got.get(i)
+    return key, acc
+
+
+def reasons(d: Path, drop: set[int]) -> int:
+    """Rejections of flawed items, for a grader who says whether the stated reason is the planted flaw (a lucky reject is not a catch)."""
+    key, acc = load(d, drop)
+    out = [{"id": f"{p}:{i}", "planted": key[i]["flaw"], "stated": next((v[k] for k in ("first_error", "how") if v.get(k)), "")}
+           for p, a in acc.items() for i, v in a.items()
+           if v and key[i]["version"] == "flawed" and (v.get("broken") is True if p == "B" else v.get("valid") is False)]
+    (d / "reasons.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
+    return len(out)
+
+
+def score(d: Path, drop: set[int] = frozenset()) -> dict:
+    key, acc = load(d, drop)
     out: dict = {}
     for p, a in acc.items():
         ok = lambda v: None if v is None else (v.get("valid") is True if p != "B" else v.get("broken") is False)
@@ -89,11 +107,14 @@ def score(d: Path) -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["deal", "score"])
+    ap.add_argument("cmd", choices=["deal", "score", "reasons"])
     ap.add_argument("dir", type=Path)
     ap.add_argument("--drop", default="")
     a = ap.parse_args()
+    dropped = {int(x) for x in a.drop.split(",") if x}
     if a.cmd == "deal":
-        deal(a.dir, {int(x) for x in a.drop.split(",") if x})
+        deal(a.dir, dropped)
+    elif a.cmd == "reasons":
+        print(reasons(a.dir, dropped), "rejections of flawed items")
     else:
-        print(json.dumps(score(a.dir), indent=1))
+        print(json.dumps(score(a.dir, dropped), indent=1))

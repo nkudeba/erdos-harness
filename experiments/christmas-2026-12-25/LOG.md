@@ -134,3 +134,10 @@ Rules in force:
     `scratchpad/zz-private/calib/`. STILL TO LAUNCH: protocol B, packets B1-1 to B2-3 (same prompt as the others, `instructions-B.md`).
   - When all are in: copy `review/out/*.json` to `zz-private/calib/verdicts/`, drop the bases a checker disputes (add their numbers to `packets.py`'s scoring), run
     `packets.py score`, compare each rejection's reason with the planted flaw (lucky rejects), then apply the decision rule written at 03:21.
+- 04:03 Thomson: the one-shot arm (15 programs written with no scores shown) is scored on training sizes, all valid. Its best is p25, 0.552043 (five-fold antiprism nets), then p26
+  0.552002. The evolve arm's best is p10, 0.552170, with islands 0 and 2 still running and island 1 finished (its p12 was invalid: 14 of its arm's 15 count). Its writer's own
+  favourite, bet 12, came second. Held-out scores stay hidden until both islands finish. Ruling on p22: choosing integer row counts by a closed-form misfit estimate is allowed, no
+  pair energy is computed.
+- 04:03 Calibration: all A, B and D verdicts are in, F1-1, F2-2 and the labels of bases 9 to 16 are missing. Nothing scored yet. `packets.py` gained `--drop` for scoring and a `reasons` sheet
+  for lucky rejects, written before I saw any verdict.
+- 04:03 Red team on `jail.py` and a review of `evolve.py`, `laws.py` and the resolution scheduler launched (reports go to `judges/r2-jail.md` and `judges/r2-modules.md`).
