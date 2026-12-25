@@ -1032,7 +1032,8 @@ First use on OPEN problems: `experiments/open-discovery-2026-10-02/REPORT.md`.
   - parallel tool-using research sessions with a Python sandbox (`--engine-session-budget`, default $3), half on core
     angles and half on targets of distinct types;
   - for every proved or refuted claim, a step referee and an adversary; a novelty judge only if both pass;
-  - outside benchmarks, an OpenAlex literature check before a claim keeps `validated-new`;
+  - outside benchmarks, a literature check (`evidence.py`) before a claim keeps `validated-new`; a failed search leaves it
+    `validated-unchecked`;
   - a meta-review that writes the next round's assignments.
 - **Outputs:** `engine/engine.json`, `engine/IDEAS.md` and a blackboard entry. Only `validated-new` counts, and it is
   informal: never Lean-checked or human-reviewed by itself.
@@ -1316,7 +1317,8 @@ runs had stopped at a significance-2 step with "infeasible without PARI/Magma". 
   read the benchmark's answers before this);
 - PARI runs in secure mode, set before the script (`PARI_SECURE`);
 - on macOS every sandboxed script runs under a Seatbelt profile (`sandbox_prefix`): no network, no process but the
-  interpreter, no reads under the home directory outside the script's folder, and no writes outside it.
+  interpreter, no reads under the home directory outside the script's folder, and no writes outside it. On Linux
+  `jail.py` does the same (see "Soundness, containment and judging").
 
 A name built at runtime gets past the screen, and the kernel stops it. `tests/test_sandbox_pari.py` covers this.
 
@@ -1340,3 +1342,51 @@ cases on resume, and retries timeouts only with `--retry-timeouts`. Process succ
 floor or proof is inferred automatically. Review internal script timers (some #366 scripts stop themselves at 108 s)
 before extending them. See `docs/long-computation-tier.md`. This tier passed controller tests and a real SAT sandbox
 smoke test; improved mathematical performance and multi-hour reliability have not yet been established.
+
+## Soundness, containment and judging (2026-12-25)
+
+Red-team and judge agents went through the gates on 2026-12-25. Findings are in `experiments/christmas-2026-12-25/judges/`,
+measurements in that folder's `LOG.md`. Every changed gate refuses more than before; the judges' prompts changed too.
+
+**One lexer for every text scan.** `audit.lean_spans` splits Lean source into comments, strings, characters and names, and every
+gate reads through it. `audit.lexical_traps` refuses text whose extent depends on the lexer: `/-/-`, an unclosed comment, a string
+that ends elsewhere when read raw or as an interpolation.
+- Do not add another comment stripper. Three hand-written ones each hid live code.
+- After any change to it run `python3 tests/lean/compare_lexer.py [seed] [texts]` (needs `lean`, not Mathlib). It compares the
+  scanner with Lean's own lexer; its first run found that `f⁻¹r"\"; sorry --"` hid a `sorry`.
+
+**What else counts as a gap or a fraud.**
+- Lean's own "declaration uses `sorry`" warning overrules the text (`hidden_sorries`).
+- The harness asks for the axioms itself (`axioms_command`); a model's own `#print axioms`, a report cut short, or commands that
+  print or run code do not verify anything.
+- Of several verdict blocks in a judge's answer the last one decides, and a contradictory one is asked for again.
+- A certificate checker must fail on a corrupted copy of its object, and its verdict belongs to one claim text.
+
+**Kernel jail on Linux (`jail.py`).** `sandbox_prefix` returns Seatbelt on macOS and the jail on Linux: no network, no other
+process, no file but the script's folder, no fork. `main()` calls `jail.ensure(RUNS)` first, so a machine that cannot contain
+scripts stops before any model call.
+- In WSL the repository must live under the Linux home folder. On `/mnt/c` names ignore case, a protected file can be reached under
+  another spelling, and the jail refuses (exit 125).
+- On native Windows it limits memory, time and child processes, but not reads or the network (`contained: partial`).
+
+**Outside evidence (`evidence.py`).** Every source answers `ok`, `empty`, `failed` or `refused`. Only `empty` supports "nothing
+found", and only while the source still finds a control paper it must hold.
+- `search_openalex` used to return "no works" when every request had failed. A claim whose search failed is now
+  `validated-unchecked`, never `validated-new`, and is searched again on the next pass.
+- A host that refuses is left alone until the time it names. Never ask again with another User-Agent or by another route.
+- `resolution.site_claims` returns None when the site could not be read. Do not treat None as "no claims".
+
+**What judges see.**
+- The referee, the adversary and the settles judges read the statement and the proof, not the authors' pitch
+  (`_claim_text(c, pitch=True)` is for novelty judges and authors), and no prompt says that others passed the claim.
+- A novelty or settles judge who sees that the claim itself is false says so in `mistake`. `engine_recheck` then asks one more
+  referee; without budget to ask, the claim is `unjudged`.
+- Earlier rejections travel with a claim through repairs and gap closing. From the third look two referees must pass it.
+- A cut statement, a missing proof or a proof over `PROOF_ROOM` makes the claim `unjudged`, with the reason in `unseen`.
+- Each build-track rung prints how many judged pieces it rests on (`chain_note`). Judged is not proved.
+
+**How good are the judges?** Measured so far, and no further:
+- Referee, 48 items: no flawed proof accepted and no sound one refused, under all four protocols. The items were too easy to
+  tell the protocols apart.
+- The 0-3 significance scale rated a paper's main theorem above a side result of the same paper in 90% of 24 pairs, all younger
+  than the judges' knowledge (`calibration/pairs1`). It has not been tested across topics.
