@@ -125,3 +125,7 @@ Rules in force:
   - The Thomson program search goes on: the known sets choose their leftover points by averaging, and an explicit rule for every N is still a fair question.
   - Conduct: the search agent was refused by Zenodo with a traffic notice and had already retried under another User-Agent before it read the notice. That must not
     happen; the rule (a refusal ends the attempt) is now in the evidence module's brief, with a test.
+- 03:57 Calibration set finished: 24 bases, 48 items. Sealed before judging, SHA-256: key 155b16eaa72e6389e5a47bcf520d87e74d875ac56bc8112ea348753ce84d7d1f,
+  items d1aad663e5794936000a294e1f9b0daf3c44ecadea86b0c414acd6e0a694b186, deal da9ba4ef37257d89b061508036553c550a37b5fd1408430301edcbc09526cfca.
+  Judges see only packets. Checkers who see the key but no verdict confirm the labels at the same time; disputed bases are dropped before scoring.
+  The writer warns: within a pair, layout alone picks the flawed one 80% of the time, so no judge sees both; leave-one-out tell check AUC 0.49 to 0.57.
