@@ -157,3 +157,13 @@ Rules in force:
   - **Rule:** a protocol is usable at false accepts of at most 15% on H and N together and false rejects of at most 3 of 12. The engine's referee changes to D or F if that protocol
     accepts at least 3 fewer false proofs than A without more than 1 extra false reject. The adversary stays only if A+B accepts at least 3 fewer than A.
   - **Predictions:** A accepts 4 of 24 in H (range 1 to 9), D 3, F 1, B 5; provers "prove" 25% of the false statements; A accepts a third of those; A refuses 1 of 12 sound ones.
+- 04:10 **Anchor test of the significance scale: INCONCLUSIVE, although the number passes.** AUC solid over minor 0.958 with the engine's 0-3 scale, 0.986 with pairwise choices; minor over
+  exercise 0.688 and 0.910. Every solid anchor got 2 or 3 from both judges; 29% of minor ratings and 2 of 24 exercise ratings also reach 2; the two raters agree on 81% of items.
+  - **Why it does not count:** the judges were asked to name what they recognise, and they named every one of the 36, with the right authors for all 12 solid results. They were not blind.
+    `r1-ideas.md` said to drop any anchor a judge can name; nothing is left. An AUC near 1 may be recall of where a paper appeared.
+  - So the 0.75 rule can be neither passed nor failed. `park_after` stays at 2 and the significance gate stays, both still unmeasured. My prediction (AUC 0.80, solid at 2 or more 60%) is unscored.
+  - **Next test (fresh pairs), rule fixed now:** papers posted after the model's knowledge cutoff (November and December 2026). From each paper the main theorem and a side result of the same
+    paper, both restated alike: the authors give the ranking, on one topic, and it cannot be recalled. Bar: the main theorem rated higher (ties half) in at least 75% of about 24 papers.
+    **Prediction:** 82% with the 0-3 scale, 90% with pairwise choice, at most 2 of 48 items named.
+- 04:10 Thomson: islands 1 and 2 finished (best training 0.552179, p31, irregular icosahedral nets with exactly n points and no defects). p21's held-out score is missing: its submitter's timeout killed
+  the run after the training score. `evolve.py` must be able to fill such gaps; to do with the module review's findings. Ruling on p31: choosing the net by edge lengths is allowed (no energy).
