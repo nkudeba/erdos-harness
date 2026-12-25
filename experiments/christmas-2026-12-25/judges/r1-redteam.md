@@ -1,7 +1,10 @@
 # Red team, round 1: soundness gates, portability, sandbox
 
 Reviewed at commit `6a7b7e6`, 2026-12-25. No repository code was changed. No benchmark transcripts, notebooks or residuals
-were read. Line numbers are in `harness.py` unless a file is named.
+were read. Line numbers are in `harness.py` at that commit unless a file is named.
+
+`harness.py` was being edited by someone else while I wrote this. I re-ran the text-gate attacks (D1, D3, D5 to D8, D10, D11, and
+D4's notebook-written section) against that working copy: only the `json_tail_any` half of D5 is fixed there.
 
 **How to read the labels.**
 - **Confirmed**: I ran the harness's own function on the input shown and saw the wrong result.
@@ -136,7 +139,7 @@ handle custom notation tokens, so also refuse `/-` or `--` inside a `notation` s
 ### D8. `#exit` is allowed by the harness — confirmed (Lean stubbed), adversarial
 
 `#print "<forged line>"`, `#exit`, then the frozen theorem gives `all_clear=True` for a research-program child, which skips
-the audit. The audit does catch `#exit`. **Fix:** add it to `BANNED_RES` (3112).
+the audit. The audit does catch `#exit`. **Fix:** add it to `BANNED_RES` (3113).
 
 ### D9. Model-written Lean is not contained on any platform — by reading, adversarial
 
@@ -231,7 +234,7 @@ A Windows checkout with CRLF line endings, run in WSL, gives the same 15 failure
 |---|---|---|
 | `harness.py:15179`, `long_compute.py:120` | `signal.SIGHUP` missing. `harness.py summary` crashes on Windows (run) | loop over the names that exist: `getattr(signal, "SIGHUP", None)` |
 | `harness.py:566`, `long_compute.py:78,82`, `timesplit.py:1654` | `os.killpg`, `SIGKILL` | one `kill_tree(proc)` helper; `taskkill /T /F` on Windows |
-| `campaign.py:9`, `long_compute.py:10`, `harness.py:10689`, `resolution.py:1411`, `result_feed.py:206`, `atlas-data/atomic.py:62`, `atlas_pages.py:224` | `fcntl` | one lock helper, `msvcrt.locking` on Windows |
+| `campaign.py:9`, `long_compute.py:10`, `harness.py:10689`, `resolution.py:1411`, `result_feed.py:206`, `atlas-data/atomic.py:62`, `atlas_pages.py:33` | `fcntl` | one lock helper, `msvcrt.locking` on Windows |
 | 383 file calls in 12 top-level scripts and 23 `text=True` calls in 5, with no encoding on the line (grep count) | cp1252; a failed `write_text` leaves an empty file | re-run under `-X utf8` at start |
 | `sandbox_argv` (1352) | `-I` ignores `PYTHONUTF8`; any script with `≤` in it dies | add `-X utf8`, or `open(…, encoding="utf-8")` |
 | `harness.py:1366, 2431` | the placeholder resolves to `C:\__EXPLORE_SCRIPT__.py`, so every explore run fails on Windows | compare before `resolve()` |
