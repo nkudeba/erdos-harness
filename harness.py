@@ -7154,16 +7154,32 @@ theorem have failed, and say so under CHANGES; a target weaker than that wastes 
     "whole": "its target, a theorem on the way to the problem,"}
 
 
-def rung_pieces(rungs: list[dict]) -> dict[str, int]:
-    """How many separately judged arguments each rung rests on: its own, its lemmas', and, when a lemma is an earlier
-    rung, everything under that one. No piece has been through Lean, so the errors add up along the chain."""
+def _rung_support(rungs: list[dict]) -> dict[str, set]:
+    """The separately judged arguments each rung rests on: its own, its lemmas', and, when a lemma is an earlier rung,
+    everything under that one."""
     under: dict[str, set] = {}
     for r in rungs or []:
         pieces = {r["key"]}
         for l in (r.get("skeleton") or {}).get("lemmas") or []:
             pieces |= under.get(l["by"], {l["by"]}) if l.get("by") else {f"{r['key']}/{l.get('id')}"}
         under[r["key"]] = pieces
-    return {k: len(v) for k, v in under.items()}
+    return under
+
+
+def rung_pieces(rungs: list[dict]) -> dict[str, int]:
+    """How many judged arguments each rung rests on. None has been through Lean, so the errors add up along the chain."""
+    return {k: len(v) for k, v in _rung_support(rungs).items()}
+
+
+def lean_first(rungs: list[dict], most: int = 5) -> list[tuple[str, int]]:
+    """The pieces that carry the most accepted rungs besides themselves. An error in the first one costs the most, so they
+    are the ones to check in Lean first."""
+    count: dict[str, int] = {}
+    support = _rung_support(rungs)
+    for r in rungs or []:
+        for piece in support[r["key"]] - {r["key"]} if r.get("valid") else ():
+            count[piece] = count.get(piece, 0) + 1
+    return sorted(((p, n) for p, n in count.items() if n > 1), key=lambda x: (-x[1], x[0]))[:most]
 
 
 def chain_note(n: int | None) -> str:
@@ -7886,6 +7902,9 @@ def engine_report(res: dict, title: str) -> str:
                 lines.append(f"- **{r.get('key')}** ({'proved' if r.get('valid') else 'assembled, rejected'}; novelty "
                              f"{r.get('verdict')}, significance {r.get('significance')}): {r.get('target')}"
                              + (f" *({chain_note(r['pieces'])})*" if r.get("valid") and r.get("pieces") else ""))
+            if first := lean_first(prog["rungs"]):
+                lines.append("\nCheck these in Lean first, since most rests on them: "
+                             + ", ".join(f"{p} (under {n} theorems)" for p, n in first) + ".")
             lines.append("")
     if prog.get("skeleton"):
         sk = prog["skeleton"]

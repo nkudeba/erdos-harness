@@ -266,3 +266,13 @@ Rules in force:
   So the claim is "205, one above the best published value we found", not "new". Limits: zbMATH refused, MathSciNet and Google Scholar not searched; Ball's table lags (a Zenodo set of 9 to 12 Dec 2026 is missing from it); that
   set's repository holds hashes of unpublished files, contents unknown. The [205,3,193] code over GF(19) meets the Griesmer bound, as the 204 one does. Telling the table's keeper is the operator's decision.
   The agent's own lapses: two requests to one site under 3 s apart; one query with our parameters, blocked before it was sent.
+- 18:13 **Third stop today: everything was stopped from outside between 17:51 and 18:10** (agents and WSL). Files intact; all ten agents resumed at 18:12 with instructions to save as they go. Usage 30% of the 5-hour window, 39% weekly.
+- 18:13 **Chosen question: how short can a binary word be with largest prefix palindromic length n and largest factor palindromic length 2n-1?** Left open in arXiv:2612.34732 (21 Dec 2026), whose words have length 9n-7. The logic
+  scout found L(n) = 1, 7, 14, 24, 32, 42, 51, 60 for n = 1 to 8 and a family of length 9n-12 for n >= 7. The scout now writes the proof, saves UNSAT proofs, and tries the general lower bound (`pal-length/`).
+  My predictions: family proof complete 85%; L(9) = 69 holds 80%; a general lower bound 9n - O(1) proved today 12%.
+- 18:41 **Fourth stop, about 18:15 to 18:40** (the app was quit). Agents resumed at 18:42 and told to save every few minutes.
+- 18:41 `lean_first`: the run report now names the judged pieces that most accepted theorems rest on, as the ones to check in Lean first (rest of finding F12; there is no stage that sends them). test_engine, test_records, test_resolution: 206 pass in WSL.
+- 18:41 **Palindromic length: the lower bound has a short proof idea** (agent, 18:20). For W = UV with V the extremal factor: PL(V) <= PL(U) + PL(UV), so U and V are at least as long as the shortest binary words of palindromic length n-1 and 2n-1.
+  With Ravsky's formula: L(n) >= 9n-12 for even n >= 8, so L(n) = 9n-12 there, and 9n-13 <= L(n) <= 9n-12 for odd n >= 7. My own exhaustive program agrees with every ingredient: the lemma on all binary words to length 17 (37,739 tight cases, none
+  violated), the formula to length 24 (only exception: length 11), and the family for n = 7 to 75. I gave a general lower bound 12% this evening, the agent 4%: both far too low.
+- 18:41 Turn orders: agent reports arXiv:2612.33660's Conjecture 18 false as stated for every n >= 2, and a corrected law with a proof (`turn-orders/`). Being checked.

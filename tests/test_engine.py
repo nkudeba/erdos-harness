@@ -1737,6 +1737,12 @@ class BuildTrack(unittest.TestCase):
         self.assertIn("chance 29%; one in 200, 74%", H.chain_note(61))
         report = H.engine_report({"program": {"cycles": 1, "rungs": [{"key": "R1", "valid": True, "target": "T", "pieces": 3}]}}, "t")
         self.assertIn("rests on 3 judged piece(s)", report)
+        self.assertNotIn("Lean first", report)
+        rungs = [{**r, "valid": True, "target": "T"} for r in rungs]
+        self.assertEqual(H.lean_first(rungs), [("R1/L1", 2), ("s1/C4", 2)])     # R2 rests on R1, so on its lemma too
+        rungs.append({"key": "R3", "valid": True, "target": "T", "skeleton": {"lemmas": [{"id": "L1", "by": "R1"}]}})
+        self.assertIn("Check these in Lean first, since most rests on them: R1/L1 (under 3 theorems), s1/C4 (under 3 theorems), "
+                      "R1 (under 2 theorems)", H.engine_report({"program": {"cycles": 1, "rungs": rungs}}, "t"))
 
     def test_a_rejected_rung_has_no_key_to_build_on(self):
         call = self._program_call([PLAN_A, PLAN_B], reject_assembled=True)
