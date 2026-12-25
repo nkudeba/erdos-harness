@@ -885,14 +885,51 @@ class BuildTrack(Base):
                            "5": {"next": "build", "build": {"value": 0.9}}}}
         with patch.object(R, "queue", lambda s, c: [8]):
             self.assertEqual(R.next_action(st, cfg), ("build", 5))          # the most valuable line first
-            st["problems"]["4"]["build_passes"] = 1
-            self.assertEqual(R.next_action(st, cfg), ("build", 4))          # a program under way before a new one
+            st["problems"]["5"].update(build_passes=1, build_yield=[{"at": "1", "hit": False, "spend": 60.0}])
+            st["problems"]["4"]["build"]["value"] = 0.5
+            self.assertEqual(R.next_action(st, cfg), ("build", 5))          # one miss takes 0.9 down to 0.6
+            st["problems"]["4"]["build"]["value"] = 0.7
+            self.assertEqual(R.next_action(st, cfg), ("build", 4))          # the better line goes first, started or not
             R.result({"problem": 4, "tier": "build", "outcome": "none", "spend": 95.0})   # over 0.6 of $150
             self.assertEqual(R.next_action(st, cfg), ("screen", 8))
         with patch.object(R, "queue", lambda s, c: []):
             self.assertEqual(R.next_action(st, cfg), ("build", 4))          # nothing else to do: build anyway
 
-    def build_pass(self, program, passes=0, seen=None, spend=40.0):
+    def test_the_record_of_873_would_have_been_left_for_691_and_then_parked(self):
+        """Pass by pass, #873's spend and whether it proved a rung at significance 2 (r1-ideas.md 1.4)."""
+        cfg = R.load_cfg()
+        y = lambda *hits: [{"at": str(i), "hit": bool(h), "spend": c}
+                           for i, (h, c) in enumerate(zip(hits, (9.1, 30.8, 10.1, 47.7)))]
+        a = {"next": "build", "build": {"significance": 2, "p_week": 0.375}, "build_passes": 1, "build_yield": y(0)}
+        b = {"next": "build", "build": {"significance": 2, "p_week": 0.4}}
+        self.assertAlmostEqual(R.line_odds(a), 0.25)
+        self.assertEqual(R.next_build({"873": a, "691": b}, cfg), 691)
+        a.update(build_passes=2, build_yield=y(0, 1))
+        self.assertEqual(R.next_build({"873": a, "691": b}, cfg), 873)      # a hit earns the next pass
+        a.update(build_passes=4, build_yield=y(0, 1, 1, 1))                 # three passes on one line: the fourth explores
+        idle = {"next": "build", "build": {"significance": 2, "p_week": 0.03}}
+        self.assertEqual(R.next_build({"873": a, "517": idle}, cfg), 517)
+        self.assertEqual(R.next_build({"873": a, "517": idle}, {**cfg, "build": {**cfg["build"], "explore_every": 0}}), 873)
+
+    def test_a_line_that_moves_without_reaching_the_bar_is_parked_and_can_be_unparked(self):
+        rung = lambda k, sig, verdict="new": {"key": f"R{k}", "valid": True, "significance": sig, "verdict": verdict, "target": "T"}
+        prog = lambda *r: {"cycles": 4, "stop": "4 cycles", "established": 3, "skeleton": None, "rungs": list(r)}
+        first = [{"at": "1", "hit": False, "spend": 30.0}]
+        p, _, atlas = self.build_pass(prog(rung(1, 1), rung(2, 2, "routine")), passes=1,
+                                      seen={"rungs": 1, "lemmas": 3, "validated": 0, "hits": 0}, yields=first)
+        self.assertEqual((p["next"], p["status"], p["build_yield"][-1]["hit"]), (None, "parked", False))
+        with patch.object(R, "site_claims", lambda n: 0):
+            self.assertIn("unparked", R.build(9))
+        q = R.load_state()["problems"]["9"]
+        self.assertEqual((q["next"], len(q["build_yield"])), ("build", 1))
+        p, _, _ = self.build_pass(prog(rung(1, 1), rung(2, 2)), passes=1,
+                                  seen={"rungs": 1, "lemmas": 3, "validated": 0, "hits": 0}, yields=first)
+        self.assertEqual((p["next"], p["build_yield"][-1]["hit"], p["build_seen"]["hits"]), ("build", True, 1))
+        # a record from before hits were counted: its old significance-2 rung is not this pass's hit
+        p, _, _ = self.build_pass(prog(rung(1, 2), rung(2, 1)), passes=1, seen={"rungs": 1, "lemmas": 3, "validated": 0})
+        self.assertEqual((p["next"], p["build_yield"][-1]["hit"], p["build_seen"]["hits"]), ("build", False, 1))
+
+    def build_pass(self, program, passes=0, seen=None, spend=40.0, yields=None):
         run = self.engine_run([])
         ej = json.loads((run / "engine" / "engine.json").read_text())
         ej["program"] = program
@@ -900,7 +937,7 @@ class BuildTrack(Base):
         (self.d / "line.md").write_text("prove Theorem A\n")
         R.save_state({"problems": {"9": {"history": [], "next": "build", "status": "build", "track": "build",
                                          "run_dir": str(run), "spend": spend, "build_passes": passes,
-                                         "build_seen": seen or {}, "build": {"line": str(self.d / "line.md"), "value": 0.6}}}})
+                                         "build_seen": seen or {}, "build_yield": yields or [], "build": {"line": str(self.d / "line.md"), "value": 0.6}}}})
         seen_flags = {}
 
         def fake(n, tag, total, flags, resume=None, on_start=None):
@@ -919,7 +956,7 @@ class BuildTrack(Base):
         self.assertEqual((flags["tag"], flags["total"]), ("resolve-build", 130.0))
         for f in ("--engine-sessions 0", "--engine-program-cycles 8 ", f"--engine-program-line-file {self.d / 'line.md'}"):
             self.assertIn(f, flags["flags"])
-        self.assertEqual((p["next"], p["build_passes"], p["build_seen"]), ("build", 1, {"rungs": 1, "lemmas": 3, "validated": 0}))
+        self.assertEqual((p["next"], p["build_passes"], p["build_seen"]), ("build", 1, {"rungs": 1, "lemmas": 3, "validated": 0, "hits": 1}))
         self.assertIn("R1 (proved; novelty new, significance 2): Theorem A", atlas.call_args[0][1])
         row = R.rows()[-1]
         self.assertEqual((row["tier"], row["lemmas_established"], row["rungs"][0]["key"]), ("build", 3, "R1"))

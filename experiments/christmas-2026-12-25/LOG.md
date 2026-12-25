@@ -68,3 +68,4 @@ Rules in force:
   rounds with scores shown. One-shot arm: 3 agents of 5 programs each, no scores and no energy computations.
   - **Predictions:** evolve's best beats the spiral held-out (85%) and reaches 0.5520 (55%); one-shot's best beats the spiral held-out (55%);
     evolve ends above one-shot (75%). A locally hexagonal band or patch rule wins (70%).
+
