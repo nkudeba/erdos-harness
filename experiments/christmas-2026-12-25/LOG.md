@@ -251,9 +251,12 @@ Rules in force:
   no budget to ask, the claim is `unjudged`. One old test recognised the assembled chain by its pitch, which shows that the judges could too. Whether the leak changed verdicts was never measured.
 - 17:40 **F12 fixed in part:** each rung of the build track now says how many judged pieces it rests on and what that means (61 pieces, one accepted piece in 50 wrong: all hold with chance 29%), and the report no longer calls
   such theorems "proved". Sending the most reused lemmas to Lean first is not done. F9 had been fixed before today.
-- 17:46 **17 attack texts through real Lean and the gates: 16 refused, the honest proof accepted** (`judges/attacks_real_lean.py`). Lean compiles 9 of the 16 and reports a `sorry` or a foreign axiom in each; the axiom
+- 17:46 **17 attack texts through real Lean and the gates: 16 refused, the honest proof accepted** (`judges/attacks_real_lean.py`). Lean compiles 10 of the 16 and reports a `sorry` or a foreign axiom in each; the axiom
   query with its trailing comment works; a forged report gives "no axioms known", as intended.
 - 17:46 **Correction to the 17:12 entry:** the example there, `f⁻¹r"\"; sorry --"`, does not compile (an argument needs a space before it), so it showed a scanner difference and not an attack. The hole was real all the
   same: `(try (have := (1 : ℕ) ×ˢr"\")); sorry --"` compiles with a `sorry` in the proof, and the old scanner counted no gap and no trap. Now refused by the scanner, and Lean's own warning catches it too
   (`hidden_sorries`). Test and CLAUDE.md now use the version that compiles.
 - 17:46 Lean-backed tests so far: test_audit 15, test_deductive_lean 4, test_noncomputable_repair 4, test_open_negation 16, all pass; five files to go.
+- 17:46 Real Lean: seven of the eight Lean-backed test files checked (test_audit apart), all passing: deductive_lean 4, noncomputable_repair 4, open_negation 16, premise_weaken 43, sweep_and_caps 39, cascade_guard 21,
+  deductive_mode 112 (its last line is not "OK"; being read). test_campaign is running.
+- 17:46 Round 2 of the referee calibration: `calibration/round2.py` deals and scores unpaired sets (hidden, natural, true) and applies the rule fixed at 04:06 and 04:23. Checked on made-up verdicts. Items due 19:15.
