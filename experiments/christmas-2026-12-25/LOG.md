@@ -86,3 +86,7 @@ Rules in force:
   if blind judges separate solid from minor with AUC below 0.75, significance is not a usable gate (`park_after` 0, no Lean gating on it).
   **Prediction:** AUC 0.80; the engine's 0-3 prompt gives a solid anchor 2 or more in 60% of cases.
 - 03:34 CLAUDE.md corrected: A082449 now has two more terms (#695), and #32's blocking paper is at version 3. Both checked at the source.
+- 03:37 `laws.py` (5 tests): a law is reported only if it predicts held-out data better than the best null model by 2 bits a point and wins at 80% of the
+  points (`r1-ideas.md` mechanism 6). Blind test: 10 data sets (`evolve/laws/t01` to `t10`), seven with a hidden law and three where the null is the truth.
+  I wrote the generators; the proposers see the fitting table only, 3 submissions a set. Key kept in the scratchpad.
+  **Drop it if** it finds fewer than 5 of 7, or reports a law on more than 1 of 3. **Prediction:** 6 of 7 found, 0 false.
