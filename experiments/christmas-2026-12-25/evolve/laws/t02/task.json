@@ -1,0 +1,43 @@
+{
+ "title": "Data set 02",
+ "entry": "law",
+ "output": "the predicted value, one number",
+ "statement": "A quantity y was measured at inputs x.\n\nFind the LAW behind these measurements (exact values):\n\n  x  y\n  3  4\n  4  6\n  5  8\n  6  14\n  7  20\n  8  36\n  9  60\n  10  108\n  11  188\n  12  352\n  13  632\n  14  1182\n  15  2192\n  16  4116\n  17  7712\n  18  14602\n  19  27596\n  20  52488\n\n`law(x)` must predict y. It is scored by the bits of error it saves against the best of the usual fits (power, exponential,\npolynomial, recurrence) on this table, and then on inputs beyond it. A formula with many fitted constants will lose there.\nAsk what mechanism would produce the numbers; constants should be ones the mechanism explains. If you believe there is nothing beyond a\nsmooth fit, say so in the mechanism line and submit that fit.",
+ "train": [
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  11.0,
+  12.0,
+  13.0,
+  14.0,
+  15.0,
+  16.0,
+  17.0,
+  18.0,
+  19.0,
+  20.0
+ ],
+ "held": [
+  21.0,
+  22.0,
+  23.0,
+  24.0,
+  25.0,
+  26.0,
+  27.0,
+  28.0,
+  29.0,
+  30.0,
+  31.0,
+  32.0
+ ],
+ "seconds": 5,
+ "islands": 2,
+ "max_chars": 2500
+}

@@ -90,3 +90,10 @@ Rules in force:
   points (`r1-ideas.md` mechanism 6). Blind test: 10 data sets (`evolve/laws/t01` to `t10`), seven with a hidden law and three where the null is the truth.
   I wrote the generators; the proposers see the fitting table only, 3 submissions a set. Key kept in the scratchpad.
   **Drop it if** it finds fewer than 5 of 7, or reports a law on more than 1 of 3. **Prediction:** 6 of 7 found, 0 false.
+- 03:41 **Law test result: 6 of 7 laws found, 0 of 3 false reports** (predicted 6 and 0; the bar was 5 and at most 1). Kept.
+  - Held-out bits a point: necklaces 20.0, Josephus 20.0, rotor 10.0, Planck 8.2, Schottky 6.8, logistic 3.9, Hill 1.6. Nulls: power 1.0, decay 0.1, walk -0.1.
+  - The miss is the tool's, not the proposer's: it wrote the right Hill law, and 1.57 bits is under the 2.0 bar because a recurrence extrapolates a
+    saturating curve almost as well. The bar stays, since moving it now would be fitting it to the test. The plain power law reached 0.97 bits.
+  - Limits: every law here is a textbook one that the model can name. This tests the scoring, not discovery of an unknown law. One set each, 1 submission.
+  - Blinding: the key lay next to the proposers' folder for the first minutes. The agent that saw the file name says it did not open it. Keys now live elsewhere.
+- 03:41 Usage 24%, rising about 1% a minute with 13 agents. Expected: 88% around 04:45, then local work until the 07:40 reset.

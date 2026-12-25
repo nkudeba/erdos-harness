@@ -1,0 +1,15 @@
+{
+ "best": {
+  "fit": "recurrence",
+  "held": "power"
+ },
+ "tried": [
+  "constant",
+  "exponential",
+  "polynomial 1",
+  "polynomial 2",
+  "polynomial 3",
+  "power",
+  "recurrence"
+ ]
+}
