@@ -1,0 +1,9 @@
+Fri Dec 25 21:13:45 EST 2026
+segment 0 ok: 9 flows, eta<=1.1e-07, 19 s
+segment 1 ok: 9 flows, eta<=5.9e-08, 38 s
+segment 2 ok: 9 flows, eta<=2.1e-08, 56 s
+segment 3 ok: 9 flows, eta<=1.4e-08, 75 s
+segment 4 ok: 9 flows, eta<=1.8e-08, 93 s
+segment 5 ok: 9 flows, eta<=1.1e-08, 111 s
+CERTIFIED EU upper p = 43093/100000 = 0.43093  cert.json sha256 845101c04b50b87e
+Fri Dec 25 21:15:37 EST 2026

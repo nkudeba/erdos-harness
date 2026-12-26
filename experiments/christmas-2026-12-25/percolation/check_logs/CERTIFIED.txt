@@ -10,3 +10,4 @@ CERTIFIED SS lower p = 403/1000 = 0.403  cert.json sha256 00c97853e0dad95e
 CERTIFIED EU lower p = 40873/100000 = 0.40873  cert.json sha256 969b33cbb16f7ecf
 CERTIFIED (ranges together cover segments 0..18) SU upper p = 22133/50000 = 0.44266  cert.json sha256 c90d016489f63e2a
 CERTIFIED SS upper p = 2127/5000 = 0.4254  cert.json sha256 094f1afa8fec1fed
+CERTIFIED EU upper p = 43093/100000 = 0.43093  cert.json sha256 845101c04b50b87e
