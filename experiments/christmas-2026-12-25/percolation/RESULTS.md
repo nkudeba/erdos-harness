@@ -1,15 +1,15 @@
 # Rigorous bounds for bond percolation on (3^3,4^2), (3^2,4,3,4) and (3^4,6)
 
-## 1. Certified bounds (kept current; last update 20:35)
+## 1. Certified bounds (kept current; last update 22:25)
 
 "Certified" means that `python -I check_cert.py <certificate folder>` accepted every segment: exact integers and fractions, no code shared with the search.
 Section 2 has the proof that such a certificate gives the bound. Nobody outside this session has reviewed it. These bounds improve on the bounds we found (section 4).
 
 | lattice | published lower | **certified lower** | **certified upper** | published upper | numerical estimate (not a proof) |
 |---|---|---|---|---|---|
-| (3^3,4^2) | 0.3472 | **0.40873** | none yet | 0.5 | 0.41964 |
+| (3^3,4^2) | 0.3472 | **0.40873** | **0.43093** | 0.5 | 0.41964 |
 | (3^2,4,3,4) | 0.3472 | **0.403** | **0.4254** | 0.5 | 0.41414 |
-| (3^4,6) | 0.3472 | none yet | **0.44266** | 0.5418416 (implied), 0.5526 (stated) | 0.43431 |
+| (3^4,6) | 0.3472 | **0.42765** | **0.44266** | 0.5418416 (implied), 0.5526 (stated) | 0.43431 |
 
 Checker output for these bounds (all verdicts: `check_logs/CERTIFIED.txt`; full logs: `check_logs/<NAME>.txt`):
 
@@ -17,6 +17,13 @@ Checker output for these bounds (all verdicts: `check_logs/CERTIFIED.txt`; full 
     CERTIFIED SS lower p = 403/1000 = 0.403  cert.json sha256 00c97853e0dad95e
     CERTIFIED SS upper p = 2127/5000 = 0.4254  cert.json sha256 094f1afa8fec1fed
     CERTIFIED (ranges together cover segments 0..18) SU upper p = 22133/50000 = 0.44266  cert.json sha256 c90d016489f63e2a
+    CERTIFIED EU upper p = 43093/100000 = 0.43093  cert.json sha256 845101c04b50b87e
+    CERTIFIED SU lower p = 8553/20000 = 0.42765  cert.json sha256 6855822d3dd3107c
+
+The last two (22:25) were also checked by the referee's own program (`referee/`, its own lattices, sweep and max-flow, ignoring our flow files): all 6 and all 20 segments
+accepted. `SU_18_lower` needed two repairs before our checker accepted it, both of segments only, no change to the checker: segment 17 had less slack than its rounding cost
+(an older build of the search lacked the rounded-budget test) and was recomputed with the unit 1e-8, as for `SU_18_upper`; segment 19 had damaged flow files (refused also
+on the certificate before any repair, probably from a restart) and was recomputed the same way.
 
 **Validation on solved lattices** (same two programs, patches with 8 terminals, so wide intervals). Every bound is on the right side:
 
@@ -277,9 +284,7 @@ A failed search is not an absence.
      unit 1e-8 on the same path (`sh/fine.sh`, merged by `refine.py`), and `subst2.c` now tests the rounded budget. The checker was not changed.
 - The machine stopped the session several times on 25 December. Runs were restarted from per-segment checkpoints. The last stop (19:39) left empty flow files for the last segment of
   `SU_18_upper`; that segment was recomputed and `cert.json` came out byte-identical.
-- **Not finished, so not claimed:** `SU_18_lower` ((3^4,6), path to p = 0.42767) and `EU_6a_upper`, `EU_10_upper` ((3^3,4^2)). Their searches were interrupted and there is no complete certificate.
-  Floating-point path values, not bounds: (3^4,6) lower 0.43089; (3^3,4^2) upper 0.42797; (3^2,4,3,4) with 12 terminals 0.4100 and 0.41886. `bash jobs.sh NAME` resumes the first and third;
-  `bash jobs2.sh EU_6a_upper` the second.
+- **Not finished, so not claimed:** `EU_6a_upper` ((3^3,4^2), patch with 6 terminals). `SU_18_lower` and `EU_10_upper` were finished and certified at 22:25 (section 1).
 
 **Prediction against outcome** (section 0, written before the first run):
 

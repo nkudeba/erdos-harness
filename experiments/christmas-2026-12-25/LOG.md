@@ -404,3 +404,4 @@ Rules in force:
   3. *Personal data path:* `record_prediction` wrote the triage model's reason for a foreign problem to `atlas-data/predictions.jsonl`, which is pushed. Now kept in the run folder.
   4. *Latent:* the foreign-run log filter refused only a leading lower-case 16-hex value; now any run of 12 hex digits, any case, anywhere.
   Suites: test_domain, test_engine, test_evidence OK; full suite 8 expected failures.
+- 22:16 **Percolation: two more certified bounds**, each accepted by our checker and by the referee's own program: (3^4,6) **p_c >= 0.42765** (published 0.3472), and (3^3,4^2) **p_c <= 0.43093** (published 0.5). Both lattices are now bracketed: (3^4,6) in [0.42765, 0.44266], (3^3,4^2) in [0.40873, 0.43093], (3^2,4,3,4) in [0.403, 0.4254]. RESULTS.md section 1 updated. Published values still second-hand (Chen-Wierman abstract unread).

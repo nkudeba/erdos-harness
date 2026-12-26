@@ -1,27 +1,23 @@
-Fri Dec 25 20:55:31 EST 2026
-segment 0 ok: 9 flows, eta<=2.1e-22, 106 s
-segment 1 ok: 9 flows, eta<=1.0e-03, 227 s
-segment 2 ok: 9 flows, eta<=1.0e-03, 326 s
-segment 3 ok: 9 flows, eta<=1.0e-03, 428 s
-segment 4 ok: 9 flows, eta<=9.8e-04, 504 s
-segment 5 ok: 9 flows, eta<=1.0e-03, 559 s
-segment 6 ok: 9 flows, eta<=9.9e-04, 610 s
-segment 7 ok: 9 flows, eta<=9.4e-04, 664 s
-segment 8 ok: 9 flows, eta<=1.1e-03, 715 s
-segment 9 ok: 9 flows, eta<=1.1e-03, 767 s
-segment 10 ok: 9 flows, eta<=1.1e-03, 821 s
-segment 11 ok: 9 flows, eta<=1.1e-03, 877 s
-segment 12 ok: 9 flows, eta<=1.1e-03, 935 s
-segment 13 ok: 9 flows, eta<=1.0e-03, 991 s
-segment 14 ok: 9 flows, eta<=1.0e-03, 1046 s
-segment 15 ok: 9 flows, eta<=1.0e-03, 1099 s
-segment 16 ok: 9 flows, eta<=9.5e-04, 1157 s
-Traceback (most recent call last):
-  File "C:\Users\nkude\workspace\erdos\erdos-harness\experiments\christmas-2026-12-25\percolation\check_cert.py", line 309, in <module>
-    for t in types: assert use[t] <= n[t]*(b[t]-a[t]), ('budget', i, t, float(use[t]), float(n[t]*(b[t]-a[t])))
-                       ^^^^^^
-  File "C:\Users\nkude\workspace\erdos\erdos-harness\experiments\christmas-2026-12-25\percolation\check_cert.py", line 305, in main
-    for x, y, f in zip(rs.tolist(), rd.tolist(), T[:, 2].tolist()): div[x] = div.get(x, 0)-f; div[y] = div.get(y, 0)+f
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ('budget', 17, 'h', 0.006183521173742072, 0.00618)
-Fri Dec 25 21:15:45 EST 2026
+Fri Dec 25 21:52:01 EST 2026
+segment 0 ok: 9 flows, eta<=2.1e-22, 61 s
+segment 1 ok: 9 flows, eta<=1.0e-03, 116 s
+segment 2 ok: 9 flows, eta<=1.0e-03, 170 s
+segment 3 ok: 9 flows, eta<=1.0e-03, 222 s
+segment 4 ok: 9 flows, eta<=9.8e-04, 277 s
+segment 5 ok: 9 flows, eta<=1.0e-03, 331 s
+segment 6 ok: 9 flows, eta<=9.9e-04, 382 s
+segment 7 ok: 9 flows, eta<=9.4e-04, 434 s
+segment 8 ok: 9 flows, eta<=1.1e-03, 486 s
+segment 9 ok: 9 flows, eta<=1.1e-03, 537 s
+segment 10 ok: 9 flows, eta<=1.1e-03, 588 s
+segment 11 ok: 9 flows, eta<=1.1e-03, 640 s
+segment 12 ok: 9 flows, eta<=1.1e-03, 692 s
+segment 13 ok: 9 flows, eta<=1.0e-03, 743 s
+segment 14 ok: 9 flows, eta<=1.0e-03, 795 s
+segment 15 ok: 9 flows, eta<=1.0e-03, 848 s
+segment 16 ok: 9 flows, eta<=9.5e-04, 900 s
+segment 17 ok: 9 flows, eta<=9.6e-04, 952 s
+segment 18 ok: 9 flows, eta<=1.0e-03, 1004 s
+segment 19 ok: 33 flows, eta<=0.0e+00, 1010 s
+CERTIFIED SU lower p = 8553/20000 = 0.42765  cert.json sha256 6855822d3dd3107c
+Fri Dec 25 22:08:52 EST 2026
