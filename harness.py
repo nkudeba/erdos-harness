@@ -4482,21 +4482,33 @@ def engine_literature_check(call, search, s: "EngineSettings", statement: str, c
     queries = [re.sub(r"^\s*(?:\d+[.)]|[-*])\s*", "", l).strip().strip('"') for l in (qt or "").splitlines()]
     queries = [q for q in queries if 2 <= len(q.split()) <= 12][:4]
     rec["queries"] = queries
-    papers, report = literature_look(search, queries)
-    papers = papers[:40]
+    found, report = literature_look(search, queries)
+    # The judge reads the works in pages of 40, stopping at the first page that has the claim. Only the first 40 were read
+    # until 2026-12-25: a review found the decisive hit at position 825 of 1,073 and a "new" verdict (judges/r4-review.md).
+    papers = found[:40 * max(1, int(s.novelty_pages))]
     rec["sources"] = report["line"]
     if report["errors"]:
         rec["search_errors"] = report["errors"]
     rec["papers"] = [{"title": w.get("title"), "year": w.get("year")} for w in papers]
-    if papers:
+    if len(found) > len(papers):
+        rec["truncated"] = [len(papers), len(found)]
+    for start in range(0, len(papers), 40):
         body = "\n\n".join(f"[{i}] {w.get('title')} ({w.get('year')})\n{clip_middle(w.get('abstract') or '(no abstract)', 1200)}"
-                           for i, w in enumerate(papers, 1))
+                           for i, w in enumerate(papers[start:start + 40], start + 1))
         jt, jc, jerr = _discovery_call(call, "engine-novelty-lit", LIT_NOVELTY_PROMPT.format(claim=claim, papers=body),
                                        s.judge_effort, s.novelty_budget)
         rec["cost"] = round(rec["cost"] + jc, 4)
         j = json_tail_any(jt) if jt else {"error": jerr}
-        rec.update({k: j.get(k) for k in ("verdict", "cite", "nearest", "error") if j.get(k) is not None})
+        if j.get("verdict") not in ("new", "known", "routine"):
+            rec.update({"verdict": "unchecked", "error": j.get("error") or "the novelty judge gave no verdict"})
+            break
+        if start == 0 or j["verdict"] != "new":
+            rec.update({k: j.get(k) for k in ("verdict", "cite", "nearest") if j.get(k) is not None})
+        if j["verdict"] != "new":
+            break
     rec.setdefault("verdict", "unchecked" if papers else "new")
+    if rec["verdict"] == "new" and rec.get("truncated"):
+        rec["verdict"] = "unchecked"                  # works nobody read are not works that lack the claim
     # The web (2026-10-20, operator: the judges call recalled results "known" and miss claims; "there's a pretty easy
     # way to fix that, no?"). OpenAlex gives titles and abstracts only, and nothing of the site's forum and claims
     # pages, where AI-assisted results appear first. A claim worth significance 2 or more gets one web-enabled search,
@@ -4774,6 +4786,7 @@ class EngineSettings:
     judge_budget: float = 0.8        # each referee and adversary call
     judge_effort: str = "high"
     novelty_budget: float = 0.6
+    novelty_pages: int = 4           # pages of 40 works the novelty judge reads; past them a "new" stays unchecked (r4-review, 2026-12-25)
     meta_budget: float = 2.0
     validate_max: int = 8            # claims validated per round, strongest first
     total_budget: float = 30.0
@@ -10053,8 +10066,12 @@ echo "exit=${{PIPESTATUS[0]}}"
                "p_resolve": p, "p_partial": None, "by": f"triage/{self.run_dir.name}",
                "basis": " ".join(str(assessment.get("reason") or assessment.get("depth") or "").split())[:300],
                "model": "triage-v1", "score_at_prediction": None}
+        # A problem beyond the catalogue may be about people, and atlas-data is committed and pushed; its prediction stays with the run,
+        # out of the catalogue's calibration too (judges/r4-review.md, 2026-12-25)
+        where = self.run_dir / "prediction.jsonl" if domain.is_foreign(self.problem) else ROOT / "atlas-data" / "predictions.jsonl"
         try:
-            with open(ROOT / "atlas-data" / "predictions.jsonl", "a") as fh:
+            where.parent.mkdir(parents=True, exist_ok=True)
+            with open(where, "a") as fh:
                 fh.write(json.dumps(row) + "\n")
             self.log.event("assess", "prediction_logged", p_resolve=p)
         except OSError:

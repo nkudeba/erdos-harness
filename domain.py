@@ -403,7 +403,7 @@ def run_log(log, problem: dict):
     """The log of a run on a foreign problem takes LOG_KEYS only, and of those only numbers and short codes. Logs leave the region, and any
     text, hash or number derived from the problem or an answer may be about a person. What the harness also keeps in state.json and the session
     folders is unchanged; a text that only ever went to the log, such as the error of one Lean check, is lost for such a run."""
-    write, code = log.event, re.compile(r"(?![0-9a-f]{16})[A-Za-z0-9_.:+-]{0,40}")
+    write, code = log.event, re.compile(r"(?!.*[0-9a-fA-F]{12})[A-Za-z0-9_.:+-]{0,40}")   # no run of 12 hex digits anywhere: a hash fragment (r4-review)
 
     def event(stage, event, **data):
         kept = {k: v.replace(problem["id"], "N") if isinstance(v, str) else v for k, v in data.items() if k in LOG_KEYS}
@@ -1345,6 +1345,7 @@ def checker_selftest(spec: Spec, good_artifact=None, runner=None) -> dict:
     """Does the operator's checker accept a known good artifact, reject garbage and the known bad ones (these also under the params of the
     claim), and notice at least one small corruption? `survivors` lists the corruptions it accepted: read them, "at least one" is a low bar."""
     out = {"ok": False, "why": "", "near_misses": 0, "rejected": 0, "survivors": []}
+    values = [0, 0]                      # corrupted values: (made, rejected). Forged settings come on top and never replace them (r4-review)
     if spec.kind != "certificate":
         return {**out, "why": f"only a checker that the operator wrote has a self-test, not {spec.kind}"}
     st = spec.verifier["selftest"]
@@ -1366,9 +1367,14 @@ def checker_selftest(spec: Spec, good_artifact=None, runner=None) -> dict:
         if family not in ("garbage", "known bad"):
             out["near_misses"] += 1
             out["rejected"] += not taken
+            if family == "value":
+                values[0] += 1
+                values[1] += not taken
             out["survivors"] += [("" if family == "value" else f"{family}: ") + data[:300].decode("utf-8", "replace")] if taken else []
     if not out["rejected"]:
         return {**out, "why": f"it accepts all {out['near_misses']} corrupted copies of a valid artifact"}
+    if values[0] and not values[1]:
+        return {**out, "why": f"it accepts all {values[0]} copies of a valid artifact with a corrupted value; it refused only forged settings"}
     return {**out, "ok": True, "why": f"{out['rejected']} of {out['near_misses']} corrupted copies rejected"}
 
 

@@ -2028,6 +2028,28 @@ class Literature(unittest.TestCase):
         self.assertEqual(rec["papers"], [{"title": "On convex sequences of primes", "year": "1976"}])  # deduplicated
         self.assertEqual(rec["verdict"], "new")
 
+    def test_every_page_is_read_and_works_past_the_last_page_leave_it_unchecked(self):
+        pages = []
+
+        def script(purpose, prompt, n):
+            if purpose == "engine-litq":
+                return self.QUERIES
+            if purpose == "engine-novelty-lit":
+                pages.append(prompt)
+                v = "known" if "Work 95" in prompt else "new"
+                return "```json\n" + json.dumps({"verdict": v, "cite": "Work 95" if v == "known" else None, "nearest": None}) + "\n```"
+            return judge(purpose)
+        claim = {"statement": "liminf >= 0.54", "type": "QUANT", "beyond": "Richter"}
+        many = lambda n: (lambda q: [{"title": f"Work {i}", "year": "2020", "abstract": "x"} for i in range(n)])
+        rec = H.engine_literature_check(FakeCall(script, cost=0.1), many(100), H.EngineSettings(), "PROBLEM", claim)
+        self.assertEqual((rec["verdict"], rec["cite"], len(pages)), ("known", "Work 95", 3))     # the third page has it
+        pages.clear()
+        rec = H.engine_literature_check(FakeCall(script, cost=0.1), many(90), H.EngineSettings(), "PROBLEM", claim)
+        self.assertEqual((rec["verdict"], len(pages), rec.get("truncated")), ("new", 3, None))   # all 90 read
+        pages.clear()
+        rec = H.engine_literature_check(FakeCall(script, cost=0.1), many(90), H.EngineSettings(novelty_pages=1), "PROBLEM", claim)
+        self.assertEqual((rec["verdict"], len(pages), rec["truncated"]), ("unchecked", 1, [40, 90]))
+
     def test_a_paper_that_has_it_demotes_the_claim(self):
         sess = FakeSession(lambda label, prompt: notebook(("PROVED", "QUANT", "liminf >= 0.54")))
         res = H.engine_run(self._call("known"), sess, "PROBLEM", LEAN, H.EngineSettings(sessions=1, rounds=1, total_budget=50),

@@ -344,6 +344,16 @@ class Certificates(Case):
             self.assertTrue(r["ok"], r)
             self.assertEqual([x.split(":")[0] for x in r["survivors"] if x.startswith("forged")], named)
 
+    def test_refusing_only_forged_settings_is_not_enough(self):
+        # r4-review, 2026-12-25: a checker that refused nothing but an empty list passed on the forged copies alone
+        code = ("def check(doc, params):\n    m = doc.get('marks') if isinstance(doc, dict) else None\n"
+                "    return isinstance(m, list) and m not in ([], [0, 1, 2, 3]), 'a list'\n")      # knows only its own bad example
+        spec = self.spec({"kind": "certificate", "checker": self.put("c.py", code), "params": {},
+                          "selftest": {"artifact": self.put("good.json", self.GOOD), "bad": [self.put("bad.json", {"marks": [0, 1, 2, 3]})]}})
+        r = D.checker_selftest(spec, runner=plain)
+        self.assertFalse(r["ok"], r)
+        self.assertIn("refused only forged settings", r["why"])
+
     def test_the_selftest_may_use_a_smaller_known_object(self):
         good, bad = self.put("good.json", {"marks": [0, 1, 3]}), self.put("bad.json", {"marks": [0, 1, 2]})
         v = {"kind": "certificate", "checker": self.put("c.py", CHECKER), "params": {"length": 6, "marks": 4}, "selftest": {"artifact": good, "bad": [bad]}}
@@ -1128,12 +1138,15 @@ class RedTeam(Case):
             log.event("domain", "verdict", session="s1-deep", status="rejected", seconds=1.5, spec_sha=s.sha, verdicts={"C1": "a text here"}, tokens={"in": 5})
             log.event("lean", "check", name="proof-sample_bound", ok=True, secs=2.0)
             log.event("lean", "check", name="sample_bound", errors=["there"], secs=2.0)
+            for fragment in (s.sha[:15], s.sha[:15].upper(), "x" + s.sha[:14]):             # r4-review: only a leading lower-case 16 was refused
+                log.event("domain", "verdict", status=fragment, kind="k" + fragment, label=fragment)
         text = log.path.read_text()
-        for word in ("Sample", "sample", "rulers", "there", s.sha, s.sha[:16], "a text", str(s.number)):
+        for word in ("Sample", "sample", "rulers", "there", s.sha, s.sha[:16], s.sha[:12], s.sha[:12].upper(), "a text", str(s.number)):
             self.assertNotIn(word, text)
         rows = [json.loads(x) for x in text.splitlines()]
         self.assertNotIn("confidence", rows[1])
-        self.assertEqual([r.get("name") for r in rows[3:]], ["proof-", "other"])
+        self.assertEqual([r.get("name") for r in rows[3:5]], ["proof-", "other"])
+        self.assertEqual([sorted(set(r) & {"status", "kind", "label"}) for r in rows[5:]], [[], [], []])
         self.assertEqual((rows[0]["backend"], rows[2]["session"], rows[2]["seconds"], rows[2]["tokens"]), ("claude", "s1-deep", 1.5, {"in": 5}))
         plain_log = H.RunLog(self.d)
         self.assertIs(D.run_log(plain_log, {"id": "7"}), plain_log)
@@ -1250,6 +1263,27 @@ class Examples(unittest.TestCase):
 def _hooked():
     import harness as H
     return hasattr(H.Harness, "run_domain")
+
+
+class ForeignPrediction(Case):
+    def test_a_foreign_prediction_stays_with_the_run(self):
+        # r4-review, 2026-12-25: a Lean run on a foreign problem wrote the triage model's reason to atlas-data/predictions.jsonl, which is pushed
+        import harness as H
+        (self.d / "atlas-data").mkdir()
+        slug = "people/survey-q7"
+        foreign = {"id": str(D.internal_number(slug)), "slug": slug, "statement": "...", "open": True, "field": "science", "verifier": "lean",
+                   "spec_sha": "0" * 64}
+        self.assertTrue(D.is_foreign(foreign))
+        h = H.Harness.__new__(H.Harness)
+        h.log = mock.Mock()
+        with mock.patch.object(H, "ROOT", self.d):
+            for problem, run in ((foreign, "a"), ({"id": "7", "open": True}, "b")):
+                h.problem, h.run_dir = problem, self.d / "runs" / run
+                h.record_prediction({"p_resolve": 0.02, "reason": "about the respondents of one survey"})
+        rows = [json.loads(x) for x in (self.d / "atlas-data" / "predictions.jsonl").read_text().splitlines()]
+        self.assertEqual([r["problem"] for r in rows], ["7"])
+        kept = json.loads((self.d / "runs" / "a" / "prediction.jsonl").read_text())
+        self.assertEqual((kept["problem"], kept["p_resolve"]), (foreign["id"], 0.02))
 
 
 @unittest.skipUnless(_hooked(), "the hooks of domain-hooks.md are not in harness.py yet")
