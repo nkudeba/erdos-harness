@@ -393,3 +393,5 @@ Lower bounds: I give 30% to improving any of them.
 - Where the text says "the least X", the checkers take W if it is stored, else the longest stored suffix of each candidate. Harmless for the bounds.
 - `check_cw` ignores up to 11 stray bytes at the end of a file, and the safety checks of `check_small.py` are asserts, so never run it with `python -O`.
 - States are numbered from 0 and walks may have zero steps; the layout of the lattice tables is described only in `gen_lattices.py`.
+- Lower bounds: the referee recounted D(3,4,6,4) and D(3^3,4^2); the main session recounted Cairo (N = 35) and D(3,12^2) (N = 16) with the referee's program
+  `referee/irb.cpp` and `referee/irbchk.py`. All counts are equal and the exact inequality holds.
