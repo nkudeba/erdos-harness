@@ -1384,8 +1384,13 @@ docstring lists the fields), then:
 The order that worked on 2026-12-25, and what skipping a step cost:
 1. **Search by topic words first**, not by paper number, with several wordings joined by OR: Zenodo's own search, GitHub issues and repositories,
    arXiv. General web search showed neither of two Zenodo records even when given author and title. Skipped: three results were claimed elsewhere first.
-2. A small exact experiment that could kill the idea within a minute.
+   **Read every hit, or narrow the query until you can.** A scout read 12 of 22 Zenodo hits and called a question open; hit 19 answered it.
+   `evidence.coverage` now lists such searches in `cut` and in its line ("zenodo 25 of 60").
+2. A small exact experiment that could kill the idea within a minute. Measure the quantity the proof will need (a delay, a gap, a slack), not only
+   the yes/no: in MO 519988 the value -m always appeared within 2 rows of 3m, and that bound became the proof.
 3. The proof, then Lean early: it is the cheapest strict referee (Lean and Mathlib are in WSL, `~/formal`; never run `lake update`).
+   State the proof about the finished set (S and its gaps), not about the algorithm that builds it: the Lean version of MO 519988 came out
+   shorter than the prose and compiled at the first attempt (`experiments/christmas-2026-12-25/wythoff-mod3/`).
 4. A hostile referee who reads the source before our text, and writes their own checker before opening ours.
    Then they forge a certificate, not only damage one: a negative unit and an empty loop got two false bounds past a checker that had
    refused 14 damaged copies. A checker must test its settings (signs, counts at least 1) and refuse `python -O`.

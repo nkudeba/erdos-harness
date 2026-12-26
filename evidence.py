@@ -1295,6 +1295,9 @@ class Coverage:
     answered: dict                       # source -> how many different queries it answered
     leads: tuple[str, ...] = ()          # not required here, and with self-published hits: to be read, never cited as results
     aside: dict = field(default_factory=dict)      # not required here, asked, and not answered: source -> why
+    # source -> (records returned, records the source says it holds), summed over the queries that came back cut short. A claim can sit
+    # past the first page: on 2026-12-25 a scout called a question open after reading 12 of 22 Zenodo hits; the answer was hit 19.
+    cut: dict = field(default_factory=dict)
 
     def __bool__(self):
         raise TypeError("test .verdict or .complete, never truthiness")
@@ -1309,7 +1312,9 @@ class Coverage:
         aside = "; ".join(f"{s}: {w}" for s, w in self.aside.items())
         return (f"{self.verdict}: answered: {yes}" + (f". NOT answered: {no}" if no else "")
                 + (f". Self-published leads to read: {', '.join(self.leads)}" if self.leads else "")
-                + (f". Not required, not answered: {aside}" if aside else ""))
+                + (f". Not required, not answered: {aside}" if aside else "")
+                + (". Only part of the hits came back, so narrow the query or read further before calling anything absent: "
+                   + ", ".join(f"{s} {n} of {t}" for s, (n, t) in self.cut.items()) if self.cut else ""))
 
 
 def _kinds(kind) -> tuple[str, ...]:
@@ -1346,10 +1351,15 @@ def coverage(answers, kind, *, also=()) -> Coverage:
             why[label] = "; ".join(state[n][1] for n in names if n in state) or "never asked"
     asked = {n for r in need for n in ((r,) if isinstance(r, str) else r)}
     hits = {a.source: a.records for a in answers if a.status == "ok" and any(r.kind != "page" for r in a.records)}
+    cut: dict[str, tuple[int, int]] = {}
+    for a in answers:
+        if a.status == "ok" and a.total and a.total > len(a.records):
+            n, t = cut.get(a.source, (0, 0))
+            cut[a.source] = (n + len(a.records), t + a.total)
     return Coverage(kinds, "unchecked" if missing else "ok" if hits else "not-found", tuple(missing), why,
                     {s: n for s, (n, _) in state.items() if n},
                     tuple(s for s, recs in hits.items() if s not in asked and all(r.trust == "self-published" for r in recs)),
-                    {s: w for s, (n, w) in state.items() if not n and s not in asked})
+                    {s: w for s, (n, w) in state.items() if not n and s not in asked}, cut)
 
 
 def _source_state(source: str, queries: dict[str, list[Answer]], value: bool) -> tuple[int, str]:
@@ -1398,7 +1408,7 @@ def look(queries, problem: dict, *, record: bool = False, since: date | None = N
     fields = (problem.get("literature") or {}).get("openalex_fields") or [26]
     got = sweep(queries, word_sources(kinds), since=since, math_only=fields == [26])
     c = coverage([*got, own_page(problem)], kinds)
-    return works(got), {"complete": c.complete, "line": c.line(), "sources": tally(got),
+    return works(got), {"complete": c.complete, "line": c.line(), "sources": tally(got), "cut": dict(c.cut),
                         "errors": sorted({f"{a.source}: {a.error}" for a in got if a.error})}
 
 

@@ -745,6 +745,18 @@ class Coverage(Base):
             self.assertEqual(E.word_sources(kind), ("arxiv", "zbmath", "github-issues", "github-repos", "zenodo", "openalex"))
         self.assertEqual(E.word_sources(("value", "listed")), ("arxiv", "zbmath", "openalex"))
 
+    def test_a_list_cut_short_is_reported(self):
+        recs = [E._record("zenodo", str(i), f"Record {i}", "", trust="self-published") for i in range(3)]
+        part = E.Answer("zenodo", "q", "ok", E._now(), total=22, _records=tuple(recs[:2]))
+        whole = E.Answer("zenodo", "q2", "ok", E._now(), total=1, _records=tuple(recs[2:]))
+        more = E.Answer("zenodo", "q3", "ok", E._now(), total=30, _records=tuple(recs))
+        c = E.coverage(self.full(z=part, z2=whole, z3=more).values(), "theorem")
+        self.assertEqual((c.verdict, c.cut), ("ok", {"zenodo": (5, 52)}))
+        self.assertIn("narrow the query or read further before calling anything absent: zenodo 5 of 52", c.line())
+        c = E.coverage(self.full(z=whole).values(), "theorem")
+        self.assertEqual(c.cut, {})
+        self.assertNotIn("Only part", c.line())
+
     def test_it_never_says_new(self):
         said = {self.verdict(self.full(arxiv=a), k)[0] for a in ("empty", "ok") for k in E.REQUIRED}
         self.assertLessEqual(said, {"ok", "not-found", "unchecked"})
