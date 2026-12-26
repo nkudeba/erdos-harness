@@ -284,7 +284,8 @@ A failed search is not an absence.
      unit 1e-8 on the same path (`sh/fine.sh`, merged by `refine.py`), and `subst2.c` now tests the rounded budget. The checker was not changed.
 - The machine stopped the session several times on 25 December. Runs were restarted from per-segment checkpoints. The last stop (19:39) left empty flow files for the last segment of
   `SU_18_upper`; that segment was recomputed and `cert.json` came out byte-identical.
-- **Not finished, so not claimed:** `EU_6a_upper` ((3^3,4^2), patch with 6 terminals). `SU_18_lower` and `EU_10_upper` were finished and certified at 22:25 (section 1).
+- **Not finished, so not claimed:** `EU_6a_upper` ((3^3,4^2), patch with 6 terminals). `SU_18_lower` and `EU_10_upper` were finished and certified at 22:25 (section 1). `bash jobs2.sh EU_6a_upper` resumes it.
+  Floating-point path values, not bounds: (3^2,4,3,4) with 12 terminals 0.4100 and 0.41886.
 
 **Prediction against outcome** (section 0, written before the first run):
 
