@@ -7292,6 +7292,18 @@ def program_hardness(sk: dict) -> tuple:
     return (max((DIFFICULTY_RANK.get(l.get("difficulty"), 1) for l in op), default=-1), len(op))
 
 
+def program_weak_rungs(st: dict) -> int:
+    """How many of the last rungs of this pass gained nothing: refused by the judges, known or a restatement, or made of reused
+    results only (a corollary). A routine or low-rated rung is not one: how well the judges rate significance is not measured."""
+    since, n = max([e.get("after_cycles") or 0 for e in st.get("extensions") or []], default=0), 0
+    for r in reversed(st["rungs"]):
+        if (r.get("cycle") or 0) <= since or (r.get("valid") and r.get("status") not in ("valid-known", "valid-restatement")
+                                              and any(not l.get("by") for l in r["skeleton"]["lemmas"])):
+            break
+        n += 1
+    return n
+
+
 def program_better(new: dict, cur: dict | None, stall: int) -> tuple[bool, str]:
     """Adopt a skeleton (whose glue already passed) only if it is better than the one in force. After a cycle without
     progress any valid new route may replace the incumbent: a stuck route is not made easier by waiting."""
@@ -7535,8 +7547,9 @@ def engine_program(call, session, s: "EngineSettings", statement: str, lean: str
                                 "significance": (v.get("novelty") or {}).get("significance"),
                                 **({} if ok else {"why": _objection(final[-1]) or str(v.get("status"))})})
             st["skeleton"] = None
-            # a rung of reused results only (every lemma a USE) is a corollary, not a discharge: two in a row stall out
-            st["stall"] = 0 if any(not l.get("by") for l in sk["lemmas"]) else st["stall"] + 1
+            # a rung that gained nothing is no discharge, and two in a row stall out, whatever lemmas they proved on the way
+            weak = program_weak_rungs(st)
+            st["stall"] = max(st["stall"] + 1, weak) if weak else 0
             keep()
             return True
         if "final" not in st and room(2 * s.judge_budget + 2 * s.novelty_budget):

@@ -1696,6 +1696,24 @@ class BuildTrack(unittest.TestCase):
         self.assertEqual([r["key"] for r in res["program"]["rungs"]], ["R1", "R2"])
         self.assertEqual(res["program"]["stop"], "2 cycles without a discharge")   # not six cycles of corollaries
 
+    def test_two_refused_rungs_in_a_row_end_the_pass_whatever_lemmas_they_proved(self):
+        # until 2026-12-25 each new lemma reset the count just before its rung closed, so a pass could buy refused rungs to its last cycle
+        plans = [PLAN_A.replace("Q(n)", f"Q{k}(n)") for k in range(6)]
+        for reject, rungs, stop in ((True, 2, "2 cycles without a discharge"), (False, 4, "4 cycles")):
+            res = H.engine_run(self._program_call(plans, reject_assembled=reject), FakeSession(lambda l, p: notebook(("PROVED", "QUANT", "x"))),
+                               "PROBLEM", LEAN, self._settings(program_cycles=4, program_stall=2))
+            self.assertEqual(([r["valid"] for r in res["program"]["rungs"]], res["program"]["stop"]), ([not reject] * rungs, stop))
+
+    def test_which_rungs_gained_nothing(self):
+        def rung(cycle, status="validated-new", valid=True, by=None):
+            return {"cycle": cycle, "status": status, "valid": valid, "skeleton": {"lemmas": [{"by": "R1"}, {"by": by}]}}
+        good, known, refused = rung(1), rung(2, "valid-known"), rung(3, "invalid", valid=False)
+        n = lambda rungs, ext=(): H.program_weak_rungs({"rungs": list(rungs), "extensions": [{"after_cycles": k} for k in ext]})
+        self.assertEqual([n([good]), n([good, known]), n([good, known, refused]), n([known, refused, rung(4)])], [0, 1, 2, 0])
+        self.assertEqual([n([good, rung(2, by="R1")]), n([rung(1, "valid-restatement")]), n([])], [1, 1, 0])
+        self.assertEqual([n([rung(1, st)]) for st in ("valid-routine", "valid-unrated", "validated-unchecked")], [0, 0, 0])
+        self.assertEqual(n([known, refused, rung(4, "valid-known")], ext=[3]), 1)       # a new pass counts from its own start
+
     def test_a_rung_judged_new_gets_the_literature_check(self):
         # 2026-10-18: #873's significance-2 rung had only the judges' memory behind "new"
         def script(purpose, prompt, n):
