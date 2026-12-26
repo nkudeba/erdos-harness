@@ -1,0 +1,13 @@
+K 14 k0 14 CM 12 TR 1 DL 99 classes 3 group 12 tasks 16149 nodes 762388 landing 762388 ranks 1.52e+12 shift 16  0.6s
+outer 1 pass 34.8s lam 5.87373833 growth 0.99998123 ratio [0.9988465, 1.0008570] sweeps 18 ell 2.33  35.6s
+outer 2 pass 78.7s lam 5.72777405 growth 1.00001021 ratio [0.9994157, 1.0005136] sweeps 14 ell 1.57  79.0s
+outer 3 pass 110.8s lam 5.70613754 growth 1.00000012 ratio [0.9999300, 1.0000228] sweeps 13 ell 3.01  111.0s
+outer 4 pass 150.3s lam 5.70217247 growth 0.99999998 ratio [0.9999992, 1.0000010] sweeps 15 ell 3.14  150.9s
+outer 5 pass 188.7s lam 5.70177182 growth 1.00000000 ratio [0.9999982, 1.0000014] sweeps 12 ell 3.41  189.0s
+RESULT K 14 k0 14 CM 12 TR 1 DL 99 lambda 5.7017833 maxratio 0.999998788 nodes 762388 landing 762388 cand 9.95  189.0s
+certificate big/D31212-K14-H4-A4.cert x range 1e+08
+table lattices/D31212.txt: tiling with faces 3cc, 3 vertex classes, symmetry group 12; states 762388, walk lengths 6 to 13
+class 0: 102558 start walks, all stored
+class 1: 45612 start walks, all stored
+class 2: 45612 start walks, all stored
+ACCEPTED: M x <= lambda x holds for all 762388 states (5080701 steps, 748252 refused); mu <= 57017833/10000000 = 5.7017833

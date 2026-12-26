@@ -1,0 +1,15 @@
+K 22 k0 22 CM 12 TR 1 DL 99 classes 3 group 12 tasks 2286 nodes 5271986 landing 5271986 ranks 4e+11 shift 16  1.7s
+outer 1 pass 23.1s lam 2.82578495 growth 1.00000461 ratio [0.9994979, 1.0004916] sweeps 20 ell 5.23  24.6s
+K 22 k0 22 CM 12 TR 1 DL 99 classes 3 group 12 tasks 2286 nodes 5271986 landing 5271986 ranks 4e+11 shift 16  2.4s
+resumed after outer 1
+outer 2 pass 32.1s lam 2.80425772 growth 1.00001344 ratio [0.9986050, 1.0007357] sweeps 12 ell 2.72  32.8s
+outer 3 pass 58.7s lam 2.79972574 growth 0.99999885 ratio [0.9999357, 1.0000507] sweeps 14 ell 3.03  59.4s
+outer 4 pass 82.5s lam 2.79935827 growth 1.00000002 ratio [0.9999983, 1.0000019] sweeps 15 ell 4.41  83.0s
+outer 5 pass 113.5s lam 2.79933681 growth 1.00000003 ratio [0.9999980, 1.0000014] sweeps 11 ell 2.87  114.6s
+RESULT K 22 k0 22 CM 12 TR 1 DL 99 lambda 2.7993425 maxratio 0.999999506 nodes 5271986 landing 5271986 cand 4.19  114.7s
+certificate big/Dkagome-K22-H6-A4.cert x range 1e+08
+table lattices/Dkagome.txt: tiling with faces 3636, 3 vertex classes, symmetry group 12; states 5271986, walk lengths 8 to 21
+class 0: 7512 start walks, all stored
+class 1: 9960 start walks, all stored
+class 2: 9960 start walks, all stored
+ACCEPTED: M x <= lambda x holds for all 5271986 states (14357475 steps, 2423952 refused); mu <= 1119737/400000 = 2.7993425

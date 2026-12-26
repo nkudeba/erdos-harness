@@ -1,0 +1,4 @@
+D31212 3cc 15 3 4 full 5
+D4612 46c 13 3 4 full 5
+Dkagome 3636 20 5 4 full 5
+D33434 33434 28 8 4 full 5

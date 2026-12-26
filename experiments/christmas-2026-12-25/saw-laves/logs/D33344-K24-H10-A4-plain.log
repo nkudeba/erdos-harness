@@ -1,0 +1,14 @@
+K 24 k0 24 CM 2 TR 0 DL 99 classes 3 group 4 tasks 883 nodes 2786363 landing 2786363 ranks 5.49e+09 shift 12  0.2s
+outer 1 pass 2.7s lam 2.19528574 growth 0.99999965 ratio [0.9995350, 1.0002892] sweeps 18 ell 2.78  4.6s
+outer 2 pass 6.6s lam 2.18168680 growth 0.99999886 ratio [0.9991777, 1.0009698] sweeps 14 ell 3.63  8.6s
+outer 3 pass 10.9s lam 2.18056918 growth 1.00000004 ratio [0.9999508, 1.0000986] sweeps 14 ell 4.95  12.5s
+outer 4 pass 15.0s lam 2.18047574 growth 1.00000000 ratio [0.9999994, 1.0000010] sweeps 17 ell 4.19  16.6s
+outer 5 pass 19.2s lam 2.18047099 growth 1.00000000 ratio [0.9999991, 1.0000017] sweeps 12 ell 3.74  20.1s
+RESULT K 24 k0 24 CM 2 TR 0 DL 99 lambda 2.1804754 maxratio 0.999999417 nodes 2786363 landing 2786363 cand 1.69  20.3s
+certificate big/D33344-K24-H10-A4-plain.cert x range 1e+08
+plain rules
+table lattices/D33344.txt: tiling with faces 33344, 3 vertex classes, symmetry group 4; states 2786363, walk lengths 8 to 23
+class 0: 1302 start walks, all stored
+class 1: 1114 start walks, all stored
+class 2: 1114 start walks, all stored
+ACCEPTED: M x <= lambda x holds for all 2786363 states (5550858 steps, 0 refused); mu <= 10902377/5000000 = 2.1804754

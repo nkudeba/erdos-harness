@@ -1,0 +1,5 @@
+D3464-N25 N 25: mu >= 1684219/625000 = 2.6947504 ; both programs agree on all 310 counts
+D33344-N34 N 34: mu >= 21137769/10000000 = 2.1137769 ; both programs agree on all 252 counts
+D4612-N15 N 15: mu >= 5552963/1250000 = 4.4423704 ; both programs agree on all 463 counts
+D31212-N16 N 16: mu >= 53839201/10000000 = 5.3839201 ; both programs agree on all 128 counts
+D33434-N35 N 35: mu >= 20936333/10000000 = 2.0936333 ; both programs agree on all 975 counts

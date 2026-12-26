@@ -1,0 +1,17 @@
+dist
+REJECTED: no certificate
+K 26 k0 26 CM 12 TR 1 DL 99 classes 9 group 6 tasks 2127 nodes 3130238 landing 3130238 ranks 8.94e+10 shift 16  1.0s
+outer 1 pass 22.0s lam 2.23846248 growth 1.00000851 ratio [0.9994036, 1.0004608] sweeps 23 ell 7.63  23.1s
+K 26 k0 26 CM 12 TR 1 DL 99 classes 9 group 6 tasks 2127 nodes 3130238 landing 3130238 ranks 8.94e+10 shift 16  0.5s
+resumed after outer 1
+outer 2 pass 17.5s lam 2.22246086 growth 1.00000699 ratio [0.9996888, 1.0002713] sweeps 25 ell 3.55  18.3s
+outer 3 pass 38.4s lam 2.21891984 growth 0.99999932 ratio [0.9999738, 1.0000218] sweeps 22 ell 3.70  38.9s
+outer 4 pass 57.3s lam 2.21815008 growth 0.99999998 ratio [0.9999993, 1.0000009] sweeps 29 ell 2.72  58.0s
+outer 5 pass 75.5s lam 2.21800133 growth 0.99999996 ratio [0.9999992, 1.0000014] sweeps 21 ell 2.99  75.9s
+RESULT K 26 k0 26 CM 12 TR 1 DL 99 lambda 2.2180058 maxratio 0.999999506 nodes 3130238 landing 3130238 cand 4.59  75.9s
+certificate big/D33336-K26-H9-A4.cert x range 1e+08
+table lattices/D33336.txt: tiling with faces 33336, 9 vertex classes, symmetry group 6; states 3130238, walk lengths 8 to 25
+class 0: 1788 start walks, all stored
+class 1: 1398 start walks, all stored
+class 2: 1293 start walks, all stored
+ACCEPTED: M x <= lambda x holds for all 3130238 states (7055586 steps, 457561 refused); mu <= 11090029/5000000 = 2.2180058

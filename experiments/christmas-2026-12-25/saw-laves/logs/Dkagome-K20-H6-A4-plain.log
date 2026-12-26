@@ -1,0 +1,14 @@
+K 20 k0 20 CM 2 TR 0 DL 99 classes 3 group 12 tasks 2398 nodes 2237402 landing 2237402 ranks 4e+10 shift 15  0.3s
+outer 1 pass 6.2s lam 2.83623666 growth 0.99999769 ratio [0.9997716, 1.0001755] sweeps 19 ell 3.44  7.3s
+outer 2 pass 14.3s lam 2.80873792 growth 1.00000703 ratio [0.9971884, 1.0009268] sweeps 12 ell 3.00  14.9s
+outer 3 pass 22.6s lam 2.80533378 growth 1.00000048 ratio [0.9999015, 1.0000946] sweeps 12 ell 11.23  23.8s
+outer 4 pass 32.0s lam 2.80512948 growth 1.00000000 ratio [0.9999952, 1.0000011] sweeps 15 ell 3.98  33.0s
+outer 5 pass 38.6s lam 2.80512452 growth 1.00000001 ratio [0.9999925, 1.0000018] sweeps 8 ell 6.03  39.5s
+RESULT K 20 k0 20 CM 2 TR 0 DL 99 lambda 2.8051302 maxratio 0.999999506 nodes 2237402 landing 2237402 cand 1.62  39.6s
+certificate big/Dkagome-K20-H6-A4-plain.cert x range 1e+08
+plain rules
+table lattices/Dkagome.txt: tiling with faces 3636, 3 vertex classes, symmetry group 12; states 2237402, walk lengths 8 to 19
+class 0: 7512 start walks, all stored
+class 1: 10632 start walks, all stored
+class 2: 10632 start walks, all stored
+ACCEPTED: M x <= lambda x holds for all 2237402 states (5527885 steps, 0 refused); mu <= 14025651/5000000 = 2.8051302

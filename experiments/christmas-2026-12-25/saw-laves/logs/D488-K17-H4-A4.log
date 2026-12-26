@@ -1,0 +1,12 @@
+K 17 k0 17 CM 12 TR 1 DL 99 classes 2 group 8 tasks 4509 nodes 5225281 landing 5225281 ranks 7.83e+12 shift 16  3.9s
+outer 1 pass 51.3s lam 4.62656935 growth 0.99998808 ratio [0.9997492, 1.0001684] sweeps 20 ell 3.94  56.2s
+outer 2 pass 160.3s lam 4.53650478 growth 0.99999162 ratio [0.9984570, 1.0006162] sweeps 14 ell 2.10  161.8s
+outer 3 pass 262.5s lam 4.52130919 growth 0.99999926 ratio [0.9999317, 1.0000530] sweeps 18 ell 2.39  264.9s
+outer 4 pass 384.0s lam 4.51867947 growth 0.99999997 ratio [0.9999995, 1.0000007] sweeps 25 ell 3.36  386.8s
+outer 5 pass 517.1s lam 4.51842085 growth 1.00000004 ratio [0.9999988, 1.0000008] sweeps 17 ell 2.68  519.7s
+RESULT K 17 k0 17 CM 12 TR 1 DL 99 lambda 4.5184299 maxratio 0.999999506 nodes 5225281 landing 5225281 cand 7.14  519.8s
+certificate big/D488-K17-H4-A4.cert x range 1e+08
+table lattices/D488.txt: tiling with faces 488, 2 vertex classes, symmetry group 8; states 5225281, walk lengths 6 to 16
+class 0: 20944 start walks, all stored
+class 1: 15116 start walks, all stored
+ACCEPTED: M x <= lambda x holds for all 5225281 states (23296537 steps, 3013325 refused); mu <= 45184299/10000000 = 4.5184299

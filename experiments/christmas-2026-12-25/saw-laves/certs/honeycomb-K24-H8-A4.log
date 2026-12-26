@@ -1,0 +1,13 @@
+K 24 k0 24 CM 12 TR 1 DL 99 classes 2 group 12 tasks 56 nodes 15442 landing 15442 ranks 5.03e+07 shift 8  0.0s
+outer 1 pass 0.0s lam 1.88111420 growth 0.99999939 ratio [0.9986413, 1.0005125] sweeps 21 ell 2.78  0.0s
+outer 2 pass 0.0s lam 1.87362572 growth 1.00001660 ratio [0.9995130, 1.0002578] sweeps 14 ell 2.34  0.0s
+outer 3 pass 0.1s lam 1.87142572 growth 1.00000002 ratio [0.9999332, 1.0000407] sweeps 15 ell 2.48  0.1s
+outer 4 pass 0.1s lam 1.87123273 growth 1.00000001 ratio [0.9999979, 1.0000013] sweeps 18 ell 1.53  0.1s
+outer 5 pass 0.1s lam 1.87121776 growth 0.99999997 ratio [0.9999991, 1.0000004] sweeps 15 ell 2.92  0.1s
+outer 6 pass 0.1s lam 1.87121769 growth 1.00000000 ratio [0.9999998, 1.0000002] sweeps 6 ell 3.25  0.1s
+RESULT K 24 k0 24 CM 12 TR 1 DL 99 lambda 1.8712215 maxratio 0.999999417 nodes 15442 landing 15442 cand 2.16  0.1s
+certificate /mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/honeycomb-K24-H8-A4.cert x range 1e+08
+table lattices/honeycomb.txt: tiling with faces 333333, 2 vertex classes, symmetry group 12; states 15442, walk lengths 8 to 23
+class 0: 336 start walks, all stored
+class 1: 336 start walks, all stored
+ACCEPTED: M x <= lambda x holds for all 15442 states (28217 steps, 1749 refused); mu <= 3742443/2000000 = 1.8712215

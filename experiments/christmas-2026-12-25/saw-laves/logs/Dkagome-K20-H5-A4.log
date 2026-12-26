@@ -1,0 +1,5 @@
+K 20 k0 20 CM 12 TR 1 DL 99 classes 3 group 12 tasks 712 nodes 909892 landing 909892 ranks 4e+10 shift 15  0.2s
+outer 1 pass 1.9s lam 2.83250743 growth 0.99999181 ratio [0.9997407, 1.0005129] sweeps 18 ell 4.96  2.0s
+outer 2 pass 4.8s lam 2.80778950 growth 0.99998018 ratio [0.9995531, 1.0001514] sweeps 13 ell 7.22  4.9s
+outer 3 pass 7.5s lam 2.80387303 growth 0.99999902 ratio [0.9992115, 1.0000676] sweeps 12 ell 3.68  7.5s
+outer 4 pass 9.6s lam 2.80357538 growth 1.00000002 ratio [0.9999993, 1.0000005] sweeps 17 ell 7.23  9.7s

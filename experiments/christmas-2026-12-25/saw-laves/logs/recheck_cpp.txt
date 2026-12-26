@@ -1,0 +1,24 @@
+--- damaged copy
+table /mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/lattices/D33434.txt: tiling with faces 33434, 6 vertex classes, symmetry group 8; states 32111, walk lengths 8 to 17
+class 0: 1116 start walks, all stored
+class 1: 1116 start walks, all stored
+class 2: 1044 start walks, all stored
+  violated by the walk 2(0,0) 5(0,-1) 1(0,-1) 4(0,-1) 0(1,-1) 5(0,-2) 2(0,-1) 0(0,-1) 5(-1,-2) 2(-1,-1) 0(-1,-1) 3(-1,-2)  ratio 1.001000892
+REJECTED: 1 of 32111 states violate the inequality, first at 10703, worst ratio about 1.001000892
+D33434-K30-H9-A4 ACCEPTED: M x <= lambda x holds for all 6286145 states (13420271 steps, 1039095 refused); mu <= 21535751/10000000 = 2.1535751
+D33434-K24-H10-A4-plain ACCEPTED: M x <= lambda x holds for all 2350303 states (4554261 steps, 0 refused); mu <= 21609107/10000000 = 2.1609107
+D33344-K28-H9-A4 ACCEPTED: M x <= lambda x holds for all 5396360 states (11686553 steps, 838611 refused); mu <= 10876261/5000000 = 2.1752522
+D33344-K24-H10-A4-plain ACCEPTED: M x <= lambda x holds for all 2786363 states (5550858 steps, 0 refused); mu <= 10902377/5000000 = 2.1804754
+D33336-K22-H9-A4-plain ACCEPTED: M x <= lambda x holds for all 2299780 states (4753871 steps, 0 refused); mu <= 1391271/625000 = 2.2260336
+D3464-K18-H6-A4 ACCEPTED: M x <= lambda x holds for all 562159 states (1607091 steps, 120895 refused); mu <= 1753471/625000 = 2.8055536
+D3464-K18-H6-A4-plain ACCEPTED: M x <= lambda x holds for all 858489 states (2311641 steps, 0 refused); mu <= 7020857/2500000 = 2.8083428
+Dkagome-K20-H6-A4 ACCEPTED: M x <= lambda x holds for all 1197839 states (3250769 steps, 520155 refused); mu <= 5604857/2000000 = 2.8024285
+Dkagome-K20-H6-A4-plain ACCEPTED: M x <= lambda x holds for all 2237402 states (5527885 steps, 0 refused); mu <= 14025651/5000000 = 2.8051302
+D488-K15-H4-A4 ACCEPTED: M x <= lambda x holds for all 804378 states (3558606 steps, 418277 refused); mu <= 45270247/10000000 = 4.5270247
+D488-K15-H4-A4-plain ACCEPTED: M x <= lambda x holds for all 912572 states (3804460 steps, 0 refused); mu <= 4527931/1000000 = 4.5279310
+D4612-K13-H3-A4 ACCEPTED: M x <= lambda x holds for all 251155 states (1173850 steps, 155928 refused); mu <= 4730687/1000000 = 4.7306870
+D4612-K12-H4-A4-plain ACCEPTED: M x <= lambda x holds for all 195098 states (856735 steps, 0 refused); mu <= 11843951/2500000 = 4.7375804
+D31212-K14-H4-A4 ACCEPTED: M x <= lambda x holds for all 762388 states (5080701 steps, 748252 refused); mu <= 57017833/10000000 = 5.7017833
+D31212-K14-H4-A4-plain ACCEPTED: M x <= lambda x holds for all 894987 states (5485018 steps, 0 refused); mu <= 5703397/1000000 = 5.7033970
+
+[exited with code 0]

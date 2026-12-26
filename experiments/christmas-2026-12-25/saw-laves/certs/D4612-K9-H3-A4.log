@@ -1,0 +1,14 @@
+K 9 k0 9 CM 12 TR 1 DL 99 classes 6 group 12 tasks 100 nodes 6870 landing 6870 ranks 2.75e+07 shift 8  0.0s
+outer 1 pass 0.0s lam 4.87968640 growth 0.99998066 ratio [0.9998511, 1.0000544] sweeps 12 ell 3.03  0.0s
+outer 2 pass 0.0s lam 4.78460967 growth 0.99998352 ratio [0.9997873, 1.0001099] sweeps 11 ell 3.73  0.1s
+outer 3 pass 0.1s lam 4.77368291 growth 1.00000111 ratio [0.9999503, 1.0000102] sweeps 10 ell 2.90  0.1s
+outer 4 pass 0.1s lam 4.77289467 growth 1.00000004 ratio [0.9999994, 1.0000004] sweeps 12 ell 2.43  0.1s
+outer 5 pass 0.2s lam 4.77283771 growth 1.00000000 ratio [0.9999998, 1.0000004] sweeps 9 ell 2.90  0.2s
+outer 6 pass 0.2s lam 4.77283665 growth 1.00000000 ratio [0.9999999, 1.0000002] sweeps 6 ell 4.21  0.2s
+RESULT K 9 k0 9 CM 12 TR 1 DL 99 lambda 4.7728462 maxratio 0.999998181 nodes 6870 landing 6870 cand 4.74  0.2s
+certificate /mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D4612-K9-H3-A4.cert x range 566
+table lattices/D4612.txt: tiling with faces 46c, 6 vertex classes, symmetry group 12; states 6870, walk lengths 3 to 8
+class 0: 288 start walks, all stored
+class 1: 198 start walks, all stored
+class 2: 198 start walks, all stored
+ACCEPTED: M x <= lambda x holds for all 6870 states (31364 steps, 2505 refused); mu <= 23864231/5000000 = 4.7728462
