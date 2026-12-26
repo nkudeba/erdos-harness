@@ -1,0 +1,12 @@
+--- W=10 STEP=5
+STUCK K=141: 149 has no available triple
+FAILED K=141 triples=68 time=0.0s
+--- W=20 STEP=10
+STUCK K=135: 149 has no available triple
+FAILED K=135 triples=65 time=0.0s
+--- W=40 STEP=20
+UNSAT window K=125 W=40
+FAILED K=125 triples=60 time=0.0s
+--- W=80 STEP=40
+STUCK K=169: 211 has no available triple
+FAILED K=169 triples=82 time=0.0s

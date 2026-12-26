@@ -1,0 +1,13 @@
+N=10000 wall=3.21s maxrss=498188kB
+N=20000 wall=170.80s maxrss=1304600kB
+N=40000 wall=63.53s maxrss=2760092kB
+N=80000 wall=77.42s maxrss=4969148kB
+N=20000 start=4 triples=402081 vars=1271381 clauses=2728868 uncoverable=[] build=2.9s
+SAT=True solve=165.3s
+wrote 10260 triples to out/cover_20000.txt
+N=40000 start=4 triples=906242 vars=2875786 clauses=6167126 uncoverable=[] build=7.7s
+SAT=True solve=49.9s
+wrote 20024 triples to out/cover_40000.txt
+N=80000 start=4 triples=2028396 vars=6455515 clauses=13830704 uncoverable=[] build=18.7s
+SAT=True solve=41.5s
+wrote 39998 triples to out/cover_80000.txt

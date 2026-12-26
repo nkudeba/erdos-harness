@@ -1,0 +1,25 @@
+A=500 unconstrained cover has 18 straddlers; lower bound from balance identity 5
+  K=11: UNKNOWN  (23s)
+  K=15: SAT  (30s)
+  K=13: UNKNOWN  (54s)
+  K=14: SAT  (56s)
+A=500 straddlers: best cover found has 14; proved lower bound 5  (sqrt(A)=22.4)  time=56s
+A=1000 unconstrained cover has 34 straddlers; lower bound from balance identity 8
+  K=21: UNKNOWN  (44s)
+  K=28: UNKNOWN  (86s)
+  K=31: UNKNOWN  (131s)
+  K=33: SAT  (157s)
+  K=32: UNKNOWN  (194s)
+A=1000 straddlers: best cover found has 33; proved lower bound 8  (sqrt(A)=31.6)  time=194s
+A=2000 unconstrained cover has 120 straddlers; lower bound from balance identity 12
+  K=66: UNKNOWN  (81s)
+  K=93: SAT  (94s)
+  K=80: UNKNOWN  (165s)
+  K=87: SAT  (191s)
+  K=84: SAT  (222s)
+  K=82: UNKNOWN  (299s)
+A=2000 straddlers: best cover found has 83; proved lower bound 12  (sqrt(A)=44.7)  time=299s
+A=4000 unconstrained cover has 254 straddlers; lower bound from balance identity 18
+  K=136: UNKNOWN  (118s)
+  K=195: UNKNOWN  (239s)
+  K=225: SAT  (276s)

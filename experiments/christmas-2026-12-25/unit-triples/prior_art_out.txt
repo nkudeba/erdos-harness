@@ -1,0 +1,89 @@
+== gh-issues '"additive triples" harmonic' total 13
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/346893 | harmonic-series-from-quarter-additive-triples | 2026-12-23
+   https://github.com/lefttosolve2/open-math-agents/pull/371924 | [batch] Five reductions and four proofs for oeis-a030052, oeis-a240814, oeis-a351832, unit fractions and secant orbits | 2026-12-26
+   https://github.com/1337isnot1337/solved-conjectures/issues/379 | == gh-issues '"additive triples" harmonic' ERROR 'charmap' codec can't encode character '\u0151' in position 3: character maps to <undefined>
+== gh-issues '"unit fractions" partition triples' total 46
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/371924 | [batch] Five reductions and four proofs for oeis-a030052, oeis-a240814, oeis-a351832, unit fractions and secant orbits | 2026-12-26
+   https://github.com/tomato414941/truth-mines/pull/825 | Core: extract shared abc radical-ratio and signed-triple counting engine into Core/NumberTheory/AbcCounting | 2026-12-18
+   https://github.com/the-omega-institute/trureturing-books/issues/1952 | == gh-issues '"unit fractions" partition triples' ERROR 'charmap' codec can't encode characters in position 22-39: character maps to <undefined>
+== gh-issues '"harmonic series" partitioned triples' total 10
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/346893 | harmonic-series-from-quarter-additive-triples | 2026-12-23
+   https://github.com/the-omega-institute/trureturing-books/issues/6142 | == gh-issues '"harmonic series" partitioned triples' ERROR 'charmap' codec can't encode characters in position 28-51: character maps to <undefined>
+== gh-issues '519638' total 159
+   https://github.com/NixOS/nixpkgs/issues/519638 | == gh-issues '519638' ERROR 'charmap' codec can't encode character '\u2192' in position 33: character maps to <undefined>
+== gh-issues 'harmonic quarter additive triples' total 125
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/346893 | harmonic-series-from-quarter-additive-triples | 2026-12-23
+   https://github.com/lefttosolve2/open-math-agents/pull/371924 | [batch] Five reductions and four proofs for oeis-a030052, oeis-a240814, oeis-a351832, unit fractions and secant orbits | 2026-12-26
+   https://github.com/1337isnot1337/solved-conjectures/issues/1182 | == gh-issues 'harmonic quarter additive triples' ERROR 'charmap' codec can't encode character '\u0151' in position 3: character maps to <undefined>
+== gh-issues 'repo:lefttosolve2/open-math-agents harmonic' total 1194
+   https://github.com/lefttosolve2/open-math-agents/issues/344944 | == gh-issues 'repo:lefttosolve2/open-math-agents harmonic' ERROR 'charmap' codec can't encode characters in position 60-61: character maps to <undefined>
+== gh-issues '"1/a+1/b=1/c"' total 53370
+   https://github.com/Infarh/MailSenderGb19_01/pull/1 | 1.a 1.b 1.c 3 4 5 | 2019-02-05
+   https://github.com/lefttosolve2/open-math-agents/pull/112702 | mse-2861089 | 2026-11-29
+   https://github.com/JuliaStats/MixedModels.jl/issues/952 | Nested models with vector-valued terms throw when the fill-in block of L is sparse | 2026-12-23
+   https://github.com/tetherto/bare-pdfium/pull/49 | fix: require a whole-number list start, and type ListItem.start | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/issues/263653 | Review: mo-14898 — Statement transcribes clerical typos (4ac vs 4bc, signs) from 2010 MO post; true identity holds | 2026-12-12
+   https://github.com/prisma/orm/pull/31707 | fix(mongo): stop before a pipeline that would replace a value while it fills a nested field | 2026-12-26
+   https://github.com/lefttosolve2/open-math-agents/issues/194920 | Review: mse-4398439 — River Li's answer 5012540 (Dec 2024) is a complete proof of the inequality | 2026-12-05
+   https://github.com/agegr/pi-web/issues/2332 | Composer: pressing Tab on a numbered item and its child produces a negative list number | 2026-12-26
+   https://github.com/mkhan45/virgil/issues/21 | Arrays.sort reorders elements with equal keys once the range has 3 or more elements | 2026-12-12
+   https://github.com/retronym/scala/pull/658 | Sort a sorted view's own order in a second sort | 2026-11-25
+   https://github.com/radawski/CapitalHumano/issues/14 | CU026 Ingreso y validaciones de acceso (paso 1, precondiciones, 1.A, 1.B, 1.C) | 2026-11-25
+   https://github.com/google-deepmind/formal-conjectures/pull/8678 | feat(ErdosProblems/173): prove equilateral_exception via half-open strip colouring | 2026-11-29
+   https://github.com/graphistry/pygraphistry/issues/2947 | GFQL Cypher (pandas): a WHERE comparing two nodes inside a two-hop OPTIONAL MATCH does not remove failing paths | 2026-12-24
+   https://github.com/apache/iceberg/issues/19409 | `partitions` metadata table reports `spec_id` 0 after the snapshot that added the files expires | 2026-12-08
+   https://github.com/cue-lang/cue/issues/4551 | evaluator: closed and open disjuncts are merged in a cross product, so the result depends on disjunct order | 2026-11-06
+   https://github.com/sagemathinc/sagebrush/issues/13934 | LaTeX preview: a preamble \renewcommand\thesection is ignored by standard \section headings (custom counters honour it) | 2026-12-13
+   https://github.com/promptfoo/promptfoo/pull/13037 | fix(eval): group filter conditions so SQL evaluates them in fold order | 2026-12-08
+   https://github.com/google-deepmind/formal-conjectures/pull/8275 | feat(ErdosProblems/302): add formal_proof links for lower_five_eighths and parts.ii | 2026-11-25
+   https://github.com/lefttosolve2/open-math-agents/issues/126541 | Review: mo-56914 — main covers only an example/finite cases/known fact, as the docstring admits | 2026-11-30
+   https://github.com/ClickHouse/ClickHouse/issues/146618 | `extractKeyValuePairs` not lazy under `if`: `LIMIT_EXCEEDED` on skipped rows | 2026-12-25
+   https://github.com/MoseleyBioinformaticsLab/ICIKendallTau/issues/37 | include_only selects unrelated pairs when sample names contain hyphens | 2026-12-15
+   https://github.com/sysbio-curie/MaBoSS/issues/15 | Scheduled flips apply a spurious transition at each scheduled time (zero-rate node flipped from fixed points) | 2026-10-28
+   https://github.com/lefttosolve2/open-math-agents/issues/331622 | == gh-issues '"1/a+1/b=1/c"' ERROR 'charmap' codec can't encode character '\u2113' in position 32: character maps to <undefined>
+== gh-issues 'reciprocals "x+y=z" partition' total 93
+   https://github.com/lefttosolve2/open-math-agents/pull/275955 | [WIP] Completing formalization · Singular loci of twisted canonical and quadratic differentials (MO 497600, 507818) | 2026-12-12
+   https://github.com/lefttosolve2/open-math-agents/pull/221040 | [batch] 2 files: oeis-a305317, oeis-a335297 | 2026-12-07
+   https://github.com/the-omega-institute/trureturing-books/issues/1952 | == gh-issues 'reciprocals "x+y=z" partition' ERROR 'charmap' codec can't encode characters in position 22-39: character maps to <undefined>
+== gh-issues '"egyptian" triples partition harmonic' total 12
+   https://github.com/sympy/sympy/issues/31296 | sympy/ntheory, sympy/combinatorics: code review and bug hunt, 76 verified defects (factorint, coset enumeration, homomor | 2026-11-23
+   https://github.com/lemonforest/mlehaptics/pull/687 | behold me, family | 2026-05-25
+   https://github.com/Nervous-Machine/DEBRIEF/issues/7 | Untracked claims, week of 2026-12-21 | 2026-12-21
+   https://github.com/the-omega-institute/trureturing-requests/issues/1402 | [Formalization] Quantitative Khovanov 2-torsion under proper rational tangle replacement | Shumakovitch conjecture | 2026-12-04
+   https://github.com/1337isnot1337/solved-conjectures/issues/1138 | == gh-issues '"egyptian" triples partition harmonic' ERROR 'charmap' codec can't encode character '\u0151' in position 33: character maps to <undefined>
+== gh-repos 'unit fractions triples' total 1
+   https://github.com/Ranbaixin/lean-m519638-8716a212 | Partitioning every sufficiently late tail of the unit fractions into additive triples | 2026-12-24
+== gh-repos 'harmonic additive triples' ERROR HTTP Error 403: rate limit exceeded
+== gh-repos 'egyptian fraction partition' ERROR HTTP Error 403: rate limit exceeded
+== gh-repos 'harmonic series partition triples' ERROR HTTP Error 403: rate limit exceeded
+== zenodo '("unit fractions" OR "harmonic series" OR reciprocals) AND ("additive triples" OR "x+y=z" OR "x + y = z")' total 6
+   https://zenodo.org/records/25471159 | Rational values of two symmetric sums and the five-variable threshold | 2026-12-21 | == zenodo '("unit fractions" OR "harmonic series" OR reciprocals) AND ("additive triples" OR "x+y=z" OR "x + y = z")' ERROR 'charmap' codec can't encode character '\u2081' in position 24: character maps to <undefined>
+== zenodo '("harmonic series" OR "unit fractions") AND (partition OR partitioned) AND (triples OR triple)' total 0
+== zenodo '"1/a + 1/b = 1/c" OR "1/x + 1/y = 1/z" OR "1/a+1/b=1/c" OR "1/x+1/y=1/z"' total 102
+   https://zenodo.org/records/8236842 | Fig. 3 in Bioactive specialised metabolites from the endophytic fungus Xylaria sp. of Cudrania tricuspidata | 2022-04-30 | Fig. 3. Calculated ECD or experimental ECD curves of 1a, 1b, 1c, 2a and 2b.
+   https://zenodo.org/records/7086867 | Primary NMR fid data for Abas, M. et al. | 2022-09-16 |  Primary data fid files for 1H NMR and 13C{1H} NMR spectra of compounds 1a, 1b, 1c, 1d, 1e, 2a, 2b, 3, 5, 6, 7, and 8 from the manuscript "Truce-Smiles Rearrangement of Carbanion Nucleophiles Stabiliz
+   https://zenodo.org/records/4684555 | Figure 34 in Porcellidiidae of Australia (Harpacticoida, Copepoda). II. The Importance of the Male Antennule in Taxonomy | 2014-04-02 | Figure 34. Characteristic arrangement of male coupling denticles in certain genera (diagrammatic, see text). Type A, Kensakia; Type B, Ravania; Type C, Kushia; Type D, Mucrorostrum; Type E, Murramia; 
+   https://zenodo.org/records/13202883 | Figure 2 in Climatic preferences and distribution of 6 evolutionary lineages of Typhlops vermicularis Merrem, 1820 in Tu | 2015-02-27 | Figure 2. Predicted models of lineages B, C, and E according to Last Interglacial (LIG) and Last Glacial Maximum (LGM; CCSM and MIROC) (1, 1A, 1B, 1C for lineage B; 2, 2A, 2B, 2C for lineage C; 3, 3A,
+   https://zenodo.org/records/15320229 | Dataset: Real-time interpretation of neutron vibrational spectra with symmetry-equivariant Hessian matrix prediction | 2025-05-02 |  This dataset contains the optimized structures and the corresponding molecular Hessian matrices of selected molecules in QM8, QM9 and PubChem databases. The data is use to train and validate a machin
+   https://zenodo.org/records/25584325 | == zenodo '"1/a + 1/b = 1/c" OR "1/x + 1/y = 1/z" OR "1/a+1/b=1/c" OR "1/x+1/y=1/z"' ERROR 'charmap' codec can't encode character '\u0151' in position 68: character maps to <undefined>
+== zenodo '("unit fraction" OR "Egyptian fraction") AND (partition OR tiling OR "exact cover")' total 1
+   https://zenodo.org/records/19851980 | Division Under the Unitary Reference Principle: Three Hidden Assumptions, the Incomplete Answer Problem, the Shared Refe | 2026-04-28 |   Abstract    This paper extends the Unitary Reference Principle (URP), first proposed in Brogley (2026a), to the specific domain of division. It identifies three hidden assumptions in conventional di
+== zenodo 'mathoverflow 519638' total 523
+   https://zenodo.org/records/17202738 | mathoverflow-answers | 2025-09-25 |      The mathoverflow-answers network is a hypergraph where hyperedges are sets of questions answered by users on Math Overflow. Nodes are labeled by the tags used in the questions, and nodes often ha
+   https://zenodo.org/records/24797840 | Integral $x$-coordinates of rational points on the MathOverflow 256854 curve are divisible by 3 | 2026-12-03 |  Every affine rational point on the MathOverflow 256854 curve with an integer x-coordinate has x divisible by 3. This divisibility condition supports M C's rational-point classification problem on Mat
+   https://zenodo.org/records/25417955 | Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence | 2026-12-19 | We answer Della Corte's Question 1 (MathOverflow 376929, revision 7) and Sommacal's main question (MathOverflow 515669, revision 1) affirmatively for positive integers. Finitely many threes would forc
+   https://zenodo.org/records/24365833 | A lower bound for the excess in the centered Poisson binomial comparison | 2026-11-19 | == zenodo 'mathoverflow 519638' ERROR 'charmap' codec can't encode character '\u2265' in position 78: character maps to <undefined>
+== arxiv 'abs:"unit fractions" AND abs:partition AND abs:triples' total ['0']
+== arxiv 'abs:"harmonic series" AND abs:partition' total ['1']
+   http://arxiv.org/abs/math/0402093v1 | Multiple $q$-Zeta Values | We introduce a $q$-analog of the multiple harmonic series commonly referred to as multiple zeta values. The multiple $q$-zeta values satisfy a $q$-stuffle multiplication rule analogous to the stuffle 
+== arxiv 'abs:"1/a+1/b=1/c"' total ['5']
+   http://arxiv.org/abs/1001.1100v1 | On the Erdos-Straus conjecture | Paul Erdos conjectured that for every n in N, n&gt;1, there exist a, b, c natural numbers, not necessarily distinct, so that 4/n=1/a+1/b+1/c (see \cite{rg}). In this paper we prove an extension of Mor
+   http://arxiv.org/abs/1301.2949v1 | Deformation theory and finite simple quotients of triangle groups I | == arxiv 'abs:"1/a+1/b=1/c"' ERROR 'charmap' codec can't encode character '\u03bc' in position 50: character maps to <undefined>
+== arxiv 'abs:"reciprocals" AND abs:"additive triples"' total ['0']
+== arxiv 'abs:"unit fractions" AND abs:"x+y=z"' total ['1']
+   http://arxiv.org/abs/2511.16817v2 | Exceptions to the Erd\H os--Straus--Schinzel conjecture | A famous conjecture of Erd\H os and Straus is that for every integer $n\ge2$, $4/n$ can be represented as $1/x+1/y+1/z$, where $x,y,z$ are positive integers. This conjecture was generalized to $5/n$ b
+== arxiv 'abs:"Schur" AND abs:"unit fractions"' total ['0']

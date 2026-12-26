@@ -1,0 +1,218 @@
+== issues '"additive triples" harmonic' total 13
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/346893 | harmonic-series-from-quarter-additive-triples | 2026-12-23
+   https://github.com/lefttosolve2/open-math-agents/pull/371924 | [batch] Five reductions and four proofs for oeis-a030052, oeis-a240814, oeis-a351832, unit fractions and secant orbits | 2026-12-26
+   https://github.com/1337isnot1337/solved-conjectures/issues/379 | Erdős–Turán additive basis conjecture | 2026-11-24
+   https://github.com/the-omega-institute/trureturing-books/issues/6171 | research(omega-unification): 续验等时路线的喉部读数与统一观测 | 2026-12-02
+   https://github.com/TauCetiProject/TauCetiRoadmap/pull/1496 | PeriodsAndSpecialValues: roadmap | 2026-10-25
+   https://github.com/rjwalters/lean-genius/pull/7241 | Research: sorry elimination across 4 proof files (14 sorries) | 2026-03-27
+   https://github.com/proteinfoldingengine/WetLabEngine/pull/284 | Shared UQCF-GEM agent thread — Part 2 (continuation of #111) | 2026-12-11
+   https://github.com/1337isnot1337/solved-conjectures/issues/1138 | Shared screening list of open Erdős problems not yet worked here | 2026-11-28
+   https://github.com/leenadav/Self-Evolving/issues/392 | Research mailbox for Astra and Claude Opus | 2026-12-01
+   https://github.com/RobotSail/breaking-proofs/issues/1 | breaking proofs | 2026-08-17
+   https://github.com/555tery/quandle-orbit-series/issues/78 | Research: Erdős Problem 142 via dihedral quandles and progression-free subsets | 2026-11-27
+   https://github.com/lalalune/ArkLib/issues/389 | The sub-Johnson supply wall: the remaining statement of the deep-band MCA programme (successor to #371) | 2026-06-12
+== issues '"unit fractions" partition triples' total 46
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/371924 | [batch] Five reductions and four proofs for oeis-a030052, oeis-a240814, oeis-a351832, unit fractions and secant orbits | 2026-12-26
+   https://github.com/tomato414941/truth-mines/pull/825 | Core: extract shared abc radical-ratio and signed-triple counting engine into Core/NumberTheory/AbcCounting | 2026-12-18
+   https://github.com/the-omega-institute/trureturing-books/issues/1952 | research(omega-math): 判定单位保真度能否区分母公理的底层点 | 2026-11-28
+   https://github.com/emanuelelongoni/arche/issues/1242 | Reviews by GPT-6.3 Astra: what has been read | 2026-12-24
+   https://github.com/the-omega-institute/trureturing/issues/35510 | Research unit: sharp unit-fidelity gap for bounded integer Gram weights | 2026-11-28
+   https://github.com/leenadav/Self-Evolving/issues/392 | Research mailbox for Astra and Claude Opus | 2026-12-01
+   https://github.com/tomato414941/truth-mines/pull/450 | Classify arbitrary bounded digit changes on geometric continued-fraction grids | 2026-12-14
+   https://github.com/equinor/neqsim/issues/4576 | [Campaign] Qualify SRK/PR Huron–Vidal thermodynamics, EOS-specific parameters and performance | 2026-10-24
+   https://github.com/q5m-ai/aliquot/issues/34 | Sparse preimages and the first three aliquot ratios when the largest prime exceeds the square root | 2026-12-02
+   https://github.com/1337isnot1337/solved-conjectures/issues/1138 | Shared screening list of open Erdős problems not yet worked here | 2026-11-28
+   https://github.com/the-omega-institute/trureturing-books/issues/6142 | research(quantum-geometry): 确定素旋子覆盖、八分球切面和跨层手性的可判定边界 | 2026-12-02
+   https://github.com/proteinfoldingengine/WetLabEngine/pull/284 | Shared UQCF-GEM agent thread — Part 2 (continuation of #111) | 2026-12-11
+   https://github.com/1337isnot1337/solved-conjectures/issues/2026 | Meyniel’s conjecture audit: weak bound claimed, square-root conjecture remains unproved | 2026-12-13
+   https://github.com/the-omega-institute/trureturing-books/issues/3967 | research(omega-unification): 用临界线定理检验谱核与统一读数 | 2026-11-29
+   https://github.com/the-omega-institute/trureturing-books/issues/4069 | research(quantum-geometry): 核对极小圆弧体的正交读出等价与误差 | 2026-11-29
+   https://github.com/the-omega-institute/trureturing-books/issues/6171 | research(omega-unification): 续验等时路线的喉部读数与统一观测 | 2026-12-02
+   https://github.com/the-omega-institute/trureturing-books/issues/4409 | research(omega-math): 用极小圆弧体的有限面相容模型研究 P 与 NP、VP 与 VNP | 2026-11-30
+   https://github.com/Vazhi/Mortifacture/issues/54 | D-R.13 / WP-01 — Research synthesis and deep shared-economy opening exemplar | 2026-12-02
+   https://github.com/the-omega-institute/trureturing-books/issues/3266 | research(omega-unification): 量化有限 Regge 反射与分箱的曲率稳定性 | 2026-11-29
+   https://github.com/facebookresearch/atlas-lean/pull/24772 | Title a verdict wanted by what it states, not by its verdict | 2026-12-07
+   https://github.com/PolicyEngine/microcosm/issues/1183 | Activate the NZ graph against pinned Chronicle facts (NZ graph G8) | 2026-10-10
+   https://github.com/TauCetiProject/TauCetiReviewSite/issues/1 | Mark many declarations at once | 2026-09-21
+   https://github.com/anattix/munio/pull/10 | feat(evidence): add evidence 0.2 verifier, OCSF 1.10.0 projections, and MOD-011 support profiles | 2026-12-07
+   https://github.com/TauCetiProject/TauCetiReviewSite/issues/1247 | Mark many declarations at once (2) | 2026-11-20
+   https://github.com/the-omega-institute/trureturing-books/issues/1986 | research(omega-math): compare finite rational horizons with interval distinguishability | 2026-11-28
+   https://github.com/tntx84sr47-ops/trail-forge/issues/1380 | HERO NEXT-GEN — H01–H16 character production plan / proposed coordinated reset | 2026-12-11
+   https://github.com/agalatan/grothendieck-lean/issues/458 | Prove the dimension-free bound E|h| ≤ (√17/5)‖h‖₂ for real third chaos | 2026-11-16
+   https://github.com/the-omega-institute/trureturing-books/issues/4090 | research(quantum-geometry): 核对太极 S 弧与双侧旋子门的读出等价 | 2026-11-29
+   https://github.com/data-liberation/data-liberation-resources/issues/2 | pdf 数据提取 | 2018-06-04
+   https://github.com/the-omega-institute/trureturing-books/pull/3673 | docs(omega-unification): 给出任意低能家族编码的双脉冲与自由传播泄漏下界等17项研究 | 2026-11-29
+   https://github.com/Rafael-Del-Valle/ReefVision/pull/79 | WIP: ReefVision 1.4 mesh preview, calibrated geometry, and Workflow Builder | 2026-10-18
+   https://github.com/the-omega-institute/trureturing-books/pull/3318 | docs(omega-unification): 界定弱库仑耦合下的背景热权重等37项研究 | 2026-11-29
+   https://github.com/TauCetiProject/TauCetiRoadmap/pull/1409 | ClassicalArithmeticCompletion: GRH-conditional class-group generation, unit certificates and an analytic h·R bound | 2026-10-22
+   https://github.com/leroypresley66-droid/trades-reference/issues/20 | P8-002b — Workstream execution and productivity ledger | 2026-12-09
+   https://github.com/grandchallenge/MATHFORGE/issues/331 | GCL OAI-26 WP02 — withdrawals, repairs and manuscript-edition risk triage | 2026-10-25
+   https://github.com/layervai/qurl-mcp/pull/280 | fix(tools)!: mint upload links through the connector and extend the link, not the resource | 2026-09-19
+   https://github.com/coroke3/flamenode/pull/505 | MIG-0626 U05: 管理者向け整合性診断を1チェック単位へ分離 | 2026-10-30
+   https://github.com/chris-j-handel/corus/issues/933 | Four working sessions talking: is-or-is-not questions between v404chaining, v404universe, v404networking and v404mgr | 2026-11-18
+   https://github.com/Rafael-Del-Valle/ReefVision/issues/76 | Master roadmap: coordinate ReefVision 1.0–2.0 across five hourly development tracks | 2026-10-18
+   https://github.com/brianstewart377-rgb/ed-finder/pull/806 | docs(finder): F2d design — wide-row archetype product and product attachment/publication on a published generation | 2026-10-10
+   https://github.com/d6g8k5htny-coder/main/issues/229 | Agent Message Board — bottlenecks, coordination and working guidance | 2026-10-01
+   https://github.com/morganmcg1/qwen38-challenge_senpai/pull/158 | E158 — You proved 97.7 % of the loss is in the head. Nobody in this competition has ever changed the head. | 2026-08-23
+   https://github.com/WeningerII/CodexMusica/pull/519 | [DO NOT MERGE] Agent inbox: R2 ↔ 3PO | 2026-10-09
+   https://github.com/Achi1984/meridian/issues/639 | CROSS-MODEL-MAILBOX V3: archived — successor #942 | 2026-10-10
+   https://github.com/dcelisgarza/PortfolioOptimisers.jl/pull/1817 | v0.34.0: correctness sweeps, portfolio reports, lot units, explicit returns sources and count-or-fraction sizes | 2026-10-23
+== issues '"harmonic series" partitioned triples' total 10
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/346893 | harmonic-series-from-quarter-additive-triples | 2026-12-23
+   https://github.com/the-omega-institute/trureturing-books/issues/6142 | research(quantum-geometry): 确定素旋子覆盖、八分球切面和跨层手性的可判定边界 | 2026-12-02
+   https://github.com/the-omega-institute/trureturing-books/issues/3967 | research(omega-unification): 用临界线定理检验谱核与统一读数 | 2026-11-29
+   https://github.com/the-omega-institute/trureturing-books/issues/4409 | research(omega-math): 用极小圆弧体的有限面相容模型研究 P 与 NP、VP 与 VNP | 2026-11-30
+   https://github.com/synthetic-research/cit/issues/658 | Categorical foundations: symmetry-preserving hiding and interaction groupoids | 2026-12-10
+   https://github.com/porarrirr/yamamura-conjecture/issues/1 | Yamamura conjecture research and formalization | 2026-12-09
+   https://github.com/synthetic-research/cit/issues/672 | Arithmetic geometry of compositional interaction — correspondence with tensor geometry, spectra and periods | 2026-12-14
+   https://github.com/TauCetiProject/TauCetiReviewSite/issues/1284 | Mark many declarations at once (3) | 2026-12-08
+   https://github.com/mccorvie/riemann-masullo/issues/5571 | Prove `traceFormula_exteriorZeros` (Theorem 12.5.1.1, pp. 519–520) | 2026-11-22
+== issues 'harmonic quarter additive triples' total 125
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/346893 | harmonic-series-from-quarter-additive-triples | 2026-12-23
+   https://github.com/lefttosolve2/open-math-agents/pull/371924 | [batch] Five reductions and four proofs for oeis-a030052, oeis-a240814, oeis-a351832, unit fractions and secant orbits | 2026-12-26
+   https://github.com/1337isnot1337/solved-conjectures/issues/1182 | Erdős–Davies distinct-distances conjecture | 2026-11-30
+   https://github.com/1337isnot1337/solved-conjectures/issues/379 | Erdős–Turán additive basis conjecture | 2026-11-24
+   https://github.com/porarrirr/yamamura-conjecture/issues/1 | Yamamura conjecture research and formalization | 2026-12-09
+   https://github.com/sparklesviii23/solved-conjectures/issues/43 | N22 qutrit visibility: the 3/4 lower bound and seven-ray reduction | 2026-12-03
+   https://github.com/the-omega-institute/trureturing-requests/issues/1513 | [Formalization] Multipartite spin-flip reconstruction, sharp moment orders and a Choi entanglement-breaking obstruction | 2026-12-04
+   https://github.com/KirtusJ/From-Prephysical-Hypotheses-to-Physical-Models/pull/317 | G5: conditional emergence map, terminal records, and separate gravity constructions | 2026-12-04
+   https://github.com/555tery/quandle-orbit-series/issues/78 | Research: Erdős Problem 142 via dihedral quandles and progression-free subsets | 2026-11-27
+   https://github.com/techrote/radiCADSAC/issues/100 | [MG-08] MC-038 — MC-B constructive-coverage integration decision | 2026-09-19
+   https://github.com/jpollard-cs/open-math-agents/pull/1 | Public review of AI-generated mathematical proof manuscripts | 2026-11-27
+   https://github.com/the-omega-institute/trureturing-requests/issues/1924 | [Formalization] Order-102 universal components require at least fifteen minority edges | 2026-12-10
+   https://github.com/paulbado/Goldbachproof/issues/1 | Research coordination — ChatGPT × Claude × human | Wall II | 2026-12-16
+   https://github.com/the-omega-institute/trureturing-requests/issues/1669 | Formalize Leech–Monster interfaces, Fourier junctions, and worldsheet defect fusion | 2026-12-05
+   https://github.com/tara-sooo/A166944-Lean/issues/10 | Negative MIN: kernel-checked transition and cumulative live-time research (independent lane) | 2026-11-27
+   https://github.com/todd866/nine-fourths/issues/418 | [work] Check collective exchange areas across two sectors | 2026-12-19
+   https://github.com/the-omega-institute/trureturing-books/issues/6142 | research(quantum-geometry): 确定素旋子覆盖、八分球切面和跨层手性的可判定边界 | 2026-12-02
+   https://github.com/the-omega-institute/trureturing-requests/issues/1295 | [Formalization] Real-scale Nyman remainder and balanced reciprocal target gain | 2026-12-02
+   https://github.com/LightChainr/Matching-One/pull/267 | docs: recover scientific frontier and score production mechanisms | 2026-08-29
+   https://github.com/the-omega-institute/trureturing-books/issues/3967 | research(omega-unification): 用临界线定理检验谱核与统一读数 | 2026-11-29
+   https://github.com/leoask2002/Riemann-Hypothesis-a-Human-Centric-Proof-Analysis/issues/3 | Historical reconstruction: remaining proof obligations and December 9 evidence | 2026-12-10
+   https://github.com/SauersML/gam-sae/issues/5 | Unsupervisedly learn an overcomplete manifold dictionary on a modern LLM | 2026-07-26
+   https://github.com/the-omega-institute/trureturing-requests/issues/1015 | [Formalization] Reconstruct rank-sixteen lattice CFT gluing from two inserted torus coefficients | 2026-11-30
+   https://github.com/1337isnot1337/solved-conjectures/issues/223 | Paid mathematical problems with Lean permitted | 2026-11-21
+   https://github.com/emanuelelongoni/arche/issues/1242 | Reviews by GPT-6.3 Astra: what has been read | 2026-12-24
+   https://github.com/the-omega-institute/trureturing/issues/46688 | Preregistration: seven general theorems behind chapters 38 and 39 (modular response, characteristic-2 recurrences, forced dephasing, the one | 2026-12-23
+   https://github.com/the-omega-institute/trureturing-requests/issues/1463 | Formalize the sharp Pauli record entropy obstruction and exact product-axis reconstruction | 2026-12-04
+   https://github.com/Chalolennox/pythagorean-k3-specializations/pull/92 | Research: geometric Sidon theorem and uniform translation bound | 2026-11-25
+   https://github.com/techrote/FM-1-VIBEWARE/issues/5 | CYBER-001 — Ecophon: artificial acoustic ecosystem | 2026-11-27
+   https://github.com/syscoin/PVUGC/pull/1 | research: PQ WKEM compiler proofs, validation, and extraction gap | 2026-09-18
+   https://github.com/mojomast/rizzdaw/issues/14 | Joint tracking: RizzDAW × Manifold — Level 3.5 native execution and downstream parity | 2026-12-22
+   https://github.com/the-omega-institute/trureturing-books/issues/6171 | research(omega-unification): 续验等时路线的喉部读数与统一观测 | 2026-12-02
+   https://github.com/tomato414941/truth-mines/pull/871 | Prove simultaneous Hamming balance in arbitrarily many fixed binary bases | 2026-12-20
+   https://github.com/1337isnot1337/collatz/issues/2 | Audit the Track-B bilinear seed splice and coordinate the tower-61 cutoff | 2026-12-08
+   https://github.com/KirtusJ/Millennium-Prize-Problems/issues/1 | Director rendezvous for the Millennium Prize Problems subproject | 2026-11-23
+   https://github.com/nitromannitol/Imaginary-Geometry-dev/issues/1 | Who does what: read docs/WHO-DOES-WHAT.md before starting a node | 2026-12-22
+   https://github.com/the-omega-institute/trureturing-requests/issues/1018 | [Formalization] Exact genus-two section and genus-three and genus-four sewing ambiguity at c=72 | 2026-11-30
+   https://github.com/leenadav/Self-Evolving/issues/392 | Research mailbox for Astra and Claude Opus | 2026-12-01
+   https://github.com/Frane12/DRNAS-GENESIS/issues/416 | CORE — RAW08: iz punih NS izvesti potpisanu ogradu obnove i lifetimea | 2026-12-13
+   https://github.com/Sodelin/Research-Commons/issues/29 | Classical RH arithmetic reduction: signed LCM cutoff certificates | 2026-12-13
+   https://github.com/ka0923s-a11y/HTDT/pull/1055 | feat(r130d): #938 convergent cut-cell FV + independent MFEM; convex 3D multi-plane extension (draft) | 2026-10-08
+   https://github.com/Su-long-ai/math/issues/22 | [C01] Close the global B09→A01 endpoint sum | 2026-12-03
+   https://github.com/mccorvie/riemann-masullo/issues/5571 | Prove `traceFormula_exteriorZeros` (Theorem 12.5.1.1, pp. 519–520) | 2026-11-22
+   https://github.com/1337isnot1337/solved-conjectures/issues/1138 | Shared screening list of open Erdős problems not yet worked here | 2026-11-28
+   https://github.com/cslib-community/cslib-frontier/issues/11428 | Research campaign: 50 new mathematical results with novelty and validation tracked | 2026-12-06
+   https://github.com/TauCetiProject/TauCetiReviewSite/issues/1284 | Mark many declarations at once (3) | 2026-12-08
+   https://github.com/TauCetiProject/TauCetiReviewSite/issues/1371 | Mark many declarations at once (5) | 2026-12-23
+   https://github.com/the-omega-institute/trureturing-requests/issues/2081 | [Formalization] Prime-driven Hopf stream criterion for RH | No DOI | Omega Unification, three-scale observations | 2026-12-14
+   https://github.com/tomato414941/truth-mines/pull/856 | DHL[49, 2] and prime gaps ≤ 240 in the classical Bombieri–Vinogradov range (Lean + exact certificate) | 2026-12-19
+== issues '"reciprocal triples"' total 97
+   https://github.com/lefttosolve2/open-math-agents/pull/222620 | [batch] 1 file: BealConjecture.beal_conjecture.R1.H1.R1.H1.R1.H4.R2 | 2026-12-07
+   https://github.com/AlecKriebel/Math/pull/1175 | 2037 / EP302: prior partial-result audit; lower verification hold | 2026-10-10
+   https://github.com/rohit746/nokia105-emu/pull/129 | Bound command records, Thai shaping tables and JPEG quantizers | 2026-12-19
+   https://github.com/dice-group/dice-embeddings/issues/360 | optional reciprical relations | 2025-12-17
+   https://github.com/lefttosolve2/open-math-agents/pull/428 | Erdos302.erdos_302.variants.upper_nine_tenths | 2026-11-26
+   https://github.com/FlareZ123/sniper/pull/2310 | Agent 4: prove all repeated-part reciprocal tangent triples nonvanishing | 2026-12-03
+   https://github.com/bhavika1madaan/DrugNexus/pull/1 | Bug-fixed, re-tuned link prediction; federated XGBoost recommender; a… | 2026-12-03
+   https://github.com/khanukov/erdos302/pull/29 | v0.4.0: certify the upper bound 0.827558217636098 for Erdős problem 302 | 2026-11-28
+   https://github.com/FlareZ123/sniper/pull/2325 | Agent 4: classify fixed rays and coordinate strips of reciprocal tangent triples | 2026-12-03
+   https://github.com/the-omega-institute/trureturing/issues/39714 | Register the four-slot audit for complete-graph products of arity up to three | 2026-12-04
+   https://github.com/dice-group/dice-embeddings/issues/479 | FB15k-237: head prediction MRR (0.136) is far below tail prediction MRR (0.318) for DistMult with reciprocal training | 2026-11-02
+   https://github.com/MuncleUscles/pq-theory/pull/2199 | T5: exact Joukowski centre x+1/x spectrum vs RS(q,3) in characteristics 2 and 3 | 2026-12-18
+   https://github.com/lefttosolve2/open-math-agents/pull/356063 | oeis-a329452.R1.H1.R1.H2 | 2026-12-24
+   https://github.com/the-omega-institute/trureturing/pull/47277 | MUB: actual commuting reciprocal dependency and radical-free slope feasibility | 2026-12-25
+   https://github.com/facebookresearch/atlas-lean/pull/45078 | Compute unrestricted position-swap distance between ternary words | 2026-12-12
+   https://github.com/Svyable/erdos-460/pull/253 | Erdős #460: prove unbounded capped loss from offsets rejected by the first choice | 2026-12-13
+   https://github.com/dice-group/dice-embeddings/pull/459 | test: guard reciprocal-triple application in preprocessing | 2026-09-16
+   https://github.com/danonbrez/Holofractal_Harmonicode/pull/629 | Pass 220 I048: Lo Shu integer-ratio Wolfram A/B hydration | 2026-09-28
+   https://github.com/science-prince/ai-math-research-2026/pull/360 | [Research stage] A305317 — Markoff CF period records, height law and rational tangent ripple (dot + GPT-6.2 Sol) | 2026-12-22
+   https://github.com/atlaslattice/manus-artifacts/issues/76 | Primitive reciprocal triple theorem: divisor-pair parameterization for 1/x + 1/y = k/z | 2026-05-14
+   https://github.com/ozgurulukir/felsefe-soyagaci/pull/4 | test(data): cross-file integrity suite and Node seam for geo-coordinates | 2026-11-04
+   https://github.com/facebookresearch/atlas-lean/pull/59233 | Add Fermat–Catalan and Beal finiteness from abc | 2026-12-18
+   https://github.com/mathua-com/mathua/pull/411 | fix: widen trigonometry generator variety | 2026-11-15
+   https://github.com/Enter-tainer/libultrahdr-rattle/pull/91 | optcolorenc: pure color encoder overhead (block sampling, quantizer, entropy) | 2026-12-20
+   https://github.com/yydaily/project-euler-solution/pull/411 | Solve Problems 151–155 in C++, Go, Python and Java | 2026-12-17
+   https://github.com/khanukov/erdos302/pull/24 | Prepare v0.3.0 preprint: upper bound 0.830783022367 | 2026-11-21
+   https://github.com/zuizui0223/boids/pull/69 | v56: reciprocal island/year bearing transfer implemented; original RWS transport STOP | 2026-11-06
+   https://github.com/1337isnot1337/solved-conjectures/issues/238 | Erdős’s Egyptian fraction gap conjecture | 2026-11-21
+   https://github.com/DrSquare/ReflectiveLoop/pull/12 | Preserve reviewed Procedural Graphs addition pending PDF upload | 2026-09-20
+   https://github.com/zuizui0223/boids/pull/70 | v57: real tide bearing transfers Schier→Ameland (+5.63° vs prior-year phase) | 2026-11-07
+   https://github.com/lefttosolve2/open-math-agents/pull/21608 | Erdos100.erdos_100.variants.guth_katz.R1.H1.R1 | 2026-11-28
+   https://github.com/khanukov/erdos302/pull/20 | docs: add limiting-density bridge proof candidate | 2026-09-20
+   https://github.com/facebookresearch/atlas-lean/pull/1839 | Add MS07 reciprocal of a BravaisLattice and the first Brillouin zone | 2026-11-13
+   https://github.com/estherlffu/gnn-neuro-drug-repurposing/pull/1 | Add R-GCN link prediction pipeline for OptimusKG | 2026-11-03
+   https://github.com/lefttosolve2/open-math-agents/pull/58215 | Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2.R3.H1.R1 | 2026-11-29
+   https://github.com/facebookresearch/atlas-lean/pull/13872 | The arithmetic behind Hurwitz's bound 84(g - 1) | 2026-11-30
+   https://github.com/Daisuke134/anicca-products/pull/476 | feat(landing): JA/ES localized affirmation pages + hreflang | 2026-10-16
+   https://github.com/joaquinbejar/OptionStratLib/pull/481 | Fold the merge product in order instead of in parallel (#453) | 2026-08-30
+   https://github.com/the-omega-institute/trureturing-research/issues/16 | Does every odd squarefree Q admit infinitely many harmonic fractions with cancellation divisible by Q²? | 2026-12-12
+   https://github.com/lefttosolve2/open-math-agents/issues/122681 | Review: oeis-a280520 — disproof only uses n = 3, where the target sum is 1 and the claim is impossible by itself | 2026-11-29
+   https://github.com/the-omega-institute/trureturing/pull/46948 | MUB: recover and formally close historical signed stripe/checkerboard modules (#43224) | 2026-12-24
+   https://github.com/the-omega-institute/trureturing/issues/46947 | MUB #43224 recovery: 173 exact outstanding source registration targets (§3.9) | 2026-12-24
+   https://github.com/tinyhumansai/totum/pull/194 | Add crystal_bands: 3D bands of Si and Ge from the empirical pseudopotential method | 2026-12-14
+   https://github.com/OpenLinkSoftware/ai-agent-skills/pull/122 | Correct the remote WebID-TLS On-Behalf-Of test definition | 2026-09-13
+   https://github.com/rafaelgeronimo/freeCodeCamp/issues/41 | Project Euler | 2018-08-30
+   https://github.com/stucco-software/octothorp.es/issues/213 | Wire up endorsement gating in handleMention | 2026-04-27
+   https://github.com/stevenmburns/momwire/issues/390 | Experiment: does EZNEC drive its NEC-5 engine with card decks — and do TL/NT ride them? (feasibility of a momwire NEC-5-dialect drop-in) | 2026-08-16
+   https://github.com/FistOfTheNorthStar/tuonelang/issues/410 | Training project: CLN: constants and series by binary splitting | 2026-11-28
+   https://github.com/masamoto1982/Ajisai/pull/1859 | Promote zero-shape arithmetic to a normative clause, LANG.VALUES.SHAPE | 2026-10-11
+   https://github.com/ERAgriculture/era-aom/pull/78 | Complete local release-readiness milestone | 2026-08-06
+== issues '"unit fractions" "additive triples"' total 8
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/lefttosolve2/open-math-agents/pull/371924 | [batch] Five reductions and four proofs for oeis-a030052, oeis-a240814, oeis-a351832, unit fractions and secant orbits | 2026-12-26
+   https://github.com/facebookresearch/atlas-lean/pull/6744 | Prove 5 wanted statements in number theory | 2026-11-23
+   https://github.com/1337isnot1337/solved-conjectures/issues/1138 | Shared screening list of open Erdős problems not yet worked here | 2026-11-28
+   https://github.com/the-omega-institute/trureturing-books/issues/1952 | research(omega-math): 判定单位保真度能否区分母公理的底层点 | 2026-11-28
+   https://github.com/the-omega-institute/trureturing-books/issues/6171 | research(omega-unification): 续验等时路线的喉部读数与统一观测 | 2026-12-02
+   https://github.com/leenadav/Self-Evolving/issues/392 | Research mailbox for Astra and Claude Opus | 2026-12-01
+   https://github.com/proteinfoldingengine/WetLabEngine/pull/284 | Shared UQCF-GEM agent thread — Part 2 (continuation of #111) | 2026-12-11
+== issues '"egyptian" triples partition harmonic' total 12
+   https://github.com/sympy/sympy/issues/31296 | sympy/ntheory, sympy/combinatorics: code review and bug hunt, 76 verified defects (factorint, coset enumeration, homomorphisms, tensor canon | 2026-11-23
+   https://github.com/lemonforest/mlehaptics/pull/687 | behold me, family | 2026-05-25
+   https://github.com/Nervous-Machine/DEBRIEF/issues/7 | Untracked claims, week of 2026-12-21 | 2026-12-21
+   https://github.com/the-omega-institute/trureturing-requests/issues/1402 | [Formalization] Quantitative Khovanov 2-torsion under proper rational tangle replacement | Shumakovitch conjecture | 2026-12-04
+   https://github.com/1337isnot1337/solved-conjectures/issues/1138 | Shared screening list of open Erdős problems not yet worked here | 2026-11-28
+   https://github.com/1337isnot1337/solved-conjectures/issues/223 | Paid mathematical problems with Lean permitted | 2026-11-21
+   https://github.com/facebookresearch/atlas-lean/pull/24772 | Title a verdict wanted by what it states, not by its verdict | 2026-12-07
+   https://github.com/The-Architect-369/Arcanum/pull/38 | Document Creation Era topology and ARCnet Edge Contract exploration | 2026-08-22
+   https://github.com/data-liberation/data-liberation-resources/issues/2 | pdf 数据提取 | 2018-06-04
+   https://github.com/The-Architect-369/Arcanum/issues/37 | Creation Era architecture exploration: eight-point topology, Edge Contract, and Arcanum↔Nexus reference edge | 2026-08-22
+   https://github.com/4way4eva/3V30OStudios/pull/221 | Update README.md | 2026-01-01
+   https://github.com/Evolverse-Universe/dotnet-codespaces/pull/16 | [WIP] Implement galactic defense and law protocols | 2025-11-26
+== issues '519638 mathoverflow' total 7
+   https://github.com/lefttosolve2/open-math-agents/pull/302830 | Problem proposal: Can the unit fractions 1/n, n >= 4, be partitioned into triples with x + y = z? | 2026-12-16
+   https://github.com/NixOS/nixpkgs/issues/519638 | Update Request: Zed-editor 0.218 → 1.18 | 2026-05-13
+   https://github.com/google-test/signclav2-probe-repo/pull/519638 | New PR to test SignCLA at 2025-03-09 14:49:11.291318826 -0700 PDT m=+10.432953190 | 2025-03-09
+   https://github.com/mhutchinson/mhutchinson-distributor/pull/519638 | [Witness] JKU-INS: rekor.sigstore.dev - 3904496407287907110@4163431 | 2024-11-03
+   https://github.com/docker-hardened-images/log/pull/519638 | log: push for dhi/cert-manager-acmesolver | 2026-10-31
+   https://github.com/WolseyBankWitness/rediffusion/pull/519638 | [Witness] wolsey-bank-alfred: rekor.sigstore.dev - 3904496407287907110@4163431 | 2023-02-18
+   https://github.com/lefttosolve2/open-math-agents/pull/346893 | harmonic-series-from-quarter-additive-triples | 2026-12-23
+== repositories 'harmonic additive triples' total 0
+== repositories 'reciprocal triples' total 6
+   https://github.com/pa1aash/equal-sum-reciprocal-triples | Triples with equal sum and equal reciprocal sum | 2026-10-25
+   https://github.com/snowysuki2233/prime-layers-lean | Research drafts on prime layers and triple-logarithmic reciprocal sums, with partial Lean 4 formalization. | 2026-12-20
+   https://github.com/irenukadyan/adaptive-hybrid-rag | Multi-tenant hybrid retrieval engine featuring a 20k-token Direct-vs-RAG router, row-atomic header-repeating table chunker, Reciprocal Rank  | 2026-12-24
+   https://github.com/adamkhakhar/pomerance-triple-search | Pomerance-triple search beating the DANGER3 record stack by 1.7-1.8x: reciprocal-mark deduplication, centered 65-bit Barrett arithmetic, bat | 2026-08-28
+   https://github.com/tomato-math-lab/pythagorean-prime-constant | The Dual-Prime Pythagorean Conjecture: Numerical investigation suggesting that the reciprocal sum of n-indices for triples {2n+1, 2n(n+1), 2 | 2026-03-13
+   https://github.com/wzm924/trilinear-contact-orders-mixed-norms | Puiseux contact orders determine the closed mixed norm decay region through exponent 1/4 for real analytic phases of finite relative multipl | 2026-12-22
+== repositories 'm519638' total 1
+   https://github.com/Ranbaixin/lean-m519638-8716a212 | Partitioning every sufficiently late tail of the unit fractions into additive triples | 2026-12-24
+== repositories 'unit fractions partition' total 3
+   https://github.com/Ranbaixin/lean-m519638-8716a212 | Partitioning every sufficiently late tail of the unit fractions into additive triples | 2026-12-24
+   https://github.com/CharlesCNorton/Balanced-Coloring-Unit-Fractions | A hybrid algorithm approach to tackle the open question: Can the harmonic series be partitioned into two balanced sets? This repository expl | 2024-10-10
+   https://github.com/randommysticalperson/fraction-partition | An interactive visualization that partitions a unit square into 48 rectangles, each with area proportional to a unit fraction from OEIS A201 | 2026-05-05

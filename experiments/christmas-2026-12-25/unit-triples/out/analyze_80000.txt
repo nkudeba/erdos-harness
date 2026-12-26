@@ -1,0 +1,19 @@
+PASS: 39998 disjoint triples cover [4,80000]; largest element 6399920000
+parity lemma: triples with x<=3000 having >=2 odd entries: 0
+prime lemma: primes 5..3000 with other triples: 0
+fewest triples (count, n) among 4..XMAX/2 (all elements >= 1 allowed): [(2, 5), (2, 7), (2, 11), (2, 13), (2, 17), (2, 19), (2, 23), (2, 29), (2, 31), (2, 37), (2, 41), (2, 43)]
+Z | inside | odd-singletons s- | even-singletons s+ | pairs(oe,ee) | E-O | identity | bound floor((m-6)/3)
+10 0 0 1 (3, 0) 1 ok -2
+50 2 1 0 (20, 0) 1 ok 0
+100 3 3 1 (42, 0) 1 ok 1
+500 19 18 0 (211, 0) 1 ok 5
+1000 35 34 0 (429, 0) 1 ok 8
+5000 182 181 0 (2135, 0) 1 ok 21
+10000 361 360 0 (4277, 0) 1 ok 31
+20000 722 721 0 (8555, 0) 1 ok 44
+40000 1462 1463 2 (17073, 0) 1 ok 64
+80000 2919 2918 0 (34161, 0) 1 ok 92
+overflow: 39997 elements > N (even 39997, odd 0); in (N,2N]: 5861, min gap there 2; max element 6399920000
+  fraction of triples with d/c >= 0.01: 0.529
+  fraction of triples with d/c >= 0.1: 0.296
+  fraction of triples with d/c >= 0.5: 0.029
