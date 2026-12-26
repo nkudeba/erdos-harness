@@ -175,8 +175,8 @@ above and on the targeted runs.
 
 ## 6. Open at hand-off
 
-- The SAT run for n = 15, δ = 3 (k = 6) was still undecided after several minutes. It runs under its own 1000 s timeout in
-  WSL and writes to `ref519804/out_floor2.txt`. So n = 15 and 16 are **not** covered by my SAT check; only n ≤ 14 is.
+- Update after hand-off: the n = 15 run finished. **UNSAT for every δ = 3..7**: 359 s, 390 s, 136 s, 0.2 s and 0.0 s.
+  The job then hit its 1000 s timeout before starting n = 16. So my SAT check covers **n ≤ 15**, and n = 16 is not covered.
 - The n = 17–18 run did not start: a background process launched through `wsl.exe` died when its shell exited.
 
 ## 7. Suggested next steps
