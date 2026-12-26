@@ -1,0 +1,37 @@
+{
+ "schema_version": 2,
+ "namespace": "examples",
+ "id": "steiner-distributive",
+ "field": "logic",
+ "source": {
+  "ref": "Textbook fact on Steiner triple systems",
+  "url": null
+ },
+ "statement": "Do the laws x*x = x, x*y = y*x and x*(x*y) = y imply the distributive law x*(y*z) = (x*y)*(x*z)?",
+ "open": false,
+ "success": "a finite structure that satisfies the three laws and violates the fourth",
+ "known_best": null,
+ "verifier": {
+  "kind": "finite-model",
+  "functions": {
+   "*": 2
+  },
+  "relations": {},
+  "axioms": [
+   "x * x == x",
+   "x * y == y * x",
+   "x * (x * y) == y"
+  ],
+  "conjecture": "x * (y * z) == (x * y) * (x * z)",
+  "seconds": 120
+ },
+ "literature": {
+  "openalex_fields": [
+   26
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "A fixture. The multiplication table of the seven-point projective plane is the smallest answer."
+}

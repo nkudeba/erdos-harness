@@ -30,6 +30,7 @@ Usage:
 
 import argparse
 import ast
+import domain
 from solution_review import milestones, fingerprint, environment_snapshot, load_attestations
 from result_feed import export_run, atomic as feed_atomic
 from audit import (drop_axiom_prints, forbidden_constructs, is_axiom_print, lean_spans, lexical_traps, mask_lean,
@@ -7944,7 +7945,8 @@ class MaskedBackend:
 
 class Harness:
     def __init__(self, args):
-        self.problem = json.loads(resolve_problem_path(args.problem).read_text())
+        self.problem = domain.load_problem(resolve_problem_path(args.problem), 
+                                           synthetic=bool(getattr(args, "benchmark", False) or args.resume))
         pid = self.problem["id"]
         if args.resume:
             self.run_dir = Path(args.resume).resolve()
@@ -7955,7 +7957,7 @@ class Harness:
         link = RUNS / f".current-{uuid.uuid4().hex}"
         link.symlink_to(self.run_dir)
         link.replace(cur)
-        self.log = RunLog(self.run_dir)
+        self.log = domain.run_log(RunLog(self.run_dir), self.problem)
         self.state_path = self.run_dir / "state.json"
         self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
         previous_problem = self.state.get("problem_input")
@@ -8274,6 +8276,8 @@ class Harness:
         """Every prompt passes here on its way out. In masked mode the identity scrub is applied HERE, so the
         transcript, the agentic TASK.md and the backend all see the same text; the MaskedBackend proxy is a
         second line of defence, not the primary one (a proxy cannot reach a file the harness writes itself)."""
+        problem = getattr(self, "problem", None) or {}               # some tests build a bare Harness
+        prompt = domain.relabel(prompt, problem) if domain.is_foreign(problem) else prompt
         return mask_prompt(prompt) if getattr(getattr(self, "args", None), "masked", False) else prompt
 
     def ask(self, purpose: str, prompt: str, effort: str | None = None, budget: float | None = None) -> str:
@@ -8621,11 +8625,14 @@ class Harness:
             if not (keep_notebook and (sb / "NOTEBOOK.md").exists()):     # a continuation leg keeps its own notebook
                 (sb / "NOTEBOOK.md").write_text("## Result\n(not yet)\n")
             (sb / "TASK.md").write_text(prompt)
-            for rel, body in (files or {}).items():          # e.g. prior/<label>.md for the deep dive; never outside sb
+            for rel, body in {**getattr(self, "domain_files", {}), **(files or {})}.items():   # e.g. prior/<label>.md for the deep dive; never outside sb
                 dest = (sb / rel).resolve()
                 if sb.resolve() in dest.parents:
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.write_text(body)
+            with lock, (self.run_dir / "engine" / "containment.jsonl").open("a", encoding="utf-8") as f:
+                held = jail.jail_status()["contained"] if sandbox_prefix(str(sb)) else "no"
+                f.write(json.dumps({"session": label, "contained": held}) + "\n")
             self.log.event("llm", "request", purpose=purpose, chars=len(prompt), effort=effort, budget=budget, label=label,
                            **({"continuation": True} if keep_notebook else {}))
             t0, text = time.time(), ""
@@ -8844,7 +8851,7 @@ class Harness:
             return
         if getattr(self.args, "literature_web", False) and hasattr(self.llm, "complete_web"):
             prompt = self._outbound(literature_prompt(self.problem, getattr(self.args, "literature_scope", "status"))
-                                    + WEB_LITERATURE_ADDENDUM.format(pid=self.problem["id"]))
+                                    + ("" if domain.is_foreign(self.problem) else WEB_LITERATURE_ADDENDUM.format(pid=self.problem["id"])))
             self.log.event("llm", "request", purpose="literature-web", chars=len(prompt))
             t0 = time.time()
             try:
@@ -9753,7 +9760,7 @@ echo "exit=${{PIPESTATUS[0]}}"
                 # A blind re-derivation of an already-solved problem is an evaluation of the harness, not new
                 # knowledge: it must never overwrite the saved reference proof or feed the lemma store.
                 self.log.event("knowledge", "benchmark_not_saved", problem=self.problem["id"])
-            elif verdict["all_clear"] and not getattr(self, "direction", None) and not self.problem.get("open"):
+            elif verdict["all_clear"] and not getattr(self, "direction", None) and domain.saves_as_solved(self.problem):
                 # feed the knowledge base: the verified proof becomes a regression case and a lemma source
                 # (open-problem directions are reported under knowledge/open/, never as regression cases)
                 solved = KNOWLEDGE / "solved"
@@ -9846,6 +9853,33 @@ echo "exit=${{PIPESTATUS[0]}}"
             lines += ["## Last attempt digest", self._history_digest(self.state.get("attempts", []), cap=12)]
         (self.run_dir / "report.md").write_text("\n".join(lines) + "\n")
 
+    def run_domain(self):
+        """A problem whose verifier is not Lean (domain.py). The engine works on the frozen contract, then the harness itself checks
+        the file `artifact` of each session. Never returns 0: that code means proved in Lean."""
+        spec = domain.load_spec(resolve_problem_path(self.args.problem))
+        if spec.sha != self.problem["spec_sha"]:
+            raise RuntimeError("the problem specification changed since this run started")
+        self.state["statement"] = domain.contract(spec)
+        self.domain_files = {k: body.decode("utf-8", "replace") for k, body in domain.public_files(spec).items()}
+        self.args.discover, self.args.discover_mode = "on", "engine"
+        self.save()
+        try:
+            self.stage_discover()
+        except Harness.BudgetExhausted as e:              # what the sessions left behind is still checked
+            self.log.event("run", "stopped_on_budget", detail=str(e))
+        engine = self.run_dir / "engine"
+        verdicts = domain.verify_run(spec, engine / "sessions", sealed=domain.contained(engine))
+        for v in verdicts:
+            self.log.event("domain", "verdict", **{k: v[k] for k in ("session", "kind", "status", "seconds")})
+        code = domain.exit_code(spec, verdicts[0]) if verdicts else 2
+        self.state["domain"], self.state["outcome"] = verdicts, verdicts[0]["status"] if verdicts else "no_artifact"
+        self.save()
+        (self.run_dir / "report.md").write_text("\n\n".join(f"{domain.report_line(spec, v)}\n\n{v['session']}: {v['detail']}" for v in verdicts)
+                                                or f"{spec.slug}: no session left a file named `artifact`.\n", encoding="utf-8")
+        self.log.event("run", "end", outcome=self.state["outcome"], spent_usd=round(self.spent_usd(), 2))
+        (self.run_dir / "DONE").write_text(json.dumps({"outcome": self.state["outcome"], "exit": code}))
+        return code
+
     def run(self):
         pid = self.problem["id"]
         self.log.event("run", "start", problem=pid, backend=self.args.backend,
@@ -9856,6 +9890,8 @@ echo "exit=${{PIPESTATUS[0]}}"
             try:
                 self.stage_literature()
                 self.stage_informal_context()
+                if domain.is_foreign(self.problem) and self.problem["verifier"] != "lean":
+                    return self.run_domain()
                 if getattr(self.args, "stop_after", None) == "explore":
                     # the improvement loop's cheap screen: the idea stage alone, no Lean, both directions untouched
                     self.args.explore = "on"
@@ -10676,7 +10712,7 @@ for the SAT solver instead of enumerating it.
         self.state["open_reviews"] = {d: h.state.get("solution_review", {}) for d, h in children.items()}
         self.state["open_results"] = {d: results.get(d) for d in children}
         self.save()
-        rc = 0 if proved_any else 3 if partial_any else 2
+        rc = domain.cap_exit(self.problem, 0 if proved_any else 3 if partial_any else 2)
         self.log.event("open", "end", results=self.state["open_results"], exit=rc, dir=str(out))
         (self.run_dir / "DONE").write_text(json.dumps({"open": self.state["open_results"], "exit": rc, "open_reviews": self.state["open_reviews"]}))
         return rc
@@ -12909,7 +12945,7 @@ for the SAT solver instead of enumerating it.
         self.save()
         self.report(proved)
         rc = 0 if outcome == "proved" else 3 if outcome == "partial" else 2
-        (self.run_dir / "DONE").write_text(json.dumps({"proved": proved, "outcome": outcome, "exit": rc,
+        (self.run_dir / "DONE").write_text(json.dumps({"proved": proved, "outcome": outcome, "exit": domain.cap_exit(self.problem, rc),
                                                         "verify": self.state.get("verify", {}).get("all_clear")}))
         self.log.event("run", "end", proved=proved, outcome=outcome, spent_usd=round(self.spent_usd(), 2))
         return rc
@@ -13114,9 +13150,10 @@ Return the markdown only."""
             return False                      # sub-runs are not the problem; the parent writes the brief
         pid = self.problem["id"]
         f = collect_run_facts(self.run_dir, pid)
-        solved = bool(f["verified"]) and f["outcome"] == "proved"
+        solved = bool(f["verified"]) and f["outcome"] == "proved" and self.problem.get("field") != "science"
         floors = f["search_floors"]
         facts = {
+            **domain.brief_facts(self.state),
             "run": f["run"],
             "outcome": f["outcome"],
             "solved": solved,
@@ -13189,6 +13226,10 @@ Return the markdown only."""
         out = KNOWLEDGE / "briefs" / str(pid)
         out.mkdir(parents=True, exist_ok=True)
         (out / f"{facts['run']}.md").write_text(text)
+        if domain.is_foreign(self.problem):
+            self.state["brief"] = {"dir": str(out)}
+            self.save()
+            return True
         briefs = ROOT / "atlas-data" / "briefs"
         briefs.mkdir(parents=True, exist_ok=True)
         (briefs / f"{pid}.md").write_text(text)          # current brief: what the problem page shows
@@ -15295,7 +15336,7 @@ def run_summary_line(run_dir: Path, exit_code: int | None = None) -> str:
         fields.insert(3, "directions=" + ",".join(per_dir))
     if stop:
         fields.append(f'stop="{stop}"')
-    return RUN_SUMMARY_PREFIX + " " + " ".join(fields)
+    return RUN_SUMMARY_PREFIX + " " + " ".join(domain.summary_fields(st, fields))
 
 
 def cmd_reverify(args) -> int:
@@ -15333,7 +15374,7 @@ def cmd_reverify(args) -> int:
                                   if rc == 0 else "the proof compiled but final verification did not clear (re-verified)")
         h.state.setdefault("assistance", []).append(f"{note}: all_clear {before} -> {v.get('all_clear')}")
         h.save()
-        (cdir / "DONE").write_text(json.dumps({"proved": True, "outcome": outcome, "exit": rc,
+        (cdir / "DONE").write_text(json.dumps({"proved": True, "outcome": outcome, "exit": domain.cap_exit(h.problem, rc),
                                                "verify": v.get("all_clear"), "reverified": now()}))
         h.log.event("run", "reverified", outcome=outcome, all_clear=v.get("all_clear"), was=before)
         if d:
@@ -15348,7 +15389,7 @@ def cmd_reverify(args) -> int:
         print("no proof to re-verify", flush=True)
         return 2
     if directions:
-        rc = 0 if 0 in results.values() else 3 if 3 in results.values() else 2
+        rc = domain.cap_exit(h.problem, 0 if 0 in results.values() else 3 if 3 in results.values() else 2)
         pstate["open_results"] = results
         pstate.setdefault("assistance", []).append(f"{note}: {verified}")
         (run_dir / "state.json").write_text(json.dumps(pstate, indent=2, ensure_ascii=False))
@@ -15357,7 +15398,7 @@ def cmd_reverify(args) -> int:
         with (run_dir / "report.md").open("a") as f:
             f.write(f"\n## Re-verified {now()}\n\n{note}. Results: {json.dumps(verified)}.\n")
     else:
-        rc = 0 if verified.get("run") is True else 2
+        rc = domain.cap_exit(h.problem, 0 if verified.get("run") is True else 2)
     emit_run_summary(run_dir, rc)
     return rc
 
@@ -15818,7 +15859,7 @@ def main():
     h.log.event("sandbox", "checked", contained=contained["contained"], mechanism=contained["mechanism"])
     rc = 1
     try:
-        rc = h.run()
+        rc = domain.cap_exit(h.problem, h.run())
         return rc
     finally:
         # Every run gets a plain-language brief, including one that failed: the account of a run that

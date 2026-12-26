@@ -1,0 +1,53 @@
+{
+ "schema_version": 2,
+ "namespace": "examples",
+ "id": "random-walk",
+ "field": "science",
+ "source": {
+  "ref": "Textbook fact on the simple random walk",
+  "url": null
+ },
+ "statement": "What is the mean squared distance from the start after 64 and after 100 steps of a simple random walk on the line?",
+ "open": false,
+ "success": "both means within the frozen tolerance of the simulated ones",
+ "known_best": null,
+ "verifier": {
+  "kind": "simulation",
+  "simulator": {
+   "path": "checkers/random_walk.py",
+   "sha256": "74512117906f7efe1e3b30be6a61506e8ab2aef4b66f70cdf4d7228201b30388"
+  },
+  "scenarios": [
+   {
+    "steps": 64,
+    "walkers": 2000
+   },
+   {
+    "steps": 100,
+    "walkers": 2000
+   }
+  ],
+  "seeds": 20,
+  "tolerance": {
+   "msd": 6
+  },
+  "wrong": [
+   {
+    "msd": 80
+   },
+   {
+    "msd": 125
+   }
+  ],
+  "seconds": 60
+ },
+ "literature": {
+  "openalex_fields": [
+   31
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "A fixture. The standard error is about 0.7 in the second scenario, so the tolerance is eight times that."
+}

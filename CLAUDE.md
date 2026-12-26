@@ -1361,6 +1361,33 @@ floor or proof is inferred automatically. Review internal script timers (some #3
 before extending them. See `docs/long-computation-tier.md`. This tier passed controller tests and a real SAT sandbox
 smoke test; improved mathematical performance and multi-hour reliability have not yet been established.
 
+## Problems beyond Erdős, and verifiers beyond Lean (`domain.py`, 2026-12-25)
+
+Write one JSON file per problem (copy the nearest one in `problems/examples/`; the module's docstring lists the fields), then:
+
+    python domain.py validate problems/my-problem.json     # schema, hashes, traps
+    python domain.py selftest problems/my-problem.json     # does the checker take a good artifact and refuse the bad ones
+    python harness.py run --problem problems/my-problem.json --run-budget 10
+
+- Verifiers: `lean`, `certificate` (your Python checker), `unsat` (DRAT or LRAT), `finite-model`, `enclosure`, `held-out`, `simulation`,
+  `self-check`. Each may give only the awards that `KINDS` lists. **Only Lean plus the audit gives `proved`, and only Lean gives exit 0.**
+- The model supplies the artifact, never the checker, the CNF or the data; those are frozen by hash.
+- An award is about what was checked (this CNF, this bound), never about the question. Say it that way in reports.
+- Held-out data: every look is counted in `~/.erdos-harness/held-out-looks` before anything is compared. Never delete that file to get another look.
+- Logs of such a run take `LOG_KEYS` only, numbers and short codes: logs leave the region, and a problem may be about people. Namespace, id,
+  data names and row ids still reach folder names and reports, so they must never identify a person. Do not add a key that can hold text.
+- Not yet done: a run with a real model. Known holes: a disguised `eval` in a checker still wins, and retries of a simulation are not counted.
+
+### Before working on a fresh open question
+
+The order that worked on 2026-12-25, and what skipping a step cost:
+1. **Search by topic words first**, not by paper number, with several wordings joined by OR: Zenodo's own search, GitHub issues and repositories,
+   arXiv. General web search showed neither of two Zenodo records even when given author and title. Skipped: three results were claimed elsewhere first.
+2. A small exact experiment that could kill the idea within a minute.
+3. The proof, then Lean early: it is the cheapest strict referee (Lean and Mathlib are in WSL, `~/formal`; never run `lake update`).
+4. A hostile referee who reads the source before our text, and writes their own checker before opening ours.
+5. Search again before telling anyone it is new. Say "nothing found in X, Y, Z", not "new".
+
 ## Soundness, containment and judging (2026-12-25)
 
 Red-team and judge agents went through the gates on 2026-12-25. Findings are in `experiments/christmas-2026-12-25/judges/`,

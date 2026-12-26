@@ -1,0 +1,57 @@
+{
+ "schema_version": 2,
+ "namespace": "examples",
+ "id": "ramsey-4-4",
+ "field": "math",
+ "source": {
+  "ref": "Greenwood and Gleason, Combinatorial relations and chromatic graphs, 1955",
+  "url": null
+ },
+ "statement": "Is there a graph on 17 vertices with no 4 mutually adjacent and no 4 mutually non-adjacent vertices?",
+ "open": false,
+ "success": "a graph on at least 17 vertices that the frozen checker accepts",
+ "known_best": {
+  "value": 17,
+  "direction": "max",
+  "source": "Greenwood and Gleason 1955: R(4,4) = 18",
+  "as_of": "2026-12-25"
+ },
+ "verifier": {
+  "kind": "certificate",
+  "checker": {
+   "path": "checkers/ramsey.py",
+   "sha256": "211d7ee89577175297ca79d11a4f3e45f9c70113218e4d6b7cbcdc78c3488a13"
+  },
+  "params": {
+   "n": 17,
+   "clique": 4,
+   "independent": 4
+  },
+  "selftest": {
+   "artifact": {
+    "path": "artifacts/ramsey-4-4.json",
+    "sha256": "f049fa4b0c549c8646b047431e2841fbb91720681467eff5ef53598d07121f55"
+   },
+   "bad": [
+    {
+     "path": "artifacts/known-bad/ramsey-4-4-one-edge-added.json",
+     "sha256": "dd00ec64f989c2b0c85b33069a15a44e1515af64435a2d8b3ef346d39a98e13f"
+    },
+    {
+     "path": "artifacts/known-bad/ramsey-4-4-too-small.json",
+     "sha256": "35f5b894bce624bc499812f0746fe4690798963c22ae2e0f798d1cafe756c1d9"
+    }
+   ]
+  },
+  "seconds": 60
+ },
+ "literature": {
+  "openalex_fields": [
+   26
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "A fixture, not a target: the answer has been known since 1955."
+}

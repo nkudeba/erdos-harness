@@ -1,0 +1,30 @@
+{
+ "schema_version": 2,
+ "namespace": "examples",
+ "id": "two-level-occupation",
+ "field": "science",
+ "source": {
+  "ref": "Textbook fact of statistical mechanics",
+  "url": null
+ },
+ "statement": "In a system with two states, of energy 0 and e > 0, at temperature T > 0, is the upper state always occupied less than the lower one?",
+ "open": false,
+ "success": "a Lean theorem that exp(-e/T) < 1 for all real e > 0 and T > 0",
+ "known_best": null,
+ "verifier": {
+  "kind": "lean"
+ },
+ "assumptions": [
+  "thermal equilibrium: the occupation of a state is proportional to exp(-E/T)",
+  "neither state is degenerate"
+ ],
+ "literature": {
+  "openalex_fields": [
+   31
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "A fixture. Its verdict is about the model, not about nature."
+}

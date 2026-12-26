@@ -1,0 +1,49 @@
+{
+ "schema_version": 2,
+ "namespace": "examples",
+ "id": "kepler",
+ "field": "science",
+ "source": {
+  "ref": "J. Kepler, Harmonices Mundi, 1619; orbital elements are rounded textbook values, typed in for this fixture",
+  "url": null
+ },
+ "statement": "Which law predicts the orbital period of a body from its semi-major axis?",
+ "open": false,
+ "success": "mean absolute relative error at most 0.02 on the eight bodies left out, and better than a law proportional to distance",
+ "known_best": null,
+ "verifier": {
+  "kind": "held-out",
+  "metric": "mare",
+  "threshold": "0.02",
+  "alpha": "0.05",
+  "looks": 1,
+  "target": "period_years"
+ },
+ "data": {
+  "train": {
+   "path": "data/kepler-train.json",
+   "sha256": "b3f2662313c8baca7329f6ca8ee8408d4da2191448a836d70c5c9515be46fe10"
+  },
+  "inputs": {
+   "path": "data/kepler-inputs.json",
+   "sha256": "b90260d45ce7df53dc618e965614bbd6591aa4e98704214bbd9d9331343499f1"
+  },
+  "baseline": {
+   "path": "data/kepler-baseline.json",
+   "sha256": "f5fd5fb26ebec84a990927db3836b01dd96049e3788ebf69e469caa4ce2169e6"
+  },
+  "held_out": {
+   "path": "data/kepler-held-out.json",
+   "sha256": "6fa1d5ba47292134f898292ccd4880d6d8da88085966074d6757ba7d7358dfbc"
+  }
+ },
+ "literature": {
+  "openalex_fields": [
+   31
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "A fixture. Everybody knows this law and the held-out file is in the repository, so a pass here tests the code and nothing else."
+}

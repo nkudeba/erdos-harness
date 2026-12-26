@@ -44,7 +44,8 @@ def summarize(run, root=ROOT, aliases=None):
     if not isinstance(state,dict):return None
     problem=state.get('problem_input') or {}
     pid=problem.get('id')
-    if not str(pid).isdigit():
+    if problem.get('slug'):return None
+    if pid is None:
         m=re.search(r'erdos(\d+)',str(run.relative_to(root/'runs')));pid=m.group(1) if m else None
     # A benchmark run (time-split or masked deductive) is filed under a synthetic id; publish it under its
     # catalogue number. Only the allowlisted status fields below ever leave this machine, for any run.

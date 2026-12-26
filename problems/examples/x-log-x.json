@@ -1,0 +1,33 @@
+{
+ "schema_version": 2,
+ "namespace": "examples",
+ "id": "x-log-x",
+ "field": "math",
+ "source": {
+  "ref": "Calculus: the minimum is -1/e = -0.36787...",
+  "url": null
+ },
+ "statement": "Is x log x at least -0.37 for every x in [1/10, 1]?",
+ "open": false,
+ "success": "an enclosure of x log x on the whole interval whose lower end is at least -0.37",
+ "known_best": null,
+ "verifier": {
+  "kind": "enclosure",
+  "expr": "x * log(x)",
+  "domain": [
+   "1/10",
+   "1"
+  ],
+  "at_least": "-0.37",
+  "seconds": 60
+ },
+ "literature": {
+  "openalex_fields": [
+   26
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "A fixture."
+}

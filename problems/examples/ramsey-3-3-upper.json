@@ -1,0 +1,42 @@
+{
+ "schema_version": 2,
+ "namespace": "examples",
+ "id": "ramsey-3-3-upper",
+ "field": "math",
+ "source": {
+  "ref": "Folklore; W. L. Putnam competition 1953",
+  "url": null
+ },
+ "statement": "Does every red-blue colouring of the edges of the complete graph on 6 vertices contain a triangle of one colour?",
+ "open": false,
+ "success": "a refutation of the frozen CNF, which says that a colouring with no such triangle exists",
+ "known_best": null,
+ "verifier": {
+  "kind": "unsat",
+  "cnf": {
+   "path": "data/ramsey-3-3-6.cnf",
+   "sha256": "5210da72b42bb293c0eafa591e43aed6564e7aa1095ecc25f7dcad4213c8b5f6"
+  },
+  "format": "drat",
+  "control": {
+   "cnf": {
+    "path": "data/ramsey-3-3-5.cnf",
+    "sha256": "ad26de83447c7b870d2784f4c8c2389b16bf538f68533640b4e4266ef0d2b57e"
+   },
+   "model": {
+    "path": "data/ramsey-3-3-5-colouring.json",
+    "sha256": "37e4f587178fb63434210f86005f003c973769f27f4fa2aa656afcd854aec6f0"
+   }
+  },
+  "seconds": 60
+ },
+ "literature": {
+  "openalex_fields": [
+   26
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "A fixture. The control is the same encoding for 5 vertices, where a colouring exists. The verdict covers the CNF only."
+}
