@@ -1387,6 +1387,8 @@ The order that worked on 2026-12-25, and what skipping a step cost:
 2. A small exact experiment that could kill the idea within a minute.
 3. The proof, then Lean early: it is the cheapest strict referee (Lean and Mathlib are in WSL, `~/formal`; never run `lake update`).
 4. A hostile referee who reads the source before our text, and writes their own checker before opening ours.
+   Then they forge a certificate, not only damage one: a negative unit and an empty loop got two false bounds past a checker that had
+   refused 14 damaged copies. A checker must test its settings (signs, counts at least 1) and refuse `python -O`.
 5. Search again before telling anyone it is new. Say "nothing found in X, Y, Z", not "new".
 
 ## Soundness, containment and judging (2026-12-25)

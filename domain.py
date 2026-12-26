@@ -1303,7 +1303,7 @@ def report_line(spec: Spec, v: dict) -> str:
 
 def _mutants(data: bytes) -> list[tuple[str, bytes]]:
     """(family, bytes). `garbage` must be rejected whatever the problem is. `value` changes one number, text or list element of a valid
-    artifact: a few may still be valid, but a checker that takes them all does not look at the mathematics."""
+    artifact, `forged NAME` one setting everywhere: a few may still be valid, but a checker that takes them all does not look at the mathematics."""
     rng, doc = random.Random(0), strict_json(data)
 
     def slots(c):
@@ -1329,6 +1329,15 @@ def _mutants(data: bytes) -> list[tuple[str, bytes]]:
         edit(*list(slots(d))[i])
         if d != doc:
             out[_canon(d)] = ("value", json.dumps(d).encode())
+    # One forged setting is lost among thousands of data entries, so each named number is negated and each named list emptied, wherever it
+    # occurs: on 2026-12-25 a referee got two false bounds past a checker that refused 14 damaged copies, by a negative unit and an empty loop.
+    for name in sorted({k for c, k in every if isinstance(c, dict)})[:12]:
+        d = copy.deepcopy(doc)
+        for c, k in list(slots(d)):
+            if isinstance(c, dict) and k == name and k in c and (isinstance(c[k], list) or type(c[k]) is int):
+                c[k] = [] if isinstance(c[k], list) else -c[k] or -1
+        if d != doc:
+            out[_canon(d)] = (f"forged {name}", json.dumps(d).encode())
     return [("garbage", g) for g in (b"", b"null", b"[]", b"{}", b"0", b'"CERTIFIED"', data[:len(data) // 2])] + list(out.values())
 
 
@@ -1352,12 +1361,12 @@ def checker_selftest(spec: Spec, good_artifact=None, runner=None) -> dict:
                 + ("" if "params" in st else "; if that has another size than the claim, give the self-test its own `params`")}
     for family, data in _mutants(good) + bad:
         taken = accepts(data)[0] not in NO_AWARD or (family == "known bad" and run.params is not None and accepts(data, params=None)[0] not in NO_AWARD)
-        if taken and family != "value":
+        if taken and family in ("garbage", "known bad"):
             return {**out, "why": f"it accepts {family}: {data[:60]!r}"}
-        if family == "value":
+        if family not in ("garbage", "known bad"):
             out["near_misses"] += 1
             out["rejected"] += not taken
-            out["survivors"] += [data[:300].decode("utf-8", "replace")] if taken else []
+            out["survivors"] += [("" if family == "value" else f"{family}: ") + data[:300].decode("utf-8", "replace")] if taken else []
     if not out["rejected"]:
         return {**out, "why": f"it accepts all {out['near_misses']} corrupted copies of a valid artifact"}
     return {**out, "ok": True, "why": f"{out['rejected']} of {out['near_misses']} corrupted copies rejected"}

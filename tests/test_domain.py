@@ -329,6 +329,21 @@ class Certificates(Case):
         self.assertFalse(r["ok"])
         self.assertIn("known bad", r["why"])
 
+    def test_a_forged_setting_that_empties_a_loop_is_named(self):
+        # 2026-12-25: a percolation checker refused 14 damaged certificates and certified a false bound for m = -1 (nothing looped over)
+        # and for a negative unit (every inequality turned round)
+        code = ("def check(doc, params):\n    if not isinstance(doc, dict) or set(doc) != {'marks', 'steps', 'unit'} or not doc['marks']:\n"
+                "        return False, 'form'\n    m = doc['marks']\n    for k in range(doc['steps']{guard}):\n"
+                "        if m != [0, 1, 4, 6] or k > 5:\n            return False, 'wrong'\n    if len(m) != 4 or m[1] == 1 and m[2] == 2:\n"
+                "        return False, 'wrong'\n    return True, 'fine'\n")
+        good = {"marks": [0, 1, 4, 6], "steps": 5, "unit": 7}
+        for guard, named in (("", ["forged steps", "forged unit"]), (" if doc['steps'] > 0 < doc['unit'] else 9", [])):
+            files = {"artifact": self.put("good.json", good), "bad": [self.put("wrong.json", {**good, "marks": [0, 1, 2, 3]})]}
+            spec = self.spec({"kind": "certificate", "checker": self.put("c.py", code.replace("{guard}", guard)), "params": {}, "selftest": files})
+            r = D.checker_selftest(spec, runner=plain)
+            self.assertTrue(r["ok"], r)
+            self.assertEqual([x.split(":")[0] for x in r["survivors"] if x.startswith("forged")], named)
+
     def test_the_selftest_may_use_a_smaller_known_object(self):
         good, bad = self.put("good.json", {"marks": [0, 1, 3]}), self.put("bad.json", {"marks": [0, 1, 2]})
         v = {"kind": "certificate", "checker": self.put("c.py", CHECKER), "params": {"length": 6, "marks": 4}, "selftest": {"artifact": good, "bad": [bad]}}
@@ -1341,7 +1356,10 @@ class HarnessHooks(Case):
     def test_no_done_file_says_0_for_a_theorem_about_a_model(self):
         import inspect
         import harness as H
-        from tests.test_reverify import FakeHarness
+        try:
+            from tests.test_reverify import FakeHarness
+        except ModuleNotFoundError as e:
+            self.skipTest(f"needs Linux: {e}")
         for f in (H.Harness.run_open, H.Harness._run_program_deductive):
             self.assertIn("domain.cap_exit(self.problem, ", inspect.getsource(f))
         for field, want in (("science", 3), ("math", 0)):
