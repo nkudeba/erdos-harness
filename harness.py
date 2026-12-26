@@ -403,13 +403,23 @@ class ClaudeCliBackend:
         "in the requested format."
     )
 
+    # A problem from outside the catalogue (domain.py) has no page or thread there, and its literature may not be mathematics.
+    FOREIGN_WEB_SYSTEM_PROMPT = (
+        "You are the literature-search stage of a research harness. The problem may come from any part of mathematics, logic, "
+        "computer science or natural science. You may use WebSearch freely and WebFetch on scholarly sources of its field: "
+        "preprint servers, journals and publishers, authors' pages, reference tables and databases, MathOverflow, Zenodo "
+        "records. NEVER open a Lean proof repository, and never quote Lean code from the web — the harness must find proofs "
+        "itself. Keep fetches few (≤ 6) and answer in the requested format."
+    )
+
     # The novelty check reads the literature itself: an author's page or a journal can hold the one paper that decides
     # it (#691's check, 2026-10-21, could not open Hall-Tenenbaum 1992 under WEB_SYSTEM_PROMPT's three domains).
     NOVELTY_WEB_SYSTEM_PROMPT = (
-        "You check whether a mathematical result is already known. You may use WebSearch freely and WebFetch on any "
-        "mathematics source: arXiv, journals and publishers, authors' pages, MathOverflow, erdosproblems.com and its forum "
-        "and proof-claims pages. NEVER open a Lean proof repository (github.com/plby/lean-proofs, google-deepmind/"
-        "formal-conjectures or any other), and never quote Lean code. At most 8 fetches. Answer in the requested format."
+        "You check whether a result is already known. You may use WebSearch freely and WebFetch on any scholarly source: "
+        "arXiv, journals and publishers, authors' pages, MathOverflow, erdosproblems.com and its forum and proof-claims "
+        "pages, Zenodo records, and the issues and descriptions of GitHub repositories that claim a result. NEVER open a Lean "
+        "proof repository (github.com/plby/lean-proofs, google-deepmind/formal-conjectures or any other), and never quote "
+        "Lean code. At most 8 fetches. Answer in the requested format."
     )
 
     def complete_web(self, purpose: str, prompt: str, budget_usd: float = 3.0, max_turns: int = 10,
@@ -4507,9 +4517,9 @@ def engine_literature_check(call, search, s: "EngineSettings", statement: str, c
     return rec
 
 
-LIT_WEB_PROMPT = """You check whether a mathematical result is already known. Search the web: arXiv, MathOverflow, the
-problem's erdosproblems.com page, its forum thread and its proof-claims page (where AI-assisted results often appear
-first), and journals as web search finds them. Search by topic words, not only by a paper's name or number, and put at
+LIT_WEB_PROMPT = """You check whether a result is already known. Search the web: arXiv, MathOverflow, for an Erdős problem
+its erdosproblems.com page, forum thread and proof-claims page (where AI-assisted results often appear first), and
+journals as web search finds them. Search by topic words, not only by a paper's name or number, and put at
 least one search each to github.com and zenodo.org: machine-made results often appear there days before any paper, or only
 there. Judge a repository by its title and description; do not open a Lean proof repository. Use at most 8 searches and 6
 fetches.
@@ -8855,7 +8865,8 @@ class Harness:
             self.log.event("llm", "request", purpose="literature-web", chars=len(prompt))
             t0 = time.time()
             try:
-                text = self.llm.complete_web("literature", prompt, budget_usd=getattr(self.args, "web_budget", 3.0))
+                text = self.llm.complete_web("literature", prompt, budget_usd=getattr(self.args, "web_budget", 3.0),
+                                             **({"system": ClaudeCliBackend.FOREIGN_WEB_SYSTEM_PROMPT} if domain.is_foreign(self.problem) else {}))
             except RuntimeError as error:
                 meta = getattr(self.llm, "last_meta", {}) or {}
                 self.log.event("llm", "response_failed", purpose="literature-web",

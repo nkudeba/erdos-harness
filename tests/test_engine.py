@@ -3,6 +3,7 @@ adversary and novelty judges, the meta-review round, and the stage's outputs. No
 goes through a scripted fake `call`, and every research session through a fake `session`."""
 import json, sys, tempfile, threading, unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -2155,5 +2156,24 @@ class WebAnswers(unittest.TestCase):
         system = seen["argv"][seen["argv"].index("--system-prompt") + 1]
         self.assertIn("authors' pages", system)
         self.assertIn("NEVER open a Lean proof repository", system)
+        for place in ("Zenodo", "GitHub"):                              # what the prompt asks to search, the system prompt must allow
+            self.assertIn(place.lower(), H.LIT_WEB_PROMPT.lower())
+            self.assertIn(place, system)
         b.complete_web("literature", "p")                               # the literature stage keeps its own rules
         self.assertIn("ONLY on", seen["argv"][seen["argv"].index("--system-prompt") + 1])
+
+    def test_a_problem_from_outside_the_catalogue_is_not_sent_to_three_sites_only(self):
+        for problem, foreign in (({"id": "7", "url": "https://www.erdosproblems.com/7"}, False), ({"id": "20000001", "slug": "x/y"}, True)):
+            seen, h = {}, object.__new__(H.Harness)
+            h.problem, h.state, h.log = problem, {}, SimpleNamespace(event=lambda *a, **k: None)
+            h.args = SimpleNamespace(skip_literature=False, literature_web=True)
+            h._outbound, h.save = lambda p: p, lambda: None
+            def web(purpose, prompt, **k):
+                seen.update(k)
+                raise RuntimeError("stop here")
+            h.llm = SimpleNamespace(complete_web=web)
+            with patch.object(H, "literature_prompt", return_value="p"), self.assertRaises(RuntimeError):
+                h.stage_literature()
+            system = seen.get("system") or H.ClaudeCliBackend.WEB_SYSTEM_PROMPT
+            self.assertEqual("ONLY on: erdosproblems.com" in system, not foreign)
+            self.assertIn("NEVER open", system)
