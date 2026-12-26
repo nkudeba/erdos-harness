@@ -1,0 +1,42 @@
+3 q19_r3_n30_g00062.txt.idx 2 END q=19 r=3 start=30 bestN=0 lastTarget=31 bestV=1 it=204800 bumps=0 flats=0 kicks=0 secs=5.0
+3 q19_r3_n30_g00063.txt.idx 1 END q=19 r=3 start=30 bestN=0 lastTarget=31 bestV=1 it=203520 bumps=0 flats=0 kicks=0 secs=5.0
+3 q19_r3_n30_g00062.txt.idx 1 END q=19 r=3 start=30 bestN=0 lastTarget=31 bestV=1 it=206848 bumps=0 flats=0 kicks=0 secs=5.0
+3 q19_r3_n30_g00063.txt.idx 2 END q=19 r=3 start=30 bestN=0 lastTarget=31 bestV=1 it=219648 bumps=0 flats=0 kicks=0 secs=5.0
+3 q19_r3_n30_g00069.txt.idx 1 END q=19 r=3 start=30 bestN=0 lastTarget=31 bestV=1 it=220672 bumps=0 flats=0 kicks=0 secs=5.0
+3 q19_r3_n30_g00069.txt.idx 2 END q=19 r=3 start=30 bestN=0 lastTarget=31 bestV=1 it=221184 bumps=0 flats=0 kicks=0 secs=5.0
+3 q19_r3_n30_g00071.txt.idx 2 FOUND q=19 r=3 n=31 start=30 it=30588 secs=0.87 bumps=0 kicks=0
+12 q19_r12_n204_g00035.txt.idx 1 FOUND q=19 r=12 n=205 start=204 it=20376 secs=1.33 bumps=0 kicks=0
+12 q19_r12_n204_g00035.txt.idx 2 FOUND q=19 r=12 n=205 start=204 it=9404 secs=0.83 bumps=0 kicks=0
+3 q19_r3_n30_g00071.txt.idx 1 FOUND q=19 r=3 n=31 start=30 it=132909 secs=4.09 bumps=0 kicks=0
+12 q19_r12_n204_g00055.txt.idx 1 FOUND q=19 r=12 n=205 start=204 it=6173 secs=0.30 bumps=0 kicks=0
+12 q19_r12_n204_g00055.txt.idx 2 FOUND q=19 r=12 n=205 start=204 it=5804 secs=0.33 bumps=0 kicks=0
+12 q19_r12_n204_g00066.txt.idx 1 FOUND q=19 r=12 n=205 start=204 it=11144 secs=1.09 bumps=0 kicks=0
+12 q19_r12_n204_g00066.txt.idx 2 FOUND q=19 r=12 n=205 start=204 it=2404 secs=0.16 bumps=0 kicks=0
+12 q19_r12_n204_g00054.txt.idx 1 END q=19 r=12 start=204 bestN=0 lastTarget=205 bestV=3 it=35584 bumps=0 flats=0 kicks=0 secs=5.0
+12 q19_r12_n204_g00054.txt.idx 2 END q=19 r=12 start=204 bestN=0 lastTarget=205 bestV=3 it=35072 bumps=0 flats=0 kicks=0 secs=5.0
+7 q19_r7_n103_g00035.txt.idx 1 END q=19 r=7 start=103 bestN=0 lastTarget=105 bestV=7 it=54784 bumps=0 flats=0 kicks=0 secs=5.0
+7 q19_r7_n103_g00035.txt.idx 2 END q=19 r=7 start=103 bestN=0 lastTarget=105 bestV=7 it=54016 bumps=0 flats=0 kicks=0 secs=5.0
+7 q19_r7_n103_g00048.txt.idx 1 END q=19 r=7 start=103 bestN=0 lastTarget=105 bestV=7 it=55296 bumps=0 flats=0 kicks=0 secs=5.0
+7 q19_r7_n103_g00048.txt.idx 2 END q=19 r=7 start=103 bestN=0 lastTarget=105 bestV=7 it=68608 bumps=0 flats=0 kicks=0 secs=5.0
+7 q19_r7_n103_g00053.txt.idx 1 END q=19 r=7 start=103 bestN=0 lastTarget=105 bestV=3 it=70656 bumps=0 flats=0 kicks=0 secs=5.0
+7 q19_r7_n103_g00053.txt.idx 2 END q=19 r=7 start=103 bestN=0 lastTarget=105 bestV=3 it=69888 bumps=0 flats=0 kicks=0 secs=5.0
+7 q19_r7_n103_g00055.txt.idx 1 END q=19 r=7 start=103 bestN=0 lastTarget=105 bestV=6 it=65536 bumps=0 flats=0 kicks=0 secs=5.0
+7 q19_r7_n103_g00055.txt.idx 2 END q=19 r=7 start=103 bestN=0 lastTarget=105 bestV=6 it=66560 bumps=0 flats=0 kicks=0 secs=5.0
+9 q19_r9_n145_g00038.txt.idx 1 END q=19 r=9 start=145 bestN=0 lastTarget=147 bestV=1 it=90368 bumps=0 flats=0 kicks=0 secs=5.0
+9 q19_r9_n145_g00038.txt.idx 2 END q=19 r=9 start=145 bestN=0 lastTarget=147 bestV=1 it=85504 bumps=0 flats=0 kicks=0 secs=5.0
+9 q19_r9_n145_g00058.txt.idx 1 END q=19 r=9 start=145 bestN=0 lastTarget=147 bestV=1 it=92416 bumps=0 flats=0 kicks=0 secs=5.0
+9 q19_r9_n145_g00058.txt.idx 2 END q=19 r=9 start=145 bestN=0 lastTarget=147 bestV=1 it=92160 bumps=0 flats=0 kicks=0 secs=5.0
+9 q19_r9_n145_g00059.txt.idx 1 END q=19 r=9 start=145 bestN=0 lastTarget=147 bestV=1 it=110592 bumps=0 flats=0 kicks=0 secs=5.0
+9 q19_r9_n145_g00059.txt.idx 2 END q=19 r=9 start=145 bestN=0 lastTarget=147 bestV=1 it=111872 bumps=0 flats=0 kicks=0 secs=5.0
+17 q19_r17_n303_g00062.txt.idx 1 FOUND q=19 r=17 n=305 start=303 it=8 secs=0.00 bumps=0 kicks=0
+17 q19_r17_n303_g00062.txt.idx 2 FOUND q=19 r=17 n=305 start=303 it=9 secs=0.00 bumps=0 kicks=0
+17 q19_r17_n303_g00073.txt.idx 1 FOUND q=19 r=17 n=305 start=303 it=15 secs=0.00 bumps=0 kicks=0
+17 q19_r17_n303_g00073.txt.idx 2 FOUND q=19 r=17 n=305 start=303 it=34 secs=0.00 bumps=0 kicks=0
+9 q19_r9_n145_g00066.txt.idx 1 END q=19 r=9 start=145 bestN=0 lastTarget=147 bestV=1 it=111104 bumps=0 flats=0 kicks=0 secs=5.0
+14 q19_r14_n242_g00035.txt.idx 2 FOUND q=19 r=14 n=244 start=242 it=112 secs=0.01 bumps=0 kicks=0
+14 q19_r14_n242_g00055.txt.idx 1 FOUND q=19 r=14 n=244 start=242 it=6674 secs=0.51 bumps=0 kicks=0
+14 q19_r14_n242_g00035.txt.idx 1 FOUND q=19 r=14 n=244 start=242 it=13586 secs=1.04 bumps=0 kicks=0
+14 q19_r14_n242_g00055.txt.idx 2 FOUND q=19 r=14 n=244 start=242 it=6194 secs=0.52 bumps=0 kicks=0
+9 q19_r9_n145_g00066.txt.idx 2 END q=19 r=9 start=145 bestN=0 lastTarget=147 bestV=1 it=85248 bumps=0 flats=0 kicks=0 secs=5.0
+14 q19_r14_n242_g00066.txt.idx 1 END q=19 r=14 start=242 bestN=0 lastTarget=244 bestV=2 it=49408 bumps=0 flats=0 kicks=0 secs=5.0
+14 q19_r14_n242_g00066.txt.idx 2 END q=19 r=14 start=242 bestN=0 lastTarget=244 bestV=1 it=44544 bumps=0 flats=0 kicks=0 secs=5.0

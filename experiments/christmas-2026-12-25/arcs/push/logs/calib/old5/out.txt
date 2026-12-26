@@ -1,0 +1,78 @@
+10 q19_r10_n171_g00003.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00003.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00003.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00015.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00015.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00015.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00027.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00027.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00027.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00035.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00035.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00035.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00036.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00036.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00036.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00038.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00038.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00038.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00049.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00049.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00049.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00057.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00057.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00057.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00058.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00058.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00058.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00059.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00059.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00059.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00069.txt.idx 1 FOUND q=19 r=10 n=172 it=3 secs=0.0
+10 q19_r10_n171_g00069.txt.idx 2 FOUND q=19 r=10 n=172 it=3 secs=0.0
+10 q19_r10_n171_g00069.txt.idx 3 FOUND q=19 r=10 n=172 it=3 secs=0.0
+10 q19_r10_n171_g00071.txt.idx 1 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00071.txt.idx 2 FOUND q=19 r=10 n=172 it=0 secs=0.0
+10 q19_r10_n171_g00071.txt.idx 3 FOUND q=19 r=10 n=172 it=0 secs=0.0
+17 q19_r17_n304_g00035.txt.idx 1 FOUND q=19 r=17 n=305 it=288 secs=0.0
+17 q19_r17_n304_g00035.txt.idx 2 FOUND q=19 r=17 n=305 it=142 secs=0.0
+17 q19_r17_n304_g00035.txt.idx 3 FOUND q=19 r=17 n=305 it=250 secs=0.0
+17 q19_r17_n304_g00055.txt.idx 1 FOUND q=19 r=17 n=305 it=0 secs=0.0
+17 q19_r17_n304_g00055.txt.idx 2 FOUND q=19 r=17 n=305 it=0 secs=0.0
+17 q19_r17_n304_g00055.txt.idx 3 FOUND q=19 r=17 n=305 it=0 secs=0.0
+17 q19_r17_n304_g00069.txt.idx 2 FOUND q=19 r=17 n=305 it=9 secs=0.0
+17 q19_r17_n304_g00069.txt.idx 1 FOUND q=19 r=17 n=305 it=7 secs=0.0
+17 q19_r17_n304_g00069.txt.idx 3 FOUND q=19 r=17 n=305 it=8 secs=0.0
+17 q19_r17_n304_g00072.txt.idx 2 FOUND q=19 r=17 n=305 it=9 secs=0.0
+17 q19_r17_n304_g00072.txt.idx 1 FOUND q=19 r=17 n=305 it=21 secs=0.0
+17 q19_r17_n304_g00072.txt.idx 3 FOUND q=19 r=17 n=305 it=19 secs=0.0
+3 q19_r3_n30_g00062.txt.idx 1 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=153600 secs=5.0
+3 q19_r3_n30_g00062.txt.idx 2 END q=19 r=3 bestN=0 lastTarget=31 bestV=1 it=205824 secs=5.0
+3 q19_r3_n30_g00062.txt.idx 3 END q=19 r=3 bestN=0 lastTarget=31 bestV=1 it=198656 secs=5.0
+3 q19_r3_n30_g00063.txt.idx 1 FOUND q=19 r=3 n=31 it=170393 secs=3.7
+3 q19_r3_n30_g00063.txt.idx 2 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=242688 secs=5.0
+3 q19_r3_n30_g00063.txt.idx 3 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=220160 secs=5.0
+3 q19_r3_n30_g00069.txt.idx 1 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=244736 secs=5.0
+3 q19_r3_n30_g00069.txt.idx 2 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=245760 secs=5.0
+3 q19_r3_n30_g00069.txt.idx 3 END q=19 r=3 bestN=0 lastTarget=31 bestV=1 it=154624 secs=5.0
+3 q19_r3_n30_g00071.txt.idx 3 FOUND q=19 r=3 n=31 it=71816 secs=3.4
+3 q19_r3_n30_g00071.txt.idx 1 END q=19 r=3 bestN=0 lastTarget=31 bestV=1 it=257024 secs=5.0
+3 q19_r3_n30_g00071.txt.idx 2 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=269312 secs=5.0
+3 q19_r3_n30_g00073.txt.idx 1 END q=19 r=3 bestN=0 lastTarget=31 bestV=1 it=208896 secs=5.0
+3 q19_r3_n30_g00073.txt.idx 2 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=222208 secs=5.0
+3 q19_r3_n30_g00073.txt.idx 3 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=106496 secs=5.0
+3 q19_r3_n30_g00094.txt.idx 1 END q=19 r=3 bestN=0 lastTarget=31 bestV=1 it=193536 secs=5.0
+3 q19_r3_n30_g00094.txt.idx 2 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=199680 secs=5.0
+12 q19_r12_n204_g00035.txt.idx 1 FOUND q=19 r=12 n=205 it=377 secs=0.0
+3 q19_r3_n30_g00094.txt.idx 3 END q=19 r=3 bestN=0 lastTarget=31 bestV=2 it=198656 secs=5.0
+12 q19_r12_n204_g00035.txt.idx 2 END q=19 r=12 bestN=0 lastTarget=205 bestV=11 it=41984 secs=5.1
+12 q19_r12_n204_g00035.txt.idx 3 END q=19 r=12 bestN=0 lastTarget=205 bestV=13 it=29696 secs=5.0
+12 q19_r12_n204_g00054.txt.idx 1 END q=19 r=12 bestN=0 lastTarget=205 bestV=10 it=31744 secs=5.1
+12 q19_r12_n204_g00054.txt.idx 2 END q=19 r=12 bestN=0 lastTarget=205 bestV=12 it=21504 secs=5.3
+12 q19_r12_n204_g00054.txt.idx 3 END q=19 r=12 bestN=0 lastTarget=205 bestV=11 it=25600 secs=5.3
+12 q19_r12_n204_g00055.txt.idx 1 FOUND q=19 r=12 n=205 it=11301 secs=1.9
+12 q19_r12_n204_g00055.txt.idx 2 END q=19 r=12 bestN=0 lastTarget=205 bestV=11 it=29696 secs=5.1
+12 q19_r12_n204_g00066.txt.idx 2 FOUND q=19 r=12 n=205 it=1528 secs=0.1
+12 q19_r12_n204_g00055.txt.idx 3 END q=19 r=12 bestN=0 lastTarget=205 bestV=12 it=34816 secs=5.1
+12 q19_r12_n204_g00066.txt.idx 1 FOUND q=19 r=12 n=205 it=4589 secs=0.7
+12 q19_r12_n204_g00066.txt.idx 3 END q=19 r=12 bestN=0 lastTarget=205 bestV=12 it=23552 secs=5.1

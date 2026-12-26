@@ -101,3 +101,85 @@ Closed entries usable for calibration: q=11 r=2..4,6,7,8; q=13 r=2,3,7,8,9; q=17
   File `found/q17_r14_n222_q17r14n221g00057_s1.txt`. check_arc.py: PASS, n=222, max 14 on a line, secant distribution
   {0:4, 8:1, 9:2, 10:7, 11:12, 12:43, 13:80, 14:158}. check_independent.py: PASS (same distribution, sum checks True,
   largest line from pairs 14). The other r=14 start (g00055, 221) failed in its 12 s (V=1).
+- 19:12 point-level LNS from the g00055 205-arc (240 s, 81 LNS sub-solves of up to 3e5 nodes): stays at 205. No 206.
+- 19:13 push from the (222,14)-arc to 223 (3 x 60 s) and 5 more seeds x 30 s on each r=14 221-start: queued on 1 thread.
+- q=17 repair so far (12 s per start, deficit-0 starts): best V=1 (one excess point) at r=3 (29), r=5 (62), r=13 (206),
+  r=15 (240) and on all 17 deduplicated r=16 starts (257); V=2-3 at r=6 (80 from 79), r=7 (96); V=6-9 at r=4, r=6 from 78.
+- 19:15 q=13 sweep (83 groups) matches the table for every r = 2..12 (closed r=2,3,7,8,9 reproduced; open r=4,5,6,10,11,12
+  equal to the table, nothing above). Queue rebuilt: q=17 rest, then q=13 (83 deduplicated starts), then rest of A, 2 threads.
+  After the q=11 sweep: extra tabu seeds on the 30 q=17 groups of order <= 16 (`reseed.sh`) for more starts.
+- 19:15 a second (222,14)-arc in PG(2,17), from the 220-point tabu union of g00058 (order 3, cyclic) — a deficit-2 start.
+  Both checkers PASS; same secant distribution as the first (possibly equivalent). `found/q17_r14_n222_q17r14n220g00058_s1.txt`.
+- Push to (223,14): 2 x 60 s from the 222-arc so far, best V=2.
+- **19:17 (168,11)-arc in PG(2,17)** — above the table as read at 17:23 (Ball: 167-171), not in the Zenodo set.
+  Start: the 165-point tabu union of g00057 (order 4, subgroup of PGL(2,17) on the conic) — deficit 2, target 168 directly
+  (3 points added, then swaps; 89,932 swaps, 6.3 s). File `found/q17_r11_n168_q17r11n165g00057_s1.txt`.
+  check_arc.py PASS: n=168, max 11 on a line, secant distribution {0:3, 2:8, 3:4, 7:2, 8:15, 9:51, 10:61, 11:163};
+  check_independent.py PASS (same distribution, sum checks True, largest line from pairs 11).
+  Other r=11 starts: 166 (g00045, g00048, g00054) V=4-5; 165 (g00051) V=1.
+- 19:16-19:18 more (222,14)-arcs from g00057 (seeds 2, 3), g00055 (221-start, seeds 2, 3) and g00045 (219-start, order 12,
+  deficit 3). All pass both checkers, all with the same secant distribution {0:4, 8:1, 9:2, 10:7, 11:12, 12:43, 13:80, 14:158}.
+- 19:21 push (222,14) -> 223: 3 x 60 s, best V=2. 10 more runs from the 221-starts (seeds 2-6, 30 s) all gave 222 again.
+- 19:25 first feature table (`~/arcsP/features.txt`, all starts run so far). Success by entry (starts with a success / starts):
+  q19 r=12 4/5, q17 r=14 5/5 (incl. deficit-3 starts 218 and 219 -> 222), q17 r=11 1/5; every other entry 0
+  (q19: 0/91 over 13 entries, q16: 0/149 over 8 entries, q17: 0/99 over 10 entries, q13: 0/17).
+  The start features do not separate successes from failures: successful starts have 118-159 full lines and
+  f0 = f1 = 0 in most cases (no outside point that is free or on only one full line), exactly like failed starts.
+  **Success is a property of the entry, not of the start**: where it works, nearly every start of the entry works
+  (also deficit 2-3 starts and starts from groups of order 3, 4, 6, 8, 12, 16, 24); where it fails, all starts fail.
+- 19:29 q=11 sweep (54 groups) reproduces every table value r = 2..10 (open r=5 43, r=9 89, r=10 100 equal to the table;
+  nothing above). Queue C (2 threads): rest of q=17, q=13, q=11 (41 deduplicated starts), then the rest of campaign A.
+  Third thread: push from the (168,11)-arc to 169 + more seeds on the 165-starts, then reruns (40 s, 2 new seeds) of every
+  start whose run ended at V=1 (102 jobs, q=17 first). Fourth thread: `reseed.sh` (2 more tabu seeds on the 30 q=17 groups
+  of order <= 16, r = 3, 5, 11-16).
+- 19:24-19:27 six more (168,11)-arcs (g00057 seeds 2-5, g00051 seeds 3-4; both 165-starts, order 4 and 8 conic subgroups);
+  all 7 have the same secant distribution. Push 168 -> 169: 3 x 45 s from the 168-arc + 8 runs from 165-starts, best V=2.
+- 19:38 q=13: all 83 deduplicated starts (n >= table-3, every open r) failed (no 39/50/65/119/133/146).
+- 19:40 reseed seed 2 gave 50 new deduplicated q=17 starts; queued with targets table+1 (r=11: 169, r=14: 223; job.sh now
+  counts only 169/223 as new for these two r).
+- 19:39 the computer restarted (all runs lost; files kept). Before that: q=11 repair (41 starts) found nothing;
+  near-miss reruns (40 s, 2 new seeds) at q=17 r=13 and r=15 stayed at V=1; r=14 reruns gave 222 again.
+  Partial symmetry (`liftjob.sh`: cyclic subgroups of the order-48 group g00001, q=17 r=16, orders 2-4, 83-163 orbits,
+  tabu from the 256-optimum): no subgroup gives 257 (25 subgroups). lift.py builds only cyclic subgroups, so subgroups
+  of order 6-24 were not tried.
+- 20:17 restarted as asked: q=17 r=11 (target 169), 12 (186), 14 (223), 15 (240) and q=16 r=7 (94), r=9 (130);
+  134 jobs (deduplicated starts n >= table-4 from sol17, the reseeded sol17s2/s3, the colleague's sol16, plus pushes from
+  the found 168- and 222-arcs), 30 s each, seeds 21 and 22, restart every 0.5 s, 4 threads.
+- 20:25 invariants (`invariants.py`: secant distribution + multiset of point types, i.e. the sorted secant sizes through
+  each arc point). Different invariants prove inequivalence; equal ones do not prove equivalence.
+  - q=19 r=12, n=205: my 4 arcs and the colleague's have 5 different invariants -> **5 pairwise inequivalent (205,12)-arcs**
+    (the g00066 arc shares the colleague's secant distribution but not its point types).
+  - q=17 r=11, n=168: all 8 arcs have one invariant (>= 1 class; probably one arc).
+  - q=17 r=14, n=222: all 14 arcs have one invariant (>= 1 class; probably one arc).
+- 20:27 all 26 arcs in `found/` re-checked: check_arc.py PASS and check_independent.py PASS for every one (`found_checks.txt`).
+- 20:33 the requested queue (134 jobs) finished with no gain: q=17 r=11 best V=2 at 169, r=12 V=2 at 186, r=14 V=2 at 223,
+  r=15 V=1 at 240 (all 30 runs), q=16 r=7 V=2 at 94, r=9 V=1 at 130 (= the upper bound).
+- 20:36 last batch: 34 starts that ended at V=1 (q=17 r=3, 5, 13, 16; q=19 r=14, 17), 55 s, restart every 2 s.
+
+## Summary (written 20:40; tables as read at 17:23 Toronto, Ball's page dated 14 Dec 2026; Zenodo 10.5281/zenodo.25010037 v1.6 for q=17)
+
+| q | r | table | ours | inequivalent arcs (by invariants) | starts that worked (group order) | checkers |
+|---|---|---|---|---|---|---|
+| 17 | 11 | 167-171 | **168** | >= 1 (8 arcs, one invariant) | 165-point tabu unions of g00057 (4) and g00051 (8), subgroups of PGL(2,17) on a conic | check_arc + check_independent PASS (8/8) |
+| 17 | 14 | 221-225 | **222** | >= 1 (14 arcs, one invariant) | 218-221-point unions of g00057 (4), g00055 (4), g00058 (3, cyclic), g00045 (12), g00031 (16) | both PASS (14/14) |
+| 19 | 12 | 204-210 | 205 (colleague's entry) | **5** with the colleague's (4 new ones here) | 204-optima of g00055 (A4, 12), g00035 (24), g00066 (8); 203-optimum of g00067 (6) | both PASS (4/4) |
+
+Not improved (best orbit union = table, repair failed): q=11 all 3 open entries, q=13 all 6, q=16 all 8 (r=9 and r=7 one
+or two excess points short), q=17 r=3, 4, 5, 6, 7, 8, 12, 13, 15, 16, q=19 all except r=12.
+Prediction check: I predicted 1 new entry (q=19 r=17 most likely, q=17 large r possible, q=11/13 none). Outcome: 2 new
+entries, both at q=17 (r=11, r=14); q=19 r=17 and the other q=19 guesses failed; q=11/13 none, as predicted. The repair
+improvement prediction (line weights >= 2x) was wrong: weights halved the success rate; restarts gave +50-60%.
+
+What improved the repair: restarting from the symmetric start every 0.5 s (calibration 16/42 vs 9-10/42); line weights
+(PAWS breakout) made it worse (6/42); point-level LNS with exact sub-solves and cyclic-subgroup (partial symmetry) tabu
+found nothing extra. Using MANY starts mattered more than the search itself: tabu (non-exact) unions of small groups
+(orders 3-8) and deficit 2-3 starts produced the q=17 gains.
+
+What the successes have in common: success is a property of the entry, not of the start. In the three entries that moved,
+almost every start moved (q19 r=12 4/5, q17 r=14 5/5 incl. 218->222, q17 r=11 2/5); in the other 40 open entries no start moved (several hundred deduplicated starts, 12-60 s each).
+Start features (number of full lines, outside points on 0/1/2 full lines, group order) do not separate them. The arcs found
+have a few very short secants (q19 r12: 2-4 empty lines plus 9-11 lines with 2-3 points; q17 r11: 3 empty + 12 lines with
+2-3 points; q17 r14: 4 empty lines), i.e. the extra point is paid for by concentrating the deficit on a few lines.
+- 20:42 last batch done: all 34 runs end at V=1 (q=17 r=3, 5, 13, 16; q=19 r=14, 17). No gain.
+  No process of mine is left running in WSL (checked 20:42). Logs copied to `logs/` (campaign.log with NUL bytes from the
+  reboot stripped).
