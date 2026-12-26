@@ -63,9 +63,8 @@ to a dead end, which is exactly the "getting warmer" reading. Two judges on the 
 **Set-up.** One proposer agent per problem wrote four ideas from a brief with no readings (round 1, lenses 0-3), filed in both arms. Rounds 2
 and 3 were to differ: the guided arm sees the board, the readings and the best programs; the unguided arm gets the first brief again.
 
-**What happened.** On q4 and q5 every one of the four round-1 ideas settled every instance, training and held-out (q4: 21 of 21 left,
-q5: 17 of 17). Nothing is left for feedback to improve, so the two arms cannot differ, and rounds 2 and 3 were not run there. (q2 and q3: see
-below when filed.) The test problems were written by an agent with a planted short solution, and a proposer with no feedback finds it at once.
+**What happened.** On all four problems every one of the four round-1 ideas settled every instance, training and held-out: 16 of 16
+ideas complete. Nothing is left for feedback to improve, so the two arms cannot differ, and rounds 2 and 3 were not run. The test problems were written by an agent with a planted short solution, and a proposer with no feedback finds it at once.
 
 **So Test B says nothing yet about problem 3.** It needs problems where a first round does not settle everything: planted problems written
 to resist a first idea, or real record problems (where the compass applies but the answer is unknown). The prediction stays on record.
