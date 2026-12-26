@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "namespace": "arcs",
+ "id": "pg2-19-12",
+ "field": "math",
+ "source": {
+  "ref": "S. Ball, table of bounds on the sizes of the largest (n,r)-arcs in PG(2,q), page dated 14 December 2026",
+  "url": null
+ },
+ "statement": "Is there a set of more than 204 points in the projective plane over the field with 19 elements with at most 12 points on every line? (The table has 204 as the best known size and 210 as the upper bound.)",
+ "open": true,
+ "success": "at least 205 points that the frozen checker accepts",
+ "known_best": {
+  "value": 204,
+  "direction": "max",
+  "source": "Ball's table, lower bound",
+  "as_of": "2026-12-25"
+ },
+ "verifier": {
+  "kind": "certificate",
+  "checker": {
+   "path": "checkers/arc.py",
+   "sha256": "aa30cfe5ba41b2e959ddd07dce33d3cf01a177a0c03eeea85807480e340ca15b"
+  },
+  "params": {
+   "q": 19,
+   "r": 12,
+   "n": 205
+  },
+  "selftest": {
+   "artifact": {
+    "path": "artifacts/conic-19.json",
+    "sha256": "7eba10dc23cc71a3b57ee48559e557c94d3720b93373a072fb6a99549d94936a"
+   },
+   "params": {
+    "q": 19,
+    "r": 2,
+    "n": 20
+   },
+   "bad": [
+    {
+     "path": "artifacts/conic-19-one-point-more.json",
+     "sha256": "957c827c242c85a6b42bf872c65f09106caea6ecb579f985e02b64d9d0fc3aa1"
+    },
+    {
+     "path": "artifacts/conic-19-one-point-short.json",
+     "sha256": "7c418aefbd11cd220b9ff73e39ce6f821968e74e72e895bcd08554bdfba30924"
+    },
+    {
+     "path": "artifacts/conic-19-multiple.json",
+     "sha256": "8868da5e20b93b040f266e3dfbe6b4f1baeee5194cda9ae47a735019e44ea227"
+    }
+   ]
+  },
+  "seconds": 60
+ },
+ "literature": {
+  "openalex_fields": [
+   26
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "On 2026-12-25 a set of 205 points was found here (experiments/christmas-2026-12-25/arcs). Not reviewed or published; a new run should aim at 206."
+}

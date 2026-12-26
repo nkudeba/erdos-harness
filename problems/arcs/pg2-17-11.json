@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "namespace": "arcs",
+ "id": "pg2-17-11",
+ "field": "math",
+ "source": {
+  "ref": "S. Ball, table of bounds on the sizes of the largest (n,r)-arcs in PG(2,q), page dated 14 December 2026",
+  "url": null
+ },
+ "statement": "Is there a set of more than 167 points in the projective plane over the field with 17 elements with at most 11 points on every line? (The table has 167 as the best known size and 171 as the upper bound.)",
+ "open": true,
+ "success": "at least 168 points that the frozen checker accepts",
+ "known_best": {
+  "value": 167,
+  "direction": "max",
+  "source": "Ball's table, lower bound",
+  "as_of": "2026-12-25"
+ },
+ "verifier": {
+  "kind": "certificate",
+  "checker": {
+   "path": "checkers/arc.py",
+   "sha256": "aa30cfe5ba41b2e959ddd07dce33d3cf01a177a0c03eeea85807480e340ca15b"
+  },
+  "params": {
+   "q": 17,
+   "r": 11,
+   "n": 168
+  },
+  "selftest": {
+   "artifact": {
+    "path": "artifacts/conic-17.json",
+    "sha256": "083f25dc6cb39e5463ac782ca2b6e75bc347459ce0ab77d5bd74cea2ddfd056f"
+   },
+   "params": {
+    "q": 17,
+    "r": 2,
+    "n": 18
+   },
+   "bad": [
+    {
+     "path": "artifacts/conic-17-one-point-more.json",
+     "sha256": "dd144f85592bdda36f59d08397a1ab8334502a4ba26de12e5195a37ca81d4ffa"
+    },
+    {
+     "path": "artifacts/conic-17-one-point-short.json",
+     "sha256": "d018b7e4c52e77e0edaf96ff329f68b34301e4e7ed52acd03fd34c7d620ead78"
+    },
+    {
+     "path": "artifacts/conic-17-multiple.json",
+     "sha256": "51d75ad83cec7619b66528f7dc353b3e1271213425108283acb4189eb1ba0a2c"
+    }
+   ]
+  },
+  "seconds": 60
+ },
+ "literature": {
+  "openalex_fields": [
+   26
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "On 2026-12-25 a set of 168 points was found here (experiments/christmas-2026-12-25/arcs). Not reviewed or published; a new run should aim at 169."
+}

@@ -1363,7 +1363,8 @@ smoke test; improved mathematical performance and multi-hour reliability have no
 
 ## Problems beyond Erdős, and verifiers beyond Lean (`domain.py`, 2026-12-25)
 
-Write one JSON file per problem (copy the nearest one in `problems/examples/`; the module's docstring lists the fields), then:
+Write one JSON file per problem (copy the nearest one in `problems/examples/`, or `problems/arcs/` for an open record; the module's
+docstring lists the fields), then:
 
     python domain.py validate problems/my-problem.json     # schema, hashes, traps
     python domain.py selftest problems/my-problem.json     # does the checker take a good artifact and refuse the bad ones
