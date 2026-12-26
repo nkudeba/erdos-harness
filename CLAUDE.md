@@ -1282,14 +1282,32 @@ First use on OPEN problems: `experiments/open-discovery-2026-10-02/REPORT.md`.
 - **Which line gets the next pass (2026-12-25, `next_build`).** The index is significance × `line_odds` over the line's mean pass
   cost. `line_odds` counts the judges' P_WEEK as two passes of evidence and adds the passes so far.
   - A pass is a hit if it adds a rung or claim rated new at `build.min_significance`. A new lemma or a small rung is not one.
-  - `park_after` (2) misses in a row park the line; `build --problem N` starts a parked line again.
+  - Misses only lower the line's place in the ranking. Parking after two misses was tried and removed the same day: it could
+    take the pass from the better line, and it gained nothing in simulation (`judges/r2-modules.md`, finding 9).
+  - `build --problem N` gives a line that rests (`built`, or `parked` in an older record) one more pass.
   - Every `explore_every`-th (4) pass goes to a line that has had none. A started line gets no preference.
   - Why: #873 took 10 passes ($242) for two such rungs while four rated lines had no pass at all.
-  - It trusts the judges' significance scale, which nobody has measured yet. `park_after: 0` turns parking off.
+  - It trusts the judges' significance scale. That scale separated real results from fillers in a test on fresh papers, but the
+    texts were written by an agent that knew the classes (LOG.md of 2026-12-25).
 - `python3 resolution.py build --problem N` sends an old screened-out problem to the track. It rates the lines first,
   by resuming the problem's screen run (about $1).
 - A rung is informal until its Lean run passes the audit. A partial result on an open problem is never a resolution.
 - Covered by `BuildTrack` in `tests/test_engine.py` and `tests/test_resolution.py`.
+
+### Searching for rules and laws (`evolve.py`, `laws.py`, 2026-12-25)
+
+Two standalone tools. The engine does not call them yet.
+- **`evolve.py`** evolves a program `build(n)`, not one object. It is scored on training sizes, then once on larger held-out sizes
+  that no brief or reply names. Task, scorer and held-out data are frozen by hash in `<dir>-held`.
+  - It runs only where the sandbox hides files: Linux or WSL. On Windows it refuses.
+  - A proposer with a shell could still find `<dir>-held`. Give proposers the brief's text only.
+  - `reveal` picks the winner by training score, and says so when the held-out data were used before.
+- **`laws.py`** asks whether a formula predicts data it was not fitted to better than dull null models do (needs 17 points or more).
+  - Measured false laws: 1.3% of random data sets with 16 generic fits in one arm. It misses about half of the true laws in that
+    setting, or about a quarter if "beats the nulls, small effect" counts.
+  - A reported law is empirical: a target for a proof, never a premise.
+- Covered by `tests/test_evolve.py` and `tests/test_laws.py`. The review and its attacks are in
+  `experiments/christmas-2026-12-25/judges/r2-modules.md`.
 - **The line-rating judges read the literature gate's papers**, and a target a paper claims is known. #32's line was
   rated new at significance 3 while arXiv:2610.14127 (9 Oct 2026) claimed it; #32's build is held
   (`status: build-held`).

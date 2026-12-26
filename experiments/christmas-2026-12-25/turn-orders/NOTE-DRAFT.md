@@ -17,5 +17,5 @@ Thank you for the paper. Work on Conjecture 18 with AI tools led to what looks l
 
 3. A remark on the wording. Form (19) bounds the differences of w only from above, so "beta >= 0" as written also admits the scale-free values (k+1)^(-alpha). A lower bound on the differences may be what you intended.
 
-What is checked: the inequality and the bound in point 2 are proved in Lean. The counterexample and the two cases of the law are not; they have written proofs and computer checks for small R. A second AI agent read the proof of the counterexample and of the law for your test profiles, but not the final proofs for general C^1 profiles. No mathematician has reviewed any of it.
+What is checked: Lean verifies that an f as in point 1 exists (by a second, non-explicit proof), so that the conjecture as we restated it is false, and also the inequality and the bound in point 2. Lean cannot tell whether our restatement is what you meant, so please check that first. The explicit f of point 1 and the cases of the law in point 2 are not in Lean; they have written proofs, each read by another AI agent, and computer checks for small R. No mathematician has reviewed any of it.
 We make no claim of novelty. The rule also appears in the scheduling literature as "restricted LPT", and we could not read all of those papers. The proofs and scripts are available if useful.

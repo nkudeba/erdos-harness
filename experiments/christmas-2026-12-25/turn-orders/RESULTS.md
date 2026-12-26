@@ -3,12 +3,14 @@
 Subject: Conjecture 18 of arXiv:2612.33660v1 (I. J. Lopez Diaz, "Fair turn orders for N players: the Prouhet-Thue-Morse sequence, boundary terms, and when to adapt", 20 December 2026).
 
 **Status, 2026-12-25.**
-- The refutation is Theorem 7. Its proof is informal. A referee agent read all the proofs and found no wrong step (`REFEREE.md`). Theorem 8 was written after that: the referee gave the idea of part (a), and the main session then checked both proofs line by line and found no error. No human has reviewed any of it.
-- In Lean (`lean/`): Lemma 1 and Theorem 2, the bound behind the corrected law. Theorems 4 to 8 are not in Lean, so **the refutation is not machine-checked**. The Lean theorem named `conjecture18_false` uses only side example A, so it refutes the literal wording and nothing more.
+- **The refutation is machine-checked.** Theorem 7 is proved in Lean (`lean/`, theorem `counterexampleB`), and `conjecture18_false_of_B` derives from it that Conjecture 18, as restated in section 1, is false. It does not use example A.
+- **What a person must still compare with the paper** is that restatement, together with the Lean definitions that encode it. Lean cannot check that they say what the paper says.
+- Also in Lean: Lemma 1, Theorem 2 and example A. Not in Lean: the explicit construction and the rate in the first proof of Theorem 7, Lemma 3, and Theorems 4, 5, 6 and 8.
+- A referee agent read the first proof of Theorem 7 and all the other proofs except Theorem 8, and found no wrong step (`REFEREE.md`). It gave the idea of Theorem 8(a). The main session then checked the proofs of 8(a) and 8(b) line by line and found no error. No human has reviewed any of it.
 - Scripts check finite cases. Section 6 says what was searched. No novelty is claimed.
 
 **Results.**
-- **The conjecture is false for every n >= 2.** Theorem 7 (example B) gives one C^infinity profile f, positive, convex, with f' < 0 on [0,1), for which D_R/(v_{M-n} - v_{M-1}) is unbounded for every n. It has no singular part, and it is very flat at x = 1. The paper lists convex profiles with f'(1) = 0 as an open case of the conjecture, so it does not exclude them.
+- **The conjecture is false for every n >= 2.** Theorem 7 (example B) gives one C^infinity profile f, positive, convex, with f' < 0 on [0,1), for which D_R/(v_{M-n} - v_{M-1}) is unbounded for every n. This is proved in Lean. The profile has no singular part, and it is very flat at x = 1. The paper lists convex profiles with f'(1) = 0 as an open case of the conjecture, so it does not exclude them.
 - **Corrected law.** The law holds in these cases, for every n >= 2:
   - f is C^1 and non-increasing with f'(1) < 0, whatever f does earlier. The constant is 1 + o(1) (Theorem 8a).
   - f is C^1 and non-increasing, and |f'(x)| is comparable to a power of 1-x near x = 1 (Theorem 8b).
@@ -58,7 +60,9 @@ Read on the page, from the formula source in the arXiv HTML of version 1 (Sectio
 
 This settles one of the cases the paper lists as open, convex profiles with f'(1) = 0, in the negative for general f. For f' vanishing like a power, Theorem 8b settles it in the positive.
 
-*Proof.* Work with y = 1 - x and build psi(y) = -f'(1-y) from y = 1 down to y = 0.
+There are two proofs. The first is explicit and gives a rate. The second is shorter, gives existence only, and is the one checked in Lean.
+
+**First proof (explicit).** Work with y = 1 - x and build psi(y) = -f'(1-y) from y = 1 down to y = 0.
 
 *Data.*
 - eps_j = 2^(-j^2) for j >= 0.
@@ -82,7 +86,19 @@ This is consistent: z_{j+1} + w_j <= (2 + 1/2)/R_j <= (5/6) z_j. Also z_{j+1} <=
 
 In both cases 0 < delta_{R-1} <= e', so D_R/delta_{R-1} >= e/(2e') - 2 = 4^j - 2 for j >= 1. Each n equals n_j for infinitely many j, and R_j >= 3/z_j -> infinity. ∎
 
-**Exact values.** `counterexamples.py` builds the version with chi(t) = t and a single n. That f is C^1, f'' is in L^1, and all values are rational. For n = 2:
+**Second proof (Baire's theorem).** It comes from the Lean file (which also allows R = 2 in step 2) and keeps the two cases of the first proof. For continuous h >= 0 on [0,1] let f_h(x) = 1 + (integral over s in [x,1] of the integral of h over [s,1]). Then f_h >= 1, f_h'' = h, f_h'(1) = 0, and f_h is convex and non-increasing. Fix n and let D_r(h) and L_R(h) be the range after r rounds and the last spread for v_k = f_h(k/M), M = nR.
+
+1. *Continuity.* If every value changes by at most ε, then D_R changes by at most 2Rε. Indeed, after r rounds the two sorted lists of gains differ by at most rε in each place: a round adds the i-th value to the i-th smallest gain, and sorting two lists does not increase their largest difference. So D_R(h) and L_R(h) are continuous in h for the sup norm. In the same way, D_r depends only on the differences of values inside rounds, and not on how ties are broken.
+2. *Two cases.* Let R >= 3, let h vanish on [1 - 2/R, 1], and let μ > 0. For i = 1, 2 let h_i = h + μ B_i, where B_1 and B_2 are translates of one smooth bump, positive exactly on the open interval of length 1/M that ends at 1 - i/R. The picks of rounds 0, ..., R-3 have x <= 1 - 2/R - 1/M. There both bumps lie to the right, so f_h1 and f_h2 have the same derivative, and by step 1 the same X = D_{R-2}.
+   - If X > 0, take h_2. Its profile is constant on [1 - 2/R, 1], so the last two rounds have spread 0, and Lemma 1 gives D_R = X > 0.
+   - If X = 0, take h_1. On the picks of round R-2 the slope is -μ times the integral of B_1, so delta_{R-2} > 0, and Lemma 1 gives D_{R-1} = delta_{R-2}. The last round has spread 0, so D_R = delta_{R-2} > 0.
+
+   In both cases D_R > 0 and the last spread is 0.
+3. *The space.* List the bumps B_{n,R,i} of step 2 for all n >= 2, R >= 3 and i = 1, 2 in one sequence, and let ψ_q be the q-th bump times a constant c_q > 0 so small that all derivatives of ψ_q of order at most q are at most 2^(-q). For a in the space K of all sequences with terms in [0,1], the sum h_a = Σ a_q ψ_q is C^infinity, and a -> h_a is continuous from the product topology to the sup norm. K is compact and metrizable, so Baire's theorem holds in it.
+4. *Open dense sets.* For n >= 2 and N >= 1 let U_{n,N} be the set of a in K with D_R(h_a) > N L_R(h_a) for some R >= N. It is open by steps 1 and 3. It is dense: a basic open set restricts only finitely many coefficients. Keep those and set all others to 0. Then h_a vanishes near x = 1, hence on [1 - 2/R, 1] for all large R, and for large R the bumps B_{n,R,1} and B_{n,R,2} are not among the restricted ones. For small μ, step 2 says which of them to add. The set V_N of all a with a positive coefficient at some B_{2,R,1}, R >= N, is also open and dense.
+5. *Conclusion.* By Baire's theorem some a lies in all U_{n,N} and all V_N. Let f = f_{h_a}. By the V_N, h_a is not identically 0 on any [s,1] with s < 1, so f' < 0 on [0,1) and every last spread is positive. By the U_{n,N}, for every n >= 2 and every N there is an R >= N with D_R > N (v_{M-n} - v_{M-1}). ∎
+
+**Exact values (first proof).** `counterexamples.py` builds the version with chi(t) = t and a single n. That f is C^1, f'' is in L^1, and all values are rational. For n = 2:
 
 | R | 3 | 5 | 8 | 12 | 18 | 27 |
 |---|---|---|---|---|---|---|
@@ -200,7 +216,7 @@ Let f be C^1 on [0,1] and non-increasing, let v_k = f(k/M), and fix n >= 2.
 
 **(b)** Suppose that c(1-x)^(a-1) <= |f'(x)| <= C(1-x)^(a-1) on [1-η, 1], for some a >= 1, 0 < c <= C and 0 < η < 1. Then there is a K depending only on n, a and C/c with D_R <= K (v_{M-n} - v_{M-1}) for all large R.
 
-Nothing is assumed about convexity, and f may be constant on intervals away from x = 1. Part (a) was suggested by the referee agent, together with the principle below. Part (b) is an extension that the referee has not seen.
+Nothing is assumed about convexity, and f may be constant on intervals away from x = 1. Part (a) was suggested by the referee agent, together with the principle below. Part (b) is an extension that the referee has not seen; the main session checked both proofs.
 
 *Principle.* Let 0 <= r0 < R and K >= 1. If delta_r <= g_{r0} + ... + g_{R-1} for every r < r0, and delta_r <= K delta_{R-1} for every r >= r0, then D_R <= K delta_{R-1}. Indeed, in Theorem 2 the brackets with r < r0 are <= 0, because the subtracted sum contains g_{r0}, ..., g_{R-1}. The others are at most delta_r <= K delta_{R-1}.
 
@@ -267,7 +283,7 @@ So the law of Theorem 4 also holds, with another constant, if (G) is replaced by
 3. How large M must be in Theorem 5. The proof charges only the smallest gap of a round for the repayment, so it starts late. For exponential order statistics with n = 5, the bound of Theorem 2 is 186 last spreads at R = 128, 3728 at R = 10^4 and 1 at R = 10^5, while the true ratio near R = 128 is 0.50. For exp(-5 sqrt x) it reaches 1 by R = 1024 for n = 3 and 5 (floating point). The constant K of Theorem 4 is explicit but far too large to be useful.
 4. The size of D_R when b < 0, beyond the round bound.
 5. The paper's statements about random values (its Proposition 19 and Section IV) are not touched here.
-6. Independent human review, above all of section 1 against the paper's page. Theorems 4 to 8 are not in Lean.
+6. Independent human review, above all of section 1 and the Lean definitions against the paper's page. Theorems 4, 5, 6 and 8 are not in Lean.
 
 ## 6. Related work, and what was searched
 
@@ -303,4 +319,4 @@ All on 2026-12-25. Pages other than the paper itself were read through a page to
   - Lemma 3, steps 1 and 2, on random exponents.
   - Three non-increasing profiles of the kind in Theorem 8, in exact arithmetic.
 - `REFEREE.md`: report of the referee agent on the version of 18:41. This version follows it.
-- `lean/`: Lemma 1, Theorem 2 and example A.
+- `lean/`: Theorem 7 (second proof), Lemma 1, Theorem 2 and example A. `lean/README.md` lists the theorems and the choices made in the definitions. I compiled the file on 2026-12-25 after part 5 was added: no errors, and only the three standard axioms.

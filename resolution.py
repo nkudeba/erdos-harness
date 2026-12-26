@@ -106,10 +106,10 @@ DEFAULTS = {
     # establish lemmas or rungs, within `max_passes` and `max_spend`; build passes take at most `share` of the daily cap
     # while the queue has screens waiting.
     "build": {"extra": 90.0, "min_significance": 2, "share": 0.6, "max_passes": 4, "max_spend": 400.0,
-              # A pass that adds no rung or claim at `min_significance` is a miss. `park_after` misses in a row park the line
-              # (0: never), and every `explore_every`-th build pass goes to a line that has had none (0: never). #873 was
+              # A pass that adds no rung or claim at `min_significance` is a miss, and lowers the line's place in
+              # `next_build`. Every `explore_every`-th build pass goes to a line that has had none (0: never). #873 was
               # paid for 10 passes ($242) for 2 such rungs, while four rated lines waited with no pass at all.
-              "park_after": 2, "explore_every": 4,
+              "explore_every": 4,
               "flags": "--engine-objective resolve --engine-literature-scan --engine-web-check on --engine-intent-judges 2 --engine-sessions 0 "
                        "--engine-deep-budget 0 --engine-gap-rounds 1 --engine-gap-max 1 --engine-program-cycles 8 "
                        "--engine-program-budget 80 --engine-program-session-budget 4 --engine-program-lemmas 3 "
@@ -748,9 +748,10 @@ def line_odds(p: dict) -> float:
 
 
 def next_build(probs: dict, cfg: dict) -> int | None:
-    """The build line to pay for next: significance times `line_odds`, over the mean cost of its passes (one campaign-average
-    pass is added to each line's own, so a single cheap pass does not decide). A line already started gets no preference
-    for that. Every `explore_every`-th pass goes to the best line that has had none."""
+    """The build line to pay for next: significance times `line_odds`, over the mean cost of its passes (from its second pass
+    on, with one campaign-average pass added: a single $1 miss used to raise a line's rank). A line already started gets no
+    preference for that, and a run of misses only lowers its odds. Every `explore_every`-th pass goes to the best line that
+    has had none."""
     bc = cfg.get("build") or {}
     ready = {int(n): p for n, p in probs.items() if p.get("next") == "build" and p.get("errors", 0) < cfg["max_errors"]}
     if not ready:
@@ -761,11 +762,14 @@ def next_build(probs: dict, cfg: dict) -> int | None:
     def index(n: int) -> tuple:
         p = ready[n]
         own = [float(y.get("spend") or 0.0) for y in p.get("build_yield") or []]
-        return (float((p.get("build") or {}).get("significance") or 2) * line_odds(p) / ((sum(own) + mean) / (len(own) + 1) / mean), -n)
+        cost = (sum(own) + mean) / (len(own) + 1) / mean if len(own) > 1 else 1.0
+        return (float((p.get("build") or {}).get("significance") or 2) * line_odds(p) / cost, -n)
     fresh = [n for n, p in ready.items() if not int(p.get("build_passes") or 0)]
     every = int(bc.get("explore_every") or 0)
-    # Passes since a line was last started, from the campaign's own count: a line's first pass is a start.
-    order = sorted((y.get("at") or "", i == 0) for p in probs.values() for i, y in enumerate(p.get("build_yield") or []))
+    # Passes since a line was last started. The first recorded pass is a start, unless the line had passes before passes were
+    # recorded (#873 had ten).
+    order = sorted((y.get("at") or "", i == 0 and int(p.get("build_passes") or 0) <= len(p["build_yield"]))
+                   for p in probs.values() for i, y in enumerate(p.get("build_yield") or []))
     since = next((k for k, (_, first) in enumerate(reversed(order)) if first), len(order))
     return max(fresh if fresh and every and since >= every - 1 else ready, key=index)
 
@@ -1289,10 +1293,10 @@ def step(cfg: dict) -> bool:
     prog = engine_json(run_dir).get("program") or {}
     if action == "build":
         p["build_passes"] = int(p.get("build_passes") or 0) + 1
-        # A build program continues while it moves: a new rung, a newly established lemma, or a new validated result.
+        # A build program continues while it moves: a new rung, a newly established lemma, a new validated result, or a hit.
         # Rungs and lemmas count across passes, since every pass resumes the same program. A small variation on the last
-        # theorem moves all three, so the line also has to reach the bar it was chosen for (`hits`) once in `park_after`
-        # passes.
+        # theorem moves all three, so `hits` counts what reaches the bar the line was chosen for, and `next_build` ranks the
+        # line by it.
         bc = cfg.get("build") or {}
         bar = int(bc.get("min_significance", 2))
         hits = (sum(1 for r in prog.get("rungs") or [] if r.get("valid") and r.get("verdict") == "new"
@@ -1305,15 +1309,12 @@ def step(cfg: dict) -> bool:
         # a line whose earlier passes were recorded without hits starts its count here, not with their rungs
         known = seen.get("hits") if "hits" in seen or not seen else hits
         p["build_seen"]["hits"] = max(hits, int(known or 0))
+        hit = hits > int(known or 0)
         p.setdefault("build_yield", []).append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                                "hit": hits > int(known or 0), "spend": round(delta, 2)})
-        park = int(bc.get("park_after") or 0)
-        dry = park and len(p["build_yield"]) >= park and not any(y["hit"] for y in p["build_yield"][-park:])
-        if outcome != "complete" and dry:
-            p.update({"next": None, "status": "parked"})
-            log(f"#{n}: build line parked: its last {park} passes proved nothing at significance {bar} "
-                f"(`resolution.py build --problem {n}` starts it again)")
-        elif (outcome != "complete" and moved and float(p.get("spend") or 0.0) < float(bc.get("max_spend", 400.0))
+                                                "hit": hit, "spend": round(delta, 2)})
+        if hit:                                          # also when an old rung is re-rated, which moves no count
+            moved.append(f"a result at significance {bar}")
+        if (outcome != "complete" and moved and float(p.get("spend") or 0.0) < float(bc.get("max_spend", 400.0))
                 and p["build_passes"] < int(bc.get("max_passes", 4))):
             p.update({"next": "build", "status": "build"})
             log(f"#{n}: build pass {p['build_passes']} moved the line ({', '.join(moved)}); another build pass")
@@ -1689,18 +1690,17 @@ def build(n: int) -> str:
     """Send a screened-out problem to the build track (an operator's call). If its screen's lines are already rated, it
     is routed now at no cost. Otherwise its screen run resumes, which buys only the rating (two judges a draw, about $1;
     the map and the draws are in its checkpoint), and `finish_screen` routes it. A problem none of whose lines the
-    judges rate new at `build.min_significance` stays screened out. A parked line is started again."""
+    judges rate new at `build.min_significance` stays screened out. A line that rests (`built`, or `parked` before
+    2026-12-25 17:00) gets one more pass, and goes on from there by the usual rules."""
     p = load_state().get("problems", {}).get(str(n))
-    if p and p.get("status") == "parked" and p.get("build") and not p.get("running"):
-        # A parked line comes back only for a reason the campaign cannot see (a new paper, an idea). Its record stays, and
-        # one miss is written off, so one more dry pass parks it again.
+    if p and p.get("status") in ("built", "parked") and p.get("build") and not p.get("running"):
+        # It comes back for a reason the campaign cannot see (a new paper, an idea). Its record of passes stays.
         if site_claims(n):
             return f"#{n}: proof claims on erdosproblems.com; skipped by the claims rule"
-        p["build_yield"] = (p.get("build_yield") or [])[:-1]
         p.update({"next": "build", "status": "build"})
-        p.setdefault("history", []).append({"tier": "queue", "outcome": "build line unparked (operator)"})
+        p.setdefault("history", []).append({"tier": "queue", "outcome": "build line started again (operator)"})
         save_problem(n, p)
-        return f"#{n}: its build line is unparked for one more pass"
+        return f"#{n}: its build line is started again, for one more pass"
     if not p or p.get("status") != "screened out" or not p.get("run_dir"):
         return f"#{n}: not a screened-out problem with a screen run"
     if p.get("running"):

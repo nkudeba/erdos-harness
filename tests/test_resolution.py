@@ -895,7 +895,7 @@ class BuildTrack(Base):
         with patch.object(R, "queue", lambda s, c: []):
             self.assertEqual(R.next_action(st, cfg), ("build", 4))          # nothing else to do: build anyway
 
-    def test_the_record_of_873_would_have_been_left_for_691_and_then_parked(self):
+    def test_the_record_of_873_would_have_been_left_for_691(self):
         """Pass by pass, #873's spend and whether it proved a rung at significance 2 (r1-ideas.md 1.4)."""
         cfg = R.load_cfg()
         y = lambda *hits: [{"at": str(i), "hit": bool(h), "spend": c}
@@ -911,23 +911,65 @@ class BuildTrack(Base):
         self.assertEqual(R.next_build({"873": a, "517": idle}, cfg), 517)
         self.assertEqual(R.next_build({"873": a, "517": idle}, {**cfg, "build": {**cfg["build"], "explore_every": 0}}), 873)
 
-    def test_a_line_that_moves_without_reaching_the_bar_is_parked_and_can_be_unparked(self):
-        rung = lambda k, sig, verdict="new": {"key": f"R{k}", "valid": True, "significance": sig, "verdict": verdict, "target": "T"}
-        prog = lambda *r: {"cycles": 4, "stop": "4 cycles", "established": 3, "skeleton": None, "rungs": list(r)}
-        first = [{"at": "1", "hit": False, "spend": 30.0}]
-        p, _, atlas = self.build_pass(prog(rung(1, 1), rung(2, 2, "routine")), passes=1,
-                                      seen={"rungs": 1, "lemmas": 3, "validated": 0, "hits": 0}, yields=first)
-        self.assertEqual((p["next"], p["status"], p["build_yield"][-1]["hit"]), (None, "parked", False))
-        with patch.object(R, "site_claims", lambda n: 0):
-            self.assertIn("unparked", R.build(9))
-        q = R.load_state()["problems"]["9"]
-        self.assertEqual((q["next"], len(q["build_yield"])), ("build", 1))
-        p, _, _ = self.build_pass(prog(rung(1, 1), rung(2, 2)), passes=1,
-                                  seen={"rungs": 1, "lemmas": 3, "validated": 0, "hits": 0}, yields=first)
+    RUNG = staticmethod(lambda k, sig, verdict="new": {"key": f"R{k}", "valid": True, "significance": sig, "verdict": verdict, "target": "T"})
+    PROG = staticmethod(lambda *r, est=3: {"cycles": 4, "stop": "4 cycles", "established": est, "skeleton": None, "rungs": list(r)})
+    DRY = {"rungs": 1, "lemmas": 3, "validated": 0, "hits": 0}
+
+    def test_a_dry_line_is_ranked_by_its_odds_not_parked(self):
+        # two misses on a line of significance 3 and P_WEEK 0.9 leave odds of 0.45; parked, it lost its pass to a line at 0.05
+        miss = [{"at": "1", "hit": False, "spend": 60.0}]
+        p, _, _ = self.build_pass(self.PROG(self.RUNG(1, 1), est=5), passes=1, seen=self.DRY, yields=miss)
+        self.assertEqual((p["next"], p["status"], p["build_yield"][-1]["hit"]), ("build", "build", False))
+        p["build"].update(significance=3, p_week=0.9)
+        self.assertAlmostEqual(R.line_odds(p), 0.45)
+        low, high = ({"next": "build", "build": {"significance": 2, "p_week": w}} for w in (0.05, 0.8))
+        self.assertEqual(R.next_build({"1": p, "2": low}, R.load_cfg()), 1)
+        self.assertEqual(R.next_build({"1": p, "2": high}, R.load_cfg()), 2)
+
+    def test_a_hit_is_movement_and_an_old_rung_is_not_a_new_hit(self):
+        miss = [{"at": "1", "hit": False, "spend": 30.0}]
+        p, _, _ = self.build_pass(self.PROG(self.RUNG(1, 1), self.RUNG(2, 2)), passes=1, seen=self.DRY, yields=miss)
         self.assertEqual((p["next"], p["build_yield"][-1]["hit"], p["build_seen"]["hits"]), ("build", True, 1))
+        # R1 re-rated from 1 to 2: no count moves, but the line has reached its bar
+        p, _, _ = self.build_pass(self.PROG(self.RUNG(1, 2)), passes=1, seen=self.DRY, yields=miss)
+        self.assertEqual((p["next"], p["build_yield"][-1]["hit"]), ("build", True))
         # a record from before hits were counted: its old significance-2 rung is not this pass's hit
-        p, _, _ = self.build_pass(prog(rung(1, 2), rung(2, 1)), passes=1, seen={"rungs": 1, "lemmas": 3, "validated": 0})
+        p, _, _ = self.build_pass(self.PROG(self.RUNG(1, 2), self.RUNG(2, 1)), passes=1, seen={"rungs": 1, "lemmas": 3, "validated": 0})
         self.assertEqual((p["next"], p["build_yield"][-1]["hit"], p["build_seen"]["hits"]), ("build", False, 1))
+
+    def test_a_line_at_rest_can_be_started_again(self):
+        # past `max_passes` a line stops as built, even after a hit; the operator used to be told it was not screened out
+        miss = [{"at": str(i), "hit": False, "spend": 60.0} for i in range(3)]
+        cap = R.load_cfg()["build"]["max_passes"]
+        p, _, _ = self.build_pass(self.PROG(self.RUNG(1, 2)), passes=cap, seen=self.DRY, yields=miss)
+        self.assertEqual((p["build_yield"][-1]["hit"], p["next"], p["status"]), (True, None, "built"))
+        with patch.object(R, "site_claims", lambda n: 0):
+            self.assertIn("started again", R.build(9))
+            q = R.load_state()["problems"]["9"]
+            self.assertEqual((q["next"], q["status"], len(q["build_yield"])), ("build", "build", 4))
+            R.save_problem(9, {**q, "next": None, "status": "parked"})       # as an entry written before 2026-12-25 17:00
+            self.assertIn("started again", R.build(9))
+        with patch.object(R, "site_claims", lambda n: 1):
+            R.save_problem(9, {**q, "next": None, "status": "built"})
+            self.assertIn("claims rule", R.build(9))
+
+    def test_an_old_lines_first_recorded_pass_is_not_a_start(self):
+        # #873 had ten passes before passes were recorded; its eleventh put off the exploration that was due
+        cfg = R.load_cfg()
+        y = lambda *at: [{"at": t, "hit": True, "spend": 60.0} for t in at]
+        a = {"next": None, "build_passes": 4, "build": {"significance": 2, "p_week": 0.5}, "build_yield": y("1", "2", "3", "4")}
+        old = {"next": "build", "build_passes": 11, "build": {"significance": 2, "p_week": 0.5}, "build_yield": y("5")}
+        fresh = {"next": "build", "build": {"significance": 2, "p_week": 0.03}}
+        self.assertEqual(R.next_build({"873": old, "5": a, "7": fresh}, cfg), 7)
+        self.assertEqual(R.next_build({"873": {**old, "build_passes": 1}, "5": a, "7": fresh}, cfg), 873)   # that was a start
+
+    def test_a_cheap_miss_does_not_raise_a_lines_rank(self):
+        cfg = {**R.load_cfg(), "build": {**R.load_cfg()["build"], "explore_every": 0}}
+        done = {"next": None, "build_passes": 2, "build_yield": [{"at": "0", "hit": True, "spend": 70.0}] * 2}
+        a, b = ({"next": "build", "build": {"significance": 2, "p_week": w}} for w in (0.40, 0.45))
+        self.assertEqual(R.next_build({"8": done, "1": a, "2": b}, cfg), 2)
+        a.update(build_passes=1, build_yield=[{"at": "1", "hit": False, "spend": 1.0}])
+        self.assertEqual(R.next_build({"8": done, "1": a, "2": b}, cfg), 2)
 
     def build_pass(self, program, passes=0, seen=None, spend=40.0, yields=None):
         run = self.engine_run([])
