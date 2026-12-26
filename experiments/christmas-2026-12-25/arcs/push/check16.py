@@ -4,6 +4,7 @@ GF(16) = GF(2)[a]/(a^4+a+1), element = 4-bit integer (bit i = coefficient of a^i
 Lines are obtained from pairs of arc points (cross product), not by enumerating the plane: for every line spanned by
 two arc points we collect the arc points on it; the largest such set is the maximum number of arc points on a line."""
 import sys, itertools
+if not __debug__: raise SystemExit("refused: python -O would switch off the asserts that decide here")
 EXP, LOG = [0] * 30, [None] * 16
 v = 1
 for i in range(15):

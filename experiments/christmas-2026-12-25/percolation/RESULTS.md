@@ -146,10 +146,10 @@ probability is at most (3/4)^k (Duminil-Copin and Tassion, Comm. Math. Phys. 343
 
 ### 2.5 Theorem (what a certificate proves)
 
-*Let a certificate consist of rational rows w^0 <= ... <= w^M in the order of the path, with weights in (0,1) except that some may be 0 at one end row.*
+*Let a certificate consist of rational rows w^0, ..., w^M in the order of the path (not monotone in general), with weights in (0,1) except that some may be 0 at one end row.*
 
 **Lower bound.** *If w^0 = p on L (auxiliary edges 0), (a) and (b) hold on every segment, and w^M is strictly subcritical, then p <= p_c(L).*
-Proof. Fix small sigma and apply Lemma 2 on [sigma, 1-sigma], where all weights are bounded away from 0 and 1. As sigma, rho -> 0 the end w(1-sigma) + rho e^K tends to
+Proof. Fix small sigma first, then rho small depending on sigma, and apply Lemma 2 on [sigma, 1-sigma], where all weights are bounded away from 0 and 1. As sigma, rho -> 0 the end w(1-sigma) + rho e^K tends to
 w^M, so by Lemma 3 it does not percolate. Hence w(sigma) + rho does not percolate. It dominates L at p - O(sigma), so p - O(sigma) <= p_c(L).
 (If no weight vanishes at an end, sigma = 0 works.) QED
 
@@ -226,6 +226,8 @@ the deltas multiplied by 10 in `cert.json`. In this session the flows were in `.
 `bash check.sh SU_18_upper 0-10 10-19` is the command that was used for the split check.
 
 The checker's verdict does not depend on how the flows were made. A wrong flow or a wrong delta is rejected.
+A referee forged two certificates of false bounds that the version of 20:24 accepted (a negative unit U; m = -1, so that nothing was checked). Both are
+refused since 21:00, and so is `python -O`. The four certificates never used these holes and pass the repaired checker.
 `python -I check_cert.py DIR a b` checks segments a..b-1 only; a bound counts when the ranges cover all segments of the same `cert.json` (its sha256 is printed).
 
 ## 4. Known bounds and where they were read

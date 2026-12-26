@@ -2,6 +2,7 @@
 import sys, os, json, random
 sys.path.insert(0, sys.argv[1]); import check_cert as C, numpy as np
 from fractions import Fraction as F
+if not __debug__: raise SystemExit("refused: python -O would switch off the asserts that decide here")
 for lat in C.LATTICE: C.check_counts(lat)
 print('lattice symmetries, type orbits and edge counts ok:', ' '.join(C.LATTICE))
 random.seed(5)

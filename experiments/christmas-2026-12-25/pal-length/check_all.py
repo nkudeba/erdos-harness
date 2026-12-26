@@ -1,6 +1,7 @@
 """All finite checks used in PROOF.md. No external packages. Runs in well under a minute."""
 import itertools,sys
 from ravsky_core import fact
+if not __debug__: raise SystemExit("refused: python -O would switch off the asserts that decide here")
 co=lambda w:w.translate(str.maketrans("01","10"))
 ispal=lambda w:w==w[::-1]
 def f(m): return 0 if m==0 else m//6+(m+4)//6+1

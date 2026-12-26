@@ -8,6 +8,7 @@ usage: check_arc.py q r file [file ...]
 File: lines 'x y z' (comments with #).  Prints n, max points on a line, and PASS/FAIL for 'at most r on every line'.
 """
 import sys
+if not __debug__: raise SystemExit("refused: python -O would switch off the asserts that decide here")
 
 def make_field(q):
     if q == 16:

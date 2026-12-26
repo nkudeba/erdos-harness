@@ -268,6 +268,7 @@ def eta_bound(a, b, types, m):
     return F(2, m)**(m+1)*F(f, 4)*E[m+1]*R
 
 def main():
+    if not __debug__: sys.exit('refused: every check here is an assert, and python -O switches them off')
     d = sys.argv[1]; C = json.load(open(os.path.join(d, 'cert.json'))); lat = C['lattice']; side = C['side']; check_counts(lat)
     nb, n, _, aux = LATTICE[lat]; D = int(C['D']); types = C['types']; assert set(types) == set(n)
     rows = [dict(zip(types, map(int, r))) for r in C['path']]; M = len(rows)-1; p = F(C['p'])
@@ -275,6 +276,9 @@ def main():
     for t in types: assert F(L_row[t], D) == (0 if t in aux else p), 'homogeneous end'
     assert endpoint(lat, {t: F(K_row[t], D) for t in types}, side), 'solved end'
     for i in range(1, M): assert all(0 < rows[i][t] < D for t in types)
+    # a referee forged two false bounds with a negative unit and with m = -1 (no coefficient checked): REFEREE.md, step 3
+    assert D > 0 and int(C['U']) > 0 and M >= 1 and 0 < p < 1 and all(0 <= r[t] < D for r in (rows[0], rows[-1]) for t in types), 'units and end rows'
+    assert all(int(r['m']) >= 1 for s in C['segments'] for r in s['patches']), 'every patch needs m >= 1'
     segs = C['segments']; have = sorted(s['seg'] for s in segs)
     lo, hi = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, M)
     cache = {}; t0 = time.time(); done = []

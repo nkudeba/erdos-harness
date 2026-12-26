@@ -1,6 +1,7 @@
 """Checks the displayed identities and inequalities of PROOF.md one by one, with a PL routine written differently (definition, memoised on suffixes)."""
 from functools import lru_cache
 import random
+if not __debug__: raise SystemExit("refused: python -O would switch off the asserts that decide here")
 def PL(w):
     n=len(w); D=[0]*(n+1)
     for s in range(n-1,-1,-1): D[s]=1+min(D[e] for e in range(s+1,n+1) if w[s:e]==w[s:e][::-1])

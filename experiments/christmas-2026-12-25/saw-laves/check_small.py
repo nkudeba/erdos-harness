@@ -10,6 +10,7 @@ Walks are identified by their turning numbers, not by the code used in the certi
 import math, struct, sys
 from fractions import Fraction
 from functools import lru_cache
+if not __debug__: raise SystemExit("refused: python -O would switch off the asserts that decide here")
 
 H3 = math.sqrt(3)/2
 

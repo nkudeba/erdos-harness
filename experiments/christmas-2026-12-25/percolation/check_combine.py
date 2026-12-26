@@ -1,5 +1,6 @@
 """python -I check_combine.py NAME LOGDIR : the ranges verified for one cert.json (same sha256) must cover every segment."""
 import sys, os, re, glob
+if not __debug__: raise SystemExit("refused: python -O would switch off the asserts that decide here")
 n, d = sys.argv[1:3]; seen = {}
 for f in sorted(glob.glob(os.path.join(d, n+'.*-*.txt'))):
     t = open(f).read(); m = re.search(r'VERIFIED segments (\d+)\.\.(\d+) of 0\.\.(\d+) for (\w+) (\w+) p = (\S+) = (\S+)  cert.json sha256 (\w+)', t)

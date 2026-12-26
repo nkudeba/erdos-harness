@@ -13,6 +13,7 @@ F_N(x)^k y >= y for all k, so the sum of F_N(x)^k diverges, so sum c_n x^n diver
 import sys
 from fractions import Fraction as Fr
 from math import lcm, gcd
+if not __debug__: raise SystemExit("refused: python -O would switch off the asserts that decide here")
 
 def table(fn):
     v = [int(a) for a in open(fn).read().split()]; n = v[0]; p = 1; G = []
