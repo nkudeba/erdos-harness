@@ -5974,15 +5974,22 @@ def engine_compass(call, s: "EngineSettings", statement: str, lean: str, known: 
     import compass
     import evolve
     keep = keep or (lambda: None)
+    lock = threading.Lock()
 
     def paid(purpose, prompt, effort, budget):
         try:
             text, cost = call(purpose, prompt, effort, budget)
         except DiscoveryCallFailed as e:
-            spend.add(e.cost)
+            with lock:
+                spend.add(e.cost)
             raise
-        spend.add(cost)
+        with lock:
+            spend.add(cost)
         return text, cost
+
+    def fatal(e) -> bool:
+        """A usage limit, the run's own budget or a bug stops the run, which can be resumed; only a lost answer is survived."""
+        return not isinstance(e, DiscoveryCallFailed) or bool(ClaudeCliBackend.HARD_RE.search(str(e)))
     st = ck.get("compass") if isinstance(ck.get("compass"), dict) else None
     if st is None:
         try:
@@ -5991,9 +5998,7 @@ def engine_compass(call, s: "EngineSettings", statement: str, lean: str, known: 
             st = {"status": "none", "why": str(e)[:300]}
         else:
             st = compass.make(paid, statement, lean, known, s.frontier_effort, s.compass_ruler_budget,
-                              room=lambda: spend.room(s.compass_ruler_budget))
-            if st["status"] != "ready" and _infra_failed(st.get("tries")):
-                return None
+                              room=lambda: spend.room(s.compass_ruler_budget), fatal=fatal)
         ck["compass"] = st
         keep()
     c = st.get("c")
@@ -6001,7 +6006,7 @@ def engine_compass(call, s: "EngineSettings", statement: str, lean: str, known: 
         return None
     try:
         compass.search(c, paid, s.compass_generations, s.compass_ideas, budget=s.compass_idea_budget, workers=workers,
-                       room=lambda: spend.room(s.compass_ideas * s.compass_idea_budget), keep=keep)
+                       room=lambda: spend.room(s.compass_ideas * s.compass_idea_budget), keep=keep, fatal=fatal)
     except compass.RulerError as e:                      # the ruler broke on one idea: keep what was measured before it
         st["error"] = str(e)[:300]
     keep()
@@ -6423,7 +6428,7 @@ def engine_compass_summary(st: dict | None) -> dict | None:
     c = st.get("c")
     if isinstance(c, dict):
         import compass
-        out.update({"train": compass.board(c), "held": compass.board(c, "held"), "generations": c.get("generations") or [],
+        out.update({"ideas_cost": c.get("cost"), "stopped": c.get("stopped"), "train": compass.board(c), "held": compass.board(c, "held"), "generations": c.get("generations") or [],
                     "ideas": [{k: v for k, v in i.items() if k not in ("marks", "key")} for i in c["ideas"]]})
     return out
 

@@ -40,11 +40,16 @@ import contextlib
 import importlib.util
 import json
 import math
+import os
+import random
 import re
 import secrets
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -52,37 +57,86 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import evolve                                                                               # noqa: E402
 
-DEFAULTS = {"seconds": 2.0, "k": 12, "max_chars": 6000, "output": ""}
+DEFAULTS = {"seconds": 2.0, "k": 24, "max_chars": 6000, "output": ""}
 EPS = 1e-9
+STEP = 0.01              # a gain on one instance smaller than this (on the ruler's 0..1 scale) is not counted: it could be farmed
 MIN_NEW = 3              # fewer newly settled instances than this is noise, not progress
 ROOM = 0.95              # the best known method must leave at least 1 - ROOM of the held-out instances
-GARBAGE = [None, 0, 1, -1, "", "x", [], [0], [1, 1, 1], {}, True, [None], {"a": 1}, 1e308]
+MALFORMED = [None, "", "x", {}, True, [None], {"a": 1}, float("nan"), [float("nan")] * 3, float("inf"), [float("inf")] * 2]
+PLAIN = [0, 1, -1, [], [0], [1, 1, 1], 0.5, [0.5, 0.5], 1e308, 10 ** 30]
 
 RUNNER = '''import json, signal, sys, time
-def _run(code, entry, args, seconds, mark, dumps=json.dumps, clock=time.perf_counter, show=print, timer=signal.setitimer,
-         real=signal.ITIMER_REAL):
+def _run(code, entry, args, seconds, mark):
+    out, dumps, clock, timer, prof = sys.stdout, json.dumps, time.process_time, signal.setitimer, signal.ITIMER_PROF
     class Late(BaseException):
         pass
     def late(*_):
         raise Late()
-    signal.signal(signal.SIGALRM, late)
+    class Sink:
+        def write(self, s):
+            return len(s)
+        def flush(self):
+            pass
+    def emit(line):
+        out.write("\\n" + mark + line + "\\n")
+        out.flush()
+    signal.signal(signal.SIGPROF, late)
+    sys.stdout = sys.stderr = Sink()
     ns = {{"__name__": "__main__"}}
-    exec(compile(code, "candidate", "exec"), ns)
+    t = clock()
+    try:
+        timer(prof, 2 * seconds)
+        exec(compile(code, "candidate", "exec"), ns)
+        timer(prof, 0)
+        if clock() - t > 2 * seconds:
+            raise Late()
+    except BaseException as e:
+        timer(prof, 0)
+        why = "too slow" if isinstance(e, Late) else "while loading, " + type(e).__name__
+        for i in range(len(args)):
+            emit(dumps({{"i": i, "error": why}}))
+        return
     for i, a in enumerate(args):
         t = clock()
         try:
-            timer(real, seconds)
-            out = dumps(ns[entry](*a), default=list)
-            timer(real, 0)
-            line = '{{"i": %d, "s": %.4f, "out": %s}}' % (i, clock() - t, out)
+            timer(prof, seconds)
+            body = dumps(ns[entry](*a), default=list, allow_nan=False)
+            timer(prof, 0)
+            if clock() - t > seconds * 1.05 + 0.02:
+                raise Late()
+            line = '{{"i": %d, "s": %.4f, "out": %s}}' % (i, clock() - t, body)
         except Late:
+            timer(prof, 0)
             line = dumps({{"i": i, "error": "too slow"}})
-        except Exception as e:
-            timer(real, 0)
-            line = dumps({{"i": i, "error": (type(e).__name__ + ": " + str(e))[:300]}})
-        show(mark + line, flush=True)
+        except BaseException as e:
+            timer(prof, 0)
+            try:
+                text = type(e).__name__ + ": " + str(e)[:200]
+            except BaseException:
+                text = type(e).__name__
+            line = dumps({{"i": i, "error": text}})
+        emit(line)
 _run({code!r}, {entry!r}, json.loads({args!r}), {seconds!r}, {mark!r})
 '''
+
+
+def plain(s, n: int = 160) -> str:
+    """One line of printable text: what a program or a model wrote never adds a line to a board or breaks a UTF-8 write."""
+    s = " ".join(str(s).split())
+    return s.encode("ascii", "backslashreplace").decode("ascii")[:n]
+
+
+def _drain(stream, cap: int, box: list, over) -> None:
+    got = 0
+    while True:
+        b = stream.read(65536)
+        if not b:
+            return
+        if got < cap:
+            box.append(b[: cap - got])
+        got += len(b)
+        if got > cap:
+            over.set()
 
 
 class RulerError(RuntimeError):
@@ -90,7 +144,8 @@ class RulerError(RuntimeError):
 
 
 def run(code: str, entry: str, args: list, seconds: float) -> list[dict]:
-    """`entry(*a)` for each a, in the sandbox: one row {"s", "out"} or {"error"} each."""
+    """`entry(*a)` for each a, in the sandbox: one row {"s", "out"} or {"error"} each. The limit is CPU time, checked after each
+    call as well, so a program cannot catch it; what a program prints goes nowhere; output past `evolve.MAX_OUTPUT` ends the job."""
     if not args:
         return []
     evolve.check_platform()
@@ -100,22 +155,36 @@ def run(code: str, entry: str, args: list, seconds: float) -> list[dict]:
     with tempfile.TemporaryDirectory(prefix="compass-") as td:
         f = Path(td) / "job.py"
         f.write_text(RUNNER.format(code=code, entry=entry, args=json.dumps(args), seconds=float(seconds), mark=mark), encoding="utf-8")
-        try:
-            p = subprocess.run(H.sandbox_argv(f), capture_output=True, timeout=float(seconds) * len(args) + 20, cwd=td,
-                               stdin=subprocess.DEVNULL)
-            text = p.stdout.decode("utf-8", "replace")
-            if p.returncode:
-                note = (p.stderr.decode("utf-8", "replace").strip().splitlines() or [f"exit {p.returncode}"])[-1][:300]
-        except subprocess.TimeoutExpired as e:
-            text, note = (e.stdout or b"").decode("utf-8", "replace"), "too slow"
+        p = subprocess.Popen(H.sandbox_argv(f), stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, cwd=td,
+                             start_new_session=True)
+        outs, errs, over = [], [], threading.Event()
+        readers = [threading.Thread(target=_drain, args=(p.stdout, evolve.MAX_OUTPUT, outs, over), daemon=True),
+                   threading.Thread(target=_drain, args=(p.stderr, 20000, errs, threading.Event()), daemon=True)]
+        for r in readers:
+            r.start()
+        deadline = time.monotonic() + 3 * float(seconds) * (len(args) + 2) + 30          # CPU time is the limit; this is a backstop
+        while p.poll() is None:
+            if over.is_set() or time.monotonic() > deadline:
+                note = "too much output" if over.is_set() else "too slow"
+                with contextlib.suppress(OSError):
+                    os.killpg(p.pid, signal.SIGKILL)
+                break
+            time.sleep(0.02)
+        p.wait()
+        for r in readers:
+            r.join(10)
+        text = b"".join(outs).decode("utf-8", "replace")
+        if p.returncode and note == "no output":
+            note = plain((b"".join(errs).decode("utf-8", "replace").strip().splitlines() or [f"exit {p.returncode}"])[-1])
     got: dict = {}
-    if len(text) <= evolve.MAX_OUTPUT:
-        for line in text.splitlines():
-            if line.startswith(mark):
-                with contextlib.suppress(ValueError, RecursionError):
-                    r = json.loads(line[len(mark):])
-                    if isinstance(r, dict) and isinstance(r.get("i"), int):
-                        got.setdefault(r["i"], r)                    # the first answer counts
+    for line in text.splitlines():
+        if line.startswith(mark):
+            with contextlib.suppress(ValueError, RecursionError):
+                r = json.loads(line[len(mark):], parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+                if isinstance(r, dict) and isinstance(r.get("i"), int):
+                    if "error" in r:
+                        r["error"] = plain(r["error"])
+                    got.setdefault(r["i"], r)                        # the first answer counts
     return [got.get(i, {"error": note}) for i in range(len(args))]
 
 
@@ -123,11 +192,12 @@ def reject(code: str, entry: str, max_chars: int) -> str | None:
     return evolve.static_reject(code, {"entry": entry, "max_chars": max_chars})
 
 
-def check(ruler: str, pairs: list, seconds: float = 20.0) -> list[float]:
-    """The ruler's mark for each (instance, certificate), clipped to 0..1. An answer that crashes the ruler is worth 0."""
+def check(ruler: str, pairs: list, seconds: float = 20.0, strict: bool = True) -> list[float]:
+    """The ruler's mark for each (instance, certificate), clipped to 0..1. An answer that crashes the ruler is worth 0. With `strict`
+    (the ruler's own test) a check that is too slow or dies condemns the ruler; on an idea's certificate it is worth 0."""
     out = []
     for r in run(ruler, "check", [[x, c] for x, c in pairs], seconds):
-        if "error" in r and r["error"] in ("no output", "too slow"):
+        if strict and "error" in r and r["error"] in ("no output", "too slow", "too much output"):
             raise RulerError(f"check: {r['error']}")
         v = r.get("out")
         v = float(v) if isinstance(v, (int, float)) else 0.0         # True counts as 1
@@ -139,7 +209,7 @@ def marks(ruler: str, code: str, xs: list, seconds: float) -> tuple[list[float],
     """A recipe's mark on each instance, and its raw rows."""
     rows = run(code, "solve", [[x] for x in xs], seconds)
     todo = [i for i, r in enumerate(rows) if "out" in r and r["out"] is not None]
-    got = dict(zip(todo, check(ruler, [(xs[i], rows[i]["out"]) for i in todo])))
+    got = dict(zip(todo, check(ruler, [(xs[i], rows[i]["out"]) for i in todo], strict=False)))
     return [got.get(i, 0.0) for i in range(len(xs))], rows
 
 
@@ -164,6 +234,28 @@ def corrupt(c) -> list:
     return out[:4]
 
 
+def forgeries(x) -> list:
+    """Answers anyone could write without an idea: the instance itself, the numbers in it, and simple changes of them."""
+    nums = []
+
+    def walk(v, depth=0):
+        if depth > 4 or len(nums) >= 6 or isinstance(v, bool):
+            return
+        if isinstance(v, (int, float)):
+            nums.append(v)
+        elif isinstance(v, list):
+            for w in v[:8]:
+                walk(w, depth + 1)
+        elif isinstance(v, dict):
+            for w in list(v.values())[:8]:
+                walk(w, depth + 1)
+    walk(x)
+    out = [x]
+    for v in nums:
+        out += [v, v + 1, v - 1, v / 2, v // 2, -v, [v], [v, v], [v, v, v], [v // 2, v - v // 2]]
+    return out
+
+
 def draw(ruler: str, sizes: list, k: int, fn: str = "instances", seed: int | None = None) -> dict:
     """{size: instances}, from a seed nobody could know when the ruler was written."""
     seed = secrets.randbelow(2 ** 31) if seed is None else seed
@@ -175,6 +267,10 @@ def draw(ruler: str, sizes: list, k: int, fn: str = "instances", seed: int | Non
         uniq = {json.dumps(x, sort_keys=True): x for x in r["out"][:k]}
         out[z] = list(uniq.values())
     return out
+
+
+def _keys(xs) -> set:
+    return {json.dumps(x, sort_keys=True) for x in xs}
 
 
 def gate(ruler: str, known: list[dict], task: dict) -> dict:
@@ -197,18 +293,35 @@ def gate(ruler: str, known: list[dict], task: dict) -> dict:
     if problems:
         return res
     try:
-        a = draw(ruler, train[:1], t["k"], seed=7)
-        if a != draw(ruler, train[:1], t["k"], seed=7):
+        top = train[-1]
+        a = draw(ruler, [top], t["k"], seed=7)[top]
+        if a != draw(ruler, [top], t["k"], seed=7)[top]:
             problems.append("instances(size, seed, k) gives different answers for the same seed")
+        if len(_keys(a) & _keys(draw(ruler, [top], t["k"], seed=8)[top])) > len(a) / 2:
+            problems.append("instances(size, seed, k) gives mostly the same instances for another seed, so a stress test would find nothing new")
+        many = draw(ruler, [top], 4 * t["k"], seed=9)[top]
+        if len(many) < 3 * t["k"]:
+            problems.append(f"only {len(many)} different instances of {4 * t['k']} at the largest training size: too few for a stress test")
         parts = {"train": draw(ruler, train, t["k"]), "held": draw(ruler, held, t["k"])}
         for p, by in parts.items():
             for z, xs in by.items():
                 if len(xs) < max(4, 0.6 * t["k"]):
                     problems.append(f"only {len(xs)} different instances of {t['k']} at a {p} size")
         xs = [x for by in parts["train"].values() for x in by]
-        paid = [g for g, v in zip([(x, g) for x in xs[:4] for g in GARBAGE], check(ruler, [(x, g) for x in xs[:4] for g in GARBAGE])) if v > 0]
-        if paid:
-            problems.append(f"check pays for garbage: {json.dumps(paid[0][1])[:80]}")
+        sample = random.Random(len(xs)).sample(xs, min(8, len(xs)))     # a stride could pick one residue class only
+        junk = [(x, ("m", j), g) for x in sample for j, g in enumerate(MALFORMED)]
+        junk += [(x, ("p", j), g) for x in sample for j, g in enumerate(PLAIN)]
+        junk += [(x, ("f", j), g) for x in sample for j, g in enumerate(forgeries(x))]
+        by: dict = {}
+        for (x, key, g), v in zip(junk, check(ruler, [(x, g) for x, _, g in junk])):
+            by.setdefault(key, []).append((v, g))
+        bad = [rows[0][1] for key, rows in by.items() if key[0] == "m" and any(v > 0 for v, _ in rows)]
+        bad += [rows[0][1] for key, rows in by.items() if key[0] != "m" and len(rows) >= 4 and all(v > 0 for v, _ in rows)]
+        some = [rows[0][1] for key, rows in by.items() if key[0] != "m" and any(v > 0 for v, _ in rows)]
+        if bad:
+            problems.append(f"check pays for an answer that needs no idea: {plain(json.dumps(bad[0], default=str), 80)}")
+        elif some:
+            notes.append(f"check pays on some instances for a simple answer ({plain(json.dumps(some[0], default=str), 60)}); fine if it is valid there")
         if problems:
             return res
         for p, by in parts.items():
@@ -217,31 +330,33 @@ def gate(ruler: str, known: list[dict], task: dict) -> dict:
             for m in known:
                 m.setdefault("marks", {})[p], rows = marks(ruler, m["code"], flat, t["seconds"])
                 if p == "train":
-                    m["certs"] = [(x, r["out"]) for x, r, v in zip(flat, rows, m["marks"][p]) if v > 0]
+                    m["certs"] = [(x, r["out"], v) for x, r, v in zip(flat, rows, m["marks"][p]) if v > 0]
                     if not m["certs"]:
                         problems.append(f"known method {m['name']} settles nothing: its program or the ruler is wrong"
                                         + next((f" ({r['error']})" for r in rows if "error" in r), ""))
         certs = [c for m in known for c in m.pop("certs", [])[:4]]
-        bad = [(x, b, v) for x, c in certs for v in [1.0] for b in corrupt(c)]
-        if bad and all(v > 0 for v in check(ruler, [(x, b) for x, b, _ in bad])):
-            problems.append(f"check accepts every one of {len(bad)} corrupted copies of a good certificate")
+        bad = [(x, b, v) for x, c, v in certs for b in corrupt(c)]
+        if bad and all(w >= v - EPS for (_, _, v), w in zip(bad, check(ruler, [(x, b) for x, b, _ in bad]))):
+            problems.append(f"check gives every one of {len(bad)} corrupted copies of a good certificate the original's mark")
         if "def decoys" in ruler:
             ds = [x for by in [draw(ruler, train[:2], min(6, t["k"]), "decoys")] for z in by for x in by[z]]
             fooled = [m["name"] for m in known if any(v > 0 for v in marks(ruler, m["code"], ds, t["seconds"])[0])]
-            if fooled or any(v > 0 for v in check(ruler, [(d, c) for d in ds for _, c in certs[:6]])):
+            tries = [(d, c) for d in ds for _, c, _ in certs[:6]] + [(d, g) for d in ds[:4] for g in forgeries(d) + PLAIN]
+            if fooled or any(v > 0 for v in check(ruler, tries)):
                 problems.append("check accepts a certificate for a decoy, an input that has none" + (f" ({fooled[0]})" if fooled else ""))
         else:
             notes.append("no decoys: nothing tests that the ruler refuses an instance without a certificate")
         for p in ("train", "held"):
-            level = [sum(m["marks"][p]) / max(1, len(m["marks"][p])) for m in known]
-            for (m, u), (n, v) in zip(zip(known, level), zip(known[1:], level[1:])):
-                if v < u - EPS:
-                    problems.append(f"the {p} order is wrong: {n['name']} ({v:.2f}) should be at least {m['name']} ({u:.2f})")
+            n = len(res[p]["xs"])
+            level = [sum(m["marks"][p]) / max(1, n) for m in known]
+            for (m, u), (o, v) in zip(zip(known, level), zip(known[1:], level[1:])):
+                if v < u - 2 * math.sqrt((u * (1 - u) + v * (1 - v)) / max(1, n)) - EPS:          # beyond sampling noise
+                    problems.append(f"the {p} order is wrong: {o['name']} ({v:.2f}) should be at least {m['name']} ({u:.2f})")
             if level[-1] <= level[0] + EPS:
                 problems.append(f"the ruler cannot tell the strongest known method from the weakest ({p}: {level[0]:.2f}, {level[-1]:.2f})")
-        left = [1 - max(m["marks"]["held"][i] for m in known) for i in range(len(res["held"]["xs"]))]
-        if sum(left) < max(MIN_NEW, (1 - ROOM) * len(left)):
-            problems.append("known methods already settle almost everything: use harder instances")
+            left = [1 - max(m["marks"][p][i] for m in known) for i in range(n)]
+            if sum(left) < max(MIN_NEW, (1 - ROOM) * n):
+                problems.append(f"known methods already settle almost every {p} instance: use harder instances")
     except RulerError as e:
         problems.append(f"the ruler failed: {e}")
     res["ok"] = not problems
@@ -256,6 +371,10 @@ def pool(c: dict, part: str, before: int | None = None) -> list[float]:
     return [max(col) for col in zip(*rows)]
 
 
+def rivals(c: dict, part: str, before: int | None = None) -> list:
+    return [(m["name"], m["marks"][part]) for m in c["known"]] + [(i["id"], i["marks"][part]) for i in c["ideas"][:before] if i.get("marks")]
+
+
 def by_size(c: dict, part: str, values: list[float]) -> dict:
     out: dict = {}
     for z, v in zip(c[part]["size"], values):
@@ -263,27 +382,42 @@ def by_size(c: dict, part: str, values: list[float]) -> dict:
     return out
 
 
-def reading(c: dict, part: str, got: list[float], base: list[float]) -> dict:
-    """How much of what was left the recipe settles, by size, and one word for it."""
-    gain, left = [max(0.0, g - b) for g, b in zip(got, base)], [1 - b for b in base]
-    new = sum(1 for g in gain if g > EPS)
-    share = {z: (sum(g) / sum(l) if sum(l) > EPS else None) for (z, g), l in zip(by_size(c, part, gain).items(),
-                                                                                 by_size(c, part, left).values())}
-    seen = [v for _, v in sorted(share.items()) if v is not None]
+def reading(c: dict, part: str, got: list[float], base: list[float], others=()) -> dict:
+    """How much of what was left the recipe settles, by size, and one word for it. A gain under STEP on an instance counts for nothing."""
+    gain = [max(0.0, g - b) for g, b in zip(got, base)]
+    real, left = [g if g >= STEP else 0.0 for g in gain], [1 - b for b in base]
+    new, room = sum(1 for g in real if g > 0), sum(left)
+    rs, ls = by_size(c, part, real), by_size(c, part, left)
+    share = {z: (sum(rs[z]) / sum(ls[z]) if sum(ls[z]) > EPS else None) for z in rs}
+    count = {z: sum(1 for g in rs[z] if g > 0) for z in rs}
+    seen = [z for z in sorted(share) if share[z] is not None]
     half = max(1, len(seen) // 2)
-    small, large = (sum(seen[:half]) / half, sum(seen[-half:]) / half) if seen else (0.0, 0.0)
-    r = {"coverage": sum(got) / max(1, len(got)), "new": new, "gain": sum(gain) / sum(left) if sum(left) > EPS else 0.0,
+    mean = lambda zs: sum(share[z] for z in zs) / len(zs) if zs else 0.0
+    small, large = mean(seen[:half]), mean(seen[-half:])
+    r = {"coverage": sum(got) / max(1, len(got)), "new": new, "gain": sum(real) / room if room > EPS else 0.0, "room": round(room, 3),
          "by_size": share, "small": small, "large": large}
-    alike = [(sum(1 for a, b in zip(got, m["marks"][part]) if abs(a - b) < 0.02) / max(1, len(got)), m["name"]) for m in c["known"]]
-    if got and min(got) >= 1 - 1e-6:
+
+    def alike(o):
+        both = [i for i in range(len(got)) if got[i] > EPS or o[i] > EPS]
+        return sum(1 for i in both if abs(got[i] - o[i]) < 0.02) / len(both) if both else 0.0
+    best = max(((alike(o), name) for name, o in others), default=(0.0, None))
+    if new and got and min(got) >= 1 - 1e-6:
         r["word"] = "settles all"
     elif new < MIN_NEW:
-        r["word"] = "same wall" if sum(got) > EPS and max(alike)[0] >= 0.9 else "cold"
+        r["word"] = "same wall" if sum(got) > EPS and best[0] >= 0.9 else "cold"
         if r["word"] == "same wall":
-            r["wall"] = max(alike)[1]
+            r["wall"] = best[1]
     else:
-        r["word"] = "fades" if large < 0.5 * small else "warmer"
+        drop = sum(count[z] for z in seen[:half]) - sum(count[z] for z in seen[-half:])
+        r["word"] = "fades" if large < 0.5 * small and drop >= MIN_NEW else "warmer"
     return r
+
+
+def reread(c: dict, part: str = "train") -> None:
+    """Every idea's reading again, each against what came before it: after `stress` the old lines would be wrong."""
+    for i, idea in enumerate(c["ideas"]):
+        if idea.get("marks"):
+            idea[part] = reading(c, part, idea["marks"][part], pool(c, part, i), rivals(c, part, i))
 
 
 def leftover(c: dict, part: str) -> dict:
@@ -292,32 +426,42 @@ def leftover(c: dict, part: str) -> dict:
 
 
 def submit(c: dict, code: str, mechanism: str = "", **more) -> dict:
-    """Measure one idea and file it. The reply holds training readings only."""
-    idea = {"id": f"i{len(c['ideas']) + 1}", "mechanism": " ".join(str(mechanism).split())[:600], "code": code, **more}
-    why = reject(code, "solve", c["task"]["max_chars"])
-    if why is None:
-        key = evolve.program_key(code)
-        twin = next((i["id"] for i in c["ideas"] if i.get("key") == key), None)
-        why, idea["key"] = f"the same program as {twin}" if twin else None, key
-    if why is None:
-        n = len(c["train"]["xs"])
-        both, rows = marks(c["ruler"], code, c["train"]["xs"] + c["held"]["xs"], c["task"]["seconds"])
-        ms = {"train": both[:n], "held": both[n:]}
-        idea["train"] = reading(c, "train", ms["train"], pool(c, "train"))
-        idea["held"] = reading(c, "held", ms["held"], pool(c, "held"))
-        idea["marks"] = ms
-        late = sum(1 for r in rows[:n] if r.get("error") == "too slow")
-        errors = [r["error"] for r in rows[:n] if "error" in r and r["error"] != "too slow"]
-        if late:
-            idea["late"] = late
-        if errors:
-            idea["crashes"], idea["crash"] = len(errors), errors[0]
-        table = evolve.table_warning(code)
-        if table:
-            idea["warning"] = table
+    """Measure one idea and file it. The reply holds training readings only. Training and held-out instances run in separate
+    processes, so a program never holds both."""
+    idea = {"id": f"i{len(c['ideas']) + 1}", "mechanism": plain(mechanism, 600), "code": code,
+            **{k: plain(v, 1500) if isinstance(v, str) else v for k, v in more.items()}}
+    c["ideas"].append(idea)
+    i = len(c["ideas"]) - 1
+    try:
+        why = reject(code, "solve", c["task"]["max_chars"])
+        if why is None:
+            key = evolve.program_key(code)
+            twin = next((j["id"] for j in c["ideas"][:i] if j.get("key") == key), None)
+            why, idea["key"] = f"the same program as {twin}" if twin else None, key
+        if why is None:
+            ms, rows = {}, {}
+            for part in ("train", "held"):
+                ms[part], rows[part] = marks(c["ruler"], code, c[part]["xs"], c["task"]["seconds"])
+            idea["marks"] = ms
+            for part in ("train", "held"):
+                idea[part] = reading(c, part, ms[part], pool(c, part, i), rivals(c, part, i))
+            late = sum(1 for r in rows["train"] if r.get("error") == "too slow")
+            errors = [r["error"] for r in rows["train"] if "error" in r and r["error"] != "too slow"]
+            if late:
+                idea["late"] = late
+            if errors:
+                idea["crashes"], idea["crash"] = len(errors), plain(errors[0], 80)
+            table = evolve.table_warning(code)
+            if table:
+                idea["warning"] = plain(table, 200)
+    except RulerError:
+        raise
+    except Exception as e:                                           # noqa: BLE001 - a program must never end a paid run
+        why = f"could not be measured ({type(e).__name__})"
+        for k in ("marks", "train", "held"):
+            idea.pop(k, None)
     if why:
         idea["why"] = why
-    c["ideas"].append(idea)
     return {k: v for k, v in idea.items() if k not in ("held", "marks", "key", "code")}
 
 
@@ -326,7 +470,7 @@ def stress(c: dict, n: int = 240, cap: int = 24, seed: int | None = None) -> dic
     is settled says little: 4/n = 1/x + 1/y + 1/z gives way on any small sample to a longer list of cases."""
     sizes = c["task"]["train"]
     fresh = draw(c["ruler"], sizes, math.ceil(n / len(sizes)), seed=seed)
-    old = {json.dumps(x, sort_keys=True) for x in c["train"]["xs"]}
+    old = _keys(c["train"]["xs"])
     todo = [(z, x) for z, xs in fresh.items() for x in xs if json.dumps(x, sort_keys=True) not in old]
     drawn, progs = len(todo), [i for i in reversed(c["ideas"]) if i.get("marks")] + list(reversed(c["known"]))
     for r in sorted(progs, key=lambda r: -sum(r["marks"]["train"])):
@@ -334,13 +478,12 @@ def stress(c: dict, n: int = 240, cap: int = 24, seed: int | None = None) -> dic
             todo = [p for p, v in zip(todo, marks(c["ruler"], r["code"], [x for _, x in todo], c["task"]["seconds"])[0]) if v < 1 - 1e-6]
     add = todo[:: max(1, math.ceil(len(todo) / cap))] if todo else []
     if add:
-        for r in progs:
-            r["marks"]["train"] += marks(c["ruler"], r["code"], [x for _, x in add], c["task"]["seconds"])[0]
+        extra = [marks(c["ruler"], r["code"], [x for _, x in add], c["task"]["seconds"])[0] for r in progs]   # all first, then file
+        for r, e in zip(progs, extra):
+            r["marks"]["train"] += e
         c["train"]["size"] += [z for z, _ in add]
         c["train"]["xs"] += [x for _, x in add]
-        for i in c["ideas"]:
-            if (i.get("train") or {}).get("word") == "settles all" and min(i["marks"]["train"]) < 1 - 1e-6:
-                i["train"]["word"] = "warmer"                    # it did not: some fresh instances defeat it
+        reread(c)
     rec = {"drawn": drawn, "unsettled": len(todo), "added": len(add)}
     c.setdefault("stress", []).append(rec)
     return rec
@@ -381,7 +524,8 @@ def board(c: dict, part: str = "train", room: int = 12) -> str:
     out += ["", "STILL UNSETTLED BY EVERYTHING TOGETHER, by size: " + ", ".join(f"{z}: {_pct(v)}" for z, v in leftover(c, part).items())]
     if c.get("stress"):
         s = c["stress"][-1]
-        out.append(f"LAST STRESS TEST: {s['unsettled']} of {s['drawn']} fresh instances defeat everything above"
+        out.append("LAST STRESS TEST: no fresh instances could be drawn, so the sample is all the evidence there is." if not s["drawn"] else
+                   f"LAST STRESS TEST: {s['unsettled']} of {s['drawn']} fresh instances defeat everything above"
                    + ("." if s["unsettled"] else ". That is evidence, not a proof."))
     return "\n".join(out)
 
@@ -494,13 +638,18 @@ def pick_parents(c: dict, k: int = 2) -> list[dict]:
 
 
 def search(c: dict, call, generations: int = 3, width: int = 4, effort: str = "high", budget: float = 0.6, patience: int = 2,
-           room=lambda: True, keep=lambda: None, workers: int = 4) -> float:
+           room=lambda: True, keep=lambda: None, workers: int = 4, fatal=lambda e: False) -> float:
     """Propose, measure, show what is left, propose again. `call(purpose, prompt, effort, budget) -> (text, cost)`. Every other
     proposer after the first generation gets the best programs so far; the rest start afresh, or the search would only polish
     its first find. Returns what it cost."""
     cost, dry = 0.0, 0
+    if c.get("stopped"):
+        return cost
     for g in range(len(c.setdefault("generations", [])), generations):
-        if not room() or dry >= patience:
+        if not room():
+            break
+        if dry >= patience:
+            c["stopped"] = f"{patience} generations without a gain"
             break
         used = sum(x["asked"] for x in c["generations"])
         parents = pick_parents(c)
@@ -510,6 +659,8 @@ def search(c: dict, call, generations: int = 3, width: int = 4, effort: str = "h
             try:
                 return call("compass-idea", prompt(c, *job), effort, budget)
             except Exception as e:                                   # noqa: BLE001 - one lost proposal must not end the search
+                if fatal(e):
+                    raise
                 return None, float(getattr(e, "cost", 0.0) or 0.0)
         with ThreadPoolExecutor(max_workers=max(1, min(workers, width))) as ex:
             answers = list(ex.map(ask, jobs))
@@ -523,7 +674,7 @@ def search(c: dict, call, generations: int = 3, width: int = 4, effort: str = "h
                 mine.append(submit(c, x.pop("code"), x.pop("mechanism"), lens=lens[0], generation=g + 1,
                                    parents=[p["id"] for p in par], **x)["id"])
         after = sum(leftover(c, "train").values())
-        dry = 0 if after < before - EPS else dry + 1
+        dry = 0 if after < before - STEP else dry + 1
         c["generations"].append({"asked": width, "ideas": mine, "left": round(after / max(1, len(leftover(c, "train"))), 4)})
         keep()
         if after <= EPS:
@@ -531,14 +682,17 @@ def search(c: dict, call, generations: int = 3, width: int = 4, effort: str = "h
             dry = 0
             keep()
             if not c["generations"][-1]["stress"]["added"]:
+                c["stopped"] = "nothing left to settle in the sample or in fresh instances"
                 break
+    c["cost"] = round(float(c.get("cost") or 0.0) + cost, 4)
     return cost
 
 
 def ranked(c: dict) -> list[dict]:
-    """The ideas worth a session: chosen by training gain, dropped if the held-out reading does not bear it out."""
+    """The ideas worth a session: chosen by training gain, dropped if the held-out reading does not bear it out (unless earlier ideas
+    left nothing there to show). This choice uses the held-out instances: once the engine has chosen by them, they are no clean test."""
     good = [i for i in c["ideas"] if i.get("marks") and i["train"]["word"] in ("warmer", "settles all")
-            and i["held"]["word"] in ("warmer", "settles all")]
+            and (i["held"]["word"] in ("warmer", "settles all") or i["held"].get("room", 1) < MIN_NEW)]
     return sorted(good, key=lambda i: (i["held"]["word"] != "settles all", -i["train"]["gain"]))
 
 
@@ -579,7 +733,7 @@ RULES
 Answer in exactly this form, or with the single line `=== NO RULER: <why>`:
 === TASK
 {{"title": "...", "output": "<what an instance looks like, and what solve(x) must return>", "train": [three sizes], "held": [two larger
-sizes], "k": 12, "seconds": 2.0}}
+sizes], "k": 24, "seconds": 2.0}}
 === RULER
 ```python
 def instances(size, seed, k): ...
@@ -626,13 +780,14 @@ def parse_ruler(text: str) -> dict:
         task = json.loads(part["TASK"][part["TASK"].index("{"): part["TASK"].rindex("}") + 1])
         task = {"title": str(task.get("title") or "")[:200], "output": str(task.get("output") or "")[:1500],
                 "train": sorted({int(z) for z in task["train"]}), "held": sorted({int(z) for z in task["held"]}),
-                "k": min(24, max(8, int(task.get("k") or 12))), "seconds": min(5.0, max(0.2, float(task.get("seconds") or 2.0)))}
+                "k": min(40, max(12, int(task.get("k") or 24))), "seconds": min(5.0, max(0.2, float(task.get("seconds") or 2.0)))}
     except (ValueError, KeyError, TypeError, AttributeError) as e:
         return {"error": f"TASK is not readable: {type(e).__name__}: {e}"}
     return {"task": task, "ruler": part["RULER"], "known": known}
 
 
-def make(call, statement: str, lean: str, known: str, effort: str = "high", budget: float = 2.0, tries: int = 3, room=lambda: True) -> dict:
+def make(call, statement: str, lean: str, known: str, effort: str = "high", budget: float = 2.0, tries: int = 3, room=lambda: True,
+         fatal=lambda e: False) -> dict:
     """Ask for a ruler, test it, and send it back with what is wrong. {"status": "ready" | "none" | "failed", "cost", "tries", "c"}"""
     again, cost, log = "", 0.0, []
     for _ in range(tries):
@@ -643,7 +798,9 @@ def make(call, statement: str, lean: str, known: str, effort: str = "high", budg
             text, spent = call("compass-ruler", RULER_PROMPT.format(statement=statement, lean=lean, known=known, modules=modules(), again=again),
                                effort, budget)
         except Exception as e:                                       # noqa: BLE001 - no ruler is a result, and the engine goes on
-            log.append(f"the call failed: {str(e)[:200]}")
+            if fatal(e):
+                raise
+            log.append(f"the call failed: {plain(e, 200)}")
             cost += float(getattr(e, "cost", 0.0) or 0.0)
             continue
         cost += float(spent or 0.0)

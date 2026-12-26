@@ -1314,6 +1314,27 @@ Two standalone tools. The engine does not call them yet.
   - That paper is now version 3 (1 Nov 2026): new title, revised proof, new results. The hold rests on version 1, so read
     version 3 before dropping or resuming the build.
 
+### Is an idea getting warmer? (`compass.py`, 2026-12-26)
+
+- **Why.** Every choice between ideas was an LLM's opinion, and no check said "closer", only "wrong". Of 1,389 claims the engine wrote,
+  5 were rated significant (`experiments/christmas-2026-12-25/judges/r1-ideas.md`).
+- **What it measures.** An idea comes as a recipe, `solve(x)`, that turns one hard instance of the problem into a certificate. A frozen
+  ruler checks the certificate exactly. The reading: how many instances the recipe settles that nothing before it settled, and whether that holds
+  as they grow. One word each: settles all, warmer, fades (a small-size effect), same wall (a known method again), cold.
+- **The ruler is tested before it is trusted** (`gate`): it must refuse garbage, corrupted certificates and decoys, give the same instances for
+  the same seed, rank the known methods in the literature's order, and leave something unsettled. Held-out instances are larger, drawn after the
+  ruler is frozen, and kept in `<dir>-held`; proposers see training readings only.
+- **The idea search** (`search`): proposers get a lens each (half of them import a tool from another field), the board and examples of what is
+  left. After the first generation every other proposer gets the best programs to improve or combine. When everything sampled is settled,
+  `stress` draws fresh instances and goes on with those that defeat the winner.
+- **In the engine:** `--engine-compass-ideas N` (off by default). After the probes the engine asks for a ruler (up to three tries, each sent
+  back with what failed). `NO RULER` is an allowed answer, and then the engine runs as before. Ideas that read warmer on training and held-out
+  instances lead round 1 as angles. Sessions see the board and may leave a `## Recipe`, measured after the session; the meta-review sees the board.
+- **What a reading is not.** A recipe that settles every instance measured is a conjecture with evidence. A line can cover almost everything and
+  never close (Erdős–Straus), so the board shows what is left at each size. Many statements have no instances to measure on.
+- Runs only where the sandbox hides files (Linux or WSL), like `evolve.py`. Covered by `tests/test_compass.py`. Tests and predictions:
+  `experiments/compass-2026-12-26/`.
+
 **OEIS lookups for computed values (2026-10-16).**
 - **Why.** #695's exhaustive search reported P(21) = 64750853277599 as a record. It is the last listed term of A082449
   and A056637, both marked "more", so the open record is the next term. Nothing in the run looked.
