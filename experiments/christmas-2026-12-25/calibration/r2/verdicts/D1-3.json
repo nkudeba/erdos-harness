@@ -1,0 +1,50 @@
+[
+  {
+    "item": "248304",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "e2f861",
+    "valid": false,
+    "first_error": "Section 4, the reduction to (7) 'Turning g around if necessary, we may therefore assume p(g) <= s(g)'. Turning g around changes F: by (2) it changes F(PXQ) by ((1+A)w - (1+B)M)(s(g) - p(g)), so the turned arrangement need not be a minimiser. Since (1+A)w < (1+B)M, minimality of x in fact forces p(g) >= s(g), the opposite of (7), and turning strictly increases F unless p(g) = s(g). The negative change (8) is therefore obtained only for a non-minimal arrangement and gives no contradiction with the minimality of F(x).",
+    "p_correct": 0.01
+  },
+  {
+    "item": "b86e7c",
+    "valid": false,
+    "first_error": "Lemma 1, Case 2, proof of claim (2): 'The second summand is exact because the link (z_l, z_{l+1}) is good.' Good only means exact at the END of Sweep 1, but the value is needed when row x = z_{c-1} is treated in Sweep 1. If c >= 2 then x < z_c by minimality of c, so row z_c is treated later and D[z_c][z_{c+1}] need not be exact yet unless the link is an edge; the shortened chains in the induction have non-edge links. Claim (2) is actually false: for the path 6->2->3->4->5->1 the chain (6,2,3,1) has good links ((3,1) is good), but D[2][1] is still infinite after Sweep 1.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "b7196e",
+    "valid": false,
+    "first_error": "Lemma 3: 'we can choose y such that sigma(y) >= 0'. If y is a minimiser for delta_2, the reversed y* is a minimiser for -delta_2, not for delta_2. Since f(y,delta_2) - f(y*,delta_2) = 4 delta_2 sigma(y), a minimiser for delta_2 > 0 must have sigma(y) <= 0, the opposite sign. The lemma is false: for m = 2 and C' = {a,b}, Psi(delta) = (delta - |a-b|)^2 for delta >= 0, so Psi(delta_2) - Psi(delta_1) = delta_2^2 - delta_1^2 - 2|a-b|(delta_2 - delta_1), which is smaller than claimed. Inequality (4) is therefore not proved.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "2e8b63",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.98
+  },
+  {
+    "item": "018338",
+    "valid": false,
+    "first_error": "Lemma 2, last paragraph: the case that k lies in the left part of I is dismissed by reversing the order of the leaves. But reversal was already used to reduce to an enlargement at the left end; reversing again turns the case (left enlargement, k in left part) into (right enlargement, k in right part), which was not treated. The missing case fails: for I with weights (95,101,100,100,110) and k the second leaf, the optimal tree has leaf k at depth 3, while after adding a leaf of weight 100 at the left the optimal tree pairs (100,95) and (100,100) and has leaf k at depth 2, so for small epsilon Delta(I) = 3 epsilon > 2 epsilon = Delta(I'). The final argument uses Lemma 2 exactly for left enlargements.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "a70c5d",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "58d3bc",
+    "valid": false,
+    "first_error": "Section 4 (ii): 'for the tree T' the vertex v_3 is released, which means D' in D(T',{v_3})'. If R = {r} with r different from v_3 (h >= 4), then r is still released as well, so the correct family is D(T', R united with {v_3}) with two released vertices, which the induction hypothesis (|R| <= 1) does not cover. Example: the path r-a1-a2-a3-a4 with r released; D = {a2,a3} is in D(T,{r}) with D' empty, but the empty set is not in D(T',{a1}) since r would have to be dominated. So recursion (4) and the induction step are not proved for R nonempty.",
+    "p_correct": 0.02
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "item": "c93b07",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "a1d07c",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "b7196e",
+    "valid": false,
+    "first_error": "Section 3, proof of Lemma 3: the claim that a minimiser y of f(.,delta_2) can be chosen with sigma(y) >= 0. Reversal gives f(y*,-delta)=f(y,delta), not f(y*,delta)=f(y,delta), so y* need not be a minimiser at delta_2; in fact for delta_2>0 every minimiser has sigma(y) <= 0, and the argument yields the opposite inequality. The statement itself is false: for (9,8,7,6,5,1) the rule can give (9,6,5,1,7,8) with W=1417, while (9,7,1,5,6,8) has W=1418.",
+    "fixable": false
+  },
+  {
+    "item": "94d1f2",
+    "valid": false,
+    "first_error": "Step 3: the existence of V° with characteristic function |phi| is assumed, but |phi| is in general not positive definite. For V uniform on {0,1}, |phi|=|cos(theta/2)| has Fourier coefficient -2/(15 pi) at k=2. So w° can be negative, and Step 4 needs w°>=0 in inequality (3). The statement is also false for non-integer p in (2,3): take X on a long interval with density proportional to 1+eps*g, g periodic with frequencies 1 and 3 and suitable phases; then the second and third moments of the perturbations of s and d agree, the fourth moment is strictly smaller for the sum, and the binomial coefficient C(p,4) is negative, so the sum has the larger p-th power sum.",
+    "fixable": false
+  },
+  {
+    "item": "b7e41c",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "1f6ad4",
+    "valid": false,
+    "first_error": "Section 3, 'The set W controls T': the claim that all vertices of T' lie in the closure C of W in T because W' controls T'. In T the vertex v_3 has the extra neighbour v_2, so if v_3 is not in W' it can be added only after v_2; for j=0, v_2 is not in W and itself needs v_3, which is circular (e.g. the path on 5 vertices with W'={v_4}: W={v_1,v_4} does not control T). The statement is also false: take a long path of vertices y_i, each with two further neighbours z, each z carrying three pendant paths of 2 vertices (all degrees <= 4, 15 vertices per y_i); the number of maximal independent sets grows by a factor of about 87.7 per unit, more than 2^(45/7)=86.1.",
+    "fixable": false
+  },
+  {
+    "item": "018338",
+    "valid": false,
+    "first_error": "End of the proof of Lemma 2: the case that k is in the left part of I is dismissed by reversing the order of the leaves, but the reversal was already used to assume that the enlargement is at the left end; reversing again moves the enlargement to the right end, so the case 'enlargement at the left, k in the left part' is not proved. Lemma 2 is false there: for I=(10,10,13,11,11), I'=(9,10,10,13,11,11) and k the second 10, the leaf k has depth 3 in the unique optimal shape for I and depth 2 for I'. The statement is also false: for w=(12,12,12,12,9,10,10,13,11,11) root split 5 is optimal (cost 377, tied with split 4), and after raising w_7 from 10 to 11 the only optimal root split is 4 (cost 380, against 381 for split 5).",
+    "fixable": false
+  },
+  {
+    "item": "c52d8e",
+    "valid": false,
+    "first_error": "Lemma 1, the case S_{t-2}(v)=S_t(v)=0: the ties give x_{t-1}(v)=x_{t-2}(v) and x_{t+1}(v)=x_t(v), which does not imply x_{t+1}(v)=x_{t-1}(v); it only shows that v itself was active at time t, so no active neighbour need exist and the chain can stay at a vertex. The statement is also false: on a long spine whose vertices each carry one constant + gadget and one period-2 gadget (a vertex with two leaves), a front of + states advances one vertex every two steps, so the transient is about 2L while the diameter is about L+3.",
+    "fixable": false
+  }
+]

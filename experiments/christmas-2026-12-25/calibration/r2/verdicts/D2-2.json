@@ -1,0 +1,50 @@
+[
+  {
+    "item": "7e90b5",
+    "valid": false,
+    "first_error": "Step 2, Lemma 2: the claim AB = BA is false. A and B are set to 0 on the diagonal, so for adjacent x ~ y the double sum for AB omits the terms with w = y while the one for BA omits those with u = x; the two differ by (1/(d(x)d(y)))[sum_{w~x,w!=y} f(w,x) - sum_{u~y,u!=x} f(y,u)], which is not 0 in general. The lemma itself is false: for the star with k leaves, M(centre,leaf) = (3k-1)/(2(k+1)) and M(leaf,leaf') = 2k/(k+1), so (AM)(centre,leaf) = (k-3)/(2(k+1)) > 0 for k > 3. Cases (b) and (c) of Step 3 rest on this lemma.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "2e8b63",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.98
+  },
+  {
+    "item": "56f415",
+    "valid": false,
+    "first_error": "Lemma 2, case 2 <= c <= k: the equivalence (4) for d = c is said to hold 'by the induction on n, because n-s < n', but the induction only covers numbers >= N_c = N_{c-1}+m, and for N_c <= n < N_c+m the options n-s may lie in [N_{c-1}, N_c), where (3) for the value c is not known. The induction has no base case, so periodicity with period p of the positions of value c >= 2 is not proved.",
+    "p_correct": 0.02
+  },
+  {
+    "item": "248304",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "58d3bc",
+    "valid": false,
+    "first_error": "Section 4 (ii): when R = {r} and r != v_3 (which happens for h >= 4), the vertex r stays released in T', so D' belongs to D(T', {r, v_3}) and not to D(T', {v_3}). The claimed correspondence and recursion (4) are wrong: for the path r-v3-v2-v1-v0 with R = {r}, the set {v1,v2} is a member with D' empty, while D(T',{v3}) = {{v3}} and {v1,v2,v3} is not minimal. The correct released set can have two elements, which the induction hypothesis (3) with |R| <= 1 does not cover.",
+    "p_correct": 0.02
+  },
+  {
+    "item": "d47f16",
+    "valid": false,
+    "first_error": "Step 2, inequality (4): the map t -> t° on the times with X_t != l is not injective, since an excursion v -> l -> v takes two steps and the times at v before and after it have the same t°. Each visit to l can therefore add 2, not 1, to the length of the window, and the displayed pathwise inequality is false: on the path 0-1-2 with l = 0, u = 2 and the walk 2,1,0,1,0,1,2, the left side is 6-2 = 4 and the right side is (2-1)+2 = 3. With the factor 2 the argument gives only b_l >= 0, not b_l >= 1.",
+    "p_correct": 0.02
+  },
+  {
+    "item": "a1d07c",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.98
+  },
+  {
+    "item": "94d1f2",
+    "valid": false,
+    "first_error": "Step 3: the random variable V° with characteristic function |phi| need not exist, because the modulus of a characteristic function is in general not positive definite. For V uniform on {0,1}, |phi(theta)| = |cos(theta/2)| has the negative Fourier coefficient -2/(15 pi) at k = 2. So w° >= 0 fails, and this is needed in (3) when d(k) < t; the proof of (2) collapses.",
+    "p_correct": 0.02
+  }
+]

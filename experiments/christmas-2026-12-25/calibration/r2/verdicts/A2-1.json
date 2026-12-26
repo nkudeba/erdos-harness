@@ -1,0 +1,50 @@
+[
+  {
+    "item": "94d1f2",
+    "valid": false,
+    "first_error": "Step 3: the variable V° with characteristic function |φ| need not exist, because the modulus of a characteristic function is in general not positive definite. Example: V uniform on {0,1} gives |φ(θ)| = |cos(θ/2)|, whose Fourier coefficient at k = 2 is -2/(15π) < 0. So w° can take negative values, and then inequality (3), which needs w ≥ 0, cannot be applied in Step 4; (2) is unproved. The statement itself fails for 2 < p < 3: perturb a symmetric law, locally (on a cyclic group, transferred to Z by a wide symmetric window) g = 1 + 2η cos x, by the odd function ε sin 3x. Then g*h = 0 and the second-order term of Σs^p - Σd^p has the sign of -(p-1)(p-2)(p-3) > 0.",
+    "fixable": false
+  },
+  {
+    "item": "7e90b5",
+    "valid": false,
+    "first_error": "Step 2, Lemma 2: the claim AB = BA is false. Af and Bf are set to 0 on the diagonal, so for adjacent x, y the products AB and BA drop different terms and are not the same double sum. Lemma 2 itself is false: for the star with k leaves, M(leaf,leaf') = 2k/(k+1) and M(c,leaf) = (3k-1)/(2(k+1)), so (AM)(c,leaf) = (k-3)/(2(k+1)) > 0 for k ≥ 4. Cases (b) and (c) of Step 3 rely on it, and (2) fails there. The statement also fails: for a spider with many (k large) arms of length 2, adding a leaf at the centre lowers the expected meeting time from every pair of starting points at order 1/k, while the other corrections are of order 1/k^2.",
+    "fixable": false
+  },
+  {
+    "item": "6edbb2",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "5ac709",
+    "valid": false,
+    "first_error": "Step 2, Lemma 3, second case: after one turn around the odd cycle C, the cycle Z need not close up by a second turn around C; it can return from (v,1) to (v,0) by a different odd closed walk. Example: a triangle and a 5-cycle sharing a vertex have no cycle of length divisible by 4, but the double cover has a cycle of length 8. The statement itself is false: take a hexagon 1..6 with a triangle attached at vertex 1 and another at the adjacent vertex 2 (10 vertices, cycles of lengths 3, 3, 6 only). It has a perfect matching, so 2ν = 10, but A(G) is singular: the vector v1=v2=v3=v6=1, v4=v5=-1, and -1 on the four extra triangle vertices is in the kernel, so the rank is at most 9.",
+    "fixable": false
+  },
+  {
+    "item": "d47f16",
+    "valid": false,
+    "first_error": "Step 2, proof of (4): the map t -> t° is not injective on the window times with X_t ≠ l. For an excursion v -> l -> v at times t, t+1, t+2, both t and t+2 have X ≠ l and the same t°, so each such excursion costs two time units while only one is counted in N_u. The displayed inequality (T_u^+ - C)^+ ≤ (S° - C°)^+ + #{visits to l} therefore does not follow; with the factor 2 the argument only gives b_l ≥ 0. The statement itself is false: for a leaf l attached to the centre v of a spider with three arms of length L, the walk from l covers T before returning to l with probability O(L^-3), and the remaining window has mean O(L^2), so b_l = O(1/L) < 1 for large L, that is, h(l) > h(v).",
+    "fixable": false
+  },
+  {
+    "item": "b86e7c",
+    "valid": false,
+    "first_error": "Lemma 1, Case 2, proof of (2): 'the second summand is exact because the link (z_l,z_{l+1}) is good'. Good means exact at the END of Sweep 1, but the value is needed when row x is treated in Sweep 1. If z_l > x, row z_l has not been treated yet, and a link that is not an edge (such links are created by the reduction to the shorter chain) need not be exact at that moment. The statement itself is false: for the path 11->1->5->6->7->8->9->2->3->4->10 with unit lengths (n = 11), after Sweep 1 the finite off-diagonal entries of row 11 are at columns 1,5,6, of row 5 at 6,7, of row 6 at 7,8, of row 7 at 8,9,2, of row 9 at 2,3,4, and of row 2 at 3,4. In Sweep 2 row 11 reaches 2 only at k = 7 and 3, 4 only at k = 9, after the steps k = 2,3,4 have passed, so D[11][10] stays infinite although the distance is 10.",
+    "fixable": false
+  },
+  {
+    "item": "2e8b63",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "a1d07c",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  }
+]

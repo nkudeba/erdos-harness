@@ -1,0 +1,50 @@
+[
+  {
+    "item": "c52d8e",
+    "valid": false,
+    "first_error": "Lemma 1, the case S_{t-2}(v) = S_t(v) = 0. The two ties give x_{t+1}(v) = x_t(v) and x_{t-1}(v) = x_{t-2}(v), which only shows that v itself is active at time t (x_t(v) = +1, x_{t-2}(v) = -1); it does not show that v is inactive at time t+1. This happens when S_{t-1}(v) > 0. Example: c adjacent to b and d, each of b, d with two leaves; b and its leaves constantly +, d starts at - with its leaves at +, c starts at -. Then c takes the values -,-,+,+ and is active at time 3 with sign +, but no neighbour of c is active at time 2. So activity can wait at a vertex and the chain need not be a non-backtracking walk. The statement itself fails: take a spine c_1..c_L where each c_i has in addition one constantly-+ neighbour and one neighbour oscillating with period 2 (each held by two leaves); with suitable phases a + front moves along the spine only one vertex every 2 steps, so the transient is about 2L while the diameter is L + O(1).",
+    "fixable": false
+  },
+  {
+    "item": "248304",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "b7e41c",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "bca159",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "b7196e",
+    "valid": false,
+    "first_error": "Section 3, Lemma 3: the choice of a minimiser y of f(.,delta_2) with sigma(y) >= 0. Reversal gives f(y*,-delta) = f(y,delta), not f(y*,delta) = f(y,delta), so y* need not be a minimiser for the same delta_2; in fact f(y*,delta_2) - f(y,delta_2) = -4 delta_2 sigma(y), so for delta_2 > 0 every minimiser has sigma(y) <= 0, the opposite sign. The lemma is false: for m = 2, C' = {a,b}, a > b, Psi(delta) = (delta-(a-b))^2 for delta >= 0, and Psi(delta_2)-Psi(delta_1) = delta_2^2-delta_1^2-2(delta_2-delta_1)(a-b) < delta_2^2-delta_1^2. Hence inequality (4), and with it the optimality of the greedy rule, is not proved.",
+    "fixable": false
+  },
+  {
+    "item": "56f415",
+    "valid": false,
+    "first_error": "Lemma 2, step for 2 <= c <= k: the equivalence (4) for d = c is taken from 'the induction on n, because n-s < n', but the induction hypothesis only covers numbers >= N_c, while n-s is only known to be >= N_{c-1} = N_c - m. For N_c <= n < N_c + m the options n-s can lie below N_c, where (3) for the value c is not known, so the induction has no base. The set {g = c} is defined by a recursion that refers to itself, and periodicity with period p of the values below c gives only eventual periodicity of {g = c} with a period that could be a proper multiple of p. The conclusion is therefore unproved for all values c >= 2.",
+    "fixable": false
+  },
+  {
+    "item": "71244a",
+    "valid": false,
+    "first_error": "Proof of (1), Case 2: 'Both of them are selected' is not justified for z+c. Case 1 only shows that the FIRST discrepancy x is not an unselected element of z+C; it does not show that all vectors of z+C are selected. In Case 2 the vector z+c with d(x,z+c) <= d-1 may come after x in the order (the order compares weights first and is not compatible with translation by C, so z+c can have larger weight than x), and then nothing is known about its selection; the selected x would simply block it. The case z+c after x is not treated, so S cap W_t = z+C and linearity are not proved.",
+    "fixable": false
+  },
+  {
+    "item": "a24b5a",
+    "valid": false,
+    "first_error": "Case 2b, last step: the injection z -> z' compares the inputs at which x and y are pivotal only among the inputs that reach the node u (openness, the gate M and Y = y all refer to the restricted function g = f_u). From this it is concluded that y is pivotal at more inputs than x altogether and has larger influence in f. For inputs that do not reach u nothing is shown, and there x can be pivotal much more often than y (for example, in f the variable y may lie in a larger OR gate whose other inputs were fixed to 0 on the way to u). So there is no contradiction with the maximality of the influence of x in f.",
+    "fixable": false
+  }
+]

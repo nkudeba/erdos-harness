@@ -1,0 +1,50 @@
+[
+  {
+    "item": "6edbb2",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "a70c5d",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "5ac709",
+    "valid": false,
+    "first_error": "Step 2, Lemma 3, repeated-vertex case: 'To close up, Z has to ... make a second turn around C' is unjustified and false. Z may return from the second vertex above z_a to the first along a different odd closed walk: for a triangle and a pentagon sharing one vertex, G has only cycles of length 3 and 5, but the double cover B has a cycle of length 8. The theorem itself is false: take a 6-cycle c1...c6 with a triangle c1x1x2 attached at c1 and a triangle c2y1y2 attached at the adjacent vertex c2. The cycle lengths are 3, 3, 6 and there is a perfect matching (nu=5, so rank 10 is claimed), but the vector c1=c2=c3=c6=1, c4=c5=-1, x1=x2=y1=y2=-1 is in the kernel of A(G), so rank A(G) < 10.",
+    "fixable": false
+  },
+  {
+    "item": "56f415",
+    "valid": false,
+    "first_error": "Lemma 2, step 2<=c<=k: for d=c the equivalence (4) is claimed 'by the induction on n, because n-s<n', but the induction only covers numbers >= N_c, while n-s is only known to be >= N_{c-1}=N_c-m. For n in [N_c, N_c+m) the options n-s can lie in [N_{c-1}, N_c), where (3) for the value c has not been established. The induction has no base case. The missing base (agreement of the positions of value c with their shift by p on a full window of length m) is essentially the assertion to be proved: periodicity of the sets {g=0},...,{g=c-1} does not by itself force the set {g=c} to have the same period p, since the recursion on the remaining positions could settle into a multiple of p.",
+    "fixable": false
+  },
+  {
+    "item": "248304",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "71244a",
+    "valid": false,
+    "first_error": "Linearity, proof of (1), Case 2 (prepared by the last sentence of Case 1): it is asserted that z+c is selected. Case 1 only shows that the first discrepancy x is not an unselected element of z+C; it does not show that all vectors of z+C are selected. In Case 2 the vector z+c supplied by (b) may come after x in the order (Lemma 2 gives no control of its position, and the order inside W_t is by weight, not compatible with translation by z). Then z+c need not be selected, precisely because x was selected first, and there is no contradiction. The argument is circular at this point, so S∩W_t=z+C and linearity are not proved.",
+    "fixable": false
+  },
+  {
+    "item": "a24b5a",
+    "valid": false,
+    "first_error": "Case 2b: the injection z->z' compares the inputs at which x and y are pivotal only among inputs that reach the node u, but the conclusion 'y is pivotal at more inputs than x, and its influence is larger' is about all inputs. For inputs not reaching u the comparison can go the other way, so the maximality of the influence of x in f is not contradicted. The theorem itself is false: f=[x∧(y1∨y2)]∨[(a∨b∨c)∧(d∨e∨g)]. Influences: x 45/256, each of a,b,c,d,e,g 35/256, y1,y2 15/256, so x is the unique maximum. With v the minimum cost of the second bracket (v<=3.28125), evaluating the second bracket first costs v+(15/64)*1.75=v+0.4102, while the best tree starting with x costs 1+v/2+(1.5+v/4)/2=1.75+0.625v, which is larger since v<3.57 (3.80 against 3.69).",
+    "fixable": false
+  },
+  {
+    "item": "58d3bc",
+    "valid": false,
+    "first_error": "Section 4 (ii) and formula (4): if R={r} with r different from v_3, then after v_2 is put in D both r and v_3 are released in T', so D' belongs to D(T',{r,v_3}), not to D(T',{v_3}). The induction hypothesis (3) covers only |R|<=1, so the induction step fails for R={r}. That case is needed, because released vertices arise already after the first step. The theorem itself is false: for the path P_{2m} the odd and even vertices decouple and the number of minimal total dominating sets is M(m-1)^2, where M(k) is the number of maximal independent sets of P_k, M(k)=M(k-2)+M(k-3). This grows like 1.3247^n, which exceeds 4^{n/5}=1.3195^n for large n.",
+    "fixable": false
+  }
+]

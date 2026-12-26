@@ -1,0 +1,50 @@
+[
+  {
+    "item": "2e8b63",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "d47f16",
+    "valid": false,
+    "first_error": "Step 2, the pathwise inequality (T_u^+ - C)^+ <= (S° - C°)^+ + #{visits to l in the window}, hence (4). The map t -> t° is not injective on the times with X_t != l: in an excursion v -> l -> v the times t and t+2 have the same t°, so a visit to l inside the window costs 2 time units, not 1. Example: path l-v-u, walk u,v,l,v,l,v,u gives left side 4 and right side 1+2=3. The correct count (factor 2) only gives b_l >= 0. The statement itself is false: h(v)-h(l) = E_v[extra time to reach l after T\\{l} is covered] - 1; for v with three legs of length k and the leaf l this extra time is 6(k^2+6k+1)/((k+1)(k+2)(k+3)), which is < 1 for k >= 6 (438/504 for k=6), so h(l) > h(v).",
+    "fixable": false
+  },
+  {
+    "item": "4be19a",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "e2f861",
+    "valid": false,
+    "first_error": "Section 4, the normalisation (7) 'turning g around if necessary, we may assume p(g) <= s(g)'. Turning only g around (with w, M fixed) keeps C but changes F by (2), so the turned arrangement need not be a minimiser; since M > w and B > A a minimiser in fact tends to have s(g) <= p(g), the opposite of (7). The exchange then only shows F(x'') < F(x') with F(x') >= F(x), which is no contradiction. The statement is false: with values close to 1000,1000,100,100,100 and a very large number n of values close to 1, F is dominated by n(A+B); the greedy rule gives A+B about 10^7+10^5, while {1000,1000} on one side and {100,100,100} on the other gives about 2*10^6 (greedy fails as for number partitioning).",
+    "fixable": false
+  },
+  {
+    "item": "7e90b5",
+    "valid": false,
+    "first_error": "Step 2, Lemma 2: the claim AB = BA is false. A and B are set to 0 on the diagonal, so for adjacent x,y the product ABf(x,y) omits the term w=y and BAf(x,y) omits the term w=x, and these omitted terms differ. The Lemma itself is false: on the path 0-1-2-3 one gets M(0,2)=16/7, M(0,1)=15/14, so (BM)(0,1) = 8/7 - 15/14 = 1/14 > 0. Cases (b) and (c) of (2) depend on it. The statement also fails: for a spider with very many legs of length L the maximal meeting time is of order L^2 log L, but after attaching sufficiently many leaves to the centre it is at most about 2L^2, so some single leaf addition decreases t.",
+    "fixable": false
+  },
+  {
+    "item": "bca159",
+    "valid": true,
+    "first_error": null,
+    "fixable": true
+  },
+  {
+    "item": "b86e7c",
+    "valid": false,
+    "first_error": "Lemma 1, Case 2, proof of (2): 'the second summand D[z_l][z_{l+1}] is exact because the link is good'. Good means exact at the END of Sweep 1, but the value is needed when row x=z_{c-1} is treated in Sweep 1; for c >= 2 we have x < z_c, so row z_c is treated later, and for the non-edge links created by the shortening step the entry need not be exact yet. Claim (2) and Lemma 1 are false, and so is the statement: for the directed path 11->1->6->7->8->9->10->2->3->4->5 with unit lengths (n=11), after Sweep 1 the rows are 1:{6,7}, 2:{3,4}, 3:{4,5}, 4:{5}, 6:{7,8}, 7:{8,9}, 8:{9,10,2}, 9:{10,2}, 10:{2,3,4}, 11:{1,6,7}; in Sweep 2 row 11 reaches 2 only at k=8 and 3,4 only at k=10, so D[11][5] stays infinite although the distance is 10.",
+    "fixable": false
+  },
+  {
+    "item": "e0b63a",
+    "valid": false,
+    "first_error": "Step 2, proof of the Lemma: after deleting r* the function Delta is lowered by one for all r <= r*, and it is claimed to stay in {0,...,d-1}; but Delta may be 0 at some r < r*, and then it becomes -1. The Lemma is false: alpha=(10,9,1,0.5), beta=(8,7), d=2 satisfies Cauchy interlacing but no alpha lies between the two betas; it also occurs for real trees (v_1 and v_2 each with one pendant leaf: beta=1/2,1/2 while 1/2 is not an eigenvalue of Q). The statement is false too: for d=2 with many hubs, each carrying M leaves (M huge), attached to v_1 and v_2, tau_y is a sum of two independent times, each fast with small probability and otherwise slow on scale M; the law has a peak at bounded times, drops to order 1/M, and rises again on the scale M, so it is bimodal.",
+    "fixable": false
+  }
+]

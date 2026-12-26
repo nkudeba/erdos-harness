@@ -1,0 +1,50 @@
+[
+  {
+    "item": "7e90b5",
+    "valid": false,
+    "first_error": "Step 2, Lemma 2 (wrong): the operators A and B do not commute on functions vanishing on the diagonal. For x adjacent to y, (Bf)(y,y) is set to 0, so ABf(x,y) lacks the term (1/(d(x)d(y))) sum_{z~y} f(y,z), while BAf(x,y) lacks the different term (1/(d(x)d(y))) sum_{w~x} f(w,x); it is not the same double sum. The conclusion AM <= 0 is itself false: if y is a leaf with neighbour x, then BM(x,y) = -M(x,y), so AM(x,y) = M(x,y) - 1, which is positive e.g. at the end of a long path. Cases (b) and (c) of Step 3 depend on this lemma.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "1f6ad4",
+    "valid": false,
+    "first_error": "Section 3, 'The set W controls T' (wrong): from 'W' controls T'' it is concluded that all vertices of T' lie in the closure of W in T. But v_3 has the additional neighbour v_2 in T; if v_3 is not in W' and j = 0 (so v_2 is not in W), v_3 can only be added after v_2 and v_2 only after v_3, so the closure can get stuck. The theorem itself fails: join an end vertex q_1 of the 9-vertex subdivided K_{1,4} to a new vertex v carrying three pendant paths with 2 vertices; this chemical tree has n = 16 and 8*16+1 = 129 > 2^7 = 128 maximal independent sets.",
+    "p_correct": 0.01
+  },
+  {
+    "item": "6edbb2",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "b7e41c",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.98
+  },
+  {
+    "item": "e0b63a",
+    "valid": false,
+    "first_error": "Step 2, Lemma (wrong): after deleting r*, Delta is lowered by one for all r <= r*, and it is only checked that it was at most d there, not that it was at least 1. If Delta(r) = 0 for some r < r*, it becomes -1, so the claim that Delta takes values in {0,...,d-1} fails. The Lemma is false under (2) alone: d = 2, alpha = (5,4,1,0.5), beta = (3,2) (rescale to [0,1)) satisfies Cauchy interlacing, but no member of alpha lies in [2,3]. This also happens for trees, e.g. with identical branches at two different path vertices, which give a double beta that is not an eigenvalue alpha. The theorem itself appears to fail for d = 2 with many slow trapping branches at both path vertices (an early peak, then a later rise).",
+    "p_correct": 0.01
+  },
+  {
+    "item": "56f415",
+    "valid": false,
+    "first_error": "Lemma 2, case c >= 2 (gap/wrong): equivalence (4) for d = c is justified 'by the induction on n, because n-s < n', but the induction hypothesis is only available for numbers >= N_c. For N_c <= n < N_c + m the options n-s can be smaller than N_c (only n-s >= N_{c-1} is known), where (3) for the value c is not established. The induction on n has no base case, and so the periodicity of the set {g = c} for c >= 2 is not proved.",
+    "p_correct": 0.02
+  },
+  {
+    "item": "c93b07",
+    "valid": true,
+    "first_error": null,
+    "p_correct": 0.97
+  },
+  {
+    "item": "5ac709",
+    "valid": false,
+    "first_error": "Step 2, Lemma 3 (wrong): in the case of a repeated vertex it is claimed that Z must close up by a second turn around the same odd cycle C. Z may instead leave C and return by another odd closed walk, e.g. through a second odd cycle. For two triangles joined by an edge the double cover has a cycle of length 3+3+2 = 8, although G has no cycle of length divisible by 4. The theorem itself fails: take a hexagon with a triangle attached at each of two opposite vertices (n = 10, cycles only of lengths 3, 3, 6); it has a perfect matching, nu = 5, but det A = 4 - 2 - 2 = 0, so rank A < 10.",
+    "p_correct": 0.01
+  }
+]
