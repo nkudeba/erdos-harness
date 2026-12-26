@@ -1,0 +1,1 @@
+found/q17_r11_n168_q17r11n165g00057_s4.txt: q=17 n=168 distinct=True lines=307 max_on_line=11 hist={0: 3, 2: 8, 3: 4, 7: 2, 8: 15, 9: 51, 10: 61, 11: 163} -> PASS (n,11)-arc

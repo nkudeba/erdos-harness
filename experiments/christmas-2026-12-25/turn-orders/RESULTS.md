@@ -15,7 +15,9 @@ Subject: Conjecture 18 of arXiv:2612.33660v1 (I. J. Lopez Diaz, "Fair turn order
   - f is C^1 and non-increasing with f'(1) < 0, whatever f does earlier. The constant is 1 + o(1) (Theorem 8a).
   - f is C^1 and non-increasing, and |f'(x)| is comparable to a power of 1-x near x = 1 (Theorem 8b).
   - The gaps between consecutive values are bounded above and below by the same power law, singular start included (Theorem 4). This covers all nine profiles tested in the paper. Two of them, exp(-5 sqrt x) and exponential order statistics, are listed as open for n >= 3. For these two the constant is 1 + o(1) (Theorem 5).
-- **Key step, one line:** D_{r+1} <= max(delta_r, D_r - g_r), where g_r is the smallest gap in round r. It sharpens the paper's Lemma 11, and Theorem 2 follows by induction.
+- **Key step, one line:** D_{r+1} <= max(delta_r, D_r - g_r), where g_r is the smallest gap in round r. **Not ours first:** Burak Arslan published it on
+  24 December 2026 (Lemma A of https://zenodo.org/records/25613647), a day before this text; we found that record on the evening of the 25th. Arslan also bounds
+  D_R in the open cases under finiteness conditions that are measured, not proved. The counterexample was not found anywhere (`../PRIOR-ART-2.md`). It sharpens the paper's Lemma 11, and Theorem 2 follows by induction.
 - **Remark on the wording (example A).** As written, the condition beta >= 0 in the conjecture excludes nothing, because (19) bounds w only from above. This is a point about the statement, not about the idea.
 
 ## 1. The conjecture
