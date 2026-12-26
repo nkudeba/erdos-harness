@@ -14,13 +14,13 @@ anyone else sees it.
 | 4 | **Bond percolation, six certified bounds:** (3^2,4,3,4) in [0.403, 0.4254]; (3^3,4^2) in [0.40873, 0.43093]; (3^4,6) in [0.42765, 0.44266]. Published intervals we found: [0.3472, 0.5] and [0.3472, 0.5418] | Exact checker (integers and fractions) and the referee's own program, on every segment | none found; published values second-hand; the Chen–Wierman abstract is unread (opening it is a download) | `percolation/` |
 | 5 | Turn orders (arXiv:2612.33660, Conjecture 18): refutation and a corrected law, in Lean. **Not ours first**: H. C. Jung (Zenodo 25634623, 25 Dec) and B. Arslan (Zenodo 25613647, 24 Dec). Ours alone, as far as we saw: the strictly convex case with a flat end (`counterexampleB_strict`), which Jung lists as open | Lean (standard axioms); referee | yes, see left | `turn-orders/`, `PRIOR-ART-2.md` |
 | 6 | Shortest binary word with the sharp palindromic-length bound: L(n) = 9n − 12. **Not ours first** (GitHub issue 267, 24 Dec). Our full Lean proof may answer issue 2936 of the same organisation, which asks for one | Lean; referee | yes | `pal-length/` |
+| 7 | **MathOverflow 519961, question 3** (posted 24 Dec): the reverse-and-add bound 26 is sharp for every k ≥ 5, by the family m_j = 7 4^j 701041339892 5^j 3 | Symbolic proof on digit words with runs, two independent programs; hostile referee: complete (own exact check j < 600 and own symbolic engine); my exact check j < 600. Not Lean | none (the asker's own notes list it as not proven; GitHub repositories and issues) | `reverse-add/` |
 
 Dropped after checking: the sphere-packing construction (posted five days earlier); MO 519804 (domination; our draft is correct with gaps we can fill,
 but a public repository stated and claims to prove it on 24 December); MO 519586 (answered twice in public); MO 519948 and arXiv 2612.29742 (claimed on
-Zenodo today). Reverse-and-add (MO 519961, sharpness for every k ≥ 5): see section 6.
-
+Zenodo today). 
 How interesting these are (my view): 1 is a complete answer to a small question asked today; 2 to 4 improve published tables (2 and 4 by a clear margin);
-5 and 6 came second, with one Lean-checked case of our own in 5.
+5 and 6 came second, with one Lean-checked case of our own in 5; 7 is a small complete answer to one of four sub-questions.
 
 ## 2. Harness changes (all on `harness-loop`, all with tests; full suite at 22:16: only the 8 failures that also fail on `main`)
 
@@ -82,6 +82,15 @@ Not yet told before this report:
 - Before anything is posted: a person reads each result; strip the username and local paths; choose a licence; check whether the employer must approve; disclose
   the AI's role and the lack of human review.
 
-## 6. Late items
+## 6. Late items (22:15 to midnight)
 
-(filled in at the end)
+- Reverse-and-add (row 7): proved, refereed complete. The referee's non-mathematical points were fixed: both scripts now refuse
+  `python -O`, a wrong note about the mutation tests was corrected.
+- MO 519638 (unit fractions 1/n, n ≥ 4, into triples x + y = z): no answer either way (`unit-triples/`). A public repository
+  (24 Dec) claims every tail from 1,589,940 on in Lean, and a lefttosolve pull request (26 Dec, 03:28 UTC) reduces the question to
+  finite prefixes. Ours: a parity lemma in Lean (each triple has at most one odd entry), SAT covers to 80,000, and why a finite
+  cover cannot be glued onto the tail result. Nothing worth telling anyone.
+- MO 519804 (domination): the referee's n = 15 SAT run finished, UNSAT as needed. Still dropped as claimed elsewhere.
+- Scout 4 (`FRESH-4.md`): two more questions left (de Bruijn zero-sum triples, rowmotion), both judged unlikely.
+- Final full suite at about 22:35: only the 8 failures that also fail on `main`. Usage at the end: 5-hour window under 10%, weekly 50%.
+- Hourly job deleted at the end.
