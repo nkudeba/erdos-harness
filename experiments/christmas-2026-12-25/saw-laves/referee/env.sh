@@ -1,0 +1,1 @@
+mkdir -p ~/refsaw; date; free -g | head -2; nproc; uptime; ls -la ~/sawB ~/sawB/big 2>&1 | head -60; g++ --version | head -1; python3 -c "import numpy; print(numpy.__version__)"; ps aux --sort=-%cpu | head -12 | cut -c1-150

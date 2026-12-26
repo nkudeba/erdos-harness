@@ -1,0 +1,12 @@
+N 13 entries mine 130 theirs up to N 130 equal True
+  F_N(x)y >= y exactly at x=10^7/26947504: False [0.953849184, 0.953849184, 0.953849184, 0.953849184, 0.953849184, 0.953849184]
+N 21 entries mine 250 theirs up to N 250 equal True
+  F_N(x)y >= y exactly at x=10^7/26947504: False [0.987843084, 0.987843084, 0.987843084, 0.987843084, 0.987843084, 0.987843084]
+N 25 entries mine 310 theirs up to N 310 equal True
+  F_N(x)y >= y exactly at x=10^7/26947504: True [1.000000166, 1.000000166, 1.000000166, 1.000000166, 1.000000166, 1.000000166]
+DONE
+N 20 entries mine 126 theirs up to N 126 equal True
+  F_N(x)y >= y exactly at x=10^7/21137769: False [0.970843452, 0.970843452, 0.970843452]
+N 34 entries mine 252 theirs up to N 252 equal True
+  F_N(x)y >= y exactly at x=10^7/21137769: True [1.000000218, 1.000000218, 1.000000218]
+DONE2

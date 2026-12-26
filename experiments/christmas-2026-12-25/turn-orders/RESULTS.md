@@ -4,6 +4,11 @@ Subject: Conjecture 18 of arXiv:2612.33660v1 (I. J. Lopez Diaz, "Fair turn order
 
 **Status, 2026-12-25.**
 - **The refutation is machine-checked.** Theorem 7 is proved in Lean (`lean/`, theorem `counterexampleB`), and `conjecture18_false_of_B` derives from it that Conjecture 18, as restated in section 1, is false. It does not use example A.
+- **Not the first refutation.** Henry Chan Jung posted a smooth counterexample for every n >= 2 on Zenodo on the morning of 2026-12-25 (records/25634623,
+  unrefereed; we read its web page, not the paper). Jung's profile is neither convex nor concave, and the strictly convex case with a flat end is listed there as open.
+- **That case is settled here, in Lean:** `counterexampleB_strict` gives one C^infinity f with f'' > 0 and f' < 0 on [0,1), f'(1) = 0, and unbounded D_R/(v_{M-n} - v_{M-1})
+  for every n >= 2 and any tie-breaking. Same Baire argument as the second proof of Theorem 7, with one more family of bumps, so f is not explicit. Compiled by the main
+  session on its own; only the three standard axioms. A search on the evening of 2026-12-25 found no earlier claim of this case.
 - **What a person must still compare with the paper** is that restatement, together with the Lean definitions that encode it. Lean cannot check that they say what the paper says.
 - Also in Lean: Lemma 1, Theorem 2 and example A. Not in Lean: the explicit construction and the rate in the first proof of Theorem 7, Lemma 3, and Theorems 4, 5, 6 and 8.
 - A referee agent read the first proof of Theorem 7 and all the other proofs except Theorem 8, and found no wrong step (`REFEREE.md`). It gave the idea of Theorem 8(a). The main session then checked the proofs of 8(a) and 8(b) line by line and found no error. No human has reviewed any of it.

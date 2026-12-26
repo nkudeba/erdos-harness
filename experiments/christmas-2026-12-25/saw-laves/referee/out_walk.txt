@@ -1,0 +1,22 @@
+D33434-K18-H8-A4
+  followed 40000 walks of 40 steps (44010 candidates rejected), 1280000 automaton steps, 398104 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+D33344-K20-H8-A4
+  followed 40000 walks of 40 steps (31203 candidates rejected), 1280000 automaton steps, 273371 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+D33336-K16-H8-A4
+  followed 40000 walks of 40 steps (44733 candidates rejected), 1320000 automaton steps, 484039 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+D3464-K14-H6-A4
+  followed 40000 walks of 40 steps (42320 candidates rejected), 1360000 automaton steps, 239113 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+Dkagome-K16-H5-A4
+  followed 40000 walks of 40 steps (195247 candidates rejected), 1320000 automaton steps, 1220860 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+D488-K11-H3-A4
+  followed 40000 walks of 40 steps (96487 candidates rejected), 1440000 automaton steps, 181395 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+D4612-K9-H3-A4
+  followed 40000 walks of 40 steps (130922 candidates rejected), 1480000 automaton steps, 294940 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+D31212-K10-H3-A4
+  followed 40000 walks of 40 steps (1266121 candidates rejected), 1440000 automaton steps, 97692 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+honeycomb-K24-H8-A4
+  followed 40000 walks of 40 steps (23156 candidates rejected), 1280000 automaton steps, 250081 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+D33434-K20-H8-A4-plain
+  followed 40000 walks of 40 steps (30410 candidates rejected), 1280000 automaton steps, 0 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0
+D31212-K10-H3-A4-plain
+  followed 40000 walks of 40 steps (839592 candidates rejected), 1440000 automaton steps, 0 states using a vertex the walk never visited; next vertex on the state: 0, refused: 0, no image: 0

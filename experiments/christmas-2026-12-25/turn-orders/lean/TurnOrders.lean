@@ -12,8 +12,8 @@ Contents.
 2. Lemma 1: one round.
 3. Theorem 2: a bound for every game.
 4. The conjecture, and counterexample A (one valuable first item, a singular part `w = (1,0,0,...)`).
-5. Counterexample B (one smooth, convex, flat profile, no singular part, all `n ≥ 2` at once), and a
-   second proof that the conjecture is false. This is the main refutation: `counterexampleB`,
+5. Counterexample B (one smooth, strictly convex, flat profile, no singular part, all `n ≥ 2` at once), and a
+   second proof that the conjecture is false. This is the main refutation: `counterexampleB_strict`, `counterexampleB`,
    `counterexampleB_law`, `conjecture18_noSingularPart_false`, `conjecture18_false_of_B`.
 
 Conventions.
@@ -584,7 +584,7 @@ theorem conjecture18_false : ¬ Conjecture18 := fun h =>
 /-! ## 5. Counterexample B: a smooth flat convex profile without singular part
 
 Here `w = 0`: the values are `v_k = f(k/M)` for one fixed function `f`, which is positive, strictly
-decreasing, convex and `C^∞`, with `f'(1) = 0`. One and the same `f` violates the end-of-game law
+decreasing, strictly convex and `C^∞`, with `f'(1) = 0`. One and the same `f` violates the end-of-game law
 for every `n ≥ 2`, every constant and infinitely many `R`. This is Theorem 7 of `RESULTS.md`.
 
 The proof is not the one in `RESULTS.md`, but it uses the same two cases. The profiles are written
@@ -1067,23 +1067,25 @@ theorem two_cases (hn : 2 ≤ n) {R : ℕ} (hR : 2 ≤ R) {h : ℝ → ℝ} (hc 
 /-! ### 5.5 A series of smooth bumps, and Baire's theorem
 
 The second derivative is looked for as a series `h = ∑ a_q ψ_q` with coefficients `a_q` in `[0,1]`.
-The `ψ_q` are the bumps of the two cases, for all `n`, `R` and both places, scaled so that
-every such series is `C^∞`. The space of coefficients is a product of intervals, so it is compact,
+The `ψ_q` are the bumps of the two cases, for all `n`, `R` and both places, and for each `R` a wide
+bump that is positive on `[0, 1 - 1/R)`, scaled so that every such series is `C^∞`. The space of coefficients is a product of intervals, so it is compact,
 and Baire's theorem holds in it. -/
 
-/-- The names of the bumps: `(n', r, i)` stands for `n = n' + 2` players, `R = r + 2` rounds, and
-the place `1 - 1/R` (`i = true`) or `1 - 2/R` (`i = false`). -/
-abbrev BumpIndex : Type := ℕ × ℕ × Bool
+/-- The names of the bumps. `(n', r, some i)` is a narrow bump of the two cases, for `n = n' + 2`
+players and `R = r + 2` rounds, at the place `1 - 1/R` (`i = true`) or `1 - 2/R` (`i = false`).
+`(n', r, none)` is a wide bump, positive on all of `[0, 1 - 1/R)`; it makes `f''` positive. -/
+abbrev BumpIndex : Type := ℕ × ℕ × Option Bool
 
-/-- The width `1/(n R)` of the bump `q`. -/
+/-- The width of the bump `q`: `1/(n R)` for a narrow bump, 2 for a wide one. -/
 noncomputable def width (q : BumpIndex) : ℝ :=
-  1 / (((q.1 + 2 : ℕ) : ℝ) * ((q.2.1 + 2 : ℕ) : ℝ))
+  if q.2.2 = none then 2 else 1 / (((q.1 + 2 : ℕ) : ℝ) * ((q.2.1 + 2 : ℕ) : ℝ))
 
-/-- The point where the bump `q` ends. -/
+/-- The point where the bump `q` ends: `1 - 2/R` or `1 - 1/R`. -/
 noncomputable def place (q : BumpIndex) : ℝ :=
-  1 - (if q.2.2 then 1 else 2) / ((q.2.1 + 2 : ℕ) : ℝ)
+  1 - (if q.2.2 = some false then 2 else 1) / ((q.2.1 + 2 : ℕ) : ℝ)
 
-theorem width_pos (q : BumpIndex) : 0 < width q := by unfold width; positivity
+theorem width_pos (q : BumpIndex) : 0 < width q := by
+  unfold width; split_ifs <;> positivity
 
 /-- The bump `q` before scaling. -/
 noncomputable def rawBump (q : BumpIndex) (t : ℝ) : ℝ := bump (width q) (t - place q)
@@ -1235,7 +1237,7 @@ theorem exists_coefficients (n' N : ℕ) (F : Finset BumpIndex) (a : BumpIndex �
           have h4 : 2 / ((r + 2 : ℕ) : ℝ) ≤ 1 / ((q.2.1 + 2 : ℕ) : ℝ) := by
             rw [div_le_div_iff₀ (by positivity) h3]; linarith
           have h5 : 1 / ((q.2.1 + 2 : ℕ) : ℝ)
-              ≤ (if q.2.2 then 1 else 2) / ((q.2.1 + 2 : ℕ) : ℝ) := by
+              ≤ (if q.2.2 = some false then 2 else 1) / ((q.2.1 + 2 : ℕ) : ℝ) := by
             apply div_le_div_of_nonneg_right _ h3.le
             split_ifs <;> norm_num
           linarith
@@ -1243,7 +1245,7 @@ theorem exists_coefficients (n' N : ℕ) (F : Finset BumpIndex) (a : BumpIndex �
       · simp [a₀, hq]
     rw [this]; exact hasSum_zero
   -- the two bumps, with the same height
-  let q : Bool → BumpIndex := fun i => (n', r, i)
+  let q : Bool → BumpIndex := fun i => (n', r, some i)
   have hqF : ∀ i, q i ∉ F := fun i hi => by
     have := hm _ hi
     simp only [q] at this
@@ -1270,7 +1272,9 @@ theorem exists_coefficients (n' N : ℕ) (F : Finset BumpIndex) (a : BumpIndex �
     have h1 := (hasSum_series a₀ t).add (hasSum_ite_eq (q i) (μ * rawBump (q i) t))
     have h2 : addBump (series a₀) (1 / (((n' + 2 : ℕ) : ℝ) * ((r + 2 : ℕ) : ℝ))) μ b t
         = series a₀ t + μ * rawBump (q i) t := by
-      rw [addBump, hi]; rfl
+      have hw : width (q i) = 1 / (((n' + 2 : ℕ) : ℝ) * ((r + 2 : ℕ) : ℝ)) := by
+        simp [width, q]
+      rw [addBump, hi, rawBump, hw]
     rw [h2]
     convert h1 using 1
     funext p
@@ -1299,15 +1303,15 @@ theorem dense_of_finite {U : Set (BumpIndex → unitInterval)}
   obtain ⟨a', ha', heq⟩ := h F a
   exact ⟨a', hsub fun q hq => by rw [heq q hq]; exact (hu q hq).2, ha'⟩
 
-/-- There is one smooth second derivative `h ≥ 0` that is not zero near 1 and violates the law for
-all `n ≥ 2`, all constants and arbitrarily large `R`. -/
+/-- There is one smooth second derivative `h ≥ 0` that is positive on `[0,1)` and violates the law
+for all `n ≥ 2`, all constants and arbitrarily large `R`. -/
 theorem exists_secondDerivative :
-    ∃ h : ℝ → ℝ, ContDiff ℝ ∞ h ∧ (∀ t, 0 ≤ h t) ∧ (∀ s < 1, ∃ t ∈ Set.Ioo s 1, 0 < h t) ∧
+    ∃ h : ℝ → ℝ, ContDiff ℝ ∞ h ∧ (∀ t, 0 ≤ h t) ∧ (∀ t ∈ Set.Ico (0 : ℝ) 1, 0 < h t) ∧
       ∀ n, 2 ≤ n → ∀ c : ℕ, ∃ R ≥ c, (c : ℝ) * lastSpread n R h < finalD n R h := by
   classical
   let U : ℕ × ℕ → Set (BumpIndex → unitInterval) := fun p =>
     {a | ∃ R ≥ p.2, (p.2 : ℝ) * lastSpread (p.1 + 2) R (series a) < finalD (p.1 + 2) R (series a)}
-  let V : ℕ → Set (BumpIndex → unitInterval) := fun j => {a | ∃ r ≥ j, 0 < a (0, r, true)}
+  let V : ℕ → Set (BumpIndex → unitInterval) := fun j => {a | ∃ r ≥ j, 0 < a (0, r, none)}
   have Uo : ∀ p, IsOpen (U p) := by
     intro p
     have : U p = ⋃ R, ⋃ (_ : R ≥ p.2), {a : BumpIndex → unitInterval |
@@ -1319,7 +1323,7 @@ theorem exists_secondDerivative :
     · exact (continuous_finalD (by omega) R).comp continuous_series
   have Vo : ∀ j, IsOpen (V j) := by
     intro j
-    have : V j = ⋃ r, ⋃ (_ : r ≥ j), {a : BumpIndex → unitInterval | 0 < a (0, r, true)} := by
+    have : V j = ⋃ r, ⋃ (_ : r ≥ j), {a : BumpIndex → unitInterval | 0 < a (0, r, none)} := by
       ext a; simp [V]
     rw [this]
     exact isOpen_iUnion fun r => isOpen_iUnion fun _ =>
@@ -1331,36 +1335,33 @@ theorem exists_secondDerivative :
   have Vd : ∀ j, Dense (V j) := by
     refine fun j => dense_of_finite fun F a => ?_
     let r : ℕ := j + F.sup (fun q => q.2.1) + 1
-    have hr : ((0, r, true) : BumpIndex) ∉ F := fun h => by
+    have hr : ((0, r, none) : BumpIndex) ∉ F := fun h => by
       have := Finset.le_sup (f := fun q : BumpIndex => q.2.1) h
       simp only [r] at this
       omega
-    refine ⟨Function.update a (0, r, true) 1, ⟨r, by omega, by simp⟩, fun q hq => ?_⟩
-    have hne : q ≠ (0, r, true) := by rintro rfl; exact hr hq
+    refine ⟨Function.update a (0, r, none) 1, ⟨r, by omega, by simp⟩, fun q hq => ?_⟩
+    have hne : q ≠ (0, r, none) := by rintro rfl; exact hr hq
     exact Function.update_of_ne hne _ _
   obtain ⟨a, ha⟩ := (dense_iInter_of_isOpen (f := fun q : (ℕ × ℕ) ⊕ ℕ => Sum.elim U V q)
     (by rintro (p | j); exacts [Uo p, Vo j]) (by rintro (p | j); exacts [Ud p, Vd j])).nonempty
   rw [Set.mem_iInter] at ha
-  refine ⟨series a, contDiff_series a, series_nonneg a, fun s hs => ?_, fun n hn c => ?_⟩
-  · obtain ⟨j, hj⟩ := exists_nat_gt (2 / (1 - s))
+  refine ⟨series a, contDiff_series a, series_nonneg a, fun t ht => ?_, fun n hn c => ?_⟩
+  · -- a wide bump with positive coefficient that is positive at `t`
+    obtain ⟨j, hj⟩ := exists_nat_gt (1 / (1 - t))
     obtain ⟨r, hr, hpos⟩ := ha (Sum.inr j)
-    let q : BumpIndex := (0, r, true)
+    let q : BumpIndex := (0, r, none)
     have hR : (0 : ℝ) < ((r + 2 : ℕ) : ℝ) := by positivity
-    have hw : width q = 1 / ((r + 2 : ℕ) : ℝ) / 2 := by
-      simp only [width, q]; push_cast; field_simp
+    have hw : width q = 2 := by simp [width, q]
     have hp : place q = 1 - 1 / ((r + 2 : ℕ) : ℝ) := by simp [place, q]
-    have hsmall : 2 / ((r + 2 : ℕ) : ℝ) < 1 - s := by
-      have h1 : 2 / (1 - s) < ((r + 2 : ℕ) : ℝ) :=
+    have hsmall : 1 / ((r + 2 : ℕ) : ℝ) < 1 - t := by
+      have h1 : 1 / (1 - t) < ((r + 2 : ℕ) : ℝ) :=
         hj.trans_le (by exact_mod_cast (by omega : j ≤ r + 2))
-      rw [div_lt_iff₀ (by linarith)] at h1
+      rw [div_lt_iff₀ (by linarith [ht.2])] at h1
       rw [div_lt_iff₀ hR]; linarith
     have hinv : 0 < 1 / ((r + 2 : ℕ) : ℝ) := by positivity
-    have htwo : 2 / ((r + 2 : ℕ) : ℝ) = 1 / ((r + 2 : ℕ) : ℝ) + 1 / ((r + 2 : ℕ) : ℝ) := by ring
-    refine ⟨place q - width q / 2, ⟨by rw [hp, hw]; linarith, by rw [hp, hw]; linarith⟩, ?_⟩
-    have hwq := width_pos q
-    have h1 : 0 < ψ q (place q - width q / 2) :=
-      mul_pos (scale_pos q) (bump_pos (by linarith) (by linarith))
-    have h2 : (a q : ℝ) * ψ q (place q - width q / 2) ≤ series a (place q - width q / 2) :=
+    have h1 : 0 < ψ q t :=
+      mul_pos (scale_pos q) (bump_pos (by rw [hw, hp]; linarith [ht.1]) (by rw [hp]; linarith))
+    have h2 : (a q : ℝ) * ψ q t ≤ series a t :=
       le_hasSum (hasSum_series a _) q fun p _ => mul_nonneg (a p).2.1 (ψ_nonneg p _)
     have h3 : (0 : ℝ) < a q := by exact_mod_cast hpos
     exact (mul_pos h3 h1).trans_le h2
@@ -1369,13 +1370,14 @@ theorem exists_secondDerivative :
 
 /-! ### 5.6 Counterexample B -/
 
-/-- **Counterexample B** (Theorem 7 of `RESULTS.md`). There is one function `f` that is `C^∞`,
-convex, positive and strictly decreasing on `[0,1]`, with `f' < 0` on `[0,1)` and `f'(1) = 0`, such
-that for the values `v_k = f(k/M)`, `M = n*R` (no singular part), for every `n ≥ 2` and every
-constant `C` there are arbitrarily large `R` with `D_R > C (v_{M-n} - v_{M-1})`. This holds for
-every way of breaking ties. -/
-theorem counterexampleB :
-    ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ ConvexOn ℝ (Set.Icc 0 1) f ∧ StrictAntiOn f (Set.Icc 0 1) ∧
+/-- **Counterexample B, strictly convex.** There is one function `f` that is `C^∞` and strictly
+convex on `[0,1]`, with `f'' > 0` and `f' < 0` on `[0,1)`, `f'(1) = 0`, positive and strictly
+decreasing, such that for the values `v_k = f(k/M)`, `M = n*R` (no singular part), for every `n ≥ 2`
+and every constant `C` there are arbitrarily large `R` with `D_R > C (v_{M-n} - v_{M-1})`. This
+holds for every way of breaking ties. -/
+theorem counterexampleB_strict :
+    ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ StrictConvexOn ℝ (Set.Icc 0 1) f ∧
+      (∀ x ∈ Set.Ico (0 : ℝ) 1, 0 < deriv (deriv f) x) ∧ StrictAntiOn f (Set.Icc 0 1) ∧
       (∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < f x) ∧ (∀ x ∈ Set.Ico (0 : ℝ) 1, deriv f x < 0) ∧
       deriv f 1 = 0 ∧
       ∀ n, 2 ≤ n → ∀ (C : ℝ) (N : ℕ), ∃ R ≥ N, ∀ σ : ℕ → Equiv.Perm (Fin n),
@@ -1391,38 +1393,40 @@ theorem counterexampleB :
     rw [neg_neg] at this
     exact this
   have e2 : deriv (fun x => -tail h x) = h := funext fun x => (d2 x).deriv
-  have tpos : ∀ s < 1, 0 < tail h s := by
-    intro s hs
-    obtain ⟨t, ht, hht⟩ := hpos s hs
-    exact intervalIntegral.integral_pos hs hc.continuousOn (fun t _ => h0 t)
-      ⟨t, ⟨ht.1.le, ht.2.le⟩, hht⟩
+  have tpos : ∀ s, 0 ≤ s → s < 1 → 0 < tail h s := fun s hs0 hs1 =>
+    intervalIntegral.integral_pos hs1 hc.continuousOn (fun t _ => h0 t)
+      ⟨s, ⟨le_rfl, hs1.le⟩, hpos s ⟨hs0, hs1⟩⟩
   have t1 : tail h 1 = 0 := by simp [tail]
   have anti : StrictAntiOn (prof h) (Set.Icc 0 1) := by
-    intro x _ y hy hxy
+    intro x hx y hy hxy
     have h3 := prof_sub hc x y
     have h4 : 0 < ∫ s in x..y, tail h s :=
       intervalIntegral.intervalIntegral_pos_of_pos_on
         ((continuous_tail hc).intervalIntegrable _ _)
-        (fun s hs => tpos s (hs.2.trans_le hy.2)) hxy
+        (fun s hs => tpos s (hx.1.trans hs.1.le) (hs.2.trans_le hy.2)) hxy
     linarith
-  refine ⟨prof h, ?_, ?_, anti, ?_, ?_, ?_, ?_⟩
+  refine ⟨prof h, ?_, ?_, ?_, anti, ?_, ?_, ?_, ?_⟩
   · rw [contDiff_infty_iff_deriv, e1]
     refine ⟨fun x => (d1 x).differentiableAt, ?_⟩
     rw [contDiff_infty_iff_deriv, e2]
     exact ⟨fun x => (d2 x).differentiableAt, hsm⟩
-  · have mono : Monotone (deriv (prof h)) := by
-      rw [e1]
-      exact monotone_of_deriv_nonneg (fun x => (d2 x).differentiableAt) fun x => by
-        rw [e2]; exact h0 x
-    exact (mono.convexOn_univ_of_deriv fun x => (d1 x).differentiableAt).subset
-      (Set.subset_univ _) (convex_Icc 0 1)
+  · apply strictConvexOn_of_deriv2_pos (convex_Icc 0 1)
+      (fun x _ => (d1 x).continuousAt.continuousWithinAt)
+    intro x hx
+    rw [interior_Icc] at hx
+    have : deriv^[2] (prof h) x = h x := by
+      rw [Function.iterate_succ, Function.iterate_one, Function.comp_apply, e1, e2]
+    rw [this]
+    exact hpos x ⟨hx.1.le, hx.2⟩
+  · intro x hx
+    rw [e1, e2]; exact hpos x hx
   · intro x hx
     have h3 : 0 ≤ ∫ s in x..1, tail h s :=
       intervalIntegral.integral_nonneg hx.2 fun s hs => tail_nonneg h0 hs.2
     unfold prof; linarith
   · intro x hx
     rw [e1]
-    simpa using tpos x hx.2
+    simpa using tpos x hx.1 hx.2
   · rw [e1]; simp [t1]
   · intro n hn C N
     obtain ⟨c, hcC⟩ := exists_nat_ge C
@@ -1448,6 +1452,22 @@ theorem counterexampleB :
       exact_mod_cast (by omega : n * R - n ≤ n * R - 1)
     · rw [div_le_one hM]
       exact_mod_cast Nat.sub_le _ _
+
+/-- **Counterexample B** (Theorem 7 of `RESULTS.md`). There is one function `f` that is `C^∞`,
+convex, positive and strictly decreasing on `[0,1]`, with `f' < 0` on `[0,1)` and `f'(1) = 0`, such
+that for the values `v_k = f(k/M)`, `M = n*R` (no singular part), for every `n ≥ 2` and every
+constant `C` there are arbitrarily large `R` with `D_R > C (v_{M-n} - v_{M-1})`. This holds for
+every way of breaking ties. -/
+theorem counterexampleB :
+    ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ ConvexOn ℝ (Set.Icc 0 1) f ∧ StrictAntiOn f (Set.Icc 0 1) ∧
+      (∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < f x) ∧ (∀ x ∈ Set.Ico (0 : ℝ) 1, deriv f x < 0) ∧
+      deriv f 1 = 0 ∧
+      ∀ n, 2 ≤ n → ∀ (C : ℝ) (N : ℕ), ∃ R ≥ N, ∀ σ : ℕ → Equiv.Perm (Fin n),
+        BehindFirstAnyTies (sampled f (n * R)) σ R →
+          C * (sampled f (n * R) (n * R - n) - sampled f (n * R) (n * R - 1))
+            < D (sampled f (n * R)) σ R := by
+  obtain ⟨f, h1, h2, -, h3, h4, h5, h6, h7⟩ := counterexampleB_strict
+  exact ⟨f, h1, h2.convexOn, h3, h4, h5, h6, h7⟩
 
 /-- **Conjecture 18 restricted to profiles without singular part** (`w = 0`): the values are
 `v_k = f(k/M)`, with `f` in `C^1([0,1])` and `f''` in `L^1(0,1)`, positive and strictly
@@ -1523,6 +1543,7 @@ end TurnOrders
 #print axioms TurnOrders.counterexampleA_ratio
 #print axioms TurnOrders.counterexampleA
 #print axioms TurnOrders.conjecture18_false
+#print axioms TurnOrders.counterexampleB_strict
 #print axioms TurnOrders.counterexampleB
 #print axioms TurnOrders.counterexampleB_law
 #print axioms TurnOrders.conjecture18_noSingularPart_false

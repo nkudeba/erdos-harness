@@ -1,0 +1,76 @@
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D31212-K10-H3-A4-plain.cert: P/Q = 57443779/10000000, 13790 states, 4 to 9 steps, plain
+  start: 5850 walks of 4 steps from the 3 classes, 0 not stored
+  84085 steps, 0 refused; states settled at level 0..3: 3827 9027 936 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 57443779/10000000 = 5.7443779
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D33336-K18-H8-A4-plain.cert: P/Q = 22335963/10000000, 166776 states, 8 to 17 steps, plain
+  start: 13002 walks of 8 steps from the 9 classes, 0 not stored
+  344873 steps, 0 refused; states settled at level 0..3: 135265 31501 10 0; largest sum/bound among accepted 0.999999981
+ACCEPTED: mu <= 22335963/10000000 = 2.2335963
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D33344-K20-H8-A4-plain.cert: P/Q = 21864649/10000000, 200583 states, 8 to 19 steps, plain
+  start: 3530 walks of 8 steps from the 3 classes, 0 not stored
+  401364 steps, 0 refused; states settled at level 0..3: 154039 46531 13 0; largest sum/bound among accepted 0.999999973
+ACCEPTED: mu <= 21864649/10000000 = 2.1864649
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D33434-K20-H8-A4-plain.cert: P/Q = 21668649/10000000, 171934 states, 8 to 19 steps, plain
+  start: 6504 walks of 8 steps from the 6 classes, 0 not stored
+  334412 steps, 0 refused; states settled at level 0..3: 137455 34478 1 0; largest sum/bound among accepted 0.999999917
+ACCEPTED: mu <= 21668649/10000000 = 2.1668649
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D3464-K14-H6-A4-plain.cert: P/Q = 28214213/10000000, 44420 states, 6 to 13 steps, plain
+  start: 6456 walks of 6 steps from the 6 classes, 0 not stored
+  120040 steps, 0 refused; states settled at level 0..3: 27305 17087 28 0; largest sum/bound among accepted 0.999999998
+ACCEPTED: mu <= 28214213/10000000 = 2.8214213
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D4612-K9-H3-A4-plain.cert: P/Q = 47755659/10000000, 7456 states, 3 to 8 steps, plain
+  start: 1164 walks of 3 steps from the 6 classes, 0 not stored
+  32443 steps, 0 refused; states settled at level 0..3: 2780 4561 115 0; largest sum/bound among accepted 0.999999929
+ACCEPTED: mu <= 47755659/10000000 = 4.7755659
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D488-K11-H3-A4-plain.cert: P/Q = 45604086/10000000, 14181 states, 4 to 10 steps, plain
+  start: 1652 walks of 4 steps from the 2 classes, 0 not stored
+  58977 steps, 0 refused; states settled at level 0..3: 5061 8860 260 0; largest sum/bound among accepted 0.999999978
+ACCEPTED: mu <= 45604086/10000000 = 4.5604086
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/Dkagome-K16-H5-A4-plain.cert: P/Q = 28158042/10000000, 78905 states, 7 to 15 steps, plain
+  start: 8856 walks of 7 steps from the 3 classes, 0 not stored
+  196430 steps, 0 refused; states settled at level 0..3: 57944 20961 0 0; largest sum/bound among accepted 0.999999908
+ACCEPTED: mu <= 28158042/10000000 = 2.8158042
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D31212-K10-H3-A4.cert: P/Q = 57432591/10000000, 12279 states, 4 to 9 steps, full
+  start: 5538 walks of 4 steps from the 3 classes, 0 not stored
+  80429 steps, 9725 refused; states settled at level 0..3: 2581 8615 1083 0; largest sum/bound among accepted 0.999999962
+ACCEPTED: mu <= 57432591/10000000 = 5.7432591
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D33336-K16-H8-A4.cert: P/Q = 22316476/10000000, 34566 states, 7 to 15 steps, full
+  start: 5628 walks of 7 steps from the 9 classes, 0 not stored
+  76579 steps, 5067 refused; states settled at level 0..3: 20060 13223 1283 0; largest sum/bound among accepted 0.999999924
+ACCEPTED: mu <= 22316476/10000000 = 2.2316476
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D33344-K20-H8-A4.cert: P/Q = 21833851/10000000, 106048 states, 8 to 19 steps, full
+  start: 3482 walks of 8 steps from the 3 classes, 0 not stored
+  227843 steps, 13739 refused; states settled at level 0..3: 65081 38964 2003 0; largest sum/bound among accepted 0.999999977
+ACCEPTED: mu <= 21833851/10000000 = 2.1833851
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D33434-K18-H8-A4.cert: P/Q = 21661161/10000000, 32111 states, 8 to 17 steps, full
+  start: 6408 walks of 8 steps from the 6 classes, 0 not stored
+  67686 steps, 4230 refused; states settled at level 0..3: 19713 11694 704 0; largest sum/bound among accepted 0.999999982
+ACCEPTED: mu <= 21661161/10000000 = 2.1661161
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D33434-milestone.cert: P/Q = 21661127/10000000, 32111 states, 8 to 17 steps, full
+  start: 6408 walks of 8 steps from the 6 classes, 0 not stored
+  67686 steps, 4230 refused; states settled at level 0..3: 19609 11801 701 0; largest sum/bound among accepted 0.999999908
+ACCEPTED: mu <= 21661127/10000000 = 2.1661127
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D3464-K14-H6-A4.cert: P/Q = 28177870/10000000, 38238 states, 6 to 13 steps, full
+  start: 6408 walks of 6 steps from the 6 classes, 0 not stored
+  109040 steps, 6877 refused; states settled at level 0..3: 19532 18674 32 0; largest sum/bound among accepted 0.999999967
+ACCEPTED: mu <= 28177870/10000000 = 2.8177870
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D4612-K9-H3-A4.cert: P/Q = 47728462/10000000, 6870 states, 3 to 8 steps, full
+  start: 1164 walks of 3 steps from the 6 classes, 0 not stored
+  31364 steps, 2505 refused; states settled at level 0..3: 2167 4527 176 0; largest sum/bound among accepted 0.999999938
+ACCEPTED: mu <= 47728462/10000000 = 4.7728462
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/D488-K11-H3-A4.cert: P/Q = 45593877/10000000, 13139 states, 4 to 10 steps, full
+  start: 1636 walks of 4 steps from the 2 classes, 0 not stored
+  57337 steps, 4927 refused; states settled at level 0..3: 4237 8538 364 0; largest sum/bound among accepted 0.999999934
+ACCEPTED: mu <= 45593877/10000000 = 4.5593877
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/Dkagome-K16-H5-A4.cert: P/Q = 28120567/10000000, 51454 states, 7 to 15 steps, full
+  start: 8544 walks of 7 steps from the 3 classes, 0 not stored
+  145653 steps, 20609 refused; states settled at level 0..3: 31395 20055 4 0; largest sum/bound among accepted 0.999999908
+ACCEPTED: mu <= 28120567/10000000 = 2.8120567
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/honeycomb-K24-H8-A4.cert: P/Q = 18712215/10000000, 15442 states, 8 to 23 steps, full
+  start: 672 walks of 8 steps from the 2 classes, 0 not stored
+  28217 steps, 1749 refused; states settled at level 0..3: 11380 3965 97 0; largest sum/bound among accepted 0.999999909
+ACCEPTED: mu <= 18712215/10000000 = 1.8712215
+/mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/saw-laves/certs/square-K14-H6-A4.cert: P/Q = 26920335/10000000, 4986 states, 6 to 13 steps, full
+  start: 780 walks of 6 steps from the 1 classes, 0 not stored
+  12415 steps, 716 refused; states settled at level 0..3: 2476 2505 5 0; largest sum/bound among accepted 0.999999906
+ACCEPTED: mu <= 26920335/10000000 = 2.6920335

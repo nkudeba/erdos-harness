@@ -7,22 +7,27 @@ Lean checks the proofs. It does not check that the definitions say what the pape
 
 ## The main result: counterexample B
 
-**`counterexampleB`.** There is one function f on [0,1] that is C^infinity, convex, positive and strictly decreasing, with f' < 0 on [0,1) and f'(1) = 0, such that for the values v_k = f(k/M), M = nR: for every n >= 2, every constant C and every N there is an R >= N with D_R > C (v_{M-n} - v_{M-1}). This holds for any tie-breaking.
+**`counterexampleB_strict`.** There is one function f on [0,1] that is C^infinity, strictly convex, positive and strictly decreasing, with f'' > 0 and f' < 0 on [0,1) and f'(1) = 0, such that for the values v_k = f(k/M), M = nR: for every n >= 2, every constant C and every N there is an R >= N with D_R > C (v_{M-n} - v_{M-1}). This holds for any tie-breaking.
 
 There is no singular part (w = 0), and convex profiles with f'(1) = 0 are a case the paper lists as open. So the objection to counterexample A ("excluded by β >= 0") does not apply here.
 
+**Earlier work.** Two public Zenodo records came first. I know them only from the coordinator of this work and did not open them.
+- Henry Chan Jung, records/25634623 (morning of 2026-12-25): already refutes Conjecture 18, with a smooth profile that is neither convex nor concave, and lists the strictly convex case with a flat end as open. So the refutation itself is not new here. `counterexampleB_strict` treats that open case.
+- Burak Arslan, records/25613647: earlier for the upper bound of Lemma 1.
+
 | Lean name | In plain words |
 |---|---|
-| `counterexampleB` | The statement above. |
+| `counterexampleB_strict` | The statement above. |
+| `counterexampleB` | The same with "convex" in place of "strictly convex" and f'' > 0. It follows from the first. |
 | `counterexampleB_law` | The same f in the words of the conjecture: the law fails for every n >= 2. |
 | `conjecture18_noSingularPart_false` | The conjecture restricted to values f(k/M) is false. |
 | `conjecture18_false_of_B` | So Conjecture 18 is false. This proof does not use counterexample A (checked by listing its dependencies). |
 
 **The proof differs from the one in `RESULTS.md`.** The two cases are the same, but the stages are replaced by Baire's theorem:
 1. *D_R is continuous in the values.* If the values change by at most ε, then D_R changes by at most 2Rε, whatever the tie-breaking (`D_close`). The sorted lists of gains are compared, not the players.
-2. *The profiles.* f(x) = 1 + ∫_x^1 ∫_s^1 h(t) dt ds, where h = f'' is a series of smooth bumps with coefficients in [0,1]. The bumps are scaled so that every such series is C^infinity.
+2. *The profiles.* f(x) = 1 + ∫_x^1 ∫_s^1 h(t) dt ds, where h = f'' is a series of smooth bumps with coefficients in [0,1]. There are narrow bumps for step 3 and, for each R, a wide bump that is positive on [0, 1 - 1/R). Each bump vanishes near 1, and they are scaled so that every such series is C^infinity.
 3. *The two cases (`two_cases`).* Fix finitely many coefficients and set the others to 0. Then h vanishes near 1. Take R large and add one bump of width 1/M, ending either at 1 - 2/R or at 1 - 1/R. Up to round R-2 both games have the same differences inside rounds, so the same D_{R-2} = X. If X > 0, the first place gives two flat last rounds, so D_R >= X > 0. If X = 0, the second place gives a round R-2 with positive spread, so D_R > 0. In both cases the last spread is 0, so D_R > C times the last spread.
-4. *Baire.* For fixed n, C and N, the coefficients with D_R > C (last spread) at some R >= N form an open set by 1 and a dense set by 3. The coefficients form a compact product of intervals, so countably many such sets have a common point. One more family of open dense sets makes f strictly decreasing.
+4. *Baire.* For fixed n, C and N, the coefficients with D_R > C (last spread) at some R >= N form an open set by 1 and a dense set by 3. The coefficients form a compact product of intervals, so countably many such sets have a common point. One more family of open dense sets says that some wide bump with R >= j has a positive coefficient. This gives f'' > 0 on [0,1), so f is strictly convex and strictly decreasing.
 
 The price is that f is not explicit. `RESULTS.md` has an explicit construction and a rate (ratio >= 4^j - 2 at stage j). Neither is formalised.
 
@@ -51,7 +56,7 @@ In WSL, with the project `~/formal` (Mathlib already built). It takes about a mi
     cp /mnt/c/Users/nkude/workspace/erdos/erdos-harness/experiments/christmas-2026-12-25/turn-orders/lean/TurnOrders.lean ~/turnsL/
     cd ~/formal && lake env lean ~/turnsL/TurnOrders.lean
 
-The only output is the axioms list, the same for all eleven theorems in the two tables:
+The only output is the axioms list, the same for all twelve theorems in the two tables:
 
     'TurnOrders.lemma1' depends on axioms: [propext, Classical.choice, Quot.sound]
     'TurnOrders.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -60,6 +65,7 @@ The only output is the axioms list, the same for all eleven theorems in the two 
     'TurnOrders.counterexampleA_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
     'TurnOrders.counterexampleA' depends on axioms: [propext, Classical.choice, Quot.sound]
     'TurnOrders.conjecture18_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'TurnOrders.counterexampleB_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
     'TurnOrders.counterexampleB' depends on axioms: [propext, Classical.choice, Quot.sound]
     'TurnOrders.counterexampleB_law' depends on axioms: [propext, Classical.choice, Quot.sound]
     'TurnOrders.conjecture18_noSingularPart_false' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -73,7 +79,7 @@ The source for the conjecture is the restatement in section 1 of `RESULTS.md`, n
 
 Choices and differences:
 1. **Numbering.** Players, positions, items and rounds all start at 0. The proof of Lemma 1 in the text numbers players from 1.
-2. **Orders.** `σ r i` is the player who picks at position i of round r. The game is defined for any orders. The rule is a separate condition on the first R rounds: `BehindFirst` (ties by index, the paper's rule) or `BehindFirstAnyTies` (any tie-breaking). Lemma 1, Theorem 2, `counterexampleA_values`, `counterexampleA_ratio` and `counterexampleB` hold for any tie-breaking. The conjecture uses the paper's rule.
+2. **Orders.** `σ r i` is the player who picks at position i of round r. The game is defined for any orders. The rule is a separate condition on the first R rounds: `BehindFirst` (ties by index, the paper's rule) or `BehindFirstAnyTies` (any tie-breaking). Lemma 1, Theorem 2, `counterexampleA_values`, `counterexampleA_ratio`, `counterexampleB_strict` and `counterexampleB` hold for any tie-breaking. The conjecture uses the paper's rule.
 3. **Profiles.** A profile is a function v M k. Values with k >= M are unconstrained and unused. Lemma 1 and Theorem 2 use a single sequence v k and need no M. In B, `sampled f M k` is f(k/M).
 4. **"f'' in L^1(0,1)"** is read as: f' is continuous on [0,1] and is the integral of an integrable function. In A, f(x) = 1 - x, and in B, f is C^infinity, so any other reading holds too.
 5. **Form (19).** a_M is any real sequence, w and f do not depend on M, and the constant in the bounds on w may depend on w and β. The bounds are required for all k >= 0. For B, a_M = 0 and w = 0 (`form19_sampled`).

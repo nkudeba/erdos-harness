@@ -1,0 +1,81 @@
+/home/nkudeba/sawB/big/D31212-K14-H4-A4-plain.cert: P/Q = 57033970/10000000, 894987 states, 6 to 13 steps, plain
+  start: 209838 walks of 6 steps from the 3 classes, 0 not stored
+  5485018 steps, 0 refused; states settled at level 0..3: 241528 559675 93784 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 57033970/10000000 = 5.7033970
+  12.08s 78872kB
+/home/nkudeba/sawB/big/D33336-K22-H9-A4-plain.cert: P/Q = 22260336/10000000, 2299780 states, 8 to 21 steps, plain
+  start: 13002 walks of 8 steps from the 9 classes, 0 not stored
+  4753871 steps, 0 refused; states settled at level 0..3: 1835818 463890 72 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 22260336/10000000 = 2.2260336
+  5.42s 170656kB
+/home/nkudeba/sawB/big/D33344-K24-H10-A4-plain.cert: P/Q = 21804754/10000000, 2786363 states, 8 to 23 steps, plain
+  start: 3530 walks of 8 steps from the 3 classes, 0 not stored
+  5550858 steps, 0 refused; states settled at level 0..3: 2055744 730508 111 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 21804754/10000000 = 2.1804754
+  7.43s 179424kB
+/home/nkudeba/sawB/big/D33434-K24-H10-A4-plain.cert: P/Q = 21609107/10000000, 2350303 states, 8 to 23 steps, plain
+  start: 6504 walks of 8 steps from the 6 classes, 0 not stored
+  4554261 steps, 0 refused; states settled at level 0..3: 1816552 533720 31 0; largest sum/bound among accepted 0.999999984
+ACCEPTED: mu <= 21609107/10000000 = 2.1609107
+  8.30s 169756kB
+/home/nkudeba/sawB/big/D3464-K18-H6-A4-plain.cert: P/Q = 28083428/10000000, 858489 states, 8 to 17 steps, plain
+  start: 54228 walks of 8 steps from the 6 classes, 0 not stored
+  2311641 steps, 0 refused; states settled at level 0..3: 527333 330967 189 0; largest sum/bound among accepted 0.999999998
+ACCEPTED: mu <= 28083428/10000000 = 2.8083428
+  3.24s 79808kB
+/home/nkudeba/sawB/big/D4612-K12-H4-A4-plain.cert: P/Q = 47375804/10000000, 195098 states, 5 to 11 steps, plain
+  start: 29916 walks of 5 steps from the 6 classes, 0 not stored
+  856735 steps, 0 refused; states settled at level 0..3: 69498 113246 12354 0; largest sum/bound among accepted 0.999999989
+ACCEPTED: mu <= 47375804/10000000 = 4.7375804
+  1.10s 25012kB
+/home/nkudeba/sawB/big/D488-K15-H4-A4-plain.cert: P/Q = 45279310/10000000, 912572 states, 6 to 14 steps, plain
+  start: 36812 walks of 6 steps from the 2 classes, 0 not stored
+  3804460 steps, 0 refused; states settled at level 0..3: 303820 582241 26511 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 45279310/10000000 = 4.5279310
+  7.76s 78712kB
+/home/nkudeba/sawB/big/Dkagome-K20-H6-A4-plain.cert: P/Q = 28051302/10000000, 2237402 states, 8 to 19 steps, plain
+  start: 28776 walks of 8 steps from the 3 classes, 0 not stored
+  5527885 steps, 0 refused; states settled at level 0..3: 1608309 629086 7 0; largest sum/bound among accepted 0.999999990
+ACCEPTED: mu <= 28051302/10000000 = 2.8051302
+  9.40s 164788kB
+/home/nkudeba/sawB/big/D33434-K30-H9-A4.cert: P/Q = 21535751/10000000, 6286145 states, 8 to 29 steps, full
+  start: 6408 walks of 8 steps from the 6 classes, 0 not stored
+  13420271 steps, 1039095 refused; states settled at level 0..3: 3710137 2399871 176137 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 21535751/10000000 = 2.1535751
+  36.08s 572528kB
+/home/nkudeba/sawB/big/D33344-K28-H9-A4.cert: P/Q = 21752522/10000000, 5396360 states, 8 to 27 steps, full
+  start: 3482 walks of 8 steps from the 3 classes, 0 not stored
+  11686553 steps, 838611 refused; states settled at level 0..3: 3213428 2038561 144371 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 21752522/10000000 = 2.1752522
+  30.79s 349552kB
+/home/nkudeba/sawB/big/D33336-K26-H9-A4.cert: P/Q = 22180058/10000000, 3130238 states, 8 to 25 steps, full
+  start: 12762 walks of 8 steps from the 9 classes, 0 not stored
+  7055586 steps, 457561 refused; states settled at level 0..3: 1740888 1253388 135962 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 22180058/10000000 = 2.2180058
+  21.14s 291468kB
+/home/nkudeba/sawB/big/D3464-K22-H6-A4.cert: P/Q = 27980406/10000000, 8703242 states, 8 to 21 steps, full
+  start: 53220 walks of 8 steps from the 6 classes, 0 not stored
+  25037962 steps, 2131724 refused; states settled at level 0..3: 4427661 4232239 43342 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 27980406/10000000 = 2.7980406
+  81.29s 638440kB
+/home/nkudeba/sawB/big/Dkagome-K22-H6-A4.cert: P/Q = 27993425/10000000, 5271986 states, 8 to 21 steps, full
+  start: 27432 walks of 8 steps from the 3 classes, 0 not stored
+  14357475 steps, 2423952 refused; states settled at level 0..3: 3014039 2257124 823 0; largest sum/bound among accepted 0.999999999
+ACCEPTED: mu <= 27993425/10000000 = 2.7993425
+  52.04s 346184kB
+/home/nkudeba/sawB/big/D488-K17-H4-A4.cert: P/Q = 45184299/10000000, 5225281 states, 6 to 16 steps, full
+  start: 36060 walks of 6 steps from the 2 classes, 0 not stored
+  23296537 steps, 3013325 refused; states settled at level 0..3: 1477102 3496010 252169 0; largest sum/bound among accepted 0.999999999
+ACCEPTED: mu <= 45184299/10000000 = 4.5184299
+  122.87s 343908kB
+/home/nkudeba/sawB/big/D4612-K15-H4-A4.cert: P/Q = 47146779/10000000, 2912719 states, 6 to 14 steps, full
+  start: 144636 walks of 6 steps from the 6 classes, 0 not stored
+  13871933 steps, 1981574 refused; states settled at level 0..3: 837831 1937859 137029 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 47146779/10000000 = 4.7146779
+  48.16s 283696kB
+/home/nkudeba/sawB/big/D31212-K14-H4-A4.cert: P/Q = 57017833/10000000, 762388 states, 6 to 13 steps, full
+  start: 193782 walks of 6 steps from the 3 classes, 0 not stored
+  5080701 steps, 748252 refused; states settled at level 0..3: 148308 508271 105809 0; largest sum/bound among accepted 1.000000000
+ACCEPTED: mu <= 57017833/10000000 = 5.7017833
+  21.92s 75092kB
+DONE 19:28
