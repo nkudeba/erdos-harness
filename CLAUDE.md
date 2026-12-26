@@ -1409,5 +1409,8 @@ found", and only while the source still finds a control paper it must hold.
 **How good are the judges?** Measured so far, and no further:
 - Referee, 48 items: no flawed proof accepted and no sound one refused, under all four protocols. The items were too easy to
   tell the protocols apart.
+- Referee, round 2 (`calibration/r2`): 15 false statements with proofs of 900 to 1,340 words and 9 sound ones, two judges: 48 of
+  48 right, and every rejection named the planted error. Untested: errors nobody planted, proofs of many pages, number theory.
+- So far the weak point is novelty, not the referee: on 2026-12-25 three results had been claimed elsewhere first.
 - The 0-3 significance scale rated a paper's main theorem above a side result of the same paper in 90% of 24 pairs, all younger
   than the judges' knowledge (`calibration/pairs1`). It has not been tested across topics.
