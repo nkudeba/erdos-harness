@@ -5,7 +5,16 @@ import Mathlib
 # and a refutation of the "end-of-game law"
 
 Subject: Conjecture 18 of arXiv:2612.33660v1. The informal text is `../RESULTS.md`
-(sections 1, 2A and 3). Everything is over the real numbers.
+(sections 1, 2 and 3). Everything is over the real numbers.
+
+Contents.
+1. The game, with checks of the definitions.
+2. Lemma 1: one round.
+3. Theorem 2: a bound for every game.
+4. The conjecture, and counterexample A (one valuable first item, a singular part `w = (1,0,0,...)`).
+5. Counterexample B (one smooth, convex, flat profile, no singular part, all `n ≥ 2` at once), and a
+   second proof that the conjecture is false. This is the main refutation: `counterexampleB`,
+   `counterexampleB_law`, `conjecture18_noSingularPart_false`, `conjecture18_false_of_B`.
 
 Conventions.
 * There are `n` players, the elements of `Fin n`, that is 0, 1, ..., n-1.
@@ -572,6 +581,939 @@ theorem conjecture18_false : ¬ Conjecture18 := fun h =>
   vA_not_endOfGameLaw le_rfl
     (h vA 0 le_rfl one_pos vA_positive vA_strictlyDecreasing (vA_form19 0) 2 le_rfl)
 
+/-! ## 5. Counterexample B: a smooth flat convex profile without singular part
+
+Here `w = 0`: the values are `v_k = f(k/M)` for one fixed function `f`, which is positive, strictly
+decreasing, convex and `C^∞`, with `f'(1) = 0`. One and the same `f` violates the end-of-game law
+for every `n ≥ 2`, every constant and infinitely many `R`. This is Theorem 7 of `RESULTS.md`.
+
+The proof is not the one in `RESULTS.md`, but it uses the same two cases. The profiles are written
+as `f(x) = 1 + ∫_x^1 ∫_s^1 h(t) dt ds` with `h = f'' ≥ 0`, and `h` is a series of smooth bumps with
+coefficients in `[0,1]`. For fixed `n`, `C` and `N`, the coefficients for which
+`D_R > C (v_{M-n} - v_{M-1})` at some `R ≥ N` form a set that is open (`D_R` is a continuous
+function of the values) and dense (the two cases). By Baire's theorem some choice of the
+coefficients lies in all these sets at once. -/
+
+/-! ### 5.1 The game depends continuously on the values -/
+
+/-- A permutation of positions cannot send all positions up to `i` below `i`. -/
+theorem exists_le_le_perm (ρ : Equiv.Perm (Fin n)) (i : Fin n) : ∃ k ≤ i, i ≤ ρ k := by
+  by_contra hcon
+  push Not at hcon
+  have h1 : (Finset.Iic i).card ≤ (Finset.Iio i).card := by
+    apply Finset.card_le_card_of_injOn ρ
+    · intro k hk
+      have hk' : k ≤ i := by simpa using hk
+      simpa using hcon k hk'
+    · exact ρ.injective.injOn
+  rw [Fin.card_Iic, Fin.card_Iio] at h1
+  omega
+
+/-- If `H`, after renaming the players, is within `ε` of `G - c`, then the same holds for the
+sorted lists. One half of the statement. -/
+theorem sorted_close_aux {G H : Fin n → ℝ} {τ τ' : Equiv.Perm (Fin n)} (hτ : Sorts G τ)
+    (hτ' : Sorts H τ') (π : Equiv.Perm (Fin n)) (c ε : ℝ)
+    (h : ∀ p, G p ≤ H (π p) + c + ε) (i : Fin n) : G (τ i) ≤ H (τ' i) + c + ε := by
+  obtain ⟨k, hk, hik⟩ := exists_le_le_perm ((τ'.trans π.symm).trans τ.symm) i
+  have mono : ∀ {G : Fin n → ℝ} {τ : Equiv.Perm (Fin n)}, Sorts G τ →
+      ∀ a b, a ≤ b → G (τ a) ≤ G (τ b) := by
+    intro G τ hs a b hab
+    rcases hab.eq_or_lt with h | h
+    · rw [h]
+    · exact hs a b h
+  have h1 := mono hτ _ _ hik
+  have h2 := mono hτ' _ _ hk
+  have h3 := h (π.symm (τ' k))
+  simp only [Equiv.trans_apply, Equiv.apply_symm_apply] at h1 h3
+  linarith
+
+/-- If `H`, after renaming the players, is within `ε` of `G - c`, then the same holds for the
+sorted lists. -/
+theorem sorted_close {G H : Fin n → ℝ} {τ τ' : Equiv.Perm (Fin n)} (hτ : Sorts G τ)
+    (hτ' : Sorts H τ') (π : Equiv.Perm (Fin n)) (c ε : ℝ)
+    (h : ∀ p, |G p - H (π p) - c| ≤ ε) (i : Fin n) : |G (τ i) - H (τ' i) - c| ≤ ε := by
+  have h1 := sorted_close_aux hτ hτ' π c ε (fun p => by linarith [(abs_le.1 (h p)).2]) i
+  have h2 := sorted_close_aux hτ' hτ π.symm (-c) ε (fun p => by
+    have := (abs_le.1 (h (π.symm p))).1
+    rw [Equiv.apply_symm_apply] at this
+    linarith) i
+  rw [abs_le]; constructor <;> linarith
+
+/-- Two games. If inside each round the values differ by a constant of that round up to an error
+`ε`, then after `r` rounds the gains differ, up to a renaming of the players, by a constant and an
+error `r ε`. The two games may break ties differently. -/
+theorem gain_close {v v' : ℕ → ℝ} {σ σ' : ℕ → Equiv.Perm (Fin n)} {R : ℕ}
+    (hσ : BehindFirstAnyTies v σ R) (hσ' : BehindFirstAnyTies v' σ' R) (c : ℕ → ℝ) (ε : ℝ)
+    (h : ∀ r < R, ∀ i < n, |v (n * r + i) - v' (n * r + i) - c r| ≤ ε) :
+    ∀ r ≤ R, ∃ (π : Equiv.Perm (Fin n)) (C : ℝ),
+      ∀ p, |gain v σ r p - gain v' σ' r (π p) - C| ≤ r * ε := by
+  intro r
+  induction r with
+  | zero => intro _; exact ⟨1, 0, fun p => by simp [gain]⟩
+  | succ r ih =>
+    intro hr
+    obtain ⟨π, C, hπ⟩ := ih (by omega)
+    refine ⟨(σ r).symm.trans (σ' r), C + c r, fun p => ?_⟩
+    obtain ⟨i, rfl⟩ := (σ r).surjective p
+    have h1 := sorted_close (hσ r (by omega)) (hσ' r (by omega)) π C _ hπ i
+    have h2 := h r (by omega) i i.2
+    simp only [gain, Equiv.trans_apply, Equiv.symm_apply_apply]
+    rw [abs_le] at h1 h2 ⊢
+    push_cast
+    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+
+/-- `D` depends continuously on the values: in the situation of `gain_close`, the final ranges
+differ by at most `2 R ε`. For `ε = 0` they are equal; in particular `D` does not depend on how
+ties are broken. -/
+theorem D_close (hn : 0 < n) {v v' : ℕ → ℝ} {σ σ' : ℕ → Equiv.Perm (Fin n)} {R : ℕ}
+    (hσ : BehindFirstAnyTies v σ R) (hσ' : BehindFirstAnyTies v' σ' R) (c : ℕ → ℝ) (ε : ℝ)
+    (h : ∀ r < R, ∀ i < n, |v (n * r + i) - v' (n * r + i) - c r| ≤ ε) :
+    |D v σ R - D v' σ' R| ≤ 2 * R * ε := by
+  obtain ⟨π, C, hπ⟩ := gain_close hσ hσ' c ε h R le_rfl
+  rw [abs_le]
+  constructor
+  · obtain ⟨p, q, hpq⟩ := exists_sub_eq_largestMinusSmallest hn (gain v' σ' R)
+    have h1 := sub_le_largestMinusSmallest (gain v σ R) (π.symm p) (π.symm q)
+    have h2 := abs_le.1 (hπ (π.symm p))
+    have h3 := abs_le.1 (hπ (π.symm q))
+    rw [Equiv.apply_symm_apply] at h2 h3
+    unfold D
+    linarith [h2.1, h3.2]
+  · obtain ⟨p, q, hpq⟩ := exists_sub_eq_largestMinusSmallest hn (gain v σ R)
+    have h1 := sub_le_largestMinusSmallest (gain v' σ' R) (π p) (π q)
+    have h2 := abs_le.1 (hπ p)
+    have h3 := abs_le.1 (hπ q)
+    unfold D
+    linarith [h2.2, h3.1]
+
+/-- The orders of the game played by the paper's rule with the values `v`. -/
+noncomputable def play (n : ℕ) (v : ℕ → ℝ) : ℕ → Equiv.Perm (Fin n) :=
+  (exists_behindFirst n v).choose
+
+theorem play_anyTies (n : ℕ) (v : ℕ → ℝ) (R : ℕ) : BehindFirstAnyTies v (play n v) R :=
+  ((exists_behindFirst n v).choose_spec R).anyTies
+
+/-! ### 5.2 Profiles given by their second derivative -/
+
+/-- `tail h s = ∫_s^1 h`. This will be `-f'(s)`. -/
+noncomputable def tail (h : ℝ → ℝ) (s : ℝ) : ℝ := ∫ t in s..1, h t
+
+/-- `prof h x = 1 + ∫_x^1 ∫_s^1 h(t) dt ds`: the function `f` with `f(1) = 1`, `f'(1) = 0` and
+`f'' = h`. -/
+noncomputable def prof (h : ℝ → ℝ) (x : ℝ) : ℝ := 1 + ∫ s in x..1, tail h s
+
+/-- The values `v_k = f(k/M)`: a profile with no singular part (`w = 0`). -/
+noncomputable def sampled (f : ℝ → ℝ) (M k : ℕ) : ℝ := f ((k : ℝ) / M)
+
+theorem hasDerivAt_tail {h : ℝ → ℝ} (hc : Continuous h) (s : ℝ) :
+    HasDerivAt (tail h) (-h s) s :=
+  intervalIntegral.integral_hasDerivAt_left (hc.intervalIntegrable _ _)
+    (hc.stronglyMeasurableAtFilter _ _) hc.continuousAt
+
+theorem continuous_tail {h : ℝ → ℝ} (hc : Continuous h) : Continuous (tail h) :=
+  continuous_iff_continuousAt.2 fun s => (hasDerivAt_tail hc s).continuousAt
+
+theorem hasDerivAt_prof {h : ℝ → ℝ} (hc : Continuous h) (x : ℝ) :
+    HasDerivAt (prof h) (-tail h x) x :=
+  (intervalIntegral.integral_hasDerivAt_left ((continuous_tail hc).intervalIntegrable _ _)
+    ((continuous_tail hc).stronglyMeasurableAtFilter _ _)
+    (continuous_tail hc).continuousAt).const_add 1
+
+theorem prof_sub {h : ℝ → ℝ} (hc : Continuous h) (x y : ℝ) :
+    prof h x - prof h y = ∫ s in x..y, tail h s := by
+  have := intervalIntegral.integral_add_adjacent_intervals
+    ((continuous_tail hc).intervalIntegrable (μ := MeasureTheory.volume) x y)
+    ((continuous_tail hc).intervalIntegrable (μ := MeasureTheory.volume) y 1)
+  unfold prof
+  linarith
+
+theorem tail_nonneg {h : ℝ → ℝ} (h0 : ∀ t, 0 ≤ h t) {s : ℝ} (hs : s ≤ 1) : 0 ≤ tail h s :=
+  intervalIntegral.integral_nonneg hs fun t _ => h0 t
+
+theorem prof_antitone {h : ℝ → ℝ} (hc : Continuous h) (h0 : ∀ t, 0 ≤ h t) {x y : ℝ}
+    (hxy : x ≤ y) (hy : y ≤ 1) : prof h y ≤ prof h x := by
+  have h1 := prof_sub hc x y
+  have h2 : 0 ≤ ∫ s in x..y, tail h s :=
+    intervalIntegral.integral_nonneg hxy fun s hs => tail_nonneg h0 (hs.2.trans hy)
+  linarith
+
+/-- On `[0,1]` the values of the profile move by at most the uniform distance of the second
+derivatives. -/
+theorem abs_prof_sub_le {h h' : ℝ → ℝ} (hc : Continuous h) (hc' : Continuous h') {ε : ℝ}
+    (hε : ∀ t, |h t - h' t| ≤ ε) {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    |prof h x - prof h' x| ≤ ε := by
+  have hε0 : 0 ≤ ε := (abs_nonneg _).trans (hε 0)
+  have ht : ∀ s, 0 ≤ s → s ≤ 1 → |tail h s - tail h' s| ≤ ε := by
+    intro s hs0 hs1
+    unfold tail
+    rw [← intervalIntegral.integral_sub (hc.intervalIntegrable _ _) (hc'.intervalIntegrable _ _)]
+    have := intervalIntegral.norm_integral_le_of_norm_le_const (a := s) (b := 1) (C := ε)
+      (f := fun t => h t - h' t) (fun t _ => hε t)
+    rw [Real.norm_eq_abs] at this
+    refine this.trans ?_
+    rw [abs_of_nonneg (by linarith)]
+    nlinarith
+  have e : prof h x - prof h' x = ∫ s in x..1, (tail h s - tail h' s) := by
+    rw [intervalIntegral.integral_sub ((continuous_tail hc).intervalIntegrable _ _)
+      ((continuous_tail hc').intervalIntegrable _ _)]
+    unfold prof; ring
+  rw [e]
+  have := intervalIntegral.norm_integral_le_of_norm_le_const (a := x) (b := 1) (C := ε)
+    (f := fun s => tail h s - tail h' s) (fun s hs => by
+      rw [Set.uIoc_of_le hx1] at hs
+      exact ht s (by linarith [hs.1]) hs.2)
+  rw [Real.norm_eq_abs] at this
+  refine this.trans ?_
+  rw [abs_of_nonneg (by linarith)]
+  nlinarith
+
+/-- The values of a profile do not increase inside a round. -/
+theorem nonincreasing_sampled {h : ℝ → ℝ} (hc : Continuous h) (h0 : ∀ t, 0 ≤ h t) (R : ℕ) :
+    ∀ r < R, NonincreasingInRound n (sampled (prof h) (n * R)) r := by
+  intro r hr i hi
+  have h1 : n * r + n ≤ n * R := by
+    calc n * r + n = n * (r + 1) := by ring
+      _ ≤ n * R := Nat.mul_le_mul_left n hr
+  have hM : (0 : ℝ) < ((n * R : ℕ) : ℝ) := by exact_mod_cast (by omega : 0 < n * R)
+  apply prof_antitone hc h0
+  · apply div_le_div_of_nonneg_right _ hM.le
+    push_cast; linarith
+  · rw [div_le_one hM]
+    exact_mod_cast (by omega : n * r + i + 1 ≤ n * R)
+
+/-! ### 5.3 The game as a function of the second derivative -/
+
+open scoped BoundedContinuousFunction ContDiff
+
+/-- The values given by the second derivative `h`, for `M` items. -/
+noncomputable def vals (h : ℝ → ℝ) (M : ℕ) : ℕ → ℝ := sampled (prof h) M
+
+/-- The final range `D_R` of the game with `n*R` items for the second derivative `h`. -/
+noncomputable def finalD (n R : ℕ) (h : ℝ → ℝ) : ℝ := D (vals h (n * R)) (play n (vals h (n * R))) R
+
+/-- The last spread `v_{M-n} - v_{M-1}`, `M = n*R`, for the second derivative `h`. -/
+noncomputable def lastSpread (n R : ℕ) (h : ℝ → ℝ) : ℝ :=
+  vals h (n * R) (n * R - n) - vals h (n * R) (n * R - 1)
+
+theorem abs_vals_sub_le {h h' : ℝ →ᵇ ℝ} {M k : ℕ} (hk : k ≤ M) :
+    |vals h M k - vals h' M k| ≤ dist h h' := by
+  apply abs_prof_sub_le h.continuous h'.continuous
+  · intro t
+    have := BoundedContinuousFunction.dist_coe_le_dist (f := h) (g := h') t
+    rwa [Real.dist_eq] at this
+  · positivity
+  · rcases Nat.eq_zero_or_pos M with hM | hM
+    · subst hM; simp
+    · rw [div_le_one (by exact_mod_cast hM)]; exact_mod_cast hk
+
+theorem continuous_finalD (hn : 0 < n) (R : ℕ) : Continuous fun h : ℝ →ᵇ ℝ => finalD n R h := by
+  apply LipschitzWith.continuous (K := 2 * R)
+  apply LipschitzWith.of_dist_le_mul
+  intro h h'
+  rw [Real.dist_eq]
+  push_cast
+  apply D_close hn (play_anyTies _ _ _) (play_anyTies _ _ _) (fun _ => 0)
+  intro r hr i hi
+  rw [sub_zero]
+  apply abs_vals_sub_le
+  calc n * r + i ≤ n * (r + 1) := by rw [Nat.mul_add]; omega
+    _ ≤ n * R := Nat.mul_le_mul_left n hr
+
+theorem continuous_lastSpread (R : ℕ) : Continuous fun h : ℝ →ᵇ ℝ => lastSpread n R h := by
+  have key : ∀ k ≤ n * R, Continuous fun h : ℝ →ᵇ ℝ => vals h (n * R) k := by
+    intro k hk
+    apply LipschitzWith.continuous (K := 1)
+    apply LipschitzWith.of_dist_le_mul
+    intro h h'
+    rw [Real.dist_eq, NNReal.coe_one, one_mul]
+    exact abs_vals_sub_le hk
+  exact (key _ (Nat.sub_le _ _)).sub (key _ (Nat.sub_le _ _))
+
+/-! ### 5.4 The two cases -/
+
+/-- A smooth bump: `C^∞`, not negative, positive exactly on `(-w, 0)`. Mathlib's
+`expNegInvGlue x` is `exp(-1/x)` for `x > 0` and 0 for `x ≤ 0`. -/
+noncomputable def bump (w u : ℝ) : ℝ := expNegInvGlue (u + w) * expNegInvGlue (-u)
+
+theorem contDiff_bump (w : ℝ) : ContDiff ℝ ∞ (bump w) :=
+  (expNegInvGlue.contDiff.comp (contDiff_id.add contDiff_const)).mul
+    (expNegInvGlue.contDiff.comp contDiff_neg)
+
+theorem bump_nonneg (w u : ℝ) : 0 ≤ bump w u :=
+  mul_nonneg (expNegInvGlue.nonneg _) (expNegInvGlue.nonneg _)
+
+theorem bump_pos {w u : ℝ} (h1 : -w < u) (h2 : u < 0) : 0 < bump w u :=
+  mul_pos (expNegInvGlue.pos_of_pos (by linarith)) (expNegInvGlue.pos_of_pos (by linarith))
+
+theorem bump_zero_right {w u : ℝ} (h : 0 ≤ u) : bump w u = 0 := by
+  rw [bump, expNegInvGlue.zero_of_nonpos (x := -u) (by linarith), mul_zero]
+
+theorem bump_zero_left {w u : ℝ} (h : u ≤ -w) : bump w u = 0 := by
+  rw [bump, expNegInvGlue.zero_of_nonpos (x := u + w) (by linarith), zero_mul]
+
+/-- The integral of the bump. -/
+noncomputable def bumpMass (w : ℝ) : ℝ := ∫ u in (-w)..0, bump w u
+
+theorem bumpMass_pos {w : ℝ} (hw : 0 < w) : 0 < bumpMass w :=
+  intervalIntegral.intervalIntegral_pos_of_pos_on
+    ((contDiff_bump w).continuous.intervalIntegrable _ _)
+    (fun _ hu => bump_pos hu.1 hu.2) (by linarith)
+
+/-- `h` plus a bump of width `w` and height factor `m` that ends at `b`. -/
+noncomputable def addBump (h : ℝ → ℝ) (w m b : ℝ) (t : ℝ) : ℝ := h t + m * bump w (t - b)
+
+theorem continuous_addBump {h : ℝ → ℝ} (hc : Continuous h) (w m b : ℝ) :
+    Continuous (addBump h w m b) :=
+  hc.add (continuous_const.mul
+    ((contDiff_bump w).continuous.comp (continuous_id.sub continuous_const)))
+
+/-- The tail of `h + bump`, to the left of the bump: it does not depend on the place `b`. -/
+theorem tail_addBump_left {h : ℝ → ℝ} (hc : Continuous h) {w m b s : ℝ} (hb : b ≤ 1)
+    (hs : s ≤ b - w) : tail (addBump h w m b) s = tail h s + m * bumpMass w := by
+  have hcb : Continuous fun t => bump w (t - b) :=
+    (contDiff_bump w).continuous.comp (continuous_id.sub continuous_const)
+  have hi : ∀ x y : ℝ, IntervalIntegrable (fun t => bump w (t - b)) MeasureTheory.volume x y :=
+    fun x y => hcb.intervalIntegrable x y
+  unfold tail addBump
+  rw [intervalIntegral.integral_add (hc.intervalIntegrable _ _) ((hi _ _).const_mul m),
+    intervalIntegral.integral_const_mul]
+  congr 2
+  rw [← intervalIntegral.integral_add_adjacent_intervals (hi s (b - w)) (hi (b - w) 1),
+    ← intervalIntegral.integral_add_adjacent_intervals (hi (b - w) b) (hi b 1)]
+  have z1 : ∫ t in s..(b - w), bump w (t - b) = 0 := by
+    apply intervalIntegral.integral_zero_ae
+    refine Filter.Eventually.of_forall fun t ht => ?_
+    rw [Set.uIoc_of_le hs] at ht
+    exact bump_zero_left (by linarith [ht.2])
+  have z2 : ∫ t in b..1, bump w (t - b) = 0 := by
+    apply intervalIntegral.integral_zero_ae
+    refine Filter.Eventually.of_forall fun t ht => ?_
+    rw [Set.uIoc_of_le hb] at ht
+    exact bump_zero_right (by linarith [ht.1])
+  have z3 : ∫ t in (b - w)..b, bump w (t - b) = bumpMass w := by
+    rw [intervalIntegral.integral_comp_sub_right (fun u => bump w u) b]
+    unfold bumpMass
+    congr 1 <;> ring
+  rw [z1, z2, z3]; ring
+
+/-- If `h` vanishes on `[b,1]`, the profile is constant (equal to 1) on `[b,1]`. -/
+theorem prof_eq_one {h : ℝ → ℝ} {b x : ℝ} (hz : ∀ t, b ≤ t → t ≤ 1 → h t = 0) (hx : b ≤ x)
+    (hx1 : x ≤ 1) : prof h x = 1 := by
+  have ht : ∀ s, b ≤ s → s ≤ 1 → tail h s = 0 := by
+    intro s hs hs1
+    apply intervalIntegral.integral_zero_ae
+    refine Filter.Eventually.of_forall fun t ht => ?_
+    rw [Set.uIoc_of_le hs1] at ht
+    exact hz t (by linarith [ht.1]) ht.2
+  unfold prof
+  rw [intervalIntegral.integral_zero_ae, add_zero]
+  refine Filter.Eventually.of_forall fun s hs => ?_
+  rw [Set.uIoc_of_le hx1] at hs
+  exact ht s (by linarith [hs.1]) hs.2
+
+/-- **The two cases.** Let `h ≥ 0` vanish on `[1 - 2/R, 1]`, `R ≥ 2`. Add to `h` a bump of width
+`1/M`, `M = n*R`, that ends either at `1 - 2/R` or at `1 - 1/R`. The two games agree up to round
+`R-2`. In one of them `D_R > 0` although all values of the last round are equal. -/
+theorem two_cases (hn : 2 ≤ n) {R : ℕ} (hR : 2 ≤ R) {h : ℝ → ℝ} (hc : Continuous h)
+    (h0 : ∀ t, 0 ≤ h t) (hz : ∀ t, 1 - 2 / (R : ℝ) ≤ t → t ≤ 1 → h t = 0) {m : ℝ} (hm : 0 < m) :
+    ∃ b : ℝ, (b = 1 - 2 / (R : ℝ) ∨ b = 1 - 1 / (R : ℝ)) ∧
+      lastSpread n R (addBump h (1 / ((n : ℝ) * R)) m b) = 0 ∧
+      0 < finalD n R (addBump h (1 / ((n : ℝ) * R)) m b) := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hR0 : (0 : ℝ) < R := by exact_mod_cast (by omega : 0 < R)
+  have hM : (0 : ℝ) < n * R := mul_pos hn0 hR0
+  set w : ℝ := 1 / ((n : ℝ) * R) with hw
+  have hw0 : 0 < w := by positivity
+  have hRinv : 0 < 1 / (R : ℝ) := by positivity
+  -- the place of the item `i` of round `r`
+  have place : ∀ r i : ℕ, ((n * r + i : ℕ) : ℝ) / ((n * R : ℕ) : ℝ) = r / R + i * w := by
+    intro r i; rw [hw]; push_cast; field_simp
+  have hnw : (n : ℝ) * w = 1 / R := by rw [hw]; field_simp
+  have cR2 : ((R - 2 : ℕ) : ℝ) / R = 1 - 2 / R := by
+    rw [Nat.cast_sub hR]; push_cast; field_simp
+  have cR1 : ((R - 1 : ℕ) : ℝ) / R = 1 - 1 / R := by
+    rw [Nat.cast_sub (by omega)]; push_cast; field_simp
+  have two : 2 / (R : ℝ) = 1 / R + 1 / R := by ring
+  let H : ℝ → ℝ → ℝ := fun b => addBump h w m b
+  have Hc : ∀ b, Continuous (H b) := fun b => continuous_addBump hc w m b
+  have H0 : ∀ b t, 0 ≤ H b t := fun b t =>
+    add_nonneg (h0 t) (mul_nonneg hm.le (bump_nonneg _ _))
+  let b2 : ℝ := 1 - 2 / R
+  let b1 : ℝ := 1 - 1 / R
+  have hb21 : b2 ≤ b1 := by simp only [b1, b2]; linarith
+  -- behind the bump the profile is constant
+  have flat : ∀ b, b2 ≤ b → ∀ x, b ≤ x → x ≤ 1 → prof (H b) x = 1 := by
+    intro b hb x hx hx1
+    refine prof_eq_one (b := b) (fun t ht ht1 => ?_) hx hx1
+    simp only [H, addBump]
+    rw [hz t (hb.trans ht) ht1, bump_zero_right (by linarith), mul_zero, add_zero]
+  have item_le_one : ∀ r < R, ∀ i < n, (r : ℝ) / R + i * w ≤ 1 := by
+    intro r hr i hi
+    have h1 : (r : ℝ) + 1 ≤ R := by exact_mod_cast hr
+    have h2 : (i : ℝ) ≤ n := by exact_mod_cast hi.le
+    have h3 : (i : ℝ) * w ≤ 1 / R := by rw [← hnw]; exact mul_le_mul_of_nonneg_right h2 hw0.le
+    have h4 : (r : ℝ) / R + 1 / R ≤ 1 := by rw [← add_div]; exact (div_le_one hR0).2 h1
+    linarith
+  -- the spread of a round behind the bump is zero
+  have flatδ : ∀ b, b2 ≤ b → ∀ r < R, b ≤ r / R → δ n (vals (H b) (n * R)) r = 0 := by
+    intro b hb r hr hbr
+    have e1 := flat b hb (r / R + ((0 : ℕ) : ℝ) * w) (by push_cast; linarith)
+      (item_le_one r hr 0 (by omega))
+    have e2 := flat b hb (r / R + ((n - 1 : ℕ) : ℝ) * w)
+      (hbr.trans (le_add_of_nonneg_right (by positivity))) (item_le_one r hr (n - 1) (by omega))
+    rw [← place] at e1 e2
+    simp only [δ, vals, sampled]
+    rw [Nat.add_zero] at e1
+    rw [e1, e2, sub_self]
+  have last_eq : ∀ b, lastSpread n R (H b) = δ n (vals (H b) (n * R)) (R - 1) := by
+    intro b
+    have e1 : n * R - n = n * (R - 1) := by rw [Nat.mul_sub, Nat.mul_one]
+    have e2 : n * R - 1 = n * (R - 1) + (n - 1) := by
+      have : n * R = n * (R - 1) + n := by rw [← Nat.mul_succ]; congr 1; omega
+      omega
+    simp only [lastSpread, δ]
+    rw [e1, e2]
+  have lastflat : ∀ b, b2 ≤ b → b ≤ b1 → lastSpread n R (H b) = 0 := by
+    intro b hb hb'
+    rw [last_eq]
+    exact flatδ b hb (R - 1) (by omega) (by rw [cR1]; exact hb')
+  -- the two games agree up to round `R - 2`
+  have same : D (vals (H b1) (n * R)) (play n (vals (H b1) (n * R))) (R - 2)
+      = D (vals (H b2) (n * R)) (play n (vals (H b2) (n * R))) (R - 2) := by
+    have key := D_close (n := n) (by omega) (play_anyTies n (vals (H b1) (n * R)) (R - 2))
+      (play_anyTies n (vals (H b2) (n * R)) (R - 2))
+      (fun _ => prof (H b1) (b2 - w) - prof (H b2) (b2 - w)) 0 ?_
+    · rw [mul_zero] at key
+      exact sub_eq_zero.1 (abs_eq_zero.1 (le_antisymm key (abs_nonneg _)))
+    · intro r hr i hi
+      simp only [vals, sampled]
+      rw [place]
+      set x : ℝ := r / R + i * w with hx
+      have hxb : x ≤ b2 - w := by
+        have h1 : (r : ℝ) + 1 ≤ ((R - 2 : ℕ) : ℝ) := by exact_mod_cast hr
+        have h2 : (i : ℝ) + 1 ≤ n := by exact_mod_cast hi
+        have h3 : ((i : ℝ) + 1) * w ≤ 1 / R := by
+          rw [← hnw]; exact mul_le_mul_of_nonneg_right h2 hw0.le
+        have h4 : (r : ℝ) / R + 1 / R ≤ 1 - 2 / R := by
+          rw [← add_div, ← cR2]; exact div_le_div_of_nonneg_right h1 hR0.le
+        simp only [b2]
+        linarith
+      have e1 := prof_sub (Hc b1) x (b2 - w)
+      have e2 := prof_sub (Hc b2) x (b2 - w)
+      have e3 : ∫ s in x..(b2 - w), tail (H b1) s = ∫ s in x..(b2 - w), tail (H b2) s := by
+        apply intervalIntegral.integral_congr
+        intro s hs
+        rw [Set.uIcc_of_le hxb] at hs
+        have t1 : tail (H b1) s = tail h s + m * bumpMass w :=
+          tail_addBump_left hc (by simp only [b1]; linarith) (by linarith [hs.2])
+        have t2 : tail (H b2) s = tail h s + m * bumpMass w :=
+          tail_addBump_left hc (by simp only [b2]; linarith) hs.2
+        simp only [t1, t2]
+      have e4 : prof (H b1) x - prof (H b2) x
+          - (prof (H b1) (b2 - w) - prof (H b2) (b2 - w)) = 0 := by linarith
+      rw [e4, abs_zero]
+  have mono : ∀ b, ∀ r < R, NonincreasingInRound n (vals (H b) (n * R)) r :=
+    fun b => nonincreasing_sampled (Hc b) (H0 b) R
+  -- a round with spread 0 does not lower `D`
+  have keep : ∀ b, b2 ≤ b → ∀ r < R, b ≤ r / R →
+      D (vals (H b) (n * R)) (play n (vals (H b) (n * R))) r
+        ≤ D (vals (H b) (n * R)) (play n (vals (H b) (n * R))) (r + 1) := by
+    intro b hb r hr hbr
+    have h1 := (lemma1 hn (vals (H b) (n * R)) (play n (vals (H b) (n * R))) r
+      (play_anyTies n _ R r hr) (mono b r hr)).1
+    rw [flatδ b hb r hr hbr, sub_zero] at h1
+    exact (le_abs_self _).trans h1
+  have s1 : R - 2 + 1 = R - 1 := by omega
+  have s2 : R - 1 + 1 = R := by omega
+  rcases lt_or_ge 0 (D (vals (H b2) (n * R)) (play n (vals (H b2) (n * R))) (R - 2)) with hX | hX
+  · -- first case: already unequal before the last two rounds, which are flat
+    refine ⟨b2, Or.inl rfl, lastflat b2 le_rfl hb21, ?_⟩
+    have k1 := keep b2 le_rfl (R - 2) (by omega) (by rw [cR2])
+    have k2 := keep b2 le_rfl (R - 1) (by omega) (by rw [cR1]; exact hb21)
+    rw [s1] at k1
+    rw [s2] at k2
+    exact hX.trans_le (k1.trans k2)
+  · -- second case: all equal before round `R - 2`, which is not flat
+    refine ⟨b1, Or.inr rfl, lastflat b1 hb21 le_rfl, ?_⟩
+    have k2 := keep b1 hb21 (R - 1) (by omega) (by rw [cR1])
+    rw [s2] at k2
+    refine lt_of_lt_of_le ?_ k2
+    have h1 := (lemma1 hn (vals (H b1) (n * R)) (play n (vals (H b1) (n * R))) (R - 2)
+      (play_anyTies n _ R (R - 2) (by omega)) (mono b1 (R - 2) (by omega))).1
+    rw [s1, same] at h1
+    have h2 : 0 < δ n (vals (H b1) (n * R)) (R - 2) := by
+      have e1 := place (R - 2) 0
+      have e2 := place (R - 2) (n - 1)
+      have hcn : ((n - 1 : ℕ) : ℝ) * w = 1 / R - w := by
+        rw [Nat.cast_sub (by omega), sub_mul, hnw]; norm_num
+      rw [cR2, Nat.add_zero, Nat.cast_zero, zero_mul, add_zero] at e1
+      rw [cR2, hcn] at e2
+      simp only [δ, vals, sampled]
+      rw [e1, e2, prof_sub (Hc b1)]
+      have hwR : w < 1 / R := by rw [← hnw]; nlinarith
+      apply intervalIntegral.intervalIntegral_pos_of_pos_on
+        ((continuous_tail (Hc b1)).intervalIntegrable _ _)
+      · intro s hs
+        have t1 : tail (H b1) s = tail h s + m * bumpMass w :=
+          tail_addBump_left hc (by simp only [b1]; linarith)
+            (by simp only [b1]; linarith [hs.2])
+        rw [t1]
+        exact add_pos_of_nonneg_of_pos (tail_nonneg h0 (by linarith [hs.2]))
+          (mul_pos hm (bumpMass_pos hw0))
+      · linarith
+    linarith [(abs_le.1 h1).1]
+
+/-! ### 5.5 A series of smooth bumps, and Baire's theorem
+
+The second derivative is looked for as a series `h = ∑ a_q ψ_q` with coefficients `a_q` in `[0,1]`.
+The `ψ_q` are the bumps of the two cases, for all `n`, `R` and both places, scaled so that
+every such series is `C^∞`. The space of coefficients is a product of intervals, so it is compact,
+and Baire's theorem holds in it. -/
+
+/-- The names of the bumps: `(n', r, i)` stands for `n = n' + 2` players, `R = r + 2` rounds, and
+the place `1 - 1/R` (`i = true`) or `1 - 2/R` (`i = false`). -/
+abbrev BumpIndex : Type := ℕ × ℕ × Bool
+
+/-- The width `1/(n R)` of the bump `q`. -/
+noncomputable def width (q : BumpIndex) : ℝ :=
+  1 / (((q.1 + 2 : ℕ) : ℝ) * ((q.2.1 + 2 : ℕ) : ℝ))
+
+/-- The point where the bump `q` ends. -/
+noncomputable def place (q : BumpIndex) : ℝ :=
+  1 - (if q.2.2 then 1 else 2) / ((q.2.1 + 2 : ℕ) : ℝ)
+
+theorem width_pos (q : BumpIndex) : 0 < width q := by unfold width; positivity
+
+/-- The bump `q` before scaling. -/
+noncomputable def rawBump (q : BumpIndex) (t : ℝ) : ℝ := bump (width q) (t - place q)
+
+theorem contDiff_rawBump (q : BumpIndex) : ContDiff ℝ ∞ (rawBump q) :=
+  (contDiff_bump _).comp (contDiff_id.sub contDiff_const)
+
+theorem hasCompactSupport_rawBump (q : BumpIndex) : HasCompactSupport (rawBump q) := by
+  apply HasCompactSupport.intro (isCompact_Icc (a := place q - width q) (b := place q))
+  intro t ht
+  rw [Set.mem_Icc, not_and_or, not_le, not_le] at ht
+  rcases ht with ht | ht
+  · exact bump_zero_left (by linarith)
+  · exact bump_zero_right (by linarith)
+
+/-- Every bump can be scaled so that its derivatives up to the order `code q` are at most
+`2^(-code q)`, where `code q` is the number of `q` in a fixed enumeration of the names. -/
+theorem exists_scale (q : BumpIndex) : ∃ c : ℝ, 0 < c ∧ ∀ k ≤ Encodable.encode q, ∀ t,
+    ‖iteratedFDeriv ℝ k (fun t => c * rawBump q t) t‖ ≤ (1 / 2 : ℝ) ^ Encodable.encode q := by
+  have hb : ∀ k : ℕ, ∃ C, ∀ t, ‖iteratedFDeriv ℝ k (rawBump q) t‖ ≤ C := fun k =>
+    ((contDiff_rawBump q).continuous_iteratedFDeriv (by exact_mod_cast le_top)
+      ).bounded_above_of_compact_support ((hasCompactSupport_rawBump q).iteratedFDeriv k)
+  choose C hC using hb
+  have C0 : ∀ k, 0 ≤ C k := fun k => (norm_nonneg _).trans (hC k 0)
+  set N := Encodable.encode q
+  let S : ℝ := 1 + ∑ k ∈ Finset.range (N + 1), C k
+  have hS : 0 < S := by
+    have : 0 ≤ ∑ k ∈ Finset.range (N + 1), C k := Finset.sum_nonneg fun k _ => C0 k
+    simp only [S]; linarith
+  have hp : (0 : ℝ) < (1 / 2) ^ N := by positivity
+  refine ⟨(1 / 2) ^ N / S, div_pos hp hS, fun k hk t => ?_⟩
+  have e : iteratedFDeriv ℝ k (fun t => (1 / 2) ^ N / S * rawBump q t) t
+      = ((1 / 2) ^ N / S) • iteratedFDeriv ℝ k (rawBump q) t :=
+    iteratedFDeriv_const_smul_apply (a := (1 / 2 : ℝ) ^ N / S) (f := rawBump q)
+      (((contDiff_rawBump q).of_le (by exact_mod_cast le_top)).contDiffAt)
+  rw [e, norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos hp hS)]
+  have h1 : ‖iteratedFDeriv ℝ k (rawBump q) t‖ ≤ S := by
+    have h2 : C k ≤ ∑ k ∈ Finset.range (N + 1), C k :=
+      Finset.single_le_sum (f := C) (fun k _ => C0 k) (Finset.mem_range.2 (by omega))
+    have := hC k t
+    simp only [S]; linarith
+  calc (1 / 2 : ℝ) ^ N / S * ‖iteratedFDeriv ℝ k (rawBump q) t‖
+      ≤ (1 / 2) ^ N / S * S := mul_le_mul_of_nonneg_left h1 (div_pos hp hS).le
+    _ = (1 / 2) ^ N := div_mul_cancel₀ _ hS.ne'
+
+/-- The scaling factor of the bump `q`. -/
+noncomputable def scale (q : BumpIndex) : ℝ := (exists_scale q).choose
+
+theorem scale_pos (q : BumpIndex) : 0 < scale q := (exists_scale q).choose_spec.1
+
+/-- The scaled bump `ψ_q`. -/
+noncomputable def ψ (q : BumpIndex) (t : ℝ) : ℝ := scale q * rawBump q t
+
+theorem ψ_deriv_le (q : BumpIndex) {k : ℕ} (hk : k ≤ Encodable.encode q) (t : ℝ) :
+    ‖iteratedFDeriv ℝ k (ψ q) t‖ ≤ (1 / 2 : ℝ) ^ Encodable.encode q :=
+  (exists_scale q).choose_spec.2 k hk t
+
+theorem contDiff_ψ (q : BumpIndex) : ContDiff ℝ ∞ (ψ q) :=
+  contDiff_const.mul (contDiff_rawBump q)
+
+theorem ψ_nonneg (q : BumpIndex) (t : ℝ) : 0 ≤ ψ q t :=
+  mul_nonneg (scale_pos q).le (bump_nonneg _ _)
+
+theorem norm_ψ_le (q : BumpIndex) (t : ℝ) : ‖ψ q t‖ ≤ (1 / 2 : ℝ) ^ Encodable.encode q := by
+  have := ψ_deriv_le q (Nat.zero_le _) t
+  rwa [norm_iteratedFDeriv_zero] at this
+
+theorem ψ_eq_zero {q : BumpIndex} {t : ℝ} (h : place q ≤ t) : ψ q t = 0 := by
+  rw [ψ, rawBump, bump_zero_right (by linarith), mul_zero]
+
+/-- `ψ_q` as a bounded continuous function. -/
+noncomputable def ψb (q : BumpIndex) : ℝ →ᵇ ℝ :=
+  BoundedContinuousFunction.ofNormedAddCommGroup (ψ q) (contDiff_ψ q).continuous
+    ((1 / 2 : ℝ) ^ Encodable.encode q) (norm_ψ_le q)
+
+theorem norm_term_le (a : BumpIndex → unitInterval) (q : BumpIndex) :
+    ‖(a q : ℝ) • ψb q‖ ≤ (1 / 2 : ℝ) ^ Encodable.encode q := by
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (a q).2.1]
+  have h1 : ‖ψb q‖ ≤ (1 / 2 : ℝ) ^ Encodable.encode q :=
+    BoundedContinuousFunction.norm_ofNormedAddCommGroup_le _ (by positivity) _
+  calc (a q : ℝ) * ‖ψb q‖ ≤ 1 * ‖ψb q‖ := mul_le_mul_of_nonneg_right (a q).2.2 (norm_nonneg _)
+    _ ≤ _ := by rw [one_mul]; exact h1
+
+/-- The second derivative with the coefficients `a`: `∑ a_q ψ_q`. -/
+noncomputable def series (a : BumpIndex → unitInterval) : ℝ →ᵇ ℝ := ∑' q, (a q : ℝ) • ψb q
+
+theorem summable_terms (a : BumpIndex → unitInterval) : Summable fun q => (a q : ℝ) • ψb q :=
+  Summable.of_norm_bounded summable_geometric_two_encode (norm_term_le a)
+
+theorem hasSum_series (a : BumpIndex → unitInterval) (t : ℝ) :
+    HasSum (fun q => (a q : ℝ) * ψ q t) (series a t) :=
+  (summable_terms a).hasSum.mapL (BoundedContinuousFunction.evalCLM ℝ t)
+
+theorem continuous_series : Continuous series := by
+  refine continuous_tsum (fun q => ?_) summable_geometric_two_encode fun q a => norm_term_le a q
+  exact (continuous_subtype_val.comp (continuous_apply q)).smul continuous_const
+
+theorem series_nonneg (a : BumpIndex → unitInterval) (t : ℝ) : 0 ≤ series a t :=
+  (hasSum_series a t).nonneg fun q => mul_nonneg (a q).2.1 (ψ_nonneg q t)
+
+theorem contDiff_series (a : BumpIndex → unitInterval) : ContDiff ℝ ∞ (series a) := by
+  have e : (series a : ℝ → ℝ) = fun t => ∑' q, (a q : ℝ) * ψ q t :=
+    funext fun t => (hasSum_series a t).tsum_eq.symm
+  rw [e]
+  refine contDiff_tsum_of_eventually (v := fun _ q => (1 / 2 : ℝ) ^ Encodable.encode q)
+    (fun q => contDiff_const.mul (contDiff_ψ q)) (fun _ _ => summable_geometric_two_encode)
+    fun k _ => ?_
+  have hfin : Set.Finite {q : BumpIndex | Encodable.encode q < k} :=
+    (Set.finite_Iio k).preimage Encodable.encode_injective.injOn
+  refine Filter.eventually_cofinite.2 (hfin.subset fun q hq => ?_)
+  by_contra hcon
+  refine hq fun t => ?_
+  have hk : k ≤ Encodable.encode q := by simpa using hcon
+  have e : iteratedFDeriv ℝ k (fun t => (a q : ℝ) * ψ q t) t
+      = (a q : ℝ) • iteratedFDeriv ℝ k (ψ q) t :=
+    iteratedFDeriv_const_smul_apply (a := (a q : ℝ)) (f := ψ q)
+      (((contDiff_ψ q).of_le (by exact_mod_cast le_top)).contDiffAt)
+  rw [e, norm_smul, Real.norm_eq_abs, abs_of_nonneg (a q).2.1]
+  calc (a q : ℝ) * ‖iteratedFDeriv ℝ k (ψ q) t‖ ≤ 1 * ‖iteratedFDeriv ℝ k (ψ q) t‖ :=
+        mul_le_mul_of_nonneg_right (a q).2.2 (norm_nonneg _)
+    _ ≤ _ := by rw [one_mul]; exact ψ_deriv_le q hk t
+
+/-- Density. Fix finitely many coefficients (the places in `F`, with the values `a`). The other
+coefficients can be chosen so that at some `R ≥ N` the last round has spread 0 and `D_R > 0`. -/
+theorem exists_coefficients (n' N : ℕ) (F : Finset BumpIndex) (a : BumpIndex → unitInterval) :
+    ∃ a' : BumpIndex → unitInterval, (∀ q ∈ F, a' q = a q) ∧
+      ∃ R ≥ N, lastSpread (n' + 2) R (series a') = 0 ∧ 0 < finalD (n' + 2) R (series a') := by
+  classical
+  -- all other coefficients 0: the series is a finite sum, and it vanishes near 1
+  let a₀ : BumpIndex → unitInterval := fun q => if q ∈ F then a q else 0
+  obtain ⟨m, hm⟩ : ∃ m : ℕ, ∀ q ∈ F, q.2.1 ≤ m :=
+    ⟨F.sup fun q => q.2.1, fun q hq => Finset.le_sup (f := fun q : BumpIndex => q.2.1) hq⟩
+  let r : ℕ := max N (2 * (m + 2))
+  have hrN : N ≤ r := le_max_left _ _
+  have hrm : 2 * (m + 2) ≤ r := le_max_right _ _
+  have hz : ∀ t, 1 - 2 / ((r + 2 : ℕ) : ℝ) ≤ t → t ≤ 1 → series a₀ t = 0 := by
+    intro t ht _
+    refine (hasSum_series a₀ t).unique ?_
+    have : (fun q => (a₀ q : ℝ) * ψ q t) = fun _ => 0 := by
+      funext q
+      by_cases hq : q ∈ F
+      · have h1 : place q ≤ t := by
+          refine le_trans ?_ ht
+          unfold place
+          have h2 : (((q.2.1 + 2 : ℕ)) : ℝ) * 2 ≤ ((r + 2 : ℕ) : ℝ) := by
+            have := hm q hq
+            exact_mod_cast (by omega : (q.2.1 + 2) * 2 ≤ r + 2)
+          have h3 : (0 : ℝ) < ((q.2.1 + 2 : ℕ) : ℝ) := by positivity
+          have h4 : 2 / ((r + 2 : ℕ) : ℝ) ≤ 1 / ((q.2.1 + 2 : ℕ) : ℝ) := by
+            rw [div_le_div_iff₀ (by positivity) h3]; linarith
+          have h5 : 1 / ((q.2.1 + 2 : ℕ) : ℝ)
+              ≤ (if q.2.2 then 1 else 2) / ((q.2.1 + 2 : ℕ) : ℝ) := by
+            apply div_le_div_of_nonneg_right _ h3.le
+            split_ifs <;> norm_num
+          linarith
+        rw [ψ_eq_zero h1, mul_zero]
+      · simp [a₀, hq]
+    rw [this]; exact hasSum_zero
+  -- the two bumps, with the same height
+  let q : Bool → BumpIndex := fun i => (n', r, i)
+  have hqF : ∀ i, q i ∉ F := fun i hi => by
+    have := hm _ hi
+    simp only [q] at this
+    omega
+  let μ : ℝ := min (scale (q true)) (scale (q false))
+  have hμ : 0 < μ := lt_min (scale_pos _) (scale_pos _)
+  have hμle : ∀ i, μ ≤ scale (q i) := by
+    intro i; cases i
+    · exact min_le_right _ _
+    · exact min_le_left _ _
+  obtain ⟨b, hb, hlast, hD⟩ := two_cases (n := n' + 2) (R := r + 2) (by omega) (by omega)
+    (series a₀).continuous (series_nonneg a₀) hz hμ
+  obtain ⟨i, hi⟩ : ∃ i : Bool, b = place (q i) := by
+    rcases hb with hb | hb
+    · exact ⟨false, by rw [hb]; simp [place, q]⟩
+    · exact ⟨true, by rw [hb]; simp [place, q]⟩
+  let κ : unitInterval := ⟨μ / scale (q i), (div_pos hμ (scale_pos _)).le,
+    (div_le_one (scale_pos _)).2 (hμle i)⟩
+  let a' : BumpIndex → unitInterval := Function.update a₀ (q i) κ
+  have hser : (series a' : ℝ → ℝ)
+      = addBump (series a₀) (1 / (((n' + 2 : ℕ) : ℝ) * ((r + 2 : ℕ) : ℝ))) μ b := by
+    funext t
+    refine (hasSum_series a' t).unique ?_
+    have h1 := (hasSum_series a₀ t).add (hasSum_ite_eq (q i) (μ * rawBump (q i) t))
+    have h2 : addBump (series a₀) (1 / (((n' + 2 : ℕ) : ℝ) * ((r + 2 : ℕ) : ℝ))) μ b t
+        = series a₀ t + μ * rawBump (q i) t := by
+      rw [addBump, hi]; rfl
+    rw [h2]
+    convert h1 using 1
+    funext p
+    by_cases hp : p = q i
+    · subst hp
+      have e0 : a₀ (q i) = 0 := by simp [a₀, hqF i]
+      have hs := (scale_pos (q i)).ne'
+      simp only [a', Function.update_self, e0, if_true, κ, ψ]
+      rw [Set.Icc.coe_zero, zero_mul, zero_add]
+      field_simp
+    · simp [a', hp]
+  refine ⟨a', fun p hp => ?_, r + 2, by omega, ?_, ?_⟩
+  · have : p ≠ q i := fun h => hqF i (h ▸ hp)
+    simp [a', Function.update_of_ne this, a₀, hp]
+  · rw [hser]; exact hlast
+  · rw [hser]; exact hD
+
+/-- A set of coefficient sequences is dense if any finitely many coefficients can be completed to
+an element of the set. -/
+theorem dense_of_finite {U : Set (BumpIndex → unitInterval)}
+    (h : ∀ (F : Finset BumpIndex) (a : BumpIndex → unitInterval),
+      ∃ a' ∈ U, ∀ q ∈ F, a' q = a q) : Dense U := by
+  rw [dense_iff_inter_open]
+  rintro O hO ⟨a, ha⟩
+  obtain ⟨F, u, hu, hsub⟩ := isOpen_pi_iff.1 hO a ha
+  obtain ⟨a', ha', heq⟩ := h F a
+  exact ⟨a', hsub fun q hq => by rw [heq q hq]; exact (hu q hq).2, ha'⟩
+
+/-- There is one smooth second derivative `h ≥ 0` that is not zero near 1 and violates the law for
+all `n ≥ 2`, all constants and arbitrarily large `R`. -/
+theorem exists_secondDerivative :
+    ∃ h : ℝ → ℝ, ContDiff ℝ ∞ h ∧ (∀ t, 0 ≤ h t) ∧ (∀ s < 1, ∃ t ∈ Set.Ioo s 1, 0 < h t) ∧
+      ∀ n, 2 ≤ n → ∀ c : ℕ, ∃ R ≥ c, (c : ℝ) * lastSpread n R h < finalD n R h := by
+  classical
+  let U : ℕ × ℕ → Set (BumpIndex → unitInterval) := fun p =>
+    {a | ∃ R ≥ p.2, (p.2 : ℝ) * lastSpread (p.1 + 2) R (series a) < finalD (p.1 + 2) R (series a)}
+  let V : ℕ → Set (BumpIndex → unitInterval) := fun j => {a | ∃ r ≥ j, 0 < a (0, r, true)}
+  have Uo : ∀ p, IsOpen (U p) := by
+    intro p
+    have : U p = ⋃ R, ⋃ (_ : R ≥ p.2), {a : BumpIndex → unitInterval |
+        (p.2 : ℝ) * lastSpread (p.1 + 2) R (series a) < finalD (p.1 + 2) R (series a)} := by
+      ext a; simp [U]
+    rw [this]
+    refine isOpen_iUnion fun R => isOpen_iUnion fun _ => isOpen_lt ?_ ?_
+    · exact continuous_const.mul ((continuous_lastSpread R).comp continuous_series)
+    · exact (continuous_finalD (by omega) R).comp continuous_series
+  have Vo : ∀ j, IsOpen (V j) := by
+    intro j
+    have : V j = ⋃ r, ⋃ (_ : r ≥ j), {a : BumpIndex → unitInterval | 0 < a (0, r, true)} := by
+      ext a; simp [V]
+    rw [this]
+    exact isOpen_iUnion fun r => isOpen_iUnion fun _ =>
+      isOpen_lt continuous_const (continuous_apply _)
+  have Ud : ∀ p, Dense (U p) := by
+    refine fun p => dense_of_finite fun F a => ?_
+    obtain ⟨a', ha', R, hR, h1, h2⟩ := exists_coefficients p.1 p.2 F a
+    exact ⟨a', ⟨R, hR, by rw [h1, mul_zero]; exact h2⟩, ha'⟩
+  have Vd : ∀ j, Dense (V j) := by
+    refine fun j => dense_of_finite fun F a => ?_
+    let r : ℕ := j + F.sup (fun q => q.2.1) + 1
+    have hr : ((0, r, true) : BumpIndex) ∉ F := fun h => by
+      have := Finset.le_sup (f := fun q : BumpIndex => q.2.1) h
+      simp only [r] at this
+      omega
+    refine ⟨Function.update a (0, r, true) 1, ⟨r, by omega, by simp⟩, fun q hq => ?_⟩
+    have hne : q ≠ (0, r, true) := by rintro rfl; exact hr hq
+    exact Function.update_of_ne hne _ _
+  obtain ⟨a, ha⟩ := (dense_iInter_of_isOpen (f := fun q : (ℕ × ℕ) ⊕ ℕ => Sum.elim U V q)
+    (by rintro (p | j); exacts [Uo p, Vo j]) (by rintro (p | j); exacts [Ud p, Vd j])).nonempty
+  rw [Set.mem_iInter] at ha
+  refine ⟨series a, contDiff_series a, series_nonneg a, fun s hs => ?_, fun n hn c => ?_⟩
+  · obtain ⟨j, hj⟩ := exists_nat_gt (2 / (1 - s))
+    obtain ⟨r, hr, hpos⟩ := ha (Sum.inr j)
+    let q : BumpIndex := (0, r, true)
+    have hR : (0 : ℝ) < ((r + 2 : ℕ) : ℝ) := by positivity
+    have hw : width q = 1 / ((r + 2 : ℕ) : ℝ) / 2 := by
+      simp only [width, q]; push_cast; field_simp
+    have hp : place q = 1 - 1 / ((r + 2 : ℕ) : ℝ) := by simp [place, q]
+    have hsmall : 2 / ((r + 2 : ℕ) : ℝ) < 1 - s := by
+      have h1 : 2 / (1 - s) < ((r + 2 : ℕ) : ℝ) :=
+        hj.trans_le (by exact_mod_cast (by omega : j ≤ r + 2))
+      rw [div_lt_iff₀ (by linarith)] at h1
+      rw [div_lt_iff₀ hR]; linarith
+    have hinv : 0 < 1 / ((r + 2 : ℕ) : ℝ) := by positivity
+    have htwo : 2 / ((r + 2 : ℕ) : ℝ) = 1 / ((r + 2 : ℕ) : ℝ) + 1 / ((r + 2 : ℕ) : ℝ) := by ring
+    refine ⟨place q - width q / 2, ⟨by rw [hp, hw]; linarith, by rw [hp, hw]; linarith⟩, ?_⟩
+    have hwq := width_pos q
+    have h1 : 0 < ψ q (place q - width q / 2) :=
+      mul_pos (scale_pos q) (bump_pos (by linarith) (by linarith))
+    have h2 : (a q : ℝ) * ψ q (place q - width q / 2) ≤ series a (place q - width q / 2) :=
+      le_hasSum (hasSum_series a _) q fun p _ => mul_nonneg (a p).2.1 (ψ_nonneg p _)
+    have h3 : (0 : ℝ) < a q := by exact_mod_cast hpos
+    exact (mul_pos h3 h1).trans_le h2
+  · have := ha (Sum.inl (n - 2, c))
+    simpa only [Sum.elim_inl, U, Set.mem_setOf_eq, Nat.sub_add_cancel hn] using this
+
+/-! ### 5.6 Counterexample B -/
+
+/-- **Counterexample B** (Theorem 7 of `RESULTS.md`). There is one function `f` that is `C^∞`,
+convex, positive and strictly decreasing on `[0,1]`, with `f' < 0` on `[0,1)` and `f'(1) = 0`, such
+that for the values `v_k = f(k/M)`, `M = n*R` (no singular part), for every `n ≥ 2` and every
+constant `C` there are arbitrarily large `R` with `D_R > C (v_{M-n} - v_{M-1})`. This holds for
+every way of breaking ties. -/
+theorem counterexampleB :
+    ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ ConvexOn ℝ (Set.Icc 0 1) f ∧ StrictAntiOn f (Set.Icc 0 1) ∧
+      (∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < f x) ∧ (∀ x ∈ Set.Ico (0 : ℝ) 1, deriv f x < 0) ∧
+      deriv f 1 = 0 ∧
+      ∀ n, 2 ≤ n → ∀ (C : ℝ) (N : ℕ), ∃ R ≥ N, ∀ σ : ℕ → Equiv.Perm (Fin n),
+        BehindFirstAnyTies (sampled f (n * R)) σ R →
+          C * (sampled f (n * R) (n * R - n) - sampled f (n * R) (n * R - 1))
+            < D (sampled f (n * R)) σ R := by
+  obtain ⟨h, hsm, h0, hpos, hlaw⟩ := exists_secondDerivative
+  have hc := hsm.continuous
+  have d1 : ∀ x, HasDerivAt (prof h) (-tail h x) x := hasDerivAt_prof hc
+  have e1 : deriv (prof h) = fun x => -tail h x := funext fun x => (d1 x).deriv
+  have d2 : ∀ x, HasDerivAt (fun x => -tail h x) (h x) x := fun x => by
+    have := (hasDerivAt_tail hc x).neg
+    rw [neg_neg] at this
+    exact this
+  have e2 : deriv (fun x => -tail h x) = h := funext fun x => (d2 x).deriv
+  have tpos : ∀ s < 1, 0 < tail h s := by
+    intro s hs
+    obtain ⟨t, ht, hht⟩ := hpos s hs
+    exact intervalIntegral.integral_pos hs hc.continuousOn (fun t _ => h0 t)
+      ⟨t, ⟨ht.1.le, ht.2.le⟩, hht⟩
+  have t1 : tail h 1 = 0 := by simp [tail]
+  have anti : StrictAntiOn (prof h) (Set.Icc 0 1) := by
+    intro x _ y hy hxy
+    have h3 := prof_sub hc x y
+    have h4 : 0 < ∫ s in x..y, tail h s :=
+      intervalIntegral.intervalIntegral_pos_of_pos_on
+        ((continuous_tail hc).intervalIntegrable _ _)
+        (fun s hs => tpos s (hs.2.trans_le hy.2)) hxy
+    linarith
+  refine ⟨prof h, ?_, ?_, anti, ?_, ?_, ?_, ?_⟩
+  · rw [contDiff_infty_iff_deriv, e1]
+    refine ⟨fun x => (d1 x).differentiableAt, ?_⟩
+    rw [contDiff_infty_iff_deriv, e2]
+    exact ⟨fun x => (d2 x).differentiableAt, hsm⟩
+  · have mono : Monotone (deriv (prof h)) := by
+      rw [e1]
+      exact monotone_of_deriv_nonneg (fun x => (d2 x).differentiableAt) fun x => by
+        rw [e2]; exact h0 x
+    exact (mono.convexOn_univ_of_deriv fun x => (d1 x).differentiableAt).subset
+      (Set.subset_univ _) (convex_Icc 0 1)
+  · intro x hx
+    have h3 : 0 ≤ ∫ s in x..1, tail h s :=
+      intervalIntegral.integral_nonneg hx.2 fun s hs => tail_nonneg h0 hs.2
+    unfold prof; linarith
+  · intro x hx
+    rw [e1]
+    simpa using tpos x hx.2
+  · rw [e1]; simp [t1]
+  · intro n hn C N
+    obtain ⟨c, hcC⟩ := exists_nat_ge C
+    obtain ⟨R, hR, hlt⟩ := hlaw n hn (max c N)
+    refine ⟨R, (le_max_right _ _).trans hR, fun σ hσ => ?_⟩
+    have hsame : D (sampled (prof h) (n * R)) σ R = finalD n R h := by
+      have := D_close (n := n) (by omega) hσ (play_anyTies n (vals h (n * R)) R) (fun _ => 0) 0
+        (fun r _ i _ => by simp [vals])
+      rw [mul_zero] at this
+      exact sub_eq_zero.1 (abs_eq_zero.1 (le_antisymm this (abs_nonneg _)))
+    rw [hsame]
+    refine lt_of_le_of_lt ?_ hlt
+    have hC : C ≤ ((max c N : ℕ) : ℝ) := hcC.trans (by exact_mod_cast le_max_left c N)
+    refine mul_le_mul_of_nonneg_right hC ?_
+    -- the last spread is not negative
+    rcases Nat.eq_zero_or_pos R with hR0 | hR0
+    · subst hR0; simp
+    have hM : (0 : ℝ) < ((n * R : ℕ) : ℝ) := by
+      exact_mod_cast Nat.mul_pos (by omega : 0 < n) hR0
+    apply sub_nonneg.2
+    apply prof_antitone hc h0
+    · apply div_le_div_of_nonneg_right _ hM.le
+      exact_mod_cast (by omega : n * R - n ≤ n * R - 1)
+    · rw [div_le_one hM]
+      exact_mod_cast Nat.sub_le _ _
+
+/-- **Conjecture 18 restricted to profiles without singular part** (`w = 0`): the values are
+`v_k = f(k/M)`, with `f` in `C^1([0,1])` and `f''` in `L^1(0,1)`, positive and strictly
+decreasing. -/
+def Conjecture18NoSingularPart : Prop :=
+  ∀ f : ℝ → ℝ, C1WithIntegrableSecondDerivative f →
+    Positive (sampled f) → StrictlyDecreasing (sampled f) →
+      ∀ n : ℕ, 2 ≤ n → EndOfGameLaw n (sampled f)
+
+/-- A twice continuously differentiable function satisfies the hypothesis on `f` in form (19). -/
+theorem c1WithIntegrableSecondDerivative_of_contDiff {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) :
+    C1WithIntegrableSecondDerivative f := by
+  have h2 : ContDiff ℝ (1 + 1) f := by simpa [one_add_one_eq_two] using hf
+  rw [contDiff_succ_iff_deriv] at h2
+  obtain ⟨hd, -, h1⟩ := h2
+  rw [contDiff_one_iff_deriv] at h1
+  refine ⟨deriv f, deriv (deriv f), fun x _ => (hd x).hasDerivAt.hasDerivWithinAt,
+    h1.1.continuous.continuousOn, h1.2.intervalIntegrable _ _, fun x _ => ?_⟩
+  rw [intervalIntegral.integral_deriv_eq_sub (fun x _ => h1.1 x) (h1.2.intervalIntegrable _ _)]
+  ring
+
+/-- Values `v_k = f(k/M)` have the form (19) for every `β`, with `a_M = 0` and `w = 0`. -/
+theorem form19_sampled {f : ℝ → ℝ} (hf : C1WithIntegrableSecondDerivative f) (β : ℝ) :
+    Form19 β (sampled f) :=
+  ⟨fun _ => 0, fun _ => 0, f, ⟨0, fun k => by simp⟩, hf, fun M k _ => by simp [sampled]⟩
+
+/-- Counterexample B in the words of the conjecture: one `f`, convex and `C^∞`, with
+`f'(1) = 0`, meets all hypotheses with `w = 0`, and the end-of-game law fails
+for every `n ≥ 2`. -/
+theorem counterexampleB_law :
+    ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ ConvexOn ℝ (Set.Icc 0 1) f ∧ deriv f 1 = 0 ∧
+      Positive (sampled f) ∧ StrictlyDecreasing (sampled f) ∧
+      ∀ n, 2 ≤ n → ¬ EndOfGameLaw n (sampled f) := by
+  obtain ⟨f, hf, hconv, hanti, hpos, -, hf1, hlaw⟩ := counterexampleB
+  have mem : ∀ M k : ℕ, k < M → (k : ℝ) / M ∈ Set.Icc (0 : ℝ) 1 := by
+    intro M k hk
+    have hM : (0 : ℝ) < M := by exact_mod_cast (by omega : 0 < M)
+    exact ⟨by positivity, (div_le_one hM).2 (by exact_mod_cast hk.le)⟩
+  refine ⟨f, hf, hconv, hf1, fun M k hk => hpos _ (mem M k hk), fun M k hk => ?_, ?_⟩
+  · have hM : (0 : ℝ) < M := by exact_mod_cast (by omega : 0 < M)
+    apply hanti (mem M k (by omega)) (mem M (k + 1) hk)
+    apply div_lt_div_of_pos_right _ hM
+    exact_mod_cast Nat.lt_succ_self k
+  · rintro n hn ⟨C, M₀, H⟩
+    obtain ⟨R, hR, hlt⟩ := hlaw n hn C M₀
+    obtain ⟨σ, hσ⟩ := exists_behindFirst n (sampled f (n * R))
+    have h1 := H R (hR.trans (Nat.le_mul_of_pos_left R (by omega))) σ (hσ R)
+    have h2 := hlt σ (hσ R).anyTies
+    linarith
+
+/-- **Conjecture 18 is false even without singular part** (`w = 0`). -/
+theorem conjecture18_noSingularPart_false : ¬ Conjecture18NoSingularPart := by
+  intro H
+  obtain ⟨f, hf, -, -, hpos, hdec, hlaw⟩ := counterexampleB_law
+  exact hlaw 2 le_rfl
+    (H f (c1WithIntegrableSecondDerivative_of_contDiff (contDiff_infty.1 hf 2)) hpos hdec 2 le_rfl)
+
+/-- The restricted conjecture is a special case of Conjecture 18. -/
+theorem Conjecture18.noSingularPart (H : Conjecture18) : Conjecture18NoSingularPart :=
+  fun f hf hpos hdec => H (sampled f) 0 le_rfl one_pos hpos hdec (form19_sampled hf 0)
+
+/-- **Second proof that Conjecture 18 is false**, from counterexample B. It does not use
+counterexample A. -/
+theorem conjecture18_false_of_B : ¬ Conjecture18 := fun H =>
+  conjecture18_noSingularPart_false H.noSingularPart
+
 end TurnOrders
 
 #print axioms TurnOrders.lemma1
@@ -581,3 +1523,7 @@ end TurnOrders
 #print axioms TurnOrders.counterexampleA_ratio
 #print axioms TurnOrders.counterexampleA
 #print axioms TurnOrders.conjecture18_false
+#print axioms TurnOrders.counterexampleB
+#print axioms TurnOrders.counterexampleB_law
+#print axioms TurnOrders.conjecture18_noSingularPart_false
+#print axioms TurnOrders.conjecture18_false_of_B
