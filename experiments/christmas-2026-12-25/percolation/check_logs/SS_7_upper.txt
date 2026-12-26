@@ -1,0 +1,13 @@
+segment 0 ok: 30 flows, eta<=0.0e+00, 13 s
+segment 1 ok: 30 flows, eta<=0.0e+00, 24 s
+segment 2 ok: 30 flows, eta<=0.0e+00, 36 s
+segment 3 ok: 30 flows, eta<=0.0e+00, 46 s
+segment 4 ok: 30 flows, eta<=0.0e+00, 59 s
+segment 5 ok: 30 flows, eta<=0.0e+00, 70 s
+segment 6 ok: 30 flows, eta<=0.0e+00, 80 s
+segment 7 ok: 30 flows, eta<=0.0e+00, 91 s
+CERTIFIED SS upper p = 2127/5000 = 0.4254
+
+real	1m34.675s
+user	0m0.076s
+sys	0m0.106s

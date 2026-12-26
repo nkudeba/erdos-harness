@@ -1,0 +1,2 @@
+no verdict in check_logs\SU_18_upper.0-10.txt
+no verdict in check_logs\SU_18_upper.10-19.txt

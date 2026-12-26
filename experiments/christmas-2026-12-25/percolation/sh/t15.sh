@@ -1,0 +1,1 @@
+cd ~/percA; (echo "START .5 0"; TR=1 ./subst2 SS_7 lower 33 .5 0 2>&1 | grep -a -m1 "tau=") > log/S12L.s.txt;  (echo "START .5 0"; TR=1 ./subst2 SS_7 upper 33 .5 0 2>&1 | grep -a -m1 "tau=") > log/S12U.s.txt; cat log/S12?.s.txt

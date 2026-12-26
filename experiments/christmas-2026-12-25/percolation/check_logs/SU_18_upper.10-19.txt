@@ -1,0 +1,10 @@
+segment 10 ok: 9 flows, eta<=1.1e-03, 70 s
+segment 11 ok: 9 flows, eta<=9.8e-04, 134 s
+segment 12 ok: 9 flows, eta<=1.0e-03, 199 s
+segment 13 ok: 9 flows, eta<=1.0e-03, 259 s
+segment 14 ok: 9 flows, eta<=1.0e-03, 318 s
+segment 15 ok: 9 flows, eta<=1.0e-03, 377 s
+segment 16 ok: 9 flows, eta<=9.6e-04, 437 s
+segment 17 ok: 9 flows, eta<=9.3e-04, 494 s
+segment 18 ok: 9 flows, eta<=3.9e-09, 552 s
+VERIFIED segments 10..18 of 0..18 for SU upper p = 22133/50000 = 0.44266  cert.json sha256 c90d016489f63e2a

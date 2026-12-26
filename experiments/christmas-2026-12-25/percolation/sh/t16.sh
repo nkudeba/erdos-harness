@@ -1,0 +1,2 @@
+cd ~/percA; mkdir -p log cert; P=/mnt/c/Users/nkude/AppData/Local/Temp/claude/s/760684620075/scratchpad/percA_tools; cp $P/S12?.txt log/; ls cert log | tr '\n' ' '
+for m in lower upper; do (echo "START .6527036 .3472964 0"; TR=1 timeout 100 nice -n 10 ./subst2 SU_8 $m 160 .6527036 .3472964 0 2>&1 | grep -a -m1 "tau=") > log/U_$m.s.txt; cat log/U_$m.s.txt; done; grep -a "tau=\|p=" log/SU_18_lower.txt log/SU_18_upper.txt

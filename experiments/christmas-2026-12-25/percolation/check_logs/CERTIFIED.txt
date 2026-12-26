@@ -1,0 +1,12 @@
+CERTIFIED TQ lower p = 2019/5000 = 0.4038  cert.json sha256 c0bd9fef83926b35
+CERTIFIED HC lower p = 1093/2000 = 0.5465  cert.json sha256 c38558e881256137
+CERTIFIED TQ lower p = 2019/5000 = 0.4038  cert.json sha256 c0bd9fef83926b35
+CERTIFIED HC lower p = 1093/2000 = 0.5465  cert.json sha256 c38558e881256137
+CERTIFIED TR upper p = 1083/2500 = 0.4332  cert.json sha256 69534eb8ea1ab9b2
+CERTIFIED TR lower p = 5359/20000 = 0.26795  cert.json sha256 228d303ff3cb48ac
+CERTIFIED TQ upper p = 29749/50000 = 0.59498  cert.json sha256 74fb28186b700ea8
+CERTIFIED HC upper p = 74887/100000 = 0.74887  cert.json sha256 dc2817f52d8f7831
+CERTIFIED SS lower p = 403/1000 = 0.403  cert.json sha256 00c97853e0dad95e
+CERTIFIED EU lower p = 40873/100000 = 0.40873  cert.json sha256 969b33cbb16f7ecf
+CERTIFIED (ranges together cover segments 0..18) SU upper p = 22133/50000 = 0.44266  cert.json sha256 c90d016489f63e2a
+CERTIFIED SS upper p = 2127/5000 = 0.4254  cert.json sha256 094f1afa8fec1fed

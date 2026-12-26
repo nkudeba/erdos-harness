@@ -1,0 +1,19 @@
+Fri Dec 25 19:22:02 EST 2026
+segment 0 ok: 19 flows, eta<=0.0e+00, 0 s
+segment 1 ok: 19 flows, eta<=0.0e+00, 1 s
+segment 2 ok: 19 flows, eta<=0.0e+00, 1 s
+segment 3 ok: 19 flows, eta<=0.0e+00, 2 s
+segment 4 ok: 19 flows, eta<=0.0e+00, 2 s
+segment 5 ok: 19 flows, eta<=0.0e+00, 3 s
+segment 6 ok: 19 flows, eta<=0.0e+00, 3 s
+segment 7 ok: 19 flows, eta<=0.0e+00, 3 s
+segment 8 ok: 19 flows, eta<=0.0e+00, 4 s
+segment 9 ok: 19 flows, eta<=0.0e+00, 4 s
+segment 10 ok: 19 flows, eta<=0.0e+00, 4 s
+segment 11 ok: 19 flows, eta<=0.0e+00, 5 s
+segment 12 ok: 19 flows, eta<=0.0e+00, 5 s
+segment 13 ok: 19 flows, eta<=0.0e+00, 5 s
+segment 14 ok: 19 flows, eta<=0.0e+00, 6 s
+segment 15 ok: 19 flows, eta<=0.0e+00, 6 s
+CERTIFIED TQ upper p = 29749/50000 = 0.59498  cert.json sha256 74fb28186b700ea8
+Fri Dec 25 19:22:09 EST 2026

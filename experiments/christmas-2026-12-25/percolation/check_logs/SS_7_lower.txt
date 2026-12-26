@@ -1,0 +1,11 @@
+Fri Dec 25 19:23:44 EST 2026
+segment 0 ok: 30 flows, eta<=0.0e+00, 10 s
+segment 1 ok: 30 flows, eta<=0.0e+00, 18 s
+segment 2 ok: 30 flows, eta<=0.0e+00, 27 s
+segment 3 ok: 30 flows, eta<=0.0e+00, 35 s
+segment 4 ok: 30 flows, eta<=0.0e+00, 44 s
+segment 5 ok: 30 flows, eta<=0.0e+00, 53 s
+segment 6 ok: 30 flows, eta<=0.0e+00, 62 s
+segment 7 ok: 30 flows, eta<=0.0e+00, 70 s
+CERTIFIED SS lower p = 403/1000 = 0.403  cert.json sha256 00c97853e0dad95e
+Fri Dec 25 19:24:55 EST 2026
