@@ -95,3 +95,6 @@ Not yet told before this report:
 - Scout 4 (`FRESH-4.md`): two more questions left (de Bruijn zero-sum triples, rowmotion), both judged unlikely.
 - Final full suite at about 22:35: only the 8 failures that also fail on `main`. Usage at the end: 5-hour window under 10%, weekly 50%.
 - Hourly job deleted at the end.
+- Last prior-art sweep, 23:25-23:35 (`PRIOR-ART-LATE.md`): nothing found for rows 1 and 7 on MathOverflow, GitHub, Zenodo (every hit
+  read) or arXiv's past week. GitHub code search (needs a login) and arXiv abstracts were not covered.
+- A fact-checker read this report against the log at 23:20; its nine corrections are in.
