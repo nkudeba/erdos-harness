@@ -125,3 +125,43 @@ Ball's table was fetched again at 00:21 UTC. It is byte-identical to the copy re
 - **Text extraction lost** the "improvement" markers in the BKW 2005 table and the column alignment in Braun 2019's Table 2.
 - **Ball's table lags** the 9–12 Dec 2026 Zenodo arcs. A very recent result for q=16 or 17 could exist outside everything I could search.
 - **Query content.** Two web searches contained public table values: 221 for q=17, and 129 for q=16. That is allowed under this brief. No query contained our sizes, point set or code parameters.
+
+---
+
+# Addendum 2 (2026-12-25, about 20:28–20:35 Toronto): q=17, r=11; repository searches for all three cells
+
+## Verdict for q = 17, r = 11
+
+**Not found.**
+- Nothing I reached states m_11(2,17) ≥ 168 or gives a projective [168,3,157]_17 code.
+- The record is 167, from M. Braun, arXiv:1808.02702 = J. Combin. Des. (2019). Ball's table, re-read at 00:21 UTC with the footer still "14 December 2026", gives "167 ... 171".
+- The Zenodo, GitHub and arXiv searches below found nothing either for (205,12) in PG(2,19) or (222,14) in PG(2,17).
+
+## How the searches were made
+
+**Our sizes were kept out of every query.** No query contained 168, 205, 222 or the code parameters. Instead, each query used only generic topic words, and I read every hit returned for any of the three cells. An earlier query containing one of our sizes was blocked as information leakage, and these rules forbid project details. A record that never says "PG(2,17)", "PG(2,19)", "(n,r)-arc", "blocking set" or similar words would be missed.
+
+**Zenodo, its own API** (`https://zenodo.org/api/records`, `sort=mostrecent`; unauthenticated pages hold at most 25 records):
+1. `"PG(2,17)" OR "PG(2,19)" OR "PG(2,16)" OR "PG(2, 17)" OR "PG(2, 19)" OR "(n,r)-arcs" OR "(n,r)-arc" OR "(k,r)-arcs" OR "(n, r)-arcs" OR "arcs in PG(2,q)"`. **6 hits, all read.** The only one about arcs in PG(2,17) or PG(2,19) is Dospayev's set (zenodo 25132303, v1.6, 2026-12-12), and its only q=17 entry is m_8(2,17) ≥ 115. The others: "A (218,9)-arc in PG(2,31)" (2026-12-17), "The largest 9-arc in the projective plane of order eleven", a unitals and PG(2,16) graph paper, and two unrelated records.
+2. `"blocking set" OR "blocking sets" OR "Griesmer code" OR "three-dimensional linear codes" OR "projective linear codes" OR "codes over GF(17)" OR "codes over GF(19)"`. **46 hits, the 25 newest read.** None mentions PG(2,17), PG(2,19), GF(17) or GF(19) in title or description. Nearest titles:
+   - "One-step extension of three-dimensional codes with two weight residues modulo q/p …" (2026-12-02);
+   - "Small 4-fold blocking sets in PG(2,q^h)" (2026-12-15), which concerns non-prime planes.
+3. `arcs AND (projective OR "finite geometry") AND (plane OR PG)`. **27 hits, the 25 newest read.** Nothing for q=17 or 19.
+
+  Four earlier attempts with `size=100` were refused with HTTP 400 ("Page size cannot be greater than 25"), and one more request was spent seeing why.
+
+**GitHub, its search API, unauthenticated:**
+- Repositories `"(n,r)-arcs" OR "PG(2,q)" OR "projective plane" arcs OR "blocking sets"`: 27,577 hits, the 40 newest read. All are noise ("Arc" browsers, Intel Arc GPUs). GitHub's search drops the punctuation, so the phrase match is lost.
+- Issues and pull requests `"PG(2,17)" OR "PG(2,19)" OR "(n,r)-arc" OR "(n,r)-arcs"`: 1,012 hits, the 40 newest read. No arc table, arc result or code result for q = 17 or 19.
+- `topic:finite-geometry OR topic:projective-geometry OR topic:coding-theory arcs`: 0 hits.
+
+**arXiv** abstract search `"(n,r)-arcs"`, newest first: 2 results, Braun 1808.02702 and 2106.05908. Neither mentions q=17 or q=19 in its abstract. One stray request, a plain GET of arxiv.org/a/ with no query, was also sent.
+
+**Total:** 13 requests (Zenodo 8, GitHub 3, arXiv 2), spaced at least 3 s per site.
+
+## Not searched in this pass
+
+- Zenodo: the 21 older hits of query 2 and 2 of query 3; file contents (descriptions only); communities.
+- GitHub: code search, which needs login, and file contents of any repository beyond Dospayev's README read earlier. GitHub's search is unreliable for these terms.
+- zbMATH (403 earlier), MathSciNet, Google Scholar, ResearchGate, Springer (503 earlier).
+- **Web search was not repeated.** The coordinator reports that it missed two Zenodo records today.
