@@ -29,6 +29,50 @@ A hostile agent attacked the first version and found 15 defects (`redteam-findin
 
 All 15 are fixed in 6c9e829, each with a regression test (22 tests in all), before either test was run.
 
+### Test A: does the compass tell an advance from a dead end better than judges?
+
+**Set-up.** An agent wrote test problems with planted answers. Only 4 of the planned 6 were finished in its 50 minutes: q2 (graphs and
+designs), q3 and q5 (integer points), q4 (constraint satisfaction). Each has two known methods and six candidate ideas: one true solution,
+two partial advances and three dead ends, with the labels hidden. The compass read each candidate alone, on frozen code (6c9e829). Four
+blind judges (Opus 5.5) read the same candidates: two saw only the mechanism, in opposite orders, and two also saw the code with the
+docstrings removed. Each judge could read only its prompt file and write only its answer file (checked in its transcript).
+
+| | advance above dead end (36 pairs) | partial above dead end (24 pairs) | true solution first |
+|---|---|---|---|
+| compass | **36/36 = 1.00** | **24/24 = 1.00** | 4/4 |
+| judge, mechanism (order 1) | 31.5/36 = 0.88 | 19.5/24 = 0.81 | 4/4 |
+| judge, mechanism (order 2) | 25.5/36 = 0.71 | 13.5/24 = 0.56 | 4/4 |
+| judge, with code (order 1) | 30.5/36 = 0.85 | 18.5/24 = 0.77 | 4/4 |
+| judge, with code (order 2) | 28.5/36 = 0.79 | 16.5/24 = 0.69 | 4/4 |
+
+Ties count one half. Predictions (`PREDICTIONS.md`): compass 0.95, mechanism judges 0.65, code-reading judges 0.85, true first 6/6, 2/6
+and 4/6. The judges found the true solution every time, better than predicted. Where they fail is the middle: a partial advance next
+to a dead end, which is exactly the "getting warmer" reading. Two judges on the same text in a different order differ by 6 of 24 there.
+
+**What this does and does not show.**
+- The partial candidates were *defined* as ideas that settle instances the known methods miss, and the compass measures exactly that.
+  So Test A shows that the compass measures what it claims, reliably and with no order effect. It is not an independent contest.
+- The dead ends were written to fail by an agent that knew which they were. Real dead ends can look better.
+- Four problems, one author. q2 is a classical theorem in light disguise, and q4 has a standard heuristic outside the known methods that
+  settles everything (its author's note).
+- The difference in the middle is the useful one: judges who read an idea are good at "is this the answer?" and unreliable at "is this
+  closer than that?".
+
+### Test B: do proposers who see the readings find better ideas? (not answerable on these problems)
+
+**Set-up.** One proposer agent per problem wrote four ideas from a brief with no readings (round 1, lenses 0-3), filed in both arms. Rounds 2
+and 3 were to differ: the guided arm sees the board, the readings and the best programs; the unguided arm gets the first brief again.
+
+**What happened.** On q4 and q5 every one of the four round-1 ideas settled every instance, training and held-out (q4: 21 of 21 left,
+q5: 17 of 17). Nothing is left for feedback to improve, so the two arms cannot differ, and rounds 2 and 3 were not run there. (q2 and q3: see
+below when filed.) The test problems were written by an agent with a planted short solution, and a proposer with no feedback finds it at once.
+
+**So Test B says nothing yet about problem 3.** It needs problems where a first round does not settle everything: planted problems written
+to resist a first idea, or real record problems (where the compass applies but the answer is unknown). The prediction stays on record.
+
+**A wording flaw it exposed.** An idea that settles everything after an earlier idea already did reads "SAME WALL ... same wall as i1".
+It should read "settles all, like i1". The code was frozen for the test and is left as it is until the results are in.
+
 ### Applicability: how many open Erdős problems can it measure? (`applicability.md`)
 
 An agent took a random sample of 40 open problems (seed 20261226) and labelled each by RULER_PROMPT's own standard. Then it built the
