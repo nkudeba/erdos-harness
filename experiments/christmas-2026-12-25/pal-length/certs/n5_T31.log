@@ -1,0 +1,2 @@
+n=5 T=31 UNSAT vars 3582 clauses 12702 proof lines 56133 5s
+certs/n5_T31.cnf: 56132 proof lines read, 21323 deletions, 16 unmatched deletions: VERIFIED UNSAT

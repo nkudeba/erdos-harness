@@ -1,6 +1,6 @@
 """cert.py n T: CNF 'some binary word of length <= T has all prefix PL <= n and a factor of PL >= 2n-1'. Writes certs/nN_T.cnf and a DRUP proof.
 Why it is right. Cut the word after the factor and right-align it: it fills positions b..T, the factor is s..T with b <= s. Letters before b are free.
-x_i letters; P_ij <=> x_i..x_(j-1) is a palindrome. B_b: start (exactly one). E_jm => PL(b..j) <= m: E_j0 => B_j; E_jm => some i<j with P_ij and E_i(m-1).
+x_i letters; P_ij <=> x_i..x_(j-1) is a palindrome. B_b: start (exactly one). E_jm => PL(b..j) <= m: E_j0 => B_j; for m > 0, E_jm => B_j or some i<j with P_ij and E_i(m-1).
 j > b => E_jn. Conversely true prefix lengths satisfy these clauses. S_s: factor start (exactly one), S_s => b <= s.
 D_jm: d(j) >= m, with d(s) = 0, d(T) >= 2n-1 and d(j) <= d(i)+1 for s <= i < j, P_ij. Such d exists iff PL(s..T) >= 2n-1 (take d = PL from s). x_(T-1)=0 by complement."""
 import sys,time
@@ -35,7 +35,7 @@ def build(n,T):
             for i in range(j):
                 t=nv(); ch.append(t); cl.append([-t,E[i,m-1]]); p=P[i,j]
                 if p is not True: cl.append([-t,p])
-            cl.append([-E[j,m]]+ch)
+            cl.append([-E[j,m]]+([B[j]] if j<T else [])+ch)
         if j: cl.append([-A[j-1],E[j,n]])
     M=2*n-1; D={(j,m):nv() for j in range(T+1) for m in range(1,M+1)}
     for j in range(T+1):

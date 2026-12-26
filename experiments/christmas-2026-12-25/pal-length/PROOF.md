@@ -1,6 +1,20 @@
 # The shortest binary witness for the sharp palindromic-length bound
 
-Written 25 December 2026. Status: complete proof, not refereed by anyone else. Finite checks are in `check_all.py` (each step names its check).
+Written 25 December 2026. **Status: computer-assisted proof.** Theorem 2 and Lemma 3 rest on two finite trees, listed with explicit factorisations in `TREES.md`; Lemma 5 and a few
+small cases also use short computations. Another AI agent refereed it with its own programs and found no wrong step (`REFEREE.md`). No human has reviewed it.
+Programs: `check_all.py`, `check_text.py` (every displayed identity, separate code), `trees_table.py`.
+
+**What is not ours.**
+- *The question* is a remark in arXiv:2612.34732, open there. Its interest is modest.
+- *The formula* L(n) = 9n - 12 was claimed before this text was written: GitHub issue 267 of the-omega-institute/trureturing-research, 24 December 2026, no review
+  shown. This proof was found before that page was seen. The even case is the same argument; the odd case (Proposition 4) is argued differently.
+- *Ravsky* (arXiv:1004.1278; J. Autom. Lang. Comb. 8:1 (2003) 75-83): Theorem 2 is the upper half of Theorem 1 there. Lemma 10 there gives
+  PL(aabab (bbaaba)^n bbaaababb) = 2n + 6; with a = 0, b = 1 this is the word U_(n+2) of Lemma 3. The uniqueness of the word of length 11 with PL 5, up to exchange and
+  reversal, is also stated there. Lemma 8 there says that (bbaaba)^n has no palindrome of length 5 or more.
+- *Lemma 1* is a Saarela-type inequality ("Palindromic length in free monoids and free groups").
+
+**What we have not found elsewhere:** the short argument of Proposition 4, and the uniqueness of U_a at length 6a + 2 (Lemma 3). The words W_n are the same words as in the issue
+above (its description, read from the page, was compared by program for n = 4 to 199); we reached them separately.
 
 ## Statement
 
@@ -40,8 +54,8 @@ factorisation of x c^i y into k palindromes has a cut inside or at the ends of t
 **Theorem 2 (Ravsky).** Every binary word w of length m has PL(w) <= K(m). Exactly four words of length 11 have PL = 5: 00101100101, 01011001011 and their
 complements; call this set E.
 
-The formula is due to O. Ravsky, "On the palindromic decomposition of binary words", J. Autom. Lang. Comb. 8 (2003) 75-83. I quote this reference from
-memory and have not opened the paper. The proof below is self-contained.
+Both statements are in Ravsky's paper (arXiv:1004.1278, Theorem 1 and the remark on length 11). We read it through a page tool that summarises. The proof below is ours
+and self-contained.
 
 *Proof.* Call a pair (l, k) good if l >= 3k for even k, or l >= 3k + 1 for odd k. Then f(l) >= k, and f(x + l) >= f(x) + k for x >= 1. Indeed f(x+6) = f(x) + 2,
 and among any four consecutive integers one is 0 or 2 mod 6, where f increases; so f(x+4) >= f(x) + 1.
@@ -51,15 +65,18 @@ Let T_i = 001011 (100101)^i.
 - *Finite part.* The words that stop, or end, before reaching T_0 form a finite tree: 66 nodes, 66 leaves.
 - *Between T_i and T_(i+1).* For i = 3, ..., 8 the words T_i s that leave the trunk form the same finite tree of suffixes s: 35 nodes and 35 leaves,
   with |s| <= 16. For i = 3, 4, 5 every leaf is good, every node satisfies PL <= f, and in each case a shortest factorisation has a cut in the
-  block (100101)^i. By Lemma 2 the same holds for every i >= 3: adding three periods adds 18 letters and at most 6 palindromes, which keeps both
-  conditions. For i = 0, 1, 2 the trees are checked directly.
+  block (100101)^i. For every i >= 3 use this same tree of suffixes. By Lemma 2 its leaves are products of k palindromes with (l, k) good, and its nodes satisfy
+  PL <= f: adding three periods adds 18 letters and at most 6 palindromes, which keeps both conditions. For i = 0, 1, 2 the trees are checked directly.
 
 So w is a node, and then PL(w) <= K(|w|), or w = pq with p a leaf. In the second case use induction on length. If q is empty, PL(w) <= k <= f(|w|). If q is
 nonempty and not in E, then PL(w) <= k + f(|q|) <= f(|w|). If q is in E, the bound PL(pq) <= f(|p| + 11) is checked for all leaves p with i <= 8, again with a
 cut in the block, so Lemma 2 covers all i. The words of length 11 are enumerated. (Check: "Theorem 2".) QED
 
-**Corollary.** Let m(k) be the least length of a binary word with PL >= k. Then m(2a+1) >= 6a and m(2a+2) >= 6a+2, and m(5) >= 11. Here PL grows by at most 1 per
-letter, so PL >= k forces a prefix with PL = k.
+(The leaves, nodes and factorisations are listed in `TREES.md`, section 1. Only upper bounds on PL pass from i to i + 3, by factorisations with a cut in the block. So it does not
+matter whether "stop at the first good prefix" would give the same tree for larger i: the tree is fixed, and its leaves and nodes have the stated properties.)
+
+**Corollary.** Let m(k) be the least length of a binary word with PL >= k. Then m(1) = 1, m(5) = 11, m(2a+1) >= 6a for a >= 1 with a != 2, and m(2a+2) >= 6a+2 for a >= 0. Here PL
+grows by at most 1 per letter, so PL >= k forces a prefix with PL = k.
 
 ## 3. Lower bound, all n >= 2
 
@@ -67,9 +84,10 @@ Let P(W) = n and let V be a factor with PL(V) = 2n - 1. Write W = UVZ. Then PL(U
 
   |W| >= m(n-1) + m(2n-1).                                              (1)
 
-- n even, n >= 4: at least (3n - 6) + (6n - 6) = **9n - 12**.
+- n even, n = 4 or n >= 8: at least (3n - 6) + (6n - 6) = **9n - 12**.
+- n = 6: at least m(5) + m(11) = 11 + 30 = 41 = 9n - 13.
 - n odd, n >= 5: at least (3n - 7) + (6n - 6) = **9n - 13**.
-- n = 2: 1 + 6 = 7. n = 3: 2 + 11 = 13. For n = 6 the exception m(5) = 11 gives 41, which is 9n - 13.
+- n = 2: at least m(1) + m(3) = 1 + 6 = 7. n = 3: at least m(2) + m(5) = 2 + 11 = 13.
 
 ## 4. Length 9n - 13 is impossible for odd n >= 7
 
@@ -80,7 +98,7 @@ complement, except that for a = 3 there are also 00101100101011001011 and its co
 r = 0, ..., 5 this says k >= h(l), except when the rest of w lies in E (then l = 3 mod 6). Read words starting with 0 and stop at the first prefix with k < h(l).
 The nodes have one infinite trunk, 00101110 (010110)^i. The finite part has 40 nodes and 40 leaves; each period adds 35 nodes and 35 leaves, with side words of
 at most 11 letters. As in Theorem 2, checking i <= 11 and Lemma 2 cover all i. It is checked that nodes of length 6a + 2, and leaves followed by a word of E
-with total length 6a + 2, have PL <= 2a + 1 unless they are the words listed. (Check: "Lemma 5" in the script. For a = 1 the words are 00101100, 00110100 and their
+with total length 6a + 2, have PL <= 2a + 1 unless they are the words listed. Again only upper bounds pass from i to i + 3. (Lists: `TREES.md`, section 2. Check: "Lemma 3" in `check_all.py`. For a = 1 the words are 00101100, 00110100 and their
 complements.) QED
 
 **Proposition 4.** For odd n >= 7 no word of length 9n - 13 has P = n and F = 2n - 1.
@@ -148,8 +166,8 @@ letters from both ends). So every palindrome has length at most 5 and lies in su
 - n = 3: length 13 leaves |U| = 2, |V| = 11 and V in E; no pair works. 01101011001011 has length 14, P = 3, F = 5.
 - n = 5: length 32 = 9n - 13 is attained by 00101100101001101000110100110100. QED
 
-## Where a referee should look first
+## Where a reader should look first
 
-1. The finite trees in Theorem 2 and Lemma 3, and the transfer from i = 3, 4, 5 to all i by Lemma 2. The transfer needs only upper bounds on PL.
+1. The finite trees in Theorem 2 and Lemma 3 (`TREES.md`), and the transfer from i = 3, 4, 5 to all i by Lemma 2.
 2. Steps 2 to 4 of Proposition 4, where the length bound is used at lengths that never equal 11 (or where the value 5 does no harm).
 3. The window argument in Lemma 5.

@@ -1,0 +1,2 @@
+n=7 T=50 UNSAT vars 11473 clauses 42754 proof lines 499364 50s
+certs/n7_T50.cnf: 499363 proof lines read, 230535 deletions, 62 unmatched deletions: VERIFIED UNSAT

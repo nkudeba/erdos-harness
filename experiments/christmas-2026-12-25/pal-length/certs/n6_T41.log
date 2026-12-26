@@ -1,0 +1,2 @@
+n=6 T=41 UNSAT vars 6949 clauses 25446 proof lines 235670 30s
+certs/n6_T41.cnf: 235669 proof lines read, 103438 deletions, 60 unmatched deletions: VERIFIED UNSAT

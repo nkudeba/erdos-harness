@@ -70,7 +70,7 @@ for i in I:
             assert PL(T+s+e)<=f(len(T+s)+11)
             if i>=3: assert cut_in_run(T+s+e,6,6+6*i)
 print("   ok: finite part",len(N0),"nodes",len(L0),"leaves; per period",len(B[3][0]),"nodes",len(B[3][1]),"leaves, longest side word",max(map(len,B[3][1])))
-print("== Lemma 5: words of length 6a+2 with PL 2a+2 (a>=4) are U_a and its complement")
+print("== Lemma 3: words of length 6a+2 with PL 2a+2 (a>=4) are U_a and its complement")
 h=lambda l:(lambda c,r:2*c+(0,1,1,2,2,2)[r])(*divmod(l,6))
 for a in range(1,30): assert all(f(6*a+2-l)==2*a+2-h(l) for l in range(1,6*a+2))
 Ua=lambda a:"00101"+"110010"*(a-2)+"110001011"
@@ -105,7 +105,7 @@ for a in range(2,12):
     Q="100111010"+"001101"*(a-2)+"001110"; assert len(Q)==6*a+3 and PL(Q)<=2*a+1
     if a>=3: assert cut_in_run(Q,9,9+6*(a-2))
 print("   ok")
-print("== V_m: PL = 2m+7, by a local potential")
+print("== Lemma 5: PL(V_m) = 2m+7, by a local potential")
 V=lambda m:"011000101"+"110010"*m+"110001011"
 for m in (4,5):
     w=V(m); g=pl(w); assert g[-1]==2*m+7
