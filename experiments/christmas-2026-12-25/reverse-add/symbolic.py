@@ -20,6 +20,8 @@ rest of the stretch is in the stable case with e'. (Pair sums lie in 0..18, so c
 Run with:  python -I symbolic.py
 """
 import sys
+if not __debug__:
+    sys.exit("refusing to run under python -O: the checks are assert statements")
 from math import ceil
 
 CONSTRAINTS = []          # list of (a, t, why): require a*j + t >= 1

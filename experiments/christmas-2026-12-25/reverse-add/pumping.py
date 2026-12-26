@@ -38,6 +38,8 @@ above them, so tz(n_{j+1}) = tz(n_j) + 1, and n_{j+1} has 2 more digits than n_j
 Run with:  python -I pumping.py
 """
 import sys
+if not __debug__:
+    sys.exit("refusing to run under python -O: the checks are assert statements")
 
 
 def T(x):

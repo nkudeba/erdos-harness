@@ -1,6 +1,6 @@
 # MO 519961, question (3): the bound 26 is sharp for every k ≥ 5
 
-Written by an agent on 25 December 2026, between 22:15 and 22:50 Toronto time. Nothing has been posted or sent.
+Written by an agent on 25 December 2026, between 22:15 and about 22:30 Toronto time; corrected after the referee's report (`REFEREE.md`) at 22:45. Nothing has been posted or sent.
 
 **Status.** There is a complete proof of the statement below. It is computer-checked, in two independent ways:
 - `symbolic.py`: a symbolic computation on digit words with runs.
@@ -172,14 +172,16 @@ All files are in this folder. They ran under Python 3.11.6 with `python -I`.
 - **The wrong stability bound did not make the main run fail**, because that branch never fires on m_j. The main run's
   cross-check against exact arithmetic would catch a wrong word in any branch that does fire.
 - **Proof 2:**
-  - Dropping the top-end re-gapping condition made the program accept J = 13. Its exact cross-check then failed (j = 13,
-    i = 28), so that condition matters.
+  - Dropping the top-end re-gapping condition: with the in-loop one-step assertion (line 111) in place, the program stops at
+    that assertion for some J < 14. The behaviour first reported here (it accepts J = 13, then its exact cross-check fails at
+    j = 13, i = 28) appears only when that assertion is removed too, which the first version of this note did not say. Either
+    way the condition matters (REFEREE.md, item 3).
   - Dropping the stability check changed nothing, because the chosen gaps are stable anyway. That check is needed by the lemma
     but does not bind on this family.
 
-SHA-256 of the scripts as run:
-- `symbolic.py`: 6cbd08bffead416e6cef3bb258c9854935d36b7ee334e52390cf79c27c9ff977
-- `pumping.py`: 05e801961cdec927e6d9a29912c303792425a65f5ff93891a607d639a7cbb755
+SHA-256 of the scripts as run (both now refuse `python -O`, as the referee asked; outputs unchanged):
+- `symbolic.py`: 7f4fb57be478d73f9b0872475342d1dd9fbe074a36ed4ef1fb23456a10ba8ca0 (was 6cbd08bf…, before the `-O` guard)
+- `pumping.py`: c847f696ac5d6321c164c128720b7a4fb9e51e78204e1d56048bd759579df8b4 (was 05e80196…)
 - `family_exact.py`: 9068d82c0376cecadb753b949fa54a751a93dab640d1a86cb8164bc0345b5c32
 - `fuzz_symbolic.py`: 789b0b81c8a44829d5cf017d5881fe6472aa6df59023aa28b816023c88b83588
 
@@ -195,3 +197,11 @@ SHA-256 of the scripts as run:
 - **Questions (1), (2) and (4)** of the post are untouched.
 - **Novelty.** Nothing was found in the places listed above, and the searches were narrow: one page of GitHub results each, and
   the scout's Zenodo and arXiv queries. Search again before telling anyone the result is new.
+
+## Referee
+
+A hostile referee (25 Dec, 22:30–22:42; `REFEREE.md`, own checkers `referee_exact.py`, `referee_symbolic.py`) found the
+proof complete for every j >= 0: exact arithmetic for j < 600, and an independent symbolic engine (226 side conditions,
+valid for j >= 14) that derives the same 28 words. Its non-mathematical points were fixed: the `-O` guard, the Proof 2
+mutation note, the time in the header. The 2j+15 digit count is asserted by the referee's checker for small j, not by
+ours; it is not needed for sharpness.
