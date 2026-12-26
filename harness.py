@@ -4807,6 +4807,10 @@ class EngineSettings:
     probe_budget: float = 1.0
     probe_turns: int = 40
     probe_validate: int = 2          # claims judged per probe, strongest first
+    compass_ideas: int = 0           # > 0: a tested program measures ideas, and this many are proposed per generation (compass.py)
+    compass_generations: int = 3
+    compass_ruler_budget: float = 2.0
+    compass_idea_budget: float = 0.6
     marathon_legs: int = 0           # > 0: the deep dive continues for this many more legs, each from all earlier legs (v6)
     marathon_leg_budget: float = 8.0
     marathon_leg_turns: int = 300
@@ -5962,6 +5966,61 @@ def literature_settled(lit: dict | None, floor: float) -> bool:
         return False
 
 
+def engine_compass(call, s: "EngineSettings", statement: str, lean: str, known: str, spend, ck: dict, keep=None,
+                   workers: int = 4) -> dict | None:
+    """The problem's measuring device with the ideas measured on it so far (compass.py), or None when it has none: the
+    model says so, no ruler passes its test, or nothing on this machine contains a program. The engine then runs as
+    before. A stage that a usage limit cut off is not recorded, so a resume tries it again."""
+    import compass
+    import evolve
+    keep = keep or (lambda: None)
+
+    def paid(purpose, prompt, effort, budget):
+        try:
+            text, cost = call(purpose, prompt, effort, budget)
+        except DiscoveryCallFailed as e:
+            spend.add(e.cost)
+            raise
+        spend.add(cost)
+        return text, cost
+    st = ck.get("compass") if isinstance(ck.get("compass"), dict) else None
+    if st is None:
+        try:
+            evolve.check_platform()
+        except SystemExit as e:
+            st = {"status": "none", "why": str(e)[:300]}
+        else:
+            st = compass.make(paid, statement, lean, known, s.frontier_effort, s.compass_ruler_budget,
+                              room=lambda: spend.room(s.compass_ruler_budget))
+            if st["status"] != "ready" and _infra_failed(st.get("tries")):
+                return None
+        ck["compass"] = st
+        keep()
+    c = st.get("c")
+    if st.get("status") != "ready" or not isinstance(c, dict):
+        return None
+    try:
+        compass.search(c, paid, s.compass_generations, s.compass_ideas, budget=s.compass_idea_budget, workers=workers,
+                       room=lambda: spend.room(s.compass_ideas * s.compass_idea_budget), keep=keep)
+    except compass.RulerError as e:                      # the ruler broke on one idea: keep what was measured before it
+        st["error"] = str(e)[:300]
+    keep()
+    return c
+
+
+def engine_compass_recipe(c: dict | None, x: dict | None) -> None:
+    """Measure the recipe a session left in its notebook, once; the reading goes into `x["compass"]`."""
+    if not c or not isinstance(x, dict) or x.get("compass") or not x.get("notebook"):
+        return
+    import compass
+    try:
+        got = compass.from_notebook(c, x["notebook"], str(x.get("label") or "deep"))
+    except compass.RulerError as e:
+        got = f"not measured: {str(e)[:200]}"
+    if got:
+        x["compass"] = got
+
+
 def engine_run(call, session, statement: str, lean: str, s: EngineSettings | None = None, workers: int = 4,
                search=None, checkpoint: dict | None = None, save=None, lit_search=None) -> dict:
     """Frontier map, then `rounds` x (parallel research sessions, validation, meta-review), then the optional deep dive.
@@ -6104,13 +6163,23 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
     if probes:
         gated = rank_by_probes(gated, probes)
         ledger = [c for x in probes for c in x.get("claims") or []] + ledger
+    needle = engine_compass(call, s, statement, lean, known, spend, ck, keep, workers) if s.compass_ideas > 0 else None
+    if needle:
+        import compass
+        gated = {**gated, "angles": compass.angles(needle) + list(gated.get("angles") or [])}
+
+    def readings() -> str:
+        """What the compass has measured so far, for a session."""
+        return compass.note(needle) if needle else ""
 
     def meta_review(rnd: int) -> tuple[dict, list[dict]]:
         """The team lead reads everything the team has and writes the next round's assignments."""
         mt, mc, merr = _discovery_call_capped(call, "engine-meta", METAREVIEW_PROMPT.format(
             statement=statement, lean=lean, results=engine_results_digest(ledger), k=s.sessions,
             frontier=fblock + (f"\n\nTARGETS AS THE JUDGES RATED THEM BEFORE ANY WORK (the bar is a new result at significance "
-                               f">= {s.min_target_sig}):\n" + engine_ratings_block(f, ratings) if ratings else "")),
+                               f">= {s.min_target_sig}):\n" + engine_ratings_block(f, ratings) if ratings else "")
+            + ("\n\nTHE COMPASS: how close each idea comes, measured by a frozen program and not judged. Send sessions where it gets "
+               "warmer, and to what is still unsettled:\n" + compass.board(needle) if needle else "")),
             s.frontier_effort, s.meta_budget, spend)
         if not mt:
             return {"error": merr, "cost": round(mc, 4)}, []
@@ -6168,12 +6237,12 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
             teammates = ("\nYOUR TEAMMATES THIS ROUND, working in parallel (do not duplicate them; if your work meets "
                          "theirs, cite it and push past it):\n" + "\n".join(mates) + "\n") if mates else ""
             secs = int(s.decide_seconds) if a.get("kind") == "decide" else EXPLORE_SECONDS
-            prompt = SESSION_PROMPT.format(statement=statement, lean=lean, frontier=fblock, context=sess_context,
+            prompt = SESSION_PROMPT.format(statement=statement, lean=lean, frontier=fblock, context=sess_context + readings(),
                                            assignment=assignment_text(a), teammates=teammates,
                                            modules=", ".join(sorted(EXPLORE_MODULES)), seconds=secs)
 
             def cont(leg, route):
-                return SESSION_PROMPT.format(statement=statement, lean=lean, frontier=fblock, context=sess_context,
+                return SESSION_PROMPT.format(statement=statement, lean=lean, frontier=fblock, context=sess_context + readings(),
                                              assignment=CONTINUE_ASSIGNMENT.format(leg=leg, legs=s.session_legs, next=route,
                                                                                    assignment=assignment_text(a)),
                                              teammates=teammates, modules=", ".join(sorted(EXPLORE_MODULES)),
@@ -6205,6 +6274,9 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
             with ThreadPoolExecutor(max_workers=max(1, min(workers, len(pending)))) as ex:
                 list(ex.map(one, pending))
         sessions = [done[f"r{rnd}s{i}"] for i in range(1, len(todo) + 1)]
+        for x in sessions if needle else []:
+            engine_compass_recipe(needle, x)
+            keep()
         claims = [c for x in sessions for c in x["claims"]]
         engine_resolve(claims)                           # citations first: the lemmas a chosen claim rests on are judged too
         checkable = sorted((c for c in claims if c["status"] in ("PROVED", "REFUTED")), key=_claim_rank, reverse=True)
@@ -6243,8 +6315,9 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
         # infrastructure failure, not a verdict, so a resume tries the deep dive again instead of keeping the error.
         deep = None
     if deep is None and s.deep_budget > 0 and ledger and deep_dive_room(ck, "deep", s, spend):
-        deep = engine_deep_dive(call, session, s, statement, lean, fblock, sess_context, known, ledger, rounds, spend,
+        deep = engine_deep_dive(call, session, s, statement, lean, fblock, sess_context + readings(), known, ledger, rounds, spend,
                                 search, ck=ck, keep=keep)
+        engine_compass_recipe(needle, deep)
         ck["deep"] = deep
         ck.pop("deep_partial", None)
         keep()
@@ -6333,12 +6406,26 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
             "marathon": {"legs": [{k: v for k, v in leg.items() if k not in ("notebook", "claims_list")}
                                   for leg in (marathon or {}).get("legs") or []],
                          "stopped": (marathon or {}).get("stopped")} if marathon else None,
+            "compass": engine_compass_summary(ck.get("compass")),
             "decision": decision, "spend": round(spend.total, 4), "settings": s.as_dict(), "ratings": ratings, "gaps": gaps,
             "settle_screen": ck.get("settle_screen"), "intent": ck.get("intent"),
             "program": {k: v for k, v in program.items() if k != "claims"} if program else None,
             "recognized": engine_recognized({"frontier": f, "ledger": ledger}),
             "guidance": engine_guidance(f, ledger, meta)}
 
+
+
+def engine_compass_summary(st: dict | None) -> dict | None:
+    """What engine.json and IDEAS.md keep of the compass. The readings on held-out instances appear here and nowhere earlier."""
+    if not isinstance(st, dict):
+        return None
+    out = {k: st.get(k) for k in ("status", "why", "error", "tries", "cost") if st.get(k)}
+    c = st.get("c")
+    if isinstance(c, dict):
+        import compass
+        out.update({"train": compass.board(c), "held": compass.board(c, "held"), "generations": c.get("generations") or [],
+                    "ideas": [{k: v for k, v in i.items() if k not in ("marks", "key")} for i in c["ideas"]]})
+    return out
 
 
 def _ck_claims(ck: dict):
@@ -7927,6 +8014,10 @@ def engine_report(res: dict, title: str) -> str:
     lines.append("## Frontier map\n\n" + (f.get("text") or "(none)"))
     if (res.get("meta") or {}).get("text"):
         lines.append("\n## Meta-review\n\n" + res["meta"]["text"])
+    if res.get("compass"):
+        w = res["compass"]
+        lines.append("\n## The compass\n\nMeasured on finitely many instances by a program. It is evidence and never a proof.\n\n"
+                     + (f"On held-out, larger instances:\n\n{w['held']}" if w.get("held") else f"No ruler: {w.get('why')}"))
     if (res.get("deep") or {}).get("goal"):
         lines.append("\n## Deep dive\n\nGOAL: " + res["deep"]["goal"])
     if res.get("intent"):
@@ -8576,6 +8667,10 @@ class Harness:
                            rate_effort=str(g("engine_rate_effort", "medium")),
                            probe_items=int(g("engine_probe_items", 0)), probe_budget=float(g("engine_probe_budget", 1.0)),
                            probe_turns=int(g("engine_probe_turns", 40)),
+                           compass_ideas=int(g("engine_compass_ideas", 0)),
+                           compass_generations=int(g("engine_compass_generations", 3)),
+                           compass_ruler_budget=float(g("engine_compass_ruler_budget", 2.0)),
+                           compass_idea_budget=float(g("engine_compass_idea_budget", 0.6)),
                            marathon_legs=int(g("engine_marathon_legs", 0)),
                            marathon_leg_budget=float(g("engine_marathon_leg_budget", 8.0)),
                            marathon_leg_turns=int(g("engine_marathon_leg_turns", 300)),
@@ -15645,6 +15740,12 @@ def build_parser() -> argparse.ArgumentParser:
                            "progress orders round 1 (0 = off). With --engine-sessions 0 it is a map-and-probe screen")
     runp.add_argument("--engine-probe-budget", type=float, default=1.0, help="USD cap per probe session")
     runp.add_argument("--engine-probe-turns", type=int, default=40, help="turn cap per probe session")
+    runp.add_argument("--engine-compass-ideas", type=int, default=0,
+                      help="build a tested program that measures how close an idea comes, propose this many ideas per "
+                           "generation, and start round 1 on the best (compass.py; 0 = off)")
+    runp.add_argument("--engine-compass-generations", type=int, default=3, help="generations of ideas, each told what is left")
+    runp.add_argument("--engine-compass-ruler-budget", type=float, default=2.0, help="USD cap per attempt at the ruler (three at most)")
+    runp.add_argument("--engine-compass-idea-budget", type=float, default=0.6, help="USD cap per idea")
     runp.add_argument("--engine-marathon-legs", type=int, default=0,
                       help="v6: continue the deep dive's line for this many more legs, each reading every earlier leg (0 = off)")
     runp.add_argument("--engine-marathon-leg-budget", type=float, default=8.0, help="USD cap per marathon leg")

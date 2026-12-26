@@ -1,0 +1,3 @@
+{"title": "Erdos-Straus", "statement": "For every integer n >= 2 there are positive integers a, b, c with 4/n = 1/a + 1/b + 1/c.",
+ "output": "An instance is {\"m\": 4, \"n\": a prime}. The certificate is a list [a, b, c] of positive integers with m/n = 1/a + 1/b + 1/c.",
+ "train": [1000, 30000, 1000000], "held": [100000000, 10000000000], "k": 24, "seconds": 1.0, "max_chars": 4000}
