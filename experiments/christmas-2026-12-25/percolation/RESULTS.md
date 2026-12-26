@@ -1,6 +1,6 @@
 # Rigorous bounds for bond percolation on (3^3,4^2), (3^2,4,3,4) and (3^4,6)
 
-## 1. Certified bounds (kept current; last update 22:25)
+## 1. Certified bounds (kept current; last update 22:15)
 
 "Certified" means that `python -I check_cert.py <certificate folder>` accepted every segment: exact integers and fractions, no code shared with the search.
 Section 2 has the proof that such a certificate gives the bound. Nobody outside this session has reviewed it. These bounds improve on the bounds we found (section 4).
@@ -20,7 +20,7 @@ Checker output for these bounds (all verdicts: `check_logs/CERTIFIED.txt`; full 
     CERTIFIED EU upper p = 43093/100000 = 0.43093  cert.json sha256 845101c04b50b87e
     CERTIFIED SU lower p = 8553/20000 = 0.42765  cert.json sha256 6855822d3dd3107c
 
-The last two (22:25) were also checked by the referee's own program (`referee/`, its own lattices, sweep and max-flow, ignoring our flow files): all 6 and all 20 segments
+The last two (22:15) were also checked by the referee's own program (`referee/`, its own lattices, sweep and max-flow, ignoring our flow files): all 6 and all 20 segments
 accepted. `SU_18_lower` needed two repairs before our checker accepted it, both of segments only, no change to the checker: segment 17 had less slack than its rounding cost
 (an older build of the search lacked the rounded-budget test) and was recomputed with the unit 1e-8, as for `SU_18_upper`; segment 19 had damaged flow files (refused also
 on the certificate before any repair, probably from a restart) and was recomputed the same way.
@@ -284,7 +284,7 @@ A failed search is not an absence.
      unit 1e-8 on the same path (`sh/fine.sh`, merged by `refine.py`), and `subst2.c` now tests the rounded budget. The checker was not changed.
 - The machine stopped the session several times on 25 December. Runs were restarted from per-segment checkpoints. The last stop (19:39) left empty flow files for the last segment of
   `SU_18_upper`; that segment was recomputed and `cert.json` came out byte-identical.
-- **Not finished, so not claimed:** `EU_6a_upper` ((3^3,4^2), patch with 6 terminals). `SU_18_lower` and `EU_10_upper` were finished and certified at 22:25 (section 1). `bash jobs2.sh EU_6a_upper` resumes it.
+- **Not finished, so not claimed:** `EU_6a_upper` ((3^3,4^2), patch with 6 terminals). `SU_18_lower` and `EU_10_upper` were finished and certified at 22:15 (section 1). `bash jobs2.sh EU_6a_upper` resumes it.
   Floating-point path values, not bounds: (3^2,4,3,4) with 12 terminals 0.4100 and 0.41886.
 
 **Prediction against outcome** (section 0, written before the first run):
