@@ -1,6 +1,6 @@
 # Self-avoiding walks on the eight Laves lattices: certified bounds
 
-Status 2026-12-25 20:33. Bounds on the connective constant mu.
+Status 2026-12-25 21:07. Bounds on the connective constant mu.
 
 ## Certified bounds
 
@@ -33,7 +33,7 @@ Two separate counting programs, then an exact inequality (proof and commands bel
 | D(3,4,6,4) deltoidal trihexagonal | 2.69342 | **2.6947504** | 1684219/625000 | 25 | yes |
 | D(3,6,3,6) dice | 2.70423 | not computed |  |  | no, the published bound stands |
 | D(4,8^2) tetrakis square | 4.30471 | not computed |  |  | no, the published bound stands |
-| D(4,6,12) kisrhombille | 4.46305 | 4.4423704 | 5552963/1250000 | 15 | no, the published bound stands |
+| D(4,6,12) kisrhombille | 4.46305 | **4.4717456** | 2794841/625000 | 18 | yes |
 | D(3,12^2) triakis triangular | 5.37715 | **5.3839201** | 53839201/10000000 | 16 | yes |
 
 A row "not computed" means that no count was finished when this file was written. A run that ends later writes its line to `logs/lower.txt`, not here.
@@ -365,6 +365,7 @@ exact 1.8477591, as it must be. Square, N = 18: mu >= 2.5538997, below the publi
 - 19:39 to 20:15 computer restarted. Lower-bound counts for D(3,12^2) (N = 16, forward half done) and Cairo (N = 35, 1 of 6 classes) were cut off. 20:17 resumed with one thread.
   D(3^4,6), dice and D(4,8^2) were not started; by extrapolation they need N of about 36, 30 and 20.
 - 20:21 D(3,12^2) >= 5.3839201 finished. 20:32 Points 2, 3, 5 and 6 of `REFEREE.md` corrected in this text; no number changed.
+- 21:07 D(4,6,12) >= 4.4717456 (N = 18) finished; it replaces 4.4423704 (N = 15). Both counting programs agree; the referee's program has not recounted it.
 - Tried and dropped: a larger look-ahead with a small stored set (K > k0; costs more time than it gains); a filter that skips
   hopeless candidates (10 to 20% faster, bounds worse by 2e-4 to 2e-3); other weights of distance against length (no difference beyond 2e-4).
 
