@@ -70,3 +70,58 @@ A [205,3,193]_19 code meets the Griesmer bound: 193 + ⌈193/19⌉ + ⌈193/361�
   - **Request spacing:** daskalov19.pdf was requested several times. One command sent two requests to mat-web.upc.edu less than 3 s apart.
   - **Query content:** one web-search query containing our parameters (n = 205 and the code's d) was blocked by the permission system before it was sent. No later query contained them.
   - **Scratchpad files:** a 400 KB binary fragment from the Bayreuth server was briefly in the scratchpad and was deleted. Ball's HTML page and the extracted texts are in the scratchpad (`C:\Users\nkude\AppData\Local\Temp\claude\s\760684620075\scratchpad\ball_codebounds.html`, `...\scratchpad\priorart-tools\`).
+
+---
+
+# Addendum (2026-12-25, about 19:15–19:30 Toronto): PG(2,17), r = 14, and the neighbouring cells in PG(2,17) and PG(2,16)
+
+Same rules as above. The queries used only generic terms, author names, paper titles and the public table values. They used neither our point set nor our sizes.
+
+Ball's table was fetched again at 00:21 UTC. It is byte-identical to the copy read this afternoon, and its footer still reads "14 December 2026".
+
+## Verdict for q = 17, r = 14
+
+**Not found.**
+- The best published lower bound I could find is 221. Ball's table gives "221 ... 225".
+- No paper, preprint or data set I reached gives 222 or more, or a [222,3,208] code over GF(17).
+- A [222,3,208]_17 code would meet the Griesmer bound: 208 + ⌈208/17⌉ + ⌈208/289⌉ = 208 + 13 + 1 = 222. So d = 208 would be optimal for n = 222, k = 3.
+
+**Where 221 comes from:**
+- Ball's table links the 221 to daskalov17.pdf, that is R. Daskalov and A. Wassermann, "The best known (n,r)-arcs in PG(2,17)" (c. 2017).
+- Section 12 there is "A (221,14)-arc (Daskalov)": the complement of an (86,4)-blocking set, given as an explicit point list with secant distribution τ = (0,0,0,0,126,114,52,7,3,0,…,0,1,4).
+- **No group and no paper or year are given.** It is labelled only "(Daskalov)".
+- It is not from Braun–Kohnert–Wassermann. Their 2005 table (IIG 1, 133–141, prescribed automorphism groups plus lattice point enumeration) gives **219** for q=17, r=14.
+- The value 221..225 already appears in the table of the Daskalov–Metodieva preprint (c. 2010).
+- So the (221,14)-arc dates from 2005–2010. Its original publication is probably one of Daskalov's papers: the 2004 ACCT proceedings, Math. Balkanica 18 (2004), or Discrete Math. 308 (2008). I could not read any of them.
+
+**Upper bound 225:** Daskalov 2008 (q ≤ 29 prime, r > (q+3)/2): 13·17 + 14 − 10 = 225. Ball's justification page 225.14.17.html returns 404.
+
+## Neighbouring cells
+
+| Cell | Ball's table, 14 Dec 2026 | Lower bound: source as I could establish it | Zenodo 25010037 covers it? |
+|---|---|---|---|
+| q=17, r=11 | 167 … 171 | 167: M. Braun, arXiv:1808.02702, J. Combin. Des. (2019), doi 10.1002/jcd.21672. Prescribed cyclic group with generator rows (0,12,10), (5,1,12), (1,9,6); integer linear programming. Before that, 166 by Braun–Kohnert–Wassermann 2005 (group of order 96). Ball's link braun.pdf now serves an HTML page, not the PDF. | No |
+| q=17, r=12 | 185 … 189 | 185: R. Daskalov, note "New large (185,12)-arc in PG(2,17)", December 2026, on Ball's site (122_6_blset17.pdf). Complement of a (122,6)-blocking set; no group stated. The previous 184 came from Braun 2018 and from Daskalov, IJMSI 17 (2022). | No |
+| q=17, r=14 | 221 … 225 | See above (Daskalov, before 2010) | No |
+| q=17, r=15 | 239 … 243 | 239: Braun–Kohnert–Wassermann 2005, prescribed group. The Daskalov–Wassermann file lists a (239,15)-arc "(Daskalov)" as the complement of a (68,3)-blocking set. | No |
+| q=17, r=16 | 256 … 261 | 256: Braun–Kohnert–Wassermann 2005. The Daskalov–Wassermann file's (256,16)-arc is the complement of a 51-point double blocking set made of three lines (secant distribution 48·2 + 256·3 + 3·18), i.e. the trivial construction. | No |
+| q=16, r=7 | 93 … 97 | 93: Braun–Kohnert–Wassermann 2005 table, prescribed group (group not legible in the extracted text). The same 93..97 appears in Braun 2019, Table 2. Ball's page 93.7.16.html returns 404. | No; Zenodo has no q=16 at all |
+| q=16, r=9 | 129 … 130 | **Origin of 129 not found.** BKW 2005 has 128, Ball's link is still named 128.9.16.html (404), and Braun 2019's Table 2 already shows 129..130 with no q=16 arc in its appendix. My own check, not a source: a degree-8 maximal (120,8)-arc in PG(2,16) plus 9 points on one of its external lines is a (129,9)-arc, so 129 may come from that. | No |
+
+- **Zenodo 25010037.** The latest version is 1.6, record 25132303, published 2026-12-12, re-read through the API at about 00:20 UTC. Its only q=17 arc is (115,8). It has no q=16 entry.
+- **GF(17) code database** (E. Z. Chen, N. Aydin, F. Jönsson, K. Klonowska, JACODESMATH 11(1) (2023)): n ≤ 150, k ≤ 6. It does not reach these lengths.
+- **codetables.de** has no GF(16) or GF(17).
+- **Newer papers.** OpenAlex and web searches for 2022–2026 found nothing newer for these cells, beyond Daskalov 2022 (r=12) and Daskalov's December 2026 note (r=12).
+
+## Not searched, or could not be read
+
+- **Refused or unreachable sites, left alone after one try:**
+  - zbMATH: refused with 403 this afternoon, not retried;
+  - Springer link.springer.com: 503 on Daskalov's 2004 J. Geom. paper;
+  - Bayreuth epub, with the archived "arcs in PG(2,17)" table: timed out twice;
+  - Kohnert's codedb: broken.
+- **Not used:** MathSciNet, Google Scholar, ResearchGate.
+- **Read only through citations or tables:** Daskalov's 2004 ACCT papers, Math. Balkanica 18 (2004) and Discrete Math. 308 (2008). The original publication and group (if any) of the (221,14)-arc therefore remain unconfirmed.
+- **Text extraction lost** the "improvement" markers in the BKW 2005 table and the column alignment in Braun 2019's Table 2.
+- **Ball's table lags** the 9–12 Dec 2026 Zenodo arcs. A very recent result for q=16 or 17 could exist outside everything I could search.
+- **Query content.** Two web searches contained public table values: 221 for q=17, and 129 for q=16. That is allowed under this brief. No query contained our sizes, point set or code parameters.
