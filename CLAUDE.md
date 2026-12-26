@@ -1387,7 +1387,7 @@ The order that worked on 2026-12-25, and what skipping a step cost:
    **Read every hit, or narrow the query until you can.** A scout read 12 of 22 Zenodo hits and called a question open; hit 19 answered it.
    `evidence.coverage` now lists such searches in `cut` and in its line ("zenodo 25 of 60").
 2. A small exact experiment that could kill the idea within a minute. Measure the quantity the proof will need (a delay, a gap, a slack), not only
-   the yes/no: in MO 519988 the value -m always appeared within 2 rows of 3m, and that bound became the proof.
+   the yes/no: in MO 519988 the value -m always appeared by row 3m+2, and that bound became the proof.
 3. The proof, then Lean early: it is the cheapest strict referee (Lean and Mathlib are in WSL, `~/formal`; never run `lake update`).
    State the proof about the finished set (S and its gaps), not about the algorithm that builds it: the Lean version of MO 519988 came out
    shorter than the prose and compiled at the first attempt (`experiments/christmas-2026-12-25/wythoff-mod3/`).
