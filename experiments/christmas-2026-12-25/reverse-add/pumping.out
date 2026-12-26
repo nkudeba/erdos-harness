@@ -1,0 +1,5 @@
+conditions hold at J = 14  gaps g_0..g_28 = [1, 10, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 14, 13, 14, 14, 14, 14, 15, 15, 16, 16]
+at j = J: tz(n) = J+5, digits 2J+15, units digits of T^1..T^26(n) nonzero, of T^27(n) zero
+exact check for 0 <= j < 14 : ok
+x_i(j+1) = dup(x_i(j), g_i) agrees with exact arithmetic for i <= 28 and 61 values of j >= J
+PROVED (second proof): every k >= 5 has n = T(m_{k-5}) with exactly k trailing zeros, 2k+5 digits, T^i(n) not ending in 0 for i = 1..26, T^27(n) ending in 0.
