@@ -4508,7 +4508,10 @@ def engine_literature_check(call, search, s: "EngineSettings", statement: str, c
 
 LIT_WEB_PROMPT = """You check whether a mathematical result is already known. Search the web: arXiv, MathOverflow, the
 problem's erdosproblems.com page, its forum thread and its proof-claims page (where AI-assisted results often appear
-first), and journals as web search finds them. Use at most 6 searches and 6 fetches.
+first), and journals as web search finds them. Search by topic words, not only by a paper's name or number, and put at
+least one search each to github.com and zenodo.org: machine-made results often appear there days before any paper, or only
+there. Judge a repository by its title and description; do not open a Lean proof repository. Use at most 8 searches and 6
+fetches.
 
 THE PROBLEM'S FORMAL STATEMENT:
 {statement}

@@ -70,6 +70,8 @@ class Base(unittest.TestCase):
             if name in getattr(self, "gone", ()):
                 return saved("github-missing.422.json")
             return E.Reply(200, {}, saved("github-control.json").body.replace("elder-plinius/V3R1T4S", name))
+        if "search/repositories?q=repo%3A" in url and getattr(self, "control_works", True):
+            return saved("github-repos-control.json")
         if "oeis.org/search" in url and "64750853277599" in url and getattr(self, "control_works", True):
             return saved("oeis-695.json")
         if "/thread/769/" in url and not callable(self.reply):
@@ -135,14 +137,15 @@ class Contract(Base):
 class FailureIsNotEmpty(Base):
     """The rows of r1-evidence.md 2.3 that a search layer decides."""
     def sweep(self, *replies):
-        """Two queries to arXiv; zbMATH and the problem's page answer."""
+        """Two queries to arXiv; every other required source answers."""
         n = iter(replies)
         def reply(url):
             return next(n) if "arxiv" in url else saved("zbmath-none.404.json")
         self.reply = reply
         with patch.object(E, "TRIES", 1):
             return E.sweep(["Owings sumset", "monochromatic B+B"], ("arxiv",)) + [
-                E.ask("zbmath", "Owings sumset"), E.manual("problem-page", "1199", "ok", text="OPEN. A conjecture of Owings.")]
+                E.ask("zbmath", "Owings sumset"), E.manual("problem-page", "1199", "ok", text="OPEN. A conjecture of Owings."),
+                *(E.manual(n, "Owings sumset", "empty") for n in E.OPEN_CLAIMS)]
 
     def test_every_search_failing_differs_from_every_search_empty(self):
         failed, empty = self.sweep(status(500), status(500)), self.sweep(saved("arxiv-none.xml"), saved("arxiv-none.xml"))
@@ -542,6 +545,32 @@ class OpenClaims(Base):
         self.gone = ()
         self.assertEqual(self.ask("github-issues", "zzqqxv", "github-none.json").status, "empty")
 
+    def test_a_repository_is_found_by_topic(self):
+        """Claimed on 2026-12-13 with no paper and no issue; a search by paper number missed it on 2026-12-25."""
+        a = self.ask("github-repos", "binary trace entropy", "github-repos.json")
+        r = a.records[0]
+        self.assertTrue(r.url.endswith("/binary-trace-entropy"))
+        self.assertIn("Change of Maximizer at Length 63", r.title)
+        self.assertEqual((r.first_public, r.text_date, r.trust, r.authors), (date(2026, 12, 13), date(2026, 12, 13), "self-published", ()))
+        self.assertNotIn(r.url.split("/")[3], r.title + r.text)       # the owner may be a person
+        self.assertIn("search/repositories?q=binary%20trace%20entropy&", self.urls[0])
+        self.assertNotIn("readme", self.urls[0])
+
+    def test_no_repository_counts_only_while_the_search_works(self):
+        self.control_works = False
+        self.assertEqual(self.ask("github-repos", "zzqqxvkk", "github-repos-none.json").status, "failed")
+        self.setUp()
+        self.control_works = True
+        self.assertEqual(self.ask("github-repos", "zzqqxvkk", "github-repos-none.json").status, "empty")
+        body = saved("github-repos.json").body.replace('"incomplete_results": false', '"incomplete_results": true')
+        self.assertEqual(self.ask("github-repos", "x", status(200, body)).status, "failed")
+        self.assertEqual(self.ask("github-repos", "y", status(200, '{"message": "x"}')).status, "failed")
+
+    def test_the_repository_search_honours_a_cutoff(self):
+        a = self.ask("github-repos", "binary trace entropy", "github-repos.json", cutoff=date(2026, 12, 10))
+        self.assertIn("created%3A2008-01-01..2026-12-09", self.urls[0])
+        self.assertTrue(a.status != "ok" or not a.records)
+
     def test_a_new_list_of_registries_does_not_read_the_old_answers(self):
         self.ask("github-issues", "zzqqxv", "github-none.json")
         with patch.object(E, "REGISTRIES", E.REGISTRIES + ("example/registry",)):
@@ -668,7 +697,8 @@ class Coverage(Base):
     def full(self, *, arxiv="empty", **extra):
         rec = (E._record("arxiv", "1", "A paper", ""),) if arxiv == "ok" else ()
         out = {"arxiv": E.manual("arxiv", "q", arxiv, records=rec), "zbmath": E.manual("zbmath", "q", "empty"),
-               "page": E.manual("problem-page", "7", "ok", text="OPEN")}
+               "page": E.manual("problem-page", "7", "ok", text="OPEN"), "g": E.manual("github-issues", "q", "empty"),
+               "r": E.manual("github-repos", "q", "empty"), "z": E.manual("zenodo", "q", "empty")}
         return {**out, **extra}
 
     def verdict(self, answers, kind, **kw):
@@ -682,30 +712,37 @@ class Coverage(Base):
         self.assertEqual(self.verdict(bad, "theorem"), ("unchecked", ("zbmath",)))
         bad["zbmath"] = E.manual("zbmath", "q", "refused", error="cutoff")
         self.assertEqual(self.verdict(bad, "theorem"), ("unchecked", ("zbmath",)))
-        self.assertEqual(self.verdict({}, "theorem"), ("unchecked", ("arxiv", "zbmath", "problem-page or erdos-page")))
+        self.assertEqual(self.verdict({}, "theorem"), ("unchecked", ("arxiv", "zbmath", "problem-page or erdos-page",
+                                                                             "github-issues", "github-repos", "zenodo")))
 
     def test_the_table(self):
         for kind, missing in (("value", ("oeis",)), ("listed", ("erdos-claims or list-claims", "list-database")),
                               ("logic", ("datacite",)), ("formal", ("mathlib", "formal-conjectures", "zulip")),
                               ("science", ("pdb or uniprot or chembl or pubchem",)),
-                              ("physics", ("github-issues", "zenodo")), ("record", ("github-issues", "zenodo")),
                               (("value", "logic"), ("oeis", "datacite"))):
             self.assertEqual(self.verdict(self.full(), kind), ("unchecked", missing))
         self.assertEqual(self.verdict(self.full(pdb=E.manual("pdb", "4HHB", "empty")), "science"), ("not-found", ()))
+        for kind in ("theorem", "logic", "physics", "record"):      # each open registry must have answered by itself
+            for key, source in (("g", "github-issues"), ("r", "github-repos"), ("z", "zenodo")):
+                a = self.full(d=E.manual("datacite", "q", "empty"))
+                self.assertEqual(self.verdict(a, kind), ("not-found", ()))
+                self.assertEqual(self.verdict({**a, key: E.manual(source, "q", "failed", error="HTTP 502")}, kind), ("unchecked", (source,)))
+                del a[key]
+                self.assertEqual(self.verdict(a, kind), ("unchecked", (source,)))
         for kind in ("theorems", (), ("theorem", "x")):
             with self.assertRaises(ValueError):
                 E.coverage([], kind)
 
-    def test_registries_and_zenodo_are_required_for_physics_and_records_and_leads_elsewhere(self):
+    def test_registries_and_zenodo_are_required_for_mathematics_and_leads_elsewhere(self):
         lead = E.manual("zenodo", "q", "ok", records=[E._record("zenodo", "1", "A disproof package", "", trust="self-published")])
         down = E.manual("github-issues", "q", "failed", error="HTTP 403")
-        c = E.coverage(self.full(z=lead, g=down).values(), "theorem")
+        c = E.coverage(self.full(z=lead, g=down, pdb=E.manual("pdb", "4HHB", "empty")).values(), "science")
         self.assertEqual((c.verdict, c.missing, c.leads, c.aside), ("ok", (), ("zenodo",), {"github-issues": "failed: HTTP 403"}))
         self.assertIn("Self-published leads to read: zenodo. Not required, not answered: github-issues: failed: HTTP 403", c.line())
-        for kind in ("physics", "record"):
+        for kind in ("theorem", "physics", "record"):
             c = E.coverage(self.full(z=lead, g=down).values(), kind)
             self.assertEqual((c.verdict, c.missing, c.leads, c.aside), ("unchecked", ("github-issues",), (), {}))
-            self.assertEqual(E.word_sources(kind), ("arxiv", "zbmath", "github-issues", "zenodo", "openalex"))
+            self.assertEqual(E.word_sources(kind), ("arxiv", "zbmath", "github-issues", "github-repos", "zenodo", "openalex"))
         self.assertEqual(E.word_sources(("value", "listed")), ("arxiv", "zbmath", "openalex"))
 
     def test_it_never_says_new(self):
@@ -789,7 +826,7 @@ class Look(Base):
         works, rep = self.look(self.ERDOS)
         self.assertIn("affirmative answer to Owings", " ".join(w["title"] for w in works))
         self.assertEqual({w["trust"] for w in works}, {"preprint", "reviewed"})
-        self.assertEqual((rep["complete"], rep["errors"], sorted(rep["sources"])), (True, [], ["arxiv", "openalex", "zbmath"]))
+        self.assertEqual((rep["complete"], rep["errors"], sorted(rep["sources"])), (True, [], ["arxiv", "github-issues", "github-repos", "openalex", "zbmath", "zenodo"]))
         self.assertTrue(any(u.endswith("erdosproblems.com/1199") for u in self.urls))
         self.assertIn("primary_topic.field.id%3A26", " ".join(self.urls))
 
@@ -805,7 +842,7 @@ class Look(Base):
         for problem, kw in ((self.ERDOS, {"record": True}), ({**self.ERDOS, "tags": ["Mathematical Physics"]}, {}),
                             ({"id": "30000000", "statement": "S", "literature": {"openalex_fields": [26, 31]}}, {})):
             self.setUp()
-            self.assertEqual(self.look(problem, "github", **kw)[1]["errors"], ["github-issues: HTTP 403"])
+            self.assertEqual(self.look(problem, "github", **kw)[1]["errors"], ["github-issues: HTTP 403", "github-repos: HTTP 403"])
             self.assertFalse(self.look(problem, "github", **kw)[1]["complete"])
 
     def test_kinds(self):

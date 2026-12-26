@@ -176,5 +176,23 @@
   "url": "https://zenodo.org/api/records?q=title:sagemath",
   "fetched": "2026-12-25",
   "trimmed": "first records only, fields the adapter does not read dropped, descriptions cut to 900 characters"
+ },
+ "github-repos.json": {
+  "status": 200,
+  "url": "https://api.github.com/search/repositories?q=binary trace entropy",
+  "fetched": "2026-12-25",
+  "trimmed": "ten fields of each repository kept"
+ },
+ "github-repos-control.json": {
+  "status": 200,
+  "url": "https://api.github.com/search/repositories?q=repo:leanprover-community/mathlib4",
+  "fetched": "2026-12-25",
+  "trimmed": "ten fields of each repository kept"
+ },
+ "github-repos-none.json": {
+  "status": 200,
+  "url": "https://api.github.com/search/repositories?q=zzqqxvkk",
+  "fetched": "2026-12-25",
+  "trimmed": "ten fields of each repository kept"
  }
 }

@@ -54,7 +54,8 @@ from pathlib import Path
 # Public registries of machine-made claims, searched through their GitHub issues. EVIDENCE_REGISTRIES (comma-separated)
 # replaces the list.
 REGISTRIES = tuple(r.strip() for r in (os.environ.get("EVIDENCE_REGISTRIES") or "OpenRSI-Foundation/physics-commons,"
-                                       "lefttosolve2/open-math-agents,elder-plinius/V3R1T4S").split(",") if r.strip())
+                                       "lefttosolve2/open-math-agents,elder-plinius/V3R1T4S,the-omega-institute/trureturing-research,"
+                                       "the-omega-institute/trureturing-requests").split(",") if r.strip())
 ROOT = Path(__file__).resolve().parent
 STATE = Path(os.environ.get("EVIDENCE_DIR") or ROOT / "tmp" / "evidence")     # cache, host clocks, control results
 UA = "Mozilla/5.0 (compatible; literature-lookup/1.0)"
@@ -881,6 +882,39 @@ class GithubIssues(Source):
         return out, d["total_count"]
 
 
+class GithubRepos(Source):
+    """Repositories by topic. Two of four open questions picked on 2026-12-25 had already been claimed in a repository of their
+    own, with no paper and no issue. GitHub looks in the name, the description and the topics; READMEs are left out because a
+    search in them returns the most popular programs instead (13,917 for "binary trace entropy", against 2). A repository that
+    describes itself in other words is missed: ask with several short topics. `text_date` is the last push or change."""
+    name, host, pace, joins, accept = "github-repos", "api.github.com", 6.5, True, "application/vnd.github+json"
+    control, control_hit = Query("repo:leanprover-community/mathlib4", limit=5), "mathlib4"
+
+    def check(self, q):
+        if not words(q.text):
+            raise ValueError("no searchable word in the query")
+
+    def build_url(self, q, cutoff):
+        s = q.text if re.search(r"\brepo:", q.text) else " ".join(words(q.text))
+        if q.since or cutoff:
+            s += f" created:{q.since or '2008-01-01'}..{cutoff - timedelta(days=1) if cutoff else _now().date()}"
+        return _url(f"https://{self.host}/search/repositories", q=s, per_page=q.limit)
+
+    def is_empty(self, r):
+        return r.status == 200 and r.json()["total_count"] == 0 and not r.json().get("incomplete_results")
+
+    def parse(self, r, q):
+        d, out = r.json(), []
+        if d.get("incomplete_results"):
+            raise Unanswered("the search ran out of time, so its list is partial")
+        for w in d["items"]:           # the owner is named by the link alone
+            out.append(_record(self.name, w["full_name"], w.get("description") or w["full_name"].split("/")[1], w["html_url"],
+                               dated=w["created_at"][:10], text_dated=max(w["pushed_at"] or "", w["updated_at"])[:10], kind="post",
+                               trust="self-published", text=f"Repository {w['full_name'].split('/')[1]}. Topics: "
+                                                            f"{', '.join(w.get('topics') or []) or 'none'}.\n{w.get('description') or ''}"))
+        return out, d["total_count"]
+
+
 class Zenodo(Source):
     """Deposits anyone can make: preprints, certificates, "disproof packages". Self-published, whatever they call themselves.
     A malformed query is not an error there: "(Riesz AND" came back as the whole catalogue, 5,007,834 records. The publication
@@ -1058,7 +1092,8 @@ class ErdosClaims(ErdosPage):
 
 
 SOURCES: dict[str, Source] = {s.name: s for s in (
-    Arxiv(), ZbMath(), OpenAlex(), Oeis(), Crossref(), MathOverflow(), EuropePmc(), DataCite(), GithubIssues(), Zenodo(),
+    Arxiv(), ZbMath(), OpenAlex(), Oeis(), Crossref(), MathOverflow(), EuropePmc(), DataCite(), GithubIssues(), GithubRepos(),
+    Zenodo(),
     ErdosClaims("erdos-claims", "/forum/thread/{n}/proof-claims"), ErdosPage("erdos-page", "/{n}"),
     ErdosPage("erdos-thread", "/forum/thread/{n}"))}
 
@@ -1234,15 +1269,17 @@ def tally(answers) -> dict:
 # What must have answered before absence means anything (r1-evidence.md 5.4). A tuple is a choice: any one of them. Names that
 # are not in SOURCES have no adapter; the caller hands those lookups in through `manual`.
 PAGE = ("problem-page", "erdos-page")
-OPEN_CLAIMS = ("github-issues", "zenodo")      # where machine-made results appear first, and often only
+# Where machine-made results appear first, and often only. Required for theorems too since 2026-12-25: three of the four open
+# questions one agent chose that day had been claimed there days before, and a search by paper number missed all three.
+OPEN_CLAIMS = ("github-issues", "github-repos", "zenodo")
 REQUIRED: dict[str, tuple] = {
-    "theorem": ("arxiv", "zbmath", PAGE),
+    "theorem": ("arxiv", "zbmath", PAGE, *OPEN_CLAIMS),
     "value": ("arxiv", "zbmath", PAGE, "oeis"),                         # OEIS asked BY VALUE, linked b-files included
     "listed": ("arxiv", "zbmath", PAGE, ("erdos-claims", "list-claims"), "list-database"),
     "formal": ("arxiv", "zbmath", PAGE, "mathlib", "formal-conjectures", "zulip"),
     "physics": ("arxiv", "zbmath", PAGE, *OPEN_CLAIMS),                 # a theorem in mathematical physics
     "record": ("arxiv", "zbmath", PAGE, *OPEN_CLAIMS),                  # a best known value, bound or construction by computer
-    "logic": ("arxiv", "zbmath", "datacite"),
+    "logic": ("arxiv", "zbmath", "datacite", *OPEN_CLAIMS),
     "science": (("europepmc", "arxiv"), ("pdb", "uniprot", "chembl", "pubchem")),
 }
 

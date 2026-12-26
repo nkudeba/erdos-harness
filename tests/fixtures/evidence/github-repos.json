@@ -1,0 +1,38 @@
+{
+ "total_count": 2,
+ "incomplete_results": false,
+ "items": [
+  {
+   "id": 1495606306,
+   "full_name": "lcjnzkl/binary-trace-entropy",
+   "html_url": "https://github.com/lcjnzkl/binary-trace-entropy",
+   "description": "A Change of Maximizer at Length 63 in the Binary Three-Deletion Channel — computer-assisted proof, exact certificates, and Lean 4 verification.",
+   "created_at": "2026-12-13T23:41:35Z",
+   "updated_at": "2026-12-13T23:42:14Z",
+   "pushed_at": "2026-12-13T23:46:53Z",
+   "topics": [
+    "combinatorics",
+    "computer-assisted-proof",
+    "deletion-channel",
+    "information-theory",
+    "insertion-channel",
+    "lean4",
+    "shannon-entropy"
+   ],
+   "archived": false,
+   "fork": false
+  },
+  {
+   "id": 1491213980,
+   "full_name": "motphysics/bytescope",
+   "html_url": "https://github.com/motphysics/bytescope",
+   "description": "**An in-browser binary autopsy.** Drop in any file and it renders the bytes as a Hilbert-curve map, traces Shannon entropy across the file, identifies the format from magic bytes, carves out embedded and appended payloads, parses PE / ELF / ZIP / PDF structure, and pulls strings and indicators without the file ever leaving the tab.",
+   "created_at": "2026-12-10T11:32:07Z",
+   "updated_at": "2026-12-10T11:33:25Z",
+   "pushed_at": "2026-12-10T11:34:20Z",
+   "topics": [],
+   "archived": false,
+   "fork": false
+  }
+ ]
+}

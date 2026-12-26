@@ -1392,6 +1392,9 @@ found", and only while the source still finds a control paper it must hold.
 - `search_openalex` used to return "no works" when every request had failed. A claim whose search failed is now
   `validated-unchecked`, never `validated-new`, and is searched again on the next pass.
 - A host that refuses is left alone until the time it names. Never ask again with another User-Agent or by another route.
+- A theorem now needs answers from GitHub issues (`REGISTRIES`), GitHub repositories and Zenodo as well (`OPEN_CLAIMS`). On
+  2026-12-25 three of four fresh questions had been claimed there days before, and searches by paper number missed all three.
+  Search by topic words. **Do it before working on a fresh question, not after proving the answer.**
 - `resolution.site_claims` returns None when the site could not be read. Do not treat None as "no claims".
 
 **What judges see.**
