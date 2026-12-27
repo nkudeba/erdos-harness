@@ -1330,6 +1330,11 @@ Two standalone tools. The engine does not call them yet.
 - **In the engine:** `--engine-compass-ideas N` (off by default). After the probes the engine asks for a ruler (up to three tries, each sent
   back with what failed). `NO RULER` is an allowed answer, and then the engine runs as before. Ideas that read warmer on training and held-out
   instances lead round 1 as angles. Sessions see the board and may leave a `## Recipe`, measured after the session; the meta-review sees the board.
+- **The cut-off for "cold" follows the sample** (`need`, 2026-12-27): about half the square root of the instances still open (2 of 8, 3 of
+  36, 5 of 72). A fixed 3 had read Test B2's best program as cold.
+- **No recipe is left empty-handed** (2026-12-27). A `solve` that yields keeps the last certificate it handed in before its time ran out.
+  Where an idea has no answer, its parents' answers stand in (`with_parents`). That raises what it covers, never what it newly settled.
+  A fair test of two arms must therefore not score them by `whole` when only one arm has parents.
 - **What a reading is not.** A recipe that settles every instance measured is a conjecture with evidence. A line can cover almost everything and
   never close (Erdős–Straus), so the board shows what is left at each size. Many statements have no instances to measure on.
 - Runs only where the sandbox hides files (Linux or WSL), like `evolve.py`. Covered by `tests/test_compass.py`. Tests and predictions:

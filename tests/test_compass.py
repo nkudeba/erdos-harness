@@ -264,6 +264,88 @@ class Attacks(unittest.TestCase):
         self.assertEqual(len(calls), n)
 
 
+@unittest.skipIf(sys.platform == "win32", "the sandbox does not hide files on Windows")
+class Fallbacks(unittest.TestCase):
+    """Test B2: most programs of one arm scored 0-6% because a search that found nothing left them with no answer at all."""
+
+    def test_the_last_answer_handed_in_before_the_limit_counts(self):
+        rows = lambda code: C.run(code, "solve", [[{"n": 4}], [{"n": 6}]], 0.3)
+        spin = "    while True:\n        pass\n"
+        self.assertEqual([r.get("out") for r in rows("def solve(x):\n    yield 1\n    yield x['n']\n" + spin)], [4, 6])
+        self.assertEqual([r.get("out") for r in rows("def solve(x):\n    yield 1\n    return x['n']\n")], [4, 6])
+        self.assertEqual([r.get("out") for r in rows("def solve(x):\n    yield 2\n    yield None\n")], [2, 2])
+        broke = rows("def solve(x):\n    yield 2\n    yield 1 / 0\n")
+        self.assertEqual([(r["out"], r["after"][:17]) for r in broke], [(2, "ZeroDivisionError")] * 2)
+        self.assertEqual([r["error"] for r in rows("def solve(x):\n" + spin + "    yield 2\n")], ["too slow"] * 2)
+        self.assertEqual([r["out"] for r in rows("def solve(x):\n    if 0:\n        yield 2\n")], [None] * 2)
+
+    def test_an_answer_handed_in_after_the_limit_does_not_count(self):
+        late = ("def solve(x):\n    yield 1\n    try:\n        while True:\n            pass\n    except BaseException:\n        pass\n"
+                "    s = 0\n    for i in range(4 * 10 ** 6):\n        s += i\n    yield 2\n")
+        self.assertEqual([r["out"] for r in C.run(late, "solve", [[{"n": 4}]], 0.2)], [1])
+
+    def test_only_a_recipe_hands_in_answers_one_by_one(self):
+        self.assertEqual(C.run("def instances(a):\n    yield 1\n    yield 2\n", "instances", [[0]], 1.0)[0]["out"], [1, 2])
+
+    def test_a_crash_after_an_answer_is_reported_and_the_answer_counts(self):
+        c = fresh()
+        r = C.submit(c, "def solve(x):\n    yield next((p for p in (2, 3, 5) if x['n'] % p == 0), None)\n    yield 1 / 0\n")
+        self.assertEqual((r["train"]["word"], r["crashes"]), ("warmer", 36))
+
+    def test_an_idea_falls_back_on_its_parents_and_gains_nothing_by_it(self):
+        c = fresh()
+        C.submit(c, FIVE)
+        only7 = "def solve(x):\n    return 7 if x['n'] % 7 == 0 else None\n"
+        alone = C.submit(c, only7)
+        c["ideas"].pop()
+        child = C.submit(c, only7, parents=["i1"])
+        self.assertEqual({k: child["train"][k] for k in ("coverage", "new", "gain")}, {k: alone["train"][k] for k in ("coverage", "new", "gain")})
+        self.assertEqual((alone["train"]["whole"], alone["train"]["word"]), (0.25, "warmer"))
+        self.assertEqual((child["train"]["whole"], child["train"]["word"]), (1.0, "settles all"))
+        self.assertIn("100% with its parents' answers", C.line(child))
+        idle = C.submit(c, "def solve(x):\n    return None\n", parents=["i2"])                  # its grandparent stands in as well
+        self.assertEqual((idle["train"]["whole"], idle["train"]["new"], idle["train"]["word"]), (1.0, 0, "cold"))
+        self.assertEqual([i["id"] for i in C.lineage(c, c["ideas"][2])], ["i1", "i2"])
+        self.assertIn("those of i1 stand in", C.angles(c)[0]["idea"])
+        C.stress(c)
+        self.assertLess(c["ideas"][1]["train"]["whole"], 1.0)
+
+    def test_parents_that_come_later_or_do_not_exist_are_ignored(self):
+        c = {"ideas": [{"id": "i1", "parents": ["i2", "i1", "i9"], "marks": {}}, {"id": "i2", "parents": ["i1"], "marks": {"train": []}}]}
+        self.assertEqual(C.lineage(c, c["ideas"][0]), [])
+
+    def test_only_a_proposer_with_parents_hears_that_they_stand_in(self):
+        c = fresh()
+        C.submit(c, FIVE)
+        self.assertIn("theirs stand in", C.prompt(c, C.LENSES[0], C.pick_parents(c)))
+        self.assertNotIn("theirs stand in", C.prompt(c, C.LENSES[0]))
+        self.assertIn("yield certificate", C.prompt(c, C.LENSES[0]))
+
+
+class CutOff(unittest.TestCase):
+    """Test B2: the best program of the whole test settled 2 of the 8 Hadamard orders left, and a fixed cut-off of 3 read it as cold."""
+
+    def word(self, left, new, settled=0):
+        n = left + settled
+        c = {"train": {"size": [1 + 3 * i // n for i in range(n)]}, "known": [], "ideas": []}
+        base = [0.0 if i % n < left else 1.0 for i in range(n)]
+        step = max(1, left // max(1, new))
+        got = [1.0 if i < left and i % step == 0 and i // step < new else 0.0 for i in range(n)]
+        r = C.reading(c, "train", got, base)
+        self.assertEqual((r["new"], r["of"]), (new, left))
+        return r["word"]
+
+    def test_the_cut_off_follows_the_sample(self):
+        self.assertEqual([C.need(n) for n in (0, 1, 2, 8, 16, 17, 36, 37, 72, 400)], [1, 1, 2, 2, 2, 3, 3, 4, 5, 10])
+        self.assertEqual([self.word(8, 2, 28), self.word(8, 1, 28)], ["warmer", "cold"])
+        self.assertEqual([self.word(36, 3), self.word(36, 2)], ["warmer", "cold"])
+        self.assertEqual([self.word(72, 5), self.word(72, 4)], ["warmer", "cold"])
+
+    def test_a_small_size_effect_on_few_instances_still_fades(self):
+        c = {"train": {"size": [1] * 4 + [2] * 3 + [3] * 3}, "known": [], "ideas": []}
+        self.assertEqual(C.reading(c, "train", [1.0, 1.0] + [0.0] * 8, [0.0] * 10)["word"], "fades")
+
+
 class Texts(unittest.TestCase):
     def test_ideas_are_read_whole_and_a_story_without_a_program_is_not_one(self):
         two = C.parse_ideas(idea(FIVE, "A.\nMore of A.") + idea(ALL, "**B**") + "=== IDEA\nMECHANISM: only words\n")

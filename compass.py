@@ -15,6 +15,10 @@ The ruler (`ruler.py`, written once and frozen):
     decoys(size, seed, k)    -> optional: inputs like the instances for which NO certificate exists
 `known`: the methods in the literature as recipes, weakest first, each `solve(x) -> certificate or None`.
 
+No recipe is left empty-handed. A `solve` that yields keeps the last certificate it handed in before its time ran out, and an idea
+built on others falls back on their answers where it has none (`with_parents`). A fallback adds nothing to what the idea itself
+settled.
+
 The ruler is tested before it is trusted (`gate`). It must refuse garbage, corrupted certificates and decoys, and rank the
 known methods in the order the literature does. A ruler that cannot rank what is known says nothing about what is not.
 
@@ -60,7 +64,7 @@ import evolve                                                                   
 DEFAULTS = {"seconds": 2.0, "k": 24, "max_chars": 6000, "output": ""}
 EPS = 1e-9
 STEP = 0.01              # a gain on one instance smaller than this (on the ruler's 0..1 scale) is not counted: it could be farmed
-MIN_NEW = 3              # fewer newly settled instances than this is noise, not progress
+MIN_NEW = 3              # a ruler must leave at least this much unsettled. An idea's own cut-off is `need`, which follows the sample
 ROOM = 0.95              # the best known method must leave at least 1 - ROOM of the held-out instances
 MALFORMED = [None, "", "x", {}, True, [None], {"a": 1}, float("nan"), [float("nan")] * 3, float("inf"), [float("inf")] * 2]
 PLAIN = [0, 1, -1, [], [0], [1, 1, 1], 0.5, [0.5, 0.5], 1e308, 10 ** 30]
@@ -96,25 +100,38 @@ def _run(code, entry, args, seconds, mark):
         for i in range(len(args)):
             emit(dumps({{"i": i, "error": why}}))
         return
+    # a `solve` that yields hands in one answer after another; the last one in time counts, whatever happens after it
+    steps = entry == "solve" and getattr(getattr(ns.get(entry), "__code__", None), "co_flags", 0) & 32
     for i, a in enumerate(args):
-        t = clock()
+        t, body, text = clock(), None, None
         try:
             timer(prof, seconds)
-            body = dumps(ns[entry](*a), default=list, allow_nan=False)
+            job, more = ns[entry](*a), True
+            while more:
+                v, more = job, False
+                if steps:
+                    try:
+                        v, more = next(job), True
+                    except StopIteration as e:
+                        v = e.value
+                new = None if steps and v is None else dumps(v, default=list, allow_nan=False)
+                if clock() - t > seconds * 1.05 + 0.02:
+                    raise Late()
+                body = new or body
             timer(prof, 0)
-            if clock() - t > seconds * 1.05 + 0.02:
-                raise Late()
-            line = '{{"i": %d, "s": %.4f, "out": %s}}' % (i, clock() - t, body)
         except Late:
             timer(prof, 0)
-            line = dumps({{"i": i, "error": "too slow"}})
+            text = "too slow"
         except BaseException as e:
             timer(prof, 0)
             try:
                 text = type(e).__name__ + ": " + str(e)[:200]
             except BaseException:
                 text = type(e).__name__
+        if body is None and text is not None:
             line = dumps({{"i": i, "error": text}})
+        else:
+            line = '{{"i": %d, "s": %.4f, "after": %s, "out": %s}}' % (i, clock() - t, dumps(text), body or "null")
         emit(line)
 _run({code!r}, {entry!r}, json.loads({args!r}), {seconds!r}, {mark!r})
 '''
@@ -182,8 +199,9 @@ def run(code: str, entry: str, args: list, seconds: float) -> list[dict]:
             with contextlib.suppress(ValueError, RecursionError):
                 r = json.loads(line[len(mark):], parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
                 if isinstance(r, dict) and isinstance(r.get("i"), int):
-                    if "error" in r:
-                        r["error"] = plain(r["error"])
+                    for k in ("error", "after"):
+                        if r.get(k) is not None:
+                            r[k] = plain(r[k])
                     got.setdefault(r["i"], r)                        # the first answer counts
     return [got.get(i, {"error": note}) for i in range(len(args))]
 
@@ -382,11 +400,22 @@ def by_size(c: dict, part: str, values: list[float]) -> dict:
     return out
 
 
-def reading(c: dict, part: str, got: list[float], base: list[float], others=()) -> dict:
-    """How much of what was left the recipe settles, by size, and one word for it. A gain under STEP on an instance counts for nothing."""
+def need(n: int) -> int:
+    """How many of the `n` instances still open an idea must newly settle before it is more than noise. Noise in a count grows like
+    its square root: 3 of 36, 5 of 72, 2 of 8. The fixed 3 of before called the best program of Test B2 cold: it had settled 2 of
+    the 8 Hadamard orders left. One instance is never enough, unless it was the last."""
+    return max(1, min(n, max(2, math.ceil(math.sqrt(n) / 2))))
+
+
+def reading(c: dict, part: str, got: list[float], base: list[float], others=(), whole: list[float] | None = None) -> dict:
+    """How much of what was left the recipe settles, by size, and one word for it. A gain under STEP on an instance counts for nothing.
+    `whole`: the marks with the parents' answers standing in where the recipe has none (`lineage`)."""
+    whole = whole or got
     gain = [max(0.0, g - b) for g, b in zip(got, base)]
     real, left = [g if g >= STEP else 0.0 for g in gain], [1 - b for b in base]
     new, room = sum(1 for g in real if g > 0), sum(left)
+    n = sum(1 for v in left if v >= STEP)
+    least = need(n)
     rs, ls = by_size(c, part, real), by_size(c, part, left)
     share = {z: (sum(rs[z]) / sum(ls[z]) if sum(ls[z]) > EPS else None) for z in rs}
     count = {z: sum(1 for g in rs[z] if g > 0) for z in rs}
@@ -394,30 +423,49 @@ def reading(c: dict, part: str, got: list[float], base: list[float], others=()) 
     half = max(1, len(seen) // 2)
     mean = lambda zs: sum(share[z] for z in zs) / len(zs) if zs else 0.0
     small, large = mean(seen[:half]), mean(seen[-half:])
-    r = {"coverage": sum(got) / max(1, len(got)), "new": new, "gain": sum(real) / room if room > EPS else 0.0, "room": round(room, 3),
-         "by_size": share, "small": small, "large": large}
+    r = {"coverage": sum(got) / max(1, len(got)), "whole": sum(whole) / max(1, len(whole)), "new": new, "of": n, "need": least,
+         "gain": sum(real) / room if room > EPS else 0.0, "room": round(room, 3), "by_size": share, "small": small, "large": large}
 
     def alike(o):
         both = [i for i in range(len(got)) if got[i] > EPS or o[i] > EPS]
         return sum(1 for i in both if abs(got[i] - o[i]) < 0.02) / len(both) if both else 0.0
     best = max(((alike(o), name) for name, o in others), default=(0.0, None))
-    if new and got and min(got) >= 1 - 1e-6:
+    if new and whole and min(whole) >= 1 - 1e-6:
         r["word"] = "settles all"
-    elif new < MIN_NEW:
+    elif new < least:
         r["word"] = "same wall" if sum(got) > EPS and best[0] >= 0.9 else "cold"
         if r["word"] == "same wall":
             r["wall"] = best[1]
     else:
         drop = sum(count[z] for z in seen[:half]) - sum(count[z] for z in seen[-half:])
-        r["word"] = "fades" if large < 0.5 * small and drop >= MIN_NEW else "warmer"
+        r["word"] = "fades" if large < 0.5 * small and drop >= least else "warmer"
     return r
+
+
+def lineage(c: dict, idea: dict) -> list[dict]:
+    """The measured ideas this one builds on: its parents, theirs, and so on. Only earlier ideas count."""
+    ids = [i["id"] for i in c["ideas"]]
+    found, todo = set(), [idea["id"]]
+    while todo:
+        x = ids.index(todo.pop())
+        for p in c["ideas"][x].get("parents") or []:
+            if p in ids[:x] and p not in found:
+                found.add(p)
+                todo.append(p)
+    return [i for i in c["ideas"] if i["id"] in found and i.get("marks")]
+
+
+def with_parents(c: dict, idea: dict, part: str) -> list[float]:
+    """The idea's marks with its parents' answers standing in wherever its own program has none, or a worse one. The parents' marks
+    are already known, so this runs nothing. It never adds to `new` or `gain`: what a parent settles is not this idea's find."""
+    return [max(col) for col in zip(*(i["marks"][part] for i in [idea] + lineage(c, idea)))]
 
 
 def reread(c: dict, part: str = "train") -> None:
     """Every idea's reading again, each against what came before it: after `stress` the old lines would be wrong."""
     for i, idea in enumerate(c["ideas"]):
         if idea.get("marks"):
-            idea[part] = reading(c, part, idea["marks"][part], pool(c, part, i), rivals(c, part, i))
+            idea[part] = reading(c, part, idea["marks"][part], pool(c, part, i), rivals(c, part, i), with_parents(c, idea, part))
 
 
 def leftover(c: dict, part: str) -> dict:
@@ -444,9 +492,9 @@ def submit(c: dict, code: str, mechanism: str = "", **more) -> dict:
                 ms[part], rows[part] = marks(c["ruler"], code, c[part]["xs"], c["task"]["seconds"])
             idea["marks"] = ms
             for part in ("train", "held"):
-                idea[part] = reading(c, part, ms[part], pool(c, part, i), rivals(c, part, i))
+                idea[part] = reading(c, part, ms[part], pool(c, part, i), rivals(c, part, i), with_parents(c, idea, part))
             late = sum(1 for r in rows["train"] if r.get("error") == "too slow")
-            errors = [r["error"] for r in rows["train"] if "error" in r and r["error"] != "too slow"]
+            errors = [w for r in rows["train"] if (w := r.get("error") or r.get("after")) and w != "too slow"]
             if late:
                 idea["late"] = late
             if errors:
@@ -498,9 +546,12 @@ def line(i: dict, part: str = "train") -> str:
     if i.get("why"):
         return f"- {i['id']}: not measured, {i['why']}. {i['mechanism']}"
     r = i[part]
-    more = "".join([f"; same wall as {r['wall']}" if r.get("wall") else "", f"; too slow on {i['late']}" if i.get("late") else "",
+    helped = r.get("whole", 0) > r["coverage"] + EPS
+    more = "".join([f"; {_pct(r['whole'])} with its parents' answers where it has none" if helped else "",
+                    f"; same wall as {r['wall']}" if r.get("wall") else "", f"; too slow on {i['late']}" if i.get("late") else "",
                     f"; crashed on {i['crashes']} ({i['crash']})" if i.get("crashes") else ""])
-    return (f"- {i['id']}: {r['word'].upper()}. Settles {_pct(r['coverage'])} of all, {r['new']} that nothing before it settled "
+    of = f" of {r['of']}" if "of" in r else ""
+    return (f"- {i['id']}: {r['word'].upper()}. Settles {_pct(r['coverage'])} of all, {r['new']}{of} that nothing before it settled "
             f"({_pct(r['gain'])} of what was left; small sizes {_pct(r['small'])}, large {_pct(r['large'])}){more}. {i['mechanism']}")
 
 
@@ -576,8 +627,11 @@ THE PROBLEM:
 THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
 returns a certificate that settles it, or None. {output}
 The program has {seconds:g} seconds an instance and at most {max_chars} characters. It may import only {modules}, and
-it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
-RULE.
+it may not touch files. When the time runs out, a program that would `return` its answer at the end has none. So if yours searches, write
+`yield certificate` instead: hand in a quick answer first and a better one whenever you find it. The last one handed in before the
+limit counts.
+It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an
+instance is small will fail there, and so will a table of answers. What scores is a RULE.
 
 WHAT EXISTS:
 {board}
@@ -602,6 +656,12 @@ def solve(x):
 ```"""
 
 
+PARENTS_NOTE = """
+You build on the programs below. Where yours has no answer, theirs stand in for it, so you need not copy them: write what is new. Only
+the instances that nothing above settles add to your score. You may also rewrite one of them whole.
+"""
+
+
 def parse_ideas(text: str) -> list[dict]:
     """Every `=== IDEA` block that holds a program."""
     out = []
@@ -617,7 +677,8 @@ def parse_ideas(text: str) -> list[dict]:
 
 def prompt(c: dict, lens: tuple[str, str], parents: list[dict] = ()) -> str:
     t = c["task"]
-    par = "".join(f"\nA PROGRAM TO IMPROVE OR COMBINE ({i['id']}; its reading is above):\n```python\n{i['code'].strip()}\n```\n" for i in parents)
+    par = PARENTS_NOTE if parents else ""
+    par += "".join(f"\nA PROGRAM TO IMPROVE OR COMBINE ({i['id']}; its reading is above):\n```python\n{i['code'].strip()}\n```\n" for i in parents)
     return IDEA_PROMPT.format(statement=t["statement"], output=t["output"], seconds=t["seconds"], max_chars=t["max_chars"], modules=modules(), board=board(c),
                               examples=examples(c), parents=par, lens=lens[0], hint=lens[1])
 
@@ -831,6 +892,8 @@ def angles(c: dict, n: int = 3) -> list[dict]:
         r = i["train"]
         done = "It settles every instance measured, which is evidence and no proof." if r["word"] == "settles all" else (
             f"It settles {r['new']} measured instances that nothing before it settled ({_pct(r['gain'])} of what was left), and holds as they grow.")
+        if r.get("whole", 0) > r["coverage"] + EPS:
+            done += f" Where it has no answer, those of {', '.join(p['id'] for p in lineage(c, i))} stand in for it."
         out.append({"id": i["id"].upper(), "technique": f"a measured idea ({i.get('lens') or 'session'})",
                     "idea": f"{i['mechanism']} {done} WHAT IT WOULD PROVE: {i.get('theorem') or 'state it'}\nTHE RECIPE:\n{i['code'].strip()}"[:9000],
                     "barriers": i.get("weak") or "not stated",

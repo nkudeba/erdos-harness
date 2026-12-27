@@ -140,12 +140,32 @@ are in `testB2/ideas-all.json`; the briefs, answers and finals are in `testB2/an
 
 **Defects found.**
 - **The COLD threshold.** It does not scale with the number of instances, so a program that settles 2 of 8 orders left reads COLD.
-- **No fallback.** The guided Latin-squares proposer chose SAT and exact searches in rounds 2 and 3. Seven of its eight programs scored
-  0-6%, because they ran out of time and returned nothing. Briefs should require the parent's answer as a fallback, or the harness
-  should supply one.
+- **No fallback.** The guided Latin-squares proposer chose SAT and exact searches in rounds 2 and 3. All eight programs scored 0-6%,
+  because a search that found nothing left them with no useful answer.
+  - *Corrected on 27 December.* This report first said that they ran out of time. A rerun of the eight on their 32 training orders
+    shows otherwise: the time limit stopped 6 of 256 runs. In 124 the program gave up and returned nothing, in 115 it returned a
+    single square, which scores 0, and 11 scored.
 - **Hand estimates are unreliable.** Proposers routinely claimed, by hand, to beat the best mark, and most did not when run. For
   example, a Zarankiewicz claim of 0.67 scored 0. Only the run counts.
 - **The sandbox worked.** One program used `__import__` and was refused, as designed.
+
+**Both defects are fixed (27 December).** The results above were measured before the fix and are not re-scored.
+- **The cut-off follows the sample** (`need`). An idea must newly settle about half the square root of the number of instances still
+  open: 2 of 8, 3 of 36, 5 of 72. The old rule was 3, whatever the number.
+- **A program has two fallbacks:**
+  - *Its parents' answers* stand in wherever it has none (`with_parents`). They count toward what the program covers, never toward
+    what is new.
+  - *A `solve` that yields* keeps the last certificate it handed in before its time ran out.
+- **Test B2's saved marks, read again with the new rules** (`tools/reread_new_rules.py`):
+  - Three of the 111 later ideas change, all on Hadamard, all from COLD to WARMER. One is the best program of the test. The other two
+    settled 2 of 10 and 2 of 14 on training sizes and nothing on the held-out ones.
+  - So WARMER is not more reliable than before: 11 of 21 beat round 1 (52%), against 10 of 18 (56%). It finds 11 of the 20 real
+    advances instead of 10.
+  - What the engine hands to its sessions does improve. It also asks for a held-out reading (`ranked`). On the guided Hadamard run the
+    old rule passed nothing on; the new one passes on the best program and neither false alarm. The other 13 runs do not change.
+  - The Latin-squares programs now cover 34% through their parents instead of 0-6%, and still read COLD. That is right: they found
+    nothing new. A fallback stops a failed search from hiding what is known. It makes no discovery.
+- **Caution.** The square-root rule was chosen after seeing the Hadamard case, so that case is no test of it.
 
 **Deviations from the protocol.**
 - **Round 1 was measured once.** These are time-limited random searches, and the same program measured twice differed by up to 0.006
