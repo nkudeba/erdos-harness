@@ -1,0 +1,10958 @@
+{
+"2/2": [
+{
+"k": 3,
+"n": 4,
+"avail": "Verified",
+"src": "Bush OA; Sperner"
+},
+{
+"k": 4,
+"n": 5,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 10,
+"n": 6,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 15,
+"n": 7,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 35,
+"n": 8,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 56,
+"n": 9,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 126,
+"n": 10,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 210,
+"n": 11,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 462,
+"n": 12,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 792,
+"n": 13,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 1716,
+"n": 14,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 3003,
+"n": 15,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 6435,
+"n": 16,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 11440,
+"n": 17,
+"avail": "Verified",
+"src": "Sperner"
+},
+{
+"k": 20000,
+"n": 18,
+"avail": "Verified",
+"src": "Sperner"
+}
+],
+"2/3": [
+{
+"k": 4,
+"n": 9,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 5,
+"n": 11,
+"avail": null,
+"src": "Derive from strength 3"
+},
+{
+"k": 7,
+"n": 12,
+"avail": null,
+"src": "simulated annealing (Cohen)"
+},
+{
+"k": 9,
+"n": 13,
+"avail": null,
+"src": "simulated annealing (Cohen)"
+},
+{
+"k": 10,
+"n": 14,
+"avail": null,
+"src": "simulated annealing (Cohen)"
+},
+{
+"k": 20,
+"n": 15,
+"avail": null,
+"src": "tabu search (Nurmela)"
+},
+{
+"k": 21,
+"n": 16,
+"avail": null,
+"src": "tabu search (Zekaoui)"
+},
+{
+"k": 29,
+"n": 17,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 46,
+"n": 18,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 49,
+"n": 19,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 63,
+"n": 20,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 93,
+"n": 21,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 107,
+"n": 22,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 138,
+"n": 23,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 199,
+"n": 24,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 216,
+"n": 25,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 288,
+"n": 26,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 435,
+"n": 27,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 449,
+"n": 28,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 610,
+"n": 29,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 878,
+"n": 30,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 964,
+"n": 31,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 1308,
+"n": 32,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 1964,
+"n": 33,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 2116,
+"n": 34,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 2700,
+"n": 35,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 3918,
+"n": 36,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 4457,
+"n": 37,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 5763,
+"n": 38,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 8329,
+"n": 39,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 9207,
+"n": 40,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 11898,
+"n": 41,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 17895,
+"n": 42,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+},
+{
+"k": 20000,
+"n": 43,
+"avail": null,
+"src": "CA Extender (TJ-AJ-AG)"
+}
+],
+"2/4": [
+{
+"k": 5,
+"n": 16,
+"avail": "Verified",
+"src": "Derive from strength 3; Bush OA"
+},
+{
+"k": 6,
+"n": 19,
+"avail": null,
+"src": "Fix 1 symbols (Meagher-Stevens)"
+},
+{
+"k": 7,
+"n": 21,
+"avail": null,
+"src": "simulated annealing (Cohen)"
+},
+{
+"k": 9,
+"n": 22,
+"avail": null,
+"src": "Fix 2 symbols (LCDST) postop TJ-SA"
+},
+{
+"k": 12,
+"n": 24,
+"avail": null,
+"src": "simulated annealing (CKRS)"
+},
+{
+"k": 13,
+"n": 25,
+"avail": null,
+"src": "simulated annealing (CKRS)"
+},
+{
+"k": 15,
+"n": 26,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 17,
+"n": 27,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 24,
+"n": 28,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 27,
+"n": 29,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 30,
+"n": 30,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 35,
+"n": 31,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 48,
+"n": 32,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 49,
+"n": 33,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 50,
+"n": 34,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 57,
+"n": 35,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 66,
+"n": 36,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 72,
+"n": 37,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 83,
+"n": 38,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 103,
+"n": 39,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 133,
+"n": 40,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 139,
+"n": 41,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 148,
+"n": 42,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 170,
+"n": 43,
+"avail": null,
+"src": "PCAxPCA postop TJ-SA"
+},
+{
+"k": 231,
+"n": 44,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 237,
+"n": 45,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 241,
+"n": 46,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 279,
+"n": 47,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 338,
+"n": 48,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 360,
+"n": 49,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 412,
+"n": 50,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 503,
+"n": 51,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 652,
+"n": 52,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 664,
+"n": 53,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 749,
+"n": 54,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 950,
+"n": 55,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 1134,
+"n": 56,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1251,
+"n": 57,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1377,
+"n": 58,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1626,
+"n": 59,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 2223,
+"n": 60,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 2280,
+"n": 61,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 2337,
+"n": 62,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 2655,
+"n": 63,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 3136,
+"n": 64,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 3431,
+"n": 65,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 3804,
+"n": 66,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 4647,
+"n": 67,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 6096,
+"n": 68,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 6321,
+"n": 69,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 6690,
+"n": 70,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 7896,
+"n": 71,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 10737,
+"n": 72,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 11025,
+"n": 73,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 11301,
+"n": 74,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 12960,
+"n": 75,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 16665,
+"n": 76,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 17239,
+"n": 77,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 19065,
+"n": 78,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 20000,
+"n": 79,
+"avail": null,
+"src": "PCAx2PCA"
+}
+],
+"2/5": [
+{
+"k": 6,
+"n": 25,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 7,
+"n": 29,
+"avail": null,
+"src": "Fix 1 symbols (Meagher-Stevens)"
+},
+{
+"k": 8,
+"n": 33,
+"avail": null,
+"src": "Fix 1 symbols (Meagher-Stevens)"
+},
+{
+"k": 9,
+"n": 35,
+"avail": null,
+"src": "simulated annealing (Cohen)"
+},
+{
+"k": 10,
+"n": 36,
+"avail": null,
+"src": "tabu search (Rouse-Lamarre)"
+},
+{
+"k": 11,
+"n": 37,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 13,
+"n": 38,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 14,
+"n": 39,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 21,
+"n": 40,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 35,
+"n": 45,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 36,
+"n": 46,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 38,
+"n": 48,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 43,
+"n": 49,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 45,
+"n": 50,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 47,
+"n": 51,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 52,
+"n": 53,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 54,
+"n": 54,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 55,
+"n": 55,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 61,
+"n": 56,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 69,
+"n": 57,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 77,
+"n": 58,
+"avail": null,
+"src": "PCAxPCA postop TJ-SA"
+},
+{
+"k": 83,
+"n": 59,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 125,
+"n": 60,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 126,
+"n": 62,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 146,
+"n": 64,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 220,
+"n": 65,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 224,
+"n": 68,
+"avail": null,
+"src": "PCAxPCA postop TJ-SA"
+},
+{
+"k": 252,
+"n": 69,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 262,
+"n": 70,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 273,
+"n": 71,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 301,
+"n": 73,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 312,
+"n": 74,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 440,
+"n": 75,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 441,
+"n": 77,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 451,
+"n": 78,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 485,
+"n": 79,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 730,
+"n": 80,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 750,
+"n": 81,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 794,
+"n": 83,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 897,
+"n": 84,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1289,
+"n": 85,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1292,
+"n": 87,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1324,
+"n": 88,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1509,
+"n": 89,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1535,
+"n": 90,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1600,
+"n": 91,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1638,
+"n": 92,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1813,
+"n": 93,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1887,
+"n": 94,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 2605,
+"n": 95,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 2625,
+"n": 97,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 2829,
+"n": 98,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 3049,
+"n": 99,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 4589,
+"n": 100,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 4620,
+"n": 102,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 4684,
+"n": 103,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 5255,
+"n": 104,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 7545,
+"n": 105,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 7734,
+"n": 106,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 8236,
+"n": 108,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 9274,
+"n": 109,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 9652,
+"n": 110,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 10061,
+"n": 111,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 11099,
+"n": 113,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 11508,
+"n": 114,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 15225,
+"n": 115,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 15600,
+"n": 116,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 16599,
+"n": 118,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 18680,
+"n": 119,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 20000,
+"n": 120,
+"avail": null,
+"src": "Direct product"
+}
+],
+"2/6": [
+{
+"k": 3,
+"n": 36,
+"avail": null,
+"src": "orthogonal array"
+},
+{
+"k": 4,
+"n": 37,
+"avail": null,
+"src": "simulated annealing (Cohen)"
+},
+{
+"k": 5,
+"n": 39,
+"avail": null,
+"src": "simulated annealing (Cohen)"
+},
+{
+"k": 6,
+"n": 41,
+"avail": null,
+"src": "tabu search (Nurmela)"
+},
+{
+"k": 8,
+"n": 42,
+"avail": null,
+"src": "tabu search (Nurmela)"
+},
+{
+"k": 9,
+"n": 46,
+"avail": null,
+"src": "Fix 1 symbols (Meagher-Stevens)"
+},
+{
+"k": 10,
+"n": 48,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 11,
+"n": 51,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 12,
+"n": 53,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 13,
+"n": 55,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 18,
+"n": 57,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 19,
+"n": 59,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 20,
+"n": 61,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 22,
+"n": 63,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 23,
+"n": 65,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 24,
+"n": 66,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 26,
+"n": 67,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 28,
+"n": 68,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 30,
+"n": 69,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 32,
+"n": 70,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 35,
+"n": 71,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 37,
+"n": 72,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 40,
+"n": 73,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 42,
+"n": 74,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 52,
+"n": 75,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 63,
+"n": 76,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 65,
+"n": 77,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 69,
+"n": 78,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 75,
+"n": 79,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 78,
+"n": 80,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 79,
+"n": 81,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 80,
+"n": 82,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 82,
+"n": 83,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 84,
+"n": 84,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 86,
+"n": 85,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 89,
+"n": 86,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 94,
+"n": 87,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 100,
+"n": 88,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 102,
+"n": 89,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 110,
+"n": 90,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 119,
+"n": 91,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 132,
+"n": 92,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 144,
+"n": 93,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 145,
+"n": 94,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 152,
+"n": 95,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 160,
+"n": 96,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 162,
+"n": 97,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 174,
+"n": 98,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 186,
+"n": 99,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 190,
+"n": 100,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 198,
+"n": 101,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 206,
+"n": 102,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 224,
+"n": 103,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 245,
+"n": 104,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 274,
+"n": 105,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 302,
+"n": 106,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 322,
+"n": 107,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 336,
+"n": 108,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 374,
+"n": 109,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 394,
+"n": 110,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 472,
+"n": 111,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 512,
+"n": 112,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 524,
+"n": 113,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 554,
+"n": 114,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 600,
+"n": 115,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 624,
+"n": 116,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 632,
+"n": 117,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 640,
+"n": 118,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 656,
+"n": 119,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 686,
+"n": 120,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 731,
+"n": 121,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 764,
+"n": 122,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 838,
+"n": 123,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 881,
+"n": 124,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 905,
+"n": 125,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 964,
+"n": 126,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1121,
+"n": 127,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1159,
+"n": 128,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1229,
+"n": 129,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1331,
+"n": 130,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1388,
+"n": 131,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1406,
+"n": 132,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1450,
+"n": 133,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1520,
+"n": 134,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1627,
+"n": 135,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1695,
+"n": 136,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1786,
+"n": 137,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1893,
+"n": 138,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 2068,
+"n": 139,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 2231,
+"n": 140,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 2482,
+"n": 141,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 2744,
+"n": 142,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 2943,
+"n": 143,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 3072,
+"n": 144,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 3328,
+"n": 145,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 3800,
+"n": 146,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 4032,
+"n": 147,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 4212,
+"n": 148,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 4478,
+"n": 149,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 4800,
+"n": 150,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 4992,
+"n": 151,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 5264,
+"n": 152,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 5546,
+"n": 153,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 5828,
+"n": 154,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 5906,
+"n": 155,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 5985,
+"n": 156,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 6012,
+"n": 157,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 6452,
+"n": 158,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 7275,
+"n": 159,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 7518,
+"n": 160,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 7789,
+"n": 161,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 8433,
+"n": 162,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 9134,
+"n": 163,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 9432,
+"n": 164,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 10314,
+"n": 165,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 10648,
+"n": 166,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 11154,
+"n": 167,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 11584,
+"n": 168,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 12146,
+"n": 169,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 13199,
+"n": 170,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 14333,
+"n": 171,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 15257,
+"n": 172,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 16153,
+"n": 173,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 17033,
+"n": 174,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 18534,
+"n": 175,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 19556,
+"n": 176,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 20000,
+"n": 177,
+"avail": null,
+"src": "Direct product generalized"
+}
+],
+"2/7": [
+{
+"k": 8,
+"n": 49,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 9,
+"n": 59,
+"avail": null,
+"src": "simulated annealing (CKRS)"
+},
+{
+"k": 10,
+"n": 61,
+"avail": null,
+"src": "Fix 1 symbols (Meagher-Stevens)"
+},
+{
+"k": 11,
+"n": 65,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 13,
+"n": 71,
+"avail": null,
+"src": "Fix 2 symbols (LCDST) postop NCK"
+},
+{
+"k": 14,
+"n": 76,
+"avail": null,
+"src": "Fix 2 symbols (LCDST) postop NCK"
+},
+{
+"k": 15,
+"n": 79,
+"avail": null,
+"src": "Fix 2 symbols (LCDST) postop TJ-SA"
+},
+{
+"k": 17,
+"n": 82,
+"avail": null,
+"src": "Fix 3 symbols (LCDST) postop TJ-SA"
+},
+{
+"k": 18,
+"n": 85,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 19,
+"n": 86,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 22,
+"n": 87,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 29,
+"n": 88,
+"avail": null,
+"src": "cover starter (Colbourn,Torres-Jimenez)"
+},
+{
+"k": 63,
+"n": 91,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 64,
+"n": 96,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 71,
+"n": 101,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 72,
+"n": 102,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 79,
+"n": 103,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 80,
+"n": 105,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 87,
+"n": 107,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 88,
+"n": 109,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 91,
+"n": 111,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 100,
+"n": 113,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 101,
+"n": 115,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 103,
+"n": 116,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 104,
+"n": 117,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 108,
+"n": 118,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 109,
+"n": 119,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 111,
+"n": 120,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 114,
+"n": 121,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 115,
+"n": 122,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 120,
+"n": 123,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 128,
+"n": 124,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 130,
+"n": 125,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 131,
+"n": 126,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 135,
+"n": 127,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 142,
+"n": 128,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 176,
+"n": 129,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 219,
+"n": 130,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 497,
+"n": 133,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 504,
+"n": 138,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 521,
+"n": 140,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 560,
+"n": 143,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 568,
+"n": 144,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 625,
+"n": 145,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 632,
+"n": 146,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 640,
+"n": 147,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 689,
+"n": 149,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 693,
+"n": 151,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 696,
+"n": 152,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 728,
+"n": 153,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 800,
+"n": 155,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 812,
+"n": 158,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 822,
+"n": 159,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 859,
+"n": 160,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 863,
+"n": 161,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 900,
+"n": 162,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 903,
+"n": 163,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 920,
+"n": 164,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 957,
+"n": 165,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1030,
+"n": 166,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1040,
+"n": 167,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 1071,
+"n": 169,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1136,
+"n": 170,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 1386,
+"n": 171,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 1736,
+"n": 172,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 3927,
+"n": 175,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 3976,
+"n": 180,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 4154,
+"n": 182,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 4424,
+"n": 185,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 4480,
+"n": 186,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 4928,
+"n": 187,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 4984,
+"n": 188,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 5056,
+"n": 189,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 5432,
+"n": 191,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 5467,
+"n": 193,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 5552,
+"n": 194,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 5824,
+"n": 195,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 6328,
+"n": 197,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 6412,
+"n": 200,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 6491,
+"n": 201,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 6797,
+"n": 202,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 6824,
+"n": 203,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 7119,
+"n": 204,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 7161,
+"n": 205,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 7280,
+"n": 206,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 7520,
+"n": 207,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 8120,
+"n": 208,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 8190,
+"n": 209,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 8204,
+"n": 210,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 8505,
+"n": 211,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 9016,
+"n": 212,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 10934,
+"n": 213,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 13776,
+"n": 214,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 20000,
+"n": 217,
+"avail": null,
+"src": "Direct product"
+}
+],
+"2/8": [
+{
+"k": 9,
+"n": 64,
+"avail": "Verified",
+"src": "Derive from strength 3; Bush OA"
+},
+{
+"k": 10,
+"n": 76,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 11,
+"n": 78,
+"avail": null,
+"src": "Fix 1 symbols (Meagher-Stevens)"
+},
+{
+"k": 13,
+"n": 84,
+"avail": null,
+"src": "Fix 2 symbols (LCDST) postop TJ-SA"
+},
+{
+"k": 15,
+"n": 96,
+"avail": null,
+"src": "Fix 2 symbols (LCDST) postop NCK"
+},
+{
+"k": 16,
+"n": 102,
+"avail": null,
+"src": "Fix 2 symbols (LCDST) postop NCK"
+},
+{
+"k": 18,
+"n": 104,
+"avail": null,
+"src": "Fix 3 symbols (LCDST) postop TJ-SA"
+},
+{
+"k": 19,
+"n": 107,
+"avail": null,
+"src": "Fix 3 symbols (LCDST) postop TJ-SA"
+},
+{
+"k": 20,
+"n": 108,
+"avail": null,
+"src": "Fix 3 symbols (LCDST) postop TJ-SA"
+},
+{
+"k": 22,
+"n": 112,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 24,
+"n": 113,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 26,
+"n": 114,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 28,
+"n": 115,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 30,
+"n": 119,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 80,
+"n": 120,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 81,
+"n": 126,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 89,
+"n": 132,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 90,
+"n": 133,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 98,
+"n": 134,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 99,
+"n": 135,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 113,
+"n": 140,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 115,
+"n": 143,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 117,
+"n": 144,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 121,
+"n": 148,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 123,
+"n": 151,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 131,
+"n": 152,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 138,
+"n": 154,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 143,
+"n": 155,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 154,
+"n": 160,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 156,
+"n": 161,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 163,
+"n": 163,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 170,
+"n": 164,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 173,
+"n": 165,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 174,
+"n": 166,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 175,
+"n": 167,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 197,
+"n": 168,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 216,
+"n": 169,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 233,
+"n": 170,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 251,
+"n": 171,
+"avail": null,
+"src": "PCAx2PCA postop TJ-SA"
+},
+{
+"k": 252,
+"n": 174,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 270,
+"n": 175,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 712,
+"n": 176,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 720,
+"n": 182,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 730,
+"n": 184,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 740,
+"n": 185,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 792,
+"n": 188,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 801,
+"n": 189,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 882,
+"n": 190,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 891,
+"n": 192,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 1008,
+"n": 196,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1024,
+"n": 199,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1040,
+"n": 200,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 1078,
+"n": 204,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 1113,
+"n": 206,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1121,
+"n": 207,
+"avail": null,
+"src": "Direct product generalized"
+},
+{
+"k": 1168,
+"n": 208,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1274,
+"n": 210,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 1287,
+"n": 212,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 1424,
+"n": 216,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1433,
+"n": 217,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 1456,
+"n": 219,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1520,
+"n": 220,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1544,
+"n": 221,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1552,
+"n": 222,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1560,
+"n": 223,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1752,
+"n": 224,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 1920,
+"n": 225,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 2072,
+"n": 226,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 2242,
+"n": 227,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 2258,
+"n": 229,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 2430,
+"n": 231,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 6344,
+"n": 232,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 6408,
+"n": 238,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 6588,
+"n": 240,
+"avail": null,
+"src": "simulated annealing (Torres-Jimenez)"
+},
+{
+"k": 6612,
+"n": 241,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 7056,
+"n": 244,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 7128,
+"n": 245,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 7840,
+"n": 246,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 7938,
+"n": 248,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 9000,
+"n": 252,
+"avail": null,
+"src": "PCAxPCA postop TJ-SA"
+},
+{
+"k": 9128,
+"n": 255,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 9256,
+"n": 256,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 9604,
+"n": 260,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 9702,
+"n": 261,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 9919,
+"n": 262,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 9991,
+"n": 263,
+"avail": null,
+"src": "PCAx2PCA"
+},
+{
+"k": 10424,
+"n": 264,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 11074,
+"n": 266,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 11088,
+"n": 267,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 11440,
+"n": 268,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 11466,
+"n": 270,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 12688,
+"n": 272,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 13016,
+"n": 275,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 13600,
+"n": 276,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 13792,
+"n": 277,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 13856,
+"n": 278,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 13920,
+"n": 279,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 15600,
+"n": 280,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 17088,
+"n": 281,
+"avail": null,
+"src": "Direct product"
+},
+{
+"k": 18448,
+"n": 282,
+"avail": null,
+"src": "PCAxPCA"
+},
+{
+"k": 20000,
+"n": 283,
+"avail": null,
+"src": "PCAx2PCA"
+}
+],
+"3/2": [
+{
+"k": 4,
+"n": 8,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 5,
+"n": 10,
+"avail": null,
+"src": "Derive from strength 4"
+},
+{
+"k": 11,
+"n": 12,
+"avail": null,
+"src": "Derive from strength 4"
+},
+{
+"k": 12,
+"n": 15,
+"avail": null,
+"src": "tabu search (Nurmela)"
+},
+{
+"k": 14,
+"n": 16,
+"avail": null,
+"src": "LFSR x-plication; Sloane"
+},
+{
+"k": 16,
+"n": 17,
+"avail": null,
+"src": "Derive from strength 4"
+},
+{
+"k": 20,
+"n": 18,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 22,
+"n": 19,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 23,
+"n": 20,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 25,
+"n": 21,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 26,
+"n": 22,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 30,
+"n": 23,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 38,
+"n": 24,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 44,
+"n": 25,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 46,
+"n": 26,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 49,
+"n": 27,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 52,
+"n": 28,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 55,
+"n": 29,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 57,
+"n": 30,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 68,
+"n": 31,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 88,
+"n": 32,
+"avail": null,
+"src": "Power CT11^2,T3c"
+},
+{
+"k": 121,
+"n": 33,
+"avail": null,
+"src": "Power CT11^2"
+},
+{
+"k": 123,
+"n": 35,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 127,
+"n": 36,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 140,
+"n": 37,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 142,
+"n": 39,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 146,
+"n": 40,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 163,
+"n": 41,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 180,
+"n": 42,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 242,
+"n": 43,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 243,
+"n": 44,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 246,
+"n": 45,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 256,
+"n": 46,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 262,
+"n": 47,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 280,
+"n": 48,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 352,
+"n": 49,
+"avail": null,
+"src": "Power CT11^3T7T3c"
+},
+{
+"k": 484,
+"n": 50,
+"avail": null,
+"src": "Power CT11^3,T7c"
+},
+{
+"k": 605,
+"n": 52,
+"avail": null,
+"src": "Power CT11^3,T6c"
+},
+{
+"k": 704,
+"n": 53,
+"avail": null,
+"src": "Power CT11^3T3T3c"
+},
+{
+"k": 968,
+"n": 54,
+"avail": null,
+"src": "Power CT11^3,T3c"
+},
+{
+"k": 1331,
+"n": 55,
+"avail": null,
+"src": "Power CT11^3"
+},
+{
+"k": 1332,
+"n": 59,
+"avail": null,
+"src": "Add a factor"
+},
+{
+"k": 1452,
+"n": 61,
+"avail": null,
+"src": "Power CT12^3,cT1T1"
+},
+{
+"k": 1584,
+"n": 64,
+"avail": null,
+"src": "Power CT12^3,cT1"
+},
+{
+"k": 1712,
+"n": 66,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 1936,
+"n": 67,
+"avail": null,
+"src": "Power CT11^4T7T7c"
+},
+{
+"k": 2662,
+"n": 68,
+"avail": null,
+"src": "Power CT11^4,cT9c"
+},
+{
+"k": 2816,
+"n": 70,
+"avail": null,
+"src": "Power CT11^4T3cT3cT7c"
+},
+{
+"k": 3872,
+"n": 71,
+"avail": null,
+"src": "Power CT11^4T7T3c"
+},
+{
+"k": 5324,
+"n": 72,
+"avail": null,
+"src": "Power CT11^4,T7c"
+},
+{
+"k": 6655,
+"n": 74,
+"avail": null,
+"src": "Power CT11^4,T6c"
+},
+{
+"k": 7744,
+"n": 75,
+"avail": null,
+"src": "Power CT11^4T3T3c"
+},
+{
+"k": 10000,
+"n": 76,
+"avail": null,
+"src": "Power CT11^4,T3c"
+}
+],
+"3/3": [
+{
+"k": 4,
+"n": 27,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 6,
+"n": 33,
+"avail": null,
+"src": "Chateauneuf-Kreher NRB"
+},
+{
+"k": 7,
+"n": 39,
+"avail": null,
+"src": "SAT Local Search (Hnich et al.)"
+},
+{
+"k": 8,
+"n": 42,
+"avail": null,
+"src": "cross-sum (CKRS)"
+},
+{
+"k": 14,
+"n": 45,
+"avail": null,
+"src": "Cover starter (Colbourn, Torres-Jimenez)"
+},
+{
+"k": 16,
+"n": 51,
+"avail": null,
+"src": "Cover starter (Colbourn, Torres-Jimenez)"
+},
+{
+"k": 17,
+"n": 58,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 20,
+"n": 59,
+"avail": null,
+"src": "simulated annealing (AG-TJ-H)"
+},
+{
+"k": 22,
+"n": 66,
+"avail": null,
+"src": "Cyclic (Colbourn)"
+},
+{
+"k": 26,
+"n": 69,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 28,
+"n": 75,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 32,
+"n": 81,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 39,
+"n": 87,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 40,
+"n": 89,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 46,
+"n": 93,
+"avail": null,
+"src": "Cover starter (Colbourn, Torres-Jimenez)"
+},
+{
+"k": 47,
+"n": 95,
+"avail": null,
+"src": "Cover starter (Colbourn, Torres-Jimenez)"
+},
+{
+"k": 48,
+"n": 97,
+"avail": null,
+"src": "Cover starter (Colbourn, Torres-Jimenez)"
+},
+{
+"k": 49,
+"n": 99,
+"avail": null,
+"src": "Cover starter (Colbourn, Torres-Jimenez)"
+},
+{
+"k": 52,
+"n": 102,
+"avail": null,
+"src": "simulated annealing (AG-TJ-H)"
+},
+{
+"k": 59,
+"n": 103,
+"avail": null,
+"src": "simulated annealing (AG-TJ-H)"
+},
+{
+"k": 60,
+"n": 104,
+"avail": null,
+"src": "simulated annealing (AG-TJ-H)"
+},
+{
+"k": 61,
+"n": 105,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 63,
+"n": 107,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 65,
+"n": 108,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 66,
+"n": 109,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 67,
+"n": 110,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 68,
+"n": 111,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 69,
+"n": 112,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 70,
+"n": 113,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 71,
+"n": 114,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 73,
+"n": 115,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 75,
+"n": 116,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 79,
+"n": 117,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 83,
+"n": 118,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 84,
+"n": 119,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 85,
+"n": 120,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 87,
+"n": 123,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 89,
+"n": 124,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 92,
+"n": 125,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 96,
+"n": 126,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 98,
+"n": 127,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 105,
+"n": 128,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 121,
+"n": 129,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 125,
+"n": 130,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 127,
+"n": 131,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 128,
+"n": 132,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 129,
+"n": 133,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 130,
+"n": 134,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 144,
+"n": 135,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 146,
+"n": 139,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 147,
+"n": 140,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 148,
+"n": 141,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 171,
+"n": 145,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 180,
+"n": 146,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 196,
+"n": 147,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 211,
+"n": 153,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 213,
+"n": 162,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 231,
+"n": 163,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 234,
+"n": 164,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 240,
+"n": 168,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 252,
+"n": 169,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 280,
+"n": 171,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 284,
+"n": 176,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 302,
+"n": 177,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 308,
+"n": 178,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 333,
+"n": 179,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 342,
+"n": 180,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 378,
+"n": 183,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 392,
+"n": 189,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 395,
+"n": 190,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 410,
+"n": 191,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 413,
+"n": 192,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 414,
+"n": 193,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 448,
+"n": 195,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 450,
+"n": 197,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 472,
+"n": 199,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 500,
+"n": 200,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 540,
+"n": 203,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 588,
+"n": 213,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 594,
+"n": 217,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 604,
+"n": 218,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 631,
+"n": 219,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 644,
+"n": 220,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 654,
+"n": 222,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 671,
+"n": 223,
+"avail": null,
+"src": "two-stage SA (TJ-AG-I)"
+},
+{
+"k": 674,
+"n": 224,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 702,
+"n": 225,
+"avail": null,
+"src": "Power CZ3-13.4-6.1-9.1"
+},
+{
+"k": 704,
+"n": 227,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1014,
+"n": 228,
+"avail": null,
+"src": "Power CZ3-13.5-6.1"
+},
+{
+"k": 1352,
+"n": 234,
+"avail": null,
+"src": "Power CZ3-13.5-8.1"
+},
+{
+"k": 1521,
+"n": 237,
+"avail": null,
+"src": "Power CZ3-13.5-9.1"
+},
+{
+"k": 1690,
+"n": 240,
+"avail": null,
+"src": "Power CZ3-13.5-10.1"
+},
+{
+"k": 2028,
+"n": 246,
+"avail": null,
+"src": "Power CZ3-13.5-12.1"
+},
+{
+"k": 2198,
+"n": 249,
+"avail": null,
+"src": "Power CZ3-14.6"
+},
+{
+"k": 2744,
+"n": 264,
+"avail": null,
+"src": "Power CZ3-16.3-14.1-14.1-14.1"
+},
+{
+"k": 3136,
+"n": 270,
+"avail": null,
+"src": "Power CZ3-16.4-14.1-14.1"
+},
+{
+"k": 3584,
+"n": 276,
+"avail": null,
+"src": "Power CZ3-16.5-14.1"
+},
+{
+"k": 4096,
+"n": 282,
+"avail": null,
+"src": "Power CZ3-16.6"
+},
+{
+"k": 4097,
+"n": 300,
+"avail": null,
+"src": "Add a factor"
+},
+{
+"k": 4352,
+"n": 303,
+"avail": null,
+"src": "Power CZ3-17.4-16.1-16.1"
+},
+{
+"k": 4608,
+"n": 306,
+"avail": null,
+"src": "Power CZ3-19.3-16.1-16.1-18.1"
+},
+{
+"k": 4788,
+"n": 308,
+"avail": null,
+"src": "Power CZ3-19.4-14.1-18.1"
+},
+{
+"k": 4864,
+"n": 312,
+"avail": null,
+"src": "Power CZ3-19.4-16.1-16.1"
+},
+{
+"k": 4896,
+"n": 313,
+"avail": null,
+"src": "Power CZ3-19.3-16.1-17.1-18.1"
+},
+{
+"k": 5472,
+"n": 314,
+"avail": null,
+"src": "Power CZ3-19.4-16.1-18.1"
+},
+{
+"k": 5776,
+"n": 320,
+"avail": null,
+"src": "Power CZ3-19.5-16.1"
+},
+{
+"k": 5814,
+"n": 321,
+"avail": null,
+"src": "Power CZ3-19.4-17.1-18.1"
+},
+{
+"k": 6498,
+"n": 322,
+"avail": null,
+"src": "Power CZ3-19.5-18.1"
+},
+{
+"k": 6859,
+"n": 328,
+"avail": null,
+"src": "Power CZ3-19.6"
+},
+{
+"k": 6860,
+"n": 330,
+"avail": null,
+"src": "Power CZ3-20.6"
+},
+{
+"k": 7168,
+"n": 348,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 8000,
+"n": 350,
+"avail": null,
+"src": "Power CZ3-23.3-20.1-20.1-20.1"
+},
+{
+"k": 8100,
+"n": 352,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 8233,
+"n": 354,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 8800,
+"n": 357,
+"avail": null,
+"src": "Power CZ3-23.3-20.1-20.1-22.1"
+},
+{
+"k": 8860,
+"n": 358,
+"avail": null,
+"src": "Power CZ3-23.1-22.4-20.1"
+},
+{
+"k": 9408,
+"n": 360,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 9409,
+"n": 362,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 9680,
+"n": 364,
+"avail": null,
+"src": "Power CZ3-23.3-22.2-20.1"
+},
+{
+"k": 9746,
+"n": 365,
+"avail": null,
+"src": "Power CZ3-23.1-22.5"
+},
+{
+"k": 10000,
+"n": 366,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+}
+],
+"3/4": [
+{
+"k": 6,
+"n": 64,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 8,
+"n": 88,
+"avail": null,
+"src": "Chateauneuf-Kreher NRB"
+},
+{
+"k": 10,
+"n": 100,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 11,
+"n": 110,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 12,
+"n": 120,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 18,
+"n": 124,
+"avail": null,
+"src": "Orthogoval affine planes; Torres Jimenez"
+},
+{
+"k": 21,
+"n": 127,
+"avail": null,
+"src": "Raaphorst-Moura-Stevens"
+},
+{
+"k": 22,
+"n": 136,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 38,
+"n": 152,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 42,
+"n": 184,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 46,
+"n": 191,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 50,
+"n": 192,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 52,
+"n": 211,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 54,
+"n": 212,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 55,
+"n": 227,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 84,
+"n": 232,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 98,
+"n": 253,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 99,
+"n": 269,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 100,
+"n": 272,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 101,
+"n": 277,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 102,
+"n": 280,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 103,
+"n": 281,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 104,
+"n": 282,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 105,
+"n": 283,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 106,
+"n": 284,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 126,
+"n": 286,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 129,
+"n": 287,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 130,
+"n": 288,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 140,
+"n": 290,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 152,
+"n": 292,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 154,
+"n": 298,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 162,
+"n": 316,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 191,
+"n": 326,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 197,
+"n": 333,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 200,
+"n": 334,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 230,
+"n": 349,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 240,
+"n": 361,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 336,
+"n": 364,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 338,
+"n": 389,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 339,
+"n": 395,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 343,
+"n": 397,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 4) WCS"
+},
+{
+"k": 360,
+"n": 400,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 366,
+"n": 403,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 390,
+"n": 404,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 397,
+"n": 405,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 400,
+"n": 406,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 407,
+"n": 412,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 3) WCS"
+},
+{
+"k": 415,
+"n": 415,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 432,
+"n": 416,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 441,
+"n": 417,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 442,
+"n": 418,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 443,
+"n": 421,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 4) WCS"
+},
+{
+"k": 490,
+"n": 424,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 516,
+"n": 427,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 522,
+"n": 433,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 4) WCS"
+},
+{
+"k": 541,
+"n": 436,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 3) WCS"
+},
+{
+"k": 560,
+"n": 439,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 2) WCS"
+},
+{
+"k": 624,
+"n": 442,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 675,
+"n": 445,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 762,
+"n": 460,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 779,
+"n": 471,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 798,
+"n": 472,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 816,
+"n": 475,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 3) WCS"
+},
+{
+"k": 827,
+"n": 478,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 6, 7) WCS"
+},
+{
+"k": 837,
+"n": 481,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 5) WCS"
+},
+{
+"k": 884,
+"n": 484,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 8) WCS"
+},
+{
+"k": 911,
+"n": 487,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 7) WCS"
+},
+{
+"k": 940,
+"n": 490,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 5, 7) WCS"
+},
+{
+"k": 978,
+"n": 493,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 5) WCS"
+},
+{
+"k": 1001,
+"n": 496,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 4) WCS"
+},
+{
+"k": 1032,
+"n": 499,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 3) WCS"
+},
+{
+"k": 1067,
+"n": 502,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 2) WCS"
+},
+{
+"k": 1160,
+"n": 505,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 0) WCS"
+},
+{
+"k": 1183,
+"n": 514,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 7) WCS"
+},
+{
+"k": 1202,
+"n": 517,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 6) WCS"
+},
+{
+"k": 1235,
+"n": 520,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 5) WCS"
+},
+{
+"k": 1291,
+"n": 523,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 7, 9) WCS"
+},
+{
+"k": 1323,
+"n": 526,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 7, 8) WCS"
+},
+{
+"k": 1353,
+"n": 529,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 2, 6) WCS"
+},
+{
+"k": 1396,
+"n": 532,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 2, 5) WCS"
+},
+{
+"k": 1491,
+"n": 535,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 2, 4) WCS"
+},
+{
+"k": 1530,
+"n": 538,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 2, 3) WCS"
+},
+{
+"k": 1539,
+"n": 541,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 6, 7) WCS"
+},
+{
+"k": 1652,
+"n": 544,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 9) WCS"
+},
+{
+"k": 1666,
+"n": 547,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 8) WCS"
+},
+{
+"k": 1696,
+"n": 550,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 7) WCS"
+},
+{
+"k": 1754,
+"n": 553,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 6) WCS"
+},
+{
+"k": 1810,
+"n": 556,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 5, 6) WCS"
+},
+{
+"k": 1868,
+"n": 559,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 4) WCS"
+},
+{
+"k": 1938,
+"n": 562,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 3) WCS"
+},
+{
+"k": 2016,
+"n": 565,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 2) WCS"
+},
+{
+"k": 2120,
+"n": 568,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 0) WCS"
+},
+{
+"k": 2148,
+"n": 574,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 8, 9) WCS"
+},
+{
+"k": 2179,
+"n": 577,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 3, 7) WCS"
+},
+{
+"k": 2225,
+"n": 580,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 7,11) WCS"
+},
+{
+"k": 2272,
+"n": 583,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 3, 5) WCS"
+},
+{
+"k": 2372,
+"n": 586,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 7, 9) WCS"
+},
+{
+"k": 2407,
+"n": 589,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 7) WCS"
+},
+{
+"k": 2480,
+"n": 592,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 6) WCS"
+},
+{
+"k": 2549,
+"n": 595,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 5) WCS"
+},
+{
+"k": 2626,
+"n": 598,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 4) WCS"
+},
+{
+"k": 2730,
+"n": 601,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 6, 8) WCS"
+},
+{
+"k": 2871,
+"n": 604,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0,10) WCS"
+},
+{
+"k": 2921,
+"n": 607,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 9) WCS"
+},
+{
+"k": 2985,
+"n": 610,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 8) WCS"
+},
+{
+"k": 3062,
+"n": 613,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 5, 8) WCS"
+},
+{
+"k": 3134,
+"n": 616,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 5, 7) WCS"
+},
+{
+"k": 3269,
+"n": 619,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 5, 6) WCS"
+},
+{
+"k": 3422,
+"n": 622,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 4) WCS"
+},
+{
+"k": 3498,
+"n": 625,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 3) WCS"
+},
+{
+"k": 3591,
+"n": 628,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 2) WCS"
+},
+{
+"k": 3969,
+"n": 631,
+"avail": null,
+"src": "CPHF IPO 10 (WCS)"
+},
+{
+"k": 4093,
+"n": 646,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 3, 5) WCS"
+},
+{
+"k": 4237,
+"n": 649,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 3, 4) WCS"
+},
+{
+"k": 4346,
+"n": 652,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 1,11) WCS"
+},
+{
+"k": 4426,
+"n": 655,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 2, 6) WCS"
+},
+{
+"k": 4601,
+"n": 658,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 2, 5) WCS"
+},
+{
+"k": 4728,
+"n": 661,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 2, 4) WCS"
+},
+{
+"k": 5184,
+"n": 664,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0,11) WCS"
+},
+{
+"k": 5193,
+"n": 667,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0,10) WCS"
+},
+{
+"k": 5261,
+"n": 670,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0, 9) WCS"
+},
+{
+"k": 5366,
+"n": 673,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0, 8) WCS"
+},
+{
+"k": 5495,
+"n": 676,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 4,12) WCS"
+},
+{
+"k": 5712,
+"n": 679,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0, 6) WCS"
+},
+{
+"k": 5935,
+"n": 682,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0, 5) WCS"
+},
+{
+"k": 6158,
+"n": 685,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0, 4) WCS"
+},
+{
+"k": 6335,
+"n": 688,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0, 3) WCS"
+},
+{
+"k": 6465,
+"n": 691,
+"avail": null,
+"src": "Restricted CPHF Ext 11( 0, 2) WCS"
+},
+{
+"k": 7523,
+"n": 694,
+"avail": null,
+"src": "CPHF IPO 11 (WCS)"
+},
+{
+"k": 7684,
+"n": 712,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 3, 4) WCS"
+},
+{
+"k": 7911,
+"n": 715,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 2, 7) WCS"
+},
+{
+"k": 8064,
+"n": 718,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 2, 6) WCS"
+},
+{
+"k": 8348,
+"n": 721,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 2, 5) WCS"
+},
+{
+"k": 8892,
+"n": 724,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 0,12) WCS"
+},
+{
+"k": 8983,
+"n": 727,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 2, 3) WCS"
+},
+{
+"k": 9301,
+"n": 730,
+"avail": null,
+"src": "Restricted CPHF Ext 13( 6, 7) WCS"
+},
+{
+"k": 9648,
+"n": 733,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 0, 9) WCS"
+},
+{
+"k": 9895,
+"n": 736,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 0, 8) WCS"
+},
+{
+"k": 10000,
+"n": 739,
+"avail": null,
+"src": "Restricted CPHF Ext 12( 0, 7) WCS"
+}
+],
+"3/5": [
+{
+"k": 6,
+"n": 125,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 7,
+"n": 170,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 10,
+"n": 185,
+"avail": null,
+"src": "Chateauneuf-Kreher NRB"
+},
+{
+"k": 12,
+"n": 225,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 24,
+"n": 245,
+"avail": null,
+"src": "SCPHF (Sherwood-Martirosyan-Colbourn)"
+},
+{
+"k": 31,
+"n": 249,
+"avail": null,
+"src": "Raaphorst-Moura-Stevens"
+},
+{
+"k": 36,
+"n": 349,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 52,
+"n": 365,
+"avail": null,
+"src": "SCPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 55,
+"n": 373,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 62,
+"n": 385,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 82,
+"n": 404,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 96,
+"n": 465,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 99,
+"n": 469,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 104,
+"n": 473,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 155,
+"n": 485,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 156,
+"n": 544,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 170,
+"n": 565,
+"avail": null,
+"src": "Path-Restricted SCPHF RE (CLS)"
+},
+{
+"k": 175,
+"n": 569,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 187,
+"n": 573,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 193,
+"n": 585,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 197,
+"n": 593,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 1, 3) WCS"
+},
+{
+"k": 236,
+"n": 597,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 240,
+"n": 605,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 241,
+"n": 613,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 0, 3) WCS"
+},
+{
+"k": 246,
+"n": 617,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 0, 2) WCS"
+},
+{
+"k": 298,
+"n": 621,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 310,
+"n": 665,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 3, 6) WCS"
+},
+{
+"k": 322,
+"n": 669,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 3, 5) WCS"
+},
+{
+"k": 351,
+"n": 673,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 362,
+"n": 685,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 6) WCS"
+},
+{
+"k": 373,
+"n": 689,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 5) WCS"
+},
+{
+"k": 382,
+"n": 693,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 4) WCS"
+},
+{
+"k": 386,
+"n": 697,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 3) WCS"
+},
+{
+"k": 408,
+"n": 705,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 6) WCS"
+},
+{
+"k": 424,
+"n": 709,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 5) WCS"
+},
+{
+"k": 429,
+"n": 713,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 4) WCS"
+},
+{
+"k": 439,
+"n": 717,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 3) WCS"
+},
+{
+"k": 500,
+"n": 721,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 505,
+"n": 725,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 6) WCS"
+},
+{
+"k": 519,
+"n": 729,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 5) WCS"
+},
+{
+"k": 530,
+"n": 733,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 4) WCS"
+},
+{
+"k": 548,
+"n": 737,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 3) WCS"
+},
+{
+"k": 557,
+"n": 741,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 2) WCS"
+},
+{
+"k": 618,
+"n": 745,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 651,
+"n": 765,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 775,
+"n": 769,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 785,
+"n": 805,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 7) WCS"
+},
+{
+"k": 806,
+"n": 809,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 6) WCS"
+},
+{
+"k": 825,
+"n": 813,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 5) WCS"
+},
+{
+"k": 845,
+"n": 817,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 4) WCS"
+},
+{
+"k": 863,
+"n": 821,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 3) WCS"
+},
+{
+"k": 891,
+"n": 825,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 7) WCS"
+},
+{
+"k": 905,
+"n": 829,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 6) WCS"
+},
+{
+"k": 941,
+"n": 833,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 5) WCS"
+},
+{
+"k": 961,
+"n": 837,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 4) WCS"
+},
+{
+"k": 979,
+"n": 841,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 3) WCS"
+},
+{
+"k": 1083,
+"n": 845,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 7) WCS"
+},
+{
+"k": 1111,
+"n": 849,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 6) WCS"
+},
+{
+"k": 1129,
+"n": 853,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 5) WCS"
+},
+{
+"k": 1164,
+"n": 857,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 4) WCS"
+},
+{
+"k": 1181,
+"n": 861,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 3) WCS"
+},
+{
+"k": 1212,
+"n": 865,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 2) WCS"
+},
+{
+"k": 1291,
+"n": 869,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 0) WCS"
+},
+{
+"k": 1309,
+"n": 893,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 6) WCS"
+},
+{
+"k": 1340,
+"n": 897,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 5) WCS"
+},
+{
+"k": 1419,
+"n": 905,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 8) WCS"
+},
+{
+"k": 1469,
+"n": 909,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 7) WCS"
+},
+{
+"k": 1509,
+"n": 913,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 6) WCS"
+},
+{
+"k": 1541,
+"n": 917,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 5) WCS"
+},
+{
+"k": 1570,
+"n": 921,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 4) WCS"
+},
+{
+"k": 1609,
+"n": 925,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 8) WCS"
+},
+{
+"k": 1689,
+"n": 929,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 7) WCS"
+},
+{
+"k": 1719,
+"n": 933,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 6) WCS"
+},
+{
+"k": 1767,
+"n": 937,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 5) WCS"
+},
+{
+"k": 1806,
+"n": 941,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 4) WCS"
+},
+{
+"k": 1873,
+"n": 945,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 3) WCS"
+},
+{
+"k": 1884,
+"n": 949,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 7) WCS"
+},
+{
+"k": 1923,
+"n": 953,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 6) WCS"
+},
+{
+"k": 1975,
+"n": 957,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 5) WCS"
+},
+{
+"k": 2043,
+"n": 961,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 4) WCS"
+},
+{
+"k": 2290,
+"n": 965,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 8) WCS"
+},
+{
+"k": 2317,
+"n": 969,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 7) WCS"
+},
+{
+"k": 2352,
+"n": 973,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 6) WCS"
+},
+{
+"k": 2407,
+"n": 977,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 5) WCS"
+},
+{
+"k": 2461,
+"n": 981,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 4) WCS"
+},
+{
+"k": 2556,
+"n": 985,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 3) WCS"
+},
+{
+"k": 2586,
+"n": 989,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 2) WCS"
+},
+{
+"k": 2702,
+"n": 993,
+"avail": null,
+"src": "CPHF IPO 8 (WCS)"
+},
+{
+"k": 2722,
+"n": 1017,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 4, 6) WCS"
+},
+{
+"k": 2772,
+"n": 1021,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 4, 5) WCS"
+},
+{
+"k": 2790,
+"n": 1025,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 9) WCS"
+},
+{
+"k": 2896,
+"n": 1029,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 8) WCS"
+},
+{
+"k": 3113,
+"n": 1033,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 7) WCS"
+},
+{
+"k": 3171,
+"n": 1037,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 6) WCS"
+},
+{
+"k": 3217,
+"n": 1041,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 5) WCS"
+},
+{
+"k": 3243,
+"n": 1045,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 3, 4) WCS"
+},
+{
+"k": 3305,
+"n": 1049,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 2, 8) WCS"
+},
+{
+"k": 3535,
+"n": 1053,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 2, 7) WCS"
+},
+{
+"k": 3629,
+"n": 1057,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 2, 6) WCS"
+},
+{
+"k": 3660,
+"n": 1061,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 2, 5) WCS"
+},
+{
+"k": 3738,
+"n": 1065,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 1, 9) WCS"
+},
+{
+"k": 3784,
+"n": 1069,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 1, 8) WCS"
+},
+{
+"k": 3831,
+"n": 1073,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 1, 7) WCS"
+},
+{
+"k": 4041,
+"n": 1077,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 1, 6) WCS"
+},
+{
+"k": 4102,
+"n": 1081,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 1, 5) WCS"
+},
+{
+"k": 4571,
+"n": 1085,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 9) WCS"
+},
+{
+"k": 4644,
+"n": 1089,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 8) WCS"
+},
+{
+"k": 4746,
+"n": 1093,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 7) WCS"
+},
+{
+"k": 4760,
+"n": 1097,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 6) WCS"
+},
+{
+"k": 4817,
+"n": 1101,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 5) WCS"
+},
+{
+"k": 4878,
+"n": 1105,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 4) WCS"
+},
+{
+"k": 5015,
+"n": 1109,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 3) WCS"
+},
+{
+"k": 5147,
+"n": 1113,
+"avail": null,
+"src": "Restricted CPHF Ext 9( 0, 2) WCS"
+},
+{
+"k": 5683,
+"n": 1117,
+"avail": null,
+"src": "CPHF IPO 9 (WCS)"
+},
+{
+"k": 5685,
+"n": 1149,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 3, 9) WCS"
+},
+{
+"k": 5836,
+"n": 1153,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 3, 8) WCS"
+},
+{
+"k": 6001,
+"n": 1157,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 3, 7) WCS"
+},
+{
+"k": 6129,
+"n": 1161,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 3, 6) WCS"
+},
+{
+"k": 6326,
+"n": 1165,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 3, 5) WCS"
+},
+{
+"k": 6503,
+"n": 1169,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 9) WCS"
+},
+{
+"k": 6693,
+"n": 1173,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 8) WCS"
+},
+{
+"k": 6887,
+"n": 1177,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 7) WCS"
+},
+{
+"k": 7084,
+"n": 1181,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 6) WCS"
+},
+{
+"k": 7276,
+"n": 1185,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 5) WCS"
+},
+{
+"k": 7470,
+"n": 1189,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 4) WCS"
+},
+{
+"k": 7574,
+"n": 1193,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 2, 3) WCS"
+},
+{
+"k": 7709,
+"n": 1197,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 1, 7) WCS"
+},
+{
+"k": 7941,
+"n": 1201,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 1, 6) WCS"
+},
+{
+"k": 8979,
+"n": 1205,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0,10) WCS"
+},
+{
+"k": 9007,
+"n": 1209,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 9) WCS"
+},
+{
+"k": 9180,
+"n": 1213,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 8) WCS"
+},
+{
+"k": 9395,
+"n": 1217,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 7) WCS"
+},
+{
+"k": 9517,
+"n": 1221,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 6) WCS"
+},
+{
+"k": 9727,
+"n": 1225,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 5) WCS"
+},
+{
+"k": 10000,
+"n": 1229,
+"avail": null,
+"src": "Restricted CPHF Ext 10( 0, 4) WCS"
+}
+],
+"3/6": [
+{
+"k": 4,
+"n": 216,
+"avail": null,
+"src": "Derive from strength 4"
+},
+{
+"k": 5,
+"n": 240,
+"avail": null,
+"src": "cross-sum (CKRS)"
+},
+{
+"k": 6,
+"n": 258,
+"avail": null,
+"src": "cross-sum (CKRS)"
+},
+{
+"k": 7,
+"n": 290,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 8,
+"n": 301,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 9,
+"n": 361,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 10,
+"n": 380,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 11,
+"n": 420,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 12,
+"n": 463,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 13,
+"n": 490,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 14,
+"n": 498,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling postop NCK"
+},
+{
+"k": 15,
+"n": 506,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling postop NCK"
+},
+{
+"k": 16,
+"n": 510,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling postop NCK"
+},
+{
+"k": 17,
+"n": 549,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 18,
+"n": 591,
+"avail": null,
+"src": "Torres Jimenez"
+},
+{
+"k": 20,
+"n": 620,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 104,
+"n": 624,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 122,
+"n": 726,
+"avail": null,
+"src": "Cyclotomy (Torres-Jimenez)"
+},
+{
+"k": 128,
+"n": 762,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 152,
+"n": 906,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 164,
+"n": 978,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 170,
+"n": 1020,
+"avail": null,
+"src": "Cyclotomy (Torres-Jimenez)"
+},
+{
+"k": 172,
+"n": 1049,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 178,
+"n": 1054,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 188,
+"n": 1059,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 200,
+"n": 1064,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 204,
+"n": 1069,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 208,
+"n": 1074,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 220,
+"n": 1176,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 238,
+"n": 1181,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 244,
+"n": 1186,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 256,
+"n": 1222,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 264,
+"n": 1270,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 268,
+"n": 1276,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 272,
+"n": 1282,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 296,
+"n": 1286,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 316,
+"n": 1306,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 344,
+"n": 1318,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 356,
+"n": 1330,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 372,
+"n": 1336,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 392,
+"n": 1342,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 404,
+"n": 1348,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 416,
+"n": 1350,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 424,
+"n": 1370,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 504,
+"n": 1405,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 520,
+"n": 1422,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 552,
+"n": 1427,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 624,
+"n": 1440,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 664,
+"n": 1463,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 728,
+"n": 1488,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 832,
+"n": 1499,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 854,
+"n": 1616,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 976,
+"n": 1627,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 992,
+"n": 1663,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1024,
+"n": 1670,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1040,
+"n": 1690,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1098,
+"n": 1773,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1144,
+"n": 1778,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1220,
+"n": 1792,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1240,
+"n": 1828,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1280,
+"n": 1836,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1855,
+"n": 1869,
+"avail": null,
+"src": "perfect hash family3,1855,104"
+},
+{
+"k": 1856,
+"n": 2049,
+"avail": null,
+"src": "Add a factor"
+},
+{
+"k": 1868,
+"n": 2056,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1872,
+"n": 2061,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 1952,
+"n": 2066,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 2492,
+"n": 2073,
+"avail": null,
+"src": "perfect hash family3,2906,122T18"
+},
+{
+"k": 2600,
+"n": 2145,
+"avail": null,
+"src": "perfect hash family3,3125,125T21"
+},
+{
+"k": 2788,
+"n": 2169,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 2907,
+"n": 2175,
+"avail": null,
+"src": "perfect hash family3,2978,123S3"
+},
+{
+"k": 2964,
+"n": 2182,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 3008,
+"n": 2195,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 3052,
+"n": 2208,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 3096,
+"n": 2221,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 3560,
+"n": 2226,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 4008,
+"n": 2240,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 4264,
+"n": 2254,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 4328,
+"n": 2268,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 4392,
+"n": 2282,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 4456,
+"n": 2296,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 4584,
+"n": 2310,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 4984,
+"n": 2311,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 5304,
+"n": 2326,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 5384,
+"n": 2341,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 5464,
+"n": 2356,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 5720,
+"n": 2366,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 6448,
+"n": 2382,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 6864,
+"n": 2398,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 6968,
+"n": 2414,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 7072,
+"n": 2430,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 7176,
+"n": 2446,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 7384,
+"n": 2462,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 7592,
+"n": 2478,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 10000,
+"n": 2492,
+"avail": null,
+"src": "Power CT100^2"
+}
+],
+"3/7": [
+{
+"k": 8,
+"n": 343,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 9,
+"n": 472,
+"avail": null,
+"src": "simulated annealing (CKRS)"
+},
+{
+"k": 10,
+"n": 479,
+"avail": null,
+"src": "simulated annealing (CKRS)"
+},
+{
+"k": 16,
+"n": 637,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 45,
+"n": 679,
+"avail": null,
+"src": "SCPHF LFSR (TJ-IM)"
+},
+{
+"k": 57,
+"n": 685,
+"avail": null,
+"src": "Raaphorst-Moura-Stevens"
+},
+{
+"k": 64,
+"n": 973,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 80,
+"n": 1009,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 90,
+"n": 1015,
+"avail": null,
+"src": "SCPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 94,
+"n": 1027,
+"avail": null,
+"src": "CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 114,
+"n": 1141,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 170,
+"n": 1183,
+"avail": null,
+"src": "Cyclotomy (Torres-Jimenez)"
+},
+{
+"k": 200,
+"n": 1309,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 209,
+"n": 1321,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 241,
+"n": 1351,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 264,
+"n": 1369,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 399,
+"n": 1435,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 400,
+"n": 1566,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 461,
+"n": 1615,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 471,
+"n": 1645,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 502,
+"n": 1663,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 650,
+"n": 1687,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 713,
+"n": 1711,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 753,
+"n": 1855,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 798,
+"n": 1861,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 810,
+"n": 1891,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 838,
+"n": 1897,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 952,
+"n": 1909,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 1002,
+"n": 1939,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 6) WCS"
+},
+{
+"k": 1015,
+"n": 1945,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 5) WCS"
+},
+{
+"k": 1026,
+"n": 1951,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 4) WCS"
+},
+{
+"k": 1200,
+"n": 1957,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 1204,
+"n": 1999,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 3) WCS"
+},
+{
+"k": 1300,
+"n": 2005,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 1473,
+"n": 2023,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 6) WCS"
+},
+{
+"k": 1504,
+"n": 2029,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 5) WCS"
+},
+{
+"k": 1517,
+"n": 2035,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 4) WCS"
+},
+{
+"k": 1534,
+"n": 2041,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 3) WCS"
+},
+{
+"k": 1556,
+"n": 2047,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 2) WCS"
+},
+{
+"k": 1700,
+"n": 2053,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 1739,
+"n": 2191,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 4, 7) WCS"
+},
+{
+"k": 1786,
+"n": 2197,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 4, 6) WCS"
+},
+{
+"k": 1816,
+"n": 2203,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 4, 5) WCS"
+},
+{
+"k": 2077,
+"n": 2233,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 7) WCS"
+},
+{
+"k": 2117,
+"n": 2239,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 6) WCS"
+},
+{
+"k": 2159,
+"n": 2245,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 5) WCS"
+},
+{
+"k": 2180,
+"n": 2251,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 4) WCS"
+},
+{
+"k": 2451,
+"n": 2275,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 2793,
+"n": 2281,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 2814,
+"n": 2317,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 7) WCS"
+},
+{
+"k": 2874,
+"n": 2323,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 6) WCS"
+},
+{
+"k": 2901,
+"n": 2329,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 5) WCS"
+},
+{
+"k": 2949,
+"n": 2335,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 4) WCS"
+},
+{
+"k": 3003,
+"n": 2341,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 3) WCS"
+},
+{
+"k": 3040,
+"n": 2347,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 2) WCS"
+},
+{
+"k": 3739,
+"n": 2359,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 7) WCS"
+},
+{
+"k": 3753,
+"n": 2365,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 6) WCS"
+},
+{
+"k": 3767,
+"n": 2371,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 5) WCS"
+},
+{
+"k": 3805,
+"n": 2377,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 4) WCS"
+},
+{
+"k": 3853,
+"n": 2383,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 3) WCS"
+},
+{
+"k": 3928,
+"n": 2389,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 2) WCS"
+},
+{
+"k": 4113,
+"n": 2395,
+"avail": null,
+"src": "CPHF IPO 7 (WCS)"
+},
+{
+"k": 4255,
+"n": 2527,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 8) WCS"
+},
+{
+"k": 4286,
+"n": 2533,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 7) WCS"
+},
+{
+"k": 4381,
+"n": 2539,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 6) WCS"
+},
+{
+"k": 4539,
+"n": 2545,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 5) WCS"
+},
+{
+"k": 5005,
+"n": 2569,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 8) WCS"
+},
+{
+"k": 5068,
+"n": 2575,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 7) WCS"
+},
+{
+"k": 5126,
+"n": 2581,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 6) WCS"
+},
+{
+"k": 5239,
+"n": 2587,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 5) WCS"
+},
+{
+"k": 5358,
+"n": 2593,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 4) WCS"
+},
+{
+"k": 5893,
+"n": 2611,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 8) WCS"
+},
+{
+"k": 6012,
+"n": 2617,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 7) WCS"
+},
+{
+"k": 6065,
+"n": 2623,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 6) WCS"
+},
+{
+"k": 6251,
+"n": 2629,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 5) WCS"
+},
+{
+"k": 6351,
+"n": 2635,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 4) WCS"
+},
+{
+"k": 6505,
+"n": 2641,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 3) WCS"
+},
+{
+"k": 6802,
+"n": 2653,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 8) WCS"
+},
+{
+"k": 6856,
+"n": 2659,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 7) WCS"
+},
+{
+"k": 6972,
+"n": 2665,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 6) WCS"
+},
+{
+"k": 7169,
+"n": 2671,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 5) WCS"
+},
+{
+"k": 7351,
+"n": 2677,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 4) WCS"
+},
+{
+"k": 7357,
+"n": 2683,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 3) WCS"
+},
+{
+"k": 7480,
+"n": 2689,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 1, 2) WCS"
+},
+{
+"k": 8924,
+"n": 2695,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 8) WCS"
+},
+{
+"k": 8952,
+"n": 2701,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 7) WCS"
+},
+{
+"k": 8989,
+"n": 2707,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 6) WCS"
+},
+{
+"k": 9060,
+"n": 2713,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 5) WCS"
+},
+{
+"k": 9152,
+"n": 2719,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 4) WCS"
+},
+{
+"k": 9211,
+"n": 2725,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 3) WCS"
+},
+{
+"k": 9382,
+"n": 2731,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 0, 2) WCS"
+},
+{
+"k": 10000,
+"n": 2737,
+"avail": null,
+"src": "CPHF IPO 8 (WCS)"
+}
+],
+"3/8": [
+{
+"k": 10,
+"n": 512,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 18,
+"n": 960,
+"avail": null,
+"src": "Chateauneuf-Kreher doubling"
+},
+{
+"k": 66,
+"n": 1016,
+"avail": null,
+"src": "Orthogoval affine planes"
+},
+{
+"k": 73,
+"n": 1023,
+"avail": null,
+"src": "Raaphorst-Moura-Stevens"
+},
+{
+"k": 75,
+"n": 1447,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 91,
+"n": 1455,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 110,
+"n": 1520,
+"avail": null,
+"src": "SCPHF Conditional Expectation (CLS)"
+},
+{
+"k": 117,
+"n": 1534,
+"avail": null,
+"src": "CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 194,
+"n": 1552,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 200,
+"n": 1912,
+"avail": null,
+"src": "Path-Restricted SCPHF RE (CLS)"
+},
+{
+"k": 242,
+"n": 1936,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 290,
+"n": 2024,
+"avail": null,
+"src": "SCPHF Conditional Expectation (CLS)"
+},
+{
+"k": 302,
+"n": 2045,
+"avail": null,
+"src": "CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 584,
+"n": 2192,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 586,
+"n": 2317,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 623,
+"n": 2472,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 1, 5) WCS"
+},
+{
+"k": 627,
+"n": 2479,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 1, 4) WCS"
+},
+{
+"k": 637,
+"n": 2486,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 1, 3) WCS"
+},
+{
+"k": 640,
+"n": 2492,
+"avail": null,
+"src": "Cohen-Colbourn-Ling"
+},
+{
+"k": 644,
+"n": 2493,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 1, 2) WCS"
+},
+{
+"k": 793,
+"n": 2528,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 0, 5) WCS"
+},
+{
+"k": 813,
+"n": 2535,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 0, 4) WCS"
+},
+{
+"k": 823,
+"n": 2542,
+"avail": null,
+"src": "Restricted CPHF Ext 5( 0, 3) WCS"
+},
+{
+"k": 841,
+"n": 2556,
+"avail": null,
+"src": "CPHF IPO 5 (WCS)"
+},
+{
+"k": 1001,
+"n": 2808,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 4, 6) WCS"
+},
+{
+"k": 1004,
+"n": 2815,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 4, 5) WCS"
+},
+{
+"k": 1223,
+"n": 2864,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 3, 6) WCS"
+},
+{
+"k": 1226,
+"n": 2871,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 3, 5) WCS"
+},
+{
+"k": 1258,
+"n": 2878,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 3, 4) WCS"
+},
+{
+"k": 1481,
+"n": 2920,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 6) WCS"
+},
+{
+"k": 1501,
+"n": 2927,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 5) WCS"
+},
+{
+"k": 1524,
+"n": 2934,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 4) WCS"
+},
+{
+"k": 1557,
+"n": 2941,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 2, 3) WCS"
+},
+{
+"k": 1734,
+"n": 2976,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 6) WCS"
+},
+{
+"k": 1750,
+"n": 2983,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 5) WCS"
+},
+{
+"k": 1759,
+"n": 2990,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 4) WCS"
+},
+{
+"k": 1776,
+"n": 2997,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 3) WCS"
+},
+{
+"k": 1789,
+"n": 3004,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 1, 2) WCS"
+},
+{
+"k": 2234,
+"n": 3032,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 6) WCS"
+},
+{
+"k": 2259,
+"n": 3039,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 5) WCS"
+},
+{
+"k": 2276,
+"n": 3046,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 4) WCS"
+},
+{
+"k": 2313,
+"n": 3053,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 3) WCS"
+},
+{
+"k": 2331,
+"n": 3060,
+"avail": null,
+"src": "Restricted CPHF Ext 6( 0, 2) WCS"
+},
+{
+"k": 2409,
+"n": 3067,
+"avail": null,
+"src": "CPHF IPO 6 (WCS)"
+},
+{
+"k": 2725,
+"n": 3312,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 4, 7) WCS"
+},
+{
+"k": 2795,
+"n": 3319,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 4, 6) WCS"
+},
+{
+"k": 2833,
+"n": 3326,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 4, 5) WCS"
+},
+{
+"k": 3212,
+"n": 3368,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 7) WCS"
+},
+{
+"k": 3288,
+"n": 3375,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 6) WCS"
+},
+{
+"k": 3385,
+"n": 3382,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 5) WCS"
+},
+{
+"k": 3404,
+"n": 3389,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 3, 4) WCS"
+},
+{
+"k": 3846,
+"n": 3424,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 7) WCS"
+},
+{
+"k": 3894,
+"n": 3431,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 6) WCS"
+},
+{
+"k": 3946,
+"n": 3438,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 5) WCS"
+},
+{
+"k": 4023,
+"n": 3445,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 4) WCS"
+},
+{
+"k": 4063,
+"n": 3452,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 2, 3) WCS"
+},
+{
+"k": 4672,
+"n": 3480,
+"avail": null,
+"src": "LFSR x-plication"
+},
+{
+"k": 4683,
+"n": 3508,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 3) WCS"
+},
+{
+"k": 4807,
+"n": 3515,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 1, 2) WCS"
+},
+{
+"k": 6086,
+"n": 3536,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 7) WCS"
+},
+{
+"k": 6102,
+"n": 3543,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 6) WCS"
+},
+{
+"k": 6123,
+"n": 3550,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 5) WCS"
+},
+{
+"k": 6143,
+"n": 3557,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 4) WCS"
+},
+{
+"k": 6156,
+"n": 3564,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 3) WCS"
+},
+{
+"k": 6203,
+"n": 3571,
+"avail": null,
+"src": "Restricted CPHF Ext 7( 0, 2) WCS"
+},
+{
+"k": 6522,
+"n": 3578,
+"avail": null,
+"src": "CPHF IPO 7 (WCS)"
+},
+{
+"k": 7003,
+"n": 3816,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 8) WCS"
+},
+{
+"k": 7129,
+"n": 3823,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 7) WCS"
+},
+{
+"k": 7288,
+"n": 3830,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 6) WCS"
+},
+{
+"k": 7440,
+"n": 3837,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 4, 5) WCS"
+},
+{
+"k": 8013,
+"n": 3872,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 8) WCS"
+},
+{
+"k": 8434,
+"n": 3879,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 7) WCS"
+},
+{
+"k": 8657,
+"n": 3886,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 6) WCS"
+},
+{
+"k": 8770,
+"n": 3893,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 5) WCS"
+},
+{
+"k": 8918,
+"n": 3900,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 3, 4) WCS"
+},
+{
+"k": 10000,
+"n": 3928,
+"avail": null,
+"src": "Restricted CPHF Ext 8( 2, 8) WCS"
+}
+],
+"4/2": [
+{
+"k": 5,
+"n": 16,
+"avail": "Verified",
+"src": "Derive from strength 5; Bush OA"
+},
+{
+"k": 6,
+"n": 21,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 12,
+"n": 24,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 13,
+"n": 32,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 17,
+"n": 35,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 18,
+"n": 36,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 20,
+"n": 39,
+"avail": null,
+"src": "Hadamard (Colbourn-Keri) postop NCK"
+},
+{
+"k": 21,
+"n": 42,
+"avail": null,
+"src": "Cyclic (Colbourn-Keri)"
+},
+{
+"k": 22,
+"n": 44,
+"avail": null,
+"src": "Cyclic (Colbourn-Keri)"
+},
+{
+"k": 24,
+"n": 46,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 25,
+"n": 50,
+"avail": null,
+"src": "Cyclic (Colbourn-Keri)"
+},
+{
+"k": 26,
+"n": 51,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 28,
+"n": 53,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 30,
+"n": 56,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 32,
+"n": 58,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 33,
+"n": 61,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 34,
+"n": 63,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 35,
+"n": 64,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 37,
+"n": 65,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 38,
+"n": 66,
+"avail": null,
+"src": "simulated annealing (TJ-RT)"
+},
+{
+"k": 67,
+"n": 67,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 71,
+"n": 71,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 72,
+"n": 78,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 79,
+"n": 79,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 83,
+"n": 83,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 89,
+"n": 87,
+"avail": null,
+"src": "Cyclotomy (Colbourn) postop NCK"
+},
+{
+"k": 90,
+"n": 92,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 97,
+"n": 94,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 101,
+"n": 98,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 107,
+"n": 102,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 109,
+"n": 105,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 111,
+"n": 106,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 113,
+"n": 107,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 114,
+"n": 109,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 120,
+"n": 110,
+"avail": null,
+"src": "Power CZ2-12.4-10.1"
+},
+{
+"k": 144,
+"n": 112,
+"avail": null,
+"src": "Power CT12^2,c"
+},
+{
+"k": 145,
+"n": 119,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 146,
+"n": 122,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 149,
+"n": 125,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 151,
+"n": 126,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 155,
+"n": 127,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 157,
+"n": 128,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 160,
+"n": 129,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 165,
+"n": 130,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 169,
+"n": 131,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 172,
+"n": 134,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 173,
+"n": 135,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 179,
+"n": 142,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 189,
+"n": 143,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 192,
+"n": 144,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 196,
+"n": 145,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 208,
+"n": 154,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 213,
+"n": 156,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 217,
+"n": 157,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 222,
+"n": 158,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 256,
+"n": 160,
+"avail": null,
+"src": "Power CZ2-16.5"
+},
+{
+"k": 268,
+"n": 161,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 272,
+"n": 162,
+"avail": null,
+"src": "Power CZ2-17.4-16.1"
+},
+{
+"k": 289,
+"n": 165,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 296,
+"n": 167,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 324,
+"n": 168,
+"avail": null,
+"src": "SBSTT (TJ-AG)"
+},
+{
+"k": 338,
+"n": 173,
+"avail": null,
+"src": "Torres-Jimenez"
+},
+{
+"k": 354,
+"n": 174,
+"avail": null,
+"src": "Torres-Jimenez"
+},
+{
+"k": 405,
+"n": 176,
+"avail": null,
+"src": "Power CZ3-9.8-5.1"
+},
+{
+"k": 486,
+"n": 180,
+"avail": null,
+"src": "Power CZ3-9.8-6.1"
+},
+{
+"k": 729,
+"n": 184,
+"avail": null,
+"src": "Power CZ3-9.9"
+},
+{
+"k": 792,
+"n": 188,
+"avail": null,
+"src": "Power CZ3-11.7-8.1-9.1"
+},
+{
+"k": 880,
+"n": 190,
+"avail": null,
+"src": "Power CZ3-11.7-8.1-10.1"
+},
+{
+"k": 968,
+"n": 192,
+"avail": null,
+"src": "Power CZ3-11.8-8.1"
+},
+{
+"k": 990,
+"n": 194,
+"avail": null,
+"src": "Power CZ3-11.7-9.1-10.1"
+},
+{
+"k": 1100,
+"n": 196,
+"avail": null,
+"src": "Power CZ3-11.7-10.1-10.1"
+},
+{
+"k": 1210,
+"n": 198,
+"avail": null,
+"src": "Power CZ3-11.8-10.1"
+},
+{
+"k": 1332,
+"n": 200,
+"avail": null,
+"src": "Power CT11^3,+1c"
+},
+{
+"k": 1368,
+"n": 216,
+"avail": null,
+"src": "Power CZ3-13.3-12.6"
+},
+{
+"k": 1476,
+"n": 224,
+"avail": null,
+"src": "Power CZ3-13.4-12.5"
+},
+{
+"k": 1596,
+"n": 233,
+"avail": null,
+"src": "Power CZ3-13.5-12.4"
+},
+{
+"k": 1728,
+"n": 242,
+"avail": null,
+"src": "Power CZ3-13.6-12.3"
+},
+{
+"k": 1872,
+"n": 251,
+"avail": null,
+"src": "Power CZ3-13.7-12.1-12.1"
+},
+{
+"k": 2028,
+"n": 260,
+"avail": null,
+"src": "Power CZ3-13.8-12.1"
+},
+{
+"k": 2304,
+"n": 263,
+"avail": null,
+"src": "Power CZ3-16.7-12.1-12.1"
+},
+{
+"k": 2496,
+"n": 271,
+"avail": null,
+"src": "Power CZ3-16.7-12.1-13.1"
+},
+{
+"k": 3395,
+"n": 272,
+"avail": null,
+"src": "Power CZ4-13.0-12.12-4.1"
+},
+{
+"k": 4248,
+"n": 276,
+"avail": null,
+"src": "Power CZ4-13.0-12.12-5.1"
+},
+{
+"k": 6781,
+"n": 280,
+"avail": null,
+"src": "Power CZ4-13.0-12.12-8.1"
+},
+{
+"k": 7625,
+"n": 284,
+"avail": null,
+"src": "Power CZ4-13.0-12.12-9.1"
+},
+{
+"k": 8466,
+"n": 286,
+"avail": null,
+"src": "Power CZ4-13.0-12.12-10.1"
+},
+{
+"k": 10000,
+"n": 288,
+"avail": null,
+"src": "Power CT13^4S13c"
+}
+],
+"4/3": [
+{
+"k": 5,
+"n": 81,
+"avail": "Verified",
+"src": "Derive from strength 5; Bush OA"
+},
+{
+"k": 6,
+"n": 111,
+"avail": null,
+"src": "cross-sum (CKRS)"
+},
+{
+"k": 7,
+"n": 123,
+"avail": null,
+"src": "cross-sum (CKRS)"
+},
+{
+"k": 9,
+"n": 135,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 11,
+"n": 159,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 12,
+"n": 189,
+"avail": null,
+"src": "Torres-Jimenez"
+},
+{
+"k": 13,
+"n": 212,
+"avail": null,
+"src": "Torres-Jimenez"
+},
+{
+"k": 15,
+"n": 231,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 17,
+"n": 237,
+"avail": null,
+"src": "SCPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 20,
+"n": 271,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 21,
+"n": 278,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 22,
+"n": 288,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 23,
+"n": 296,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 27,
+"n": 337,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 28,
+"n": 353,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 30,
+"n": 361,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 33,
+"n": 378,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 34,
+"n": 380,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 35,
+"n": 389,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 36,
+"n": 396,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 37,
+"n": 403,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 40,
+"n": 420,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 41,
+"n": 436,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 42,
+"n": 441,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 43,
+"n": 450,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 44,
+"n": 453,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 45,
+"n": 454,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 46,
+"n": 463,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 47,
+"n": 465,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 48,
+"n": 471,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 49,
+"n": 484,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 51,
+"n": 488,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 53,
+"n": 506,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 54,
+"n": 509,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 55,
+"n": 512,
+"avail": null,
+"src": "PGL (Maity-Akhtar-Chandrasekharan-Colbourn) postop NCK"
+},
+{
+"k": 57,
+"n": 516,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 58,
+"n": 522,
+"avail": null,
+"src": "PGL (Maity-Akhtar-Chandrasekharan-Colbourn) postop NCK"
+},
+{
+"k": 60,
+"n": 526,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 63,
+"n": 531,
+"avail": null,
+"src": "PGL (Maity-Akhtar-Chandrasekharan-Colbourn)"
+},
+{
+"k": 66,
+"n": 546,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 67,
+"n": 548,
+"avail": null,
+"src": "PGL (Maity-Akhtar-Chandrasekharan-Colbourn) postop NCK"
+},
+{
+"k": 70,
+"n": 559,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 71,
+"n": 566,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 72,
+"n": 567,
+"avail": null,
+"src": "PGL (Maity-Akhtar-Chandrasekharan-Colbourn)"
+},
+{
+"k": 74,
+"n": 573,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 76,
+"n": 577,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 78,
+"n": 579,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 81,
+"n": 596,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 82,
+"n": 602,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 85,
+"n": 605,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 88,
+"n": 614,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 92,
+"n": 624,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 94,
+"n": 630,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 97,
+"n": 637,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 99,
+"n": 639,
+"avail": null,
+"src": "CPHF 3-stage (TJ-IM)"
+},
+{
+"k": 100,
+"n": 645,
+"avail": null,
+"src": "Density Mult Cyclic (Colbourn)"
+},
+{
+"k": 105,
+"n": 657,
+"avail": null,
+"src": "Density Mult Cyclic (Colbourn)"
+},
+{
+"k": 119,
+"n": 663,
+"avail": null,
+"src": "simulated annealing (AG-TJ-H)"
+},
+{
+"k": 150,
+"n": 666,
+"avail": null,
+"src": "simulated annealing (AG-TJ-H)"
+},
+{
+"k": 224,
+"n": 669,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 230,
+"n": 687,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 272,
+"n": 813,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 278,
+"n": 831,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 433,
+"n": 868,
+"avail": null,
+"src": "Cyclotomy shift (AG+TJ+H)"
+},
+{
+"k": 487,
+"n": 974,
+"avail": null,
+"src": "Cyclotomy shift (AG+TJ+H)"
+},
+{
+"k": 499,
+"n": 999,
+"avail": null,
+"src": "Cyclotomy mult (Colbourn)"
+},
+{
+"k": 523,
+"n": 1026,
+"avail": null,
+"src": "Cyclotomy shift (AG+TJ+H)"
+},
+{
+"k": 1051,
+"n": 1051,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1069,
+"n": 1069,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1087,
+"n": 1087,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1093,
+"n": 1093,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1117,
+"n": 1119,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1123,
+"n": 1123,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1129,
+"n": 1129,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1171,
+"n": 1171,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1213,
+"n": 1213,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1231,
+"n": 1231,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1249,
+"n": 1249,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1279,
+"n": 1279,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1291,
+"n": 1291,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1297,
+"n": 1297,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1303,
+"n": 1303,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1321,
+"n": 1323,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1327,
+"n": 1327,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1381,
+"n": 1381,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1399,
+"n": 1399,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1423,
+"n": 1423,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1429,
+"n": 1431,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1447,
+"n": 1447,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1453,
+"n": 1453,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1459,
+"n": 1459,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1471,
+"n": 1471,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1483,
+"n": 1483,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1489,
+"n": 1489,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1494,
+"n": 1521,
+"avail": null,
+"src": "CPHF IPO 19 (WCS)"
+},
+{
+"k": 1531,
+"n": 1531,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1543,
+"n": 1543,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1549,
+"n": 1549,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1567,
+"n": 1567,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1579,
+"n": 1579,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 1597,
+"n": 1597,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 2026,
+"n": 1601,
+"avail": null,
+"src": "CPHF IPO 20 (WCS)"
+},
+{
+"k": 2694,
+"n": 1681,
+"avail": null,
+"src": "CPHF IPO 21 (WCS)"
+},
+{
+"k": 3582,
+"n": 1761,
+"avail": null,
+"src": "CPHF IPO 22 (WCS)"
+},
+{
+"k": 4382,
+"n": 1841,
+"avail": null,
+"src": "CPHF IPO 23 (WCS)"
+},
+{
+"k": 4712,
+"n": 1921,
+"avail": null,
+"src": "CPHF IPO 24 (WCS)"
+},
+{
+"k": 4713,
+"n": 2149,
+"avail": null,
+"src": "Add a factor"
+},
+{
+"k": 4714,
+"n": 2203,
+"avail": null,
+"src": "Add a factor"
+},
+{
+"k": 6982,
+"n": 2327,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 7012,
+"n": 2337,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 7013,
+"n": 2571,
+"avail": null,
+"src": "Add a factor"
+},
+{
+"k": 7164,
+"n": 2601,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 7168,
+"n": 2681,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 8192,
+"n": 2693,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 8194,
+"n": 2729,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 8704,
+"n": 2735,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 8764,
+"n": 2741,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 9216,
+"n": 2821,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 9424,
+"n": 2825,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 10000,
+"n": 2871,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+}
+],
+"4/4": [
+{
+"k": 5,
+"n": 256,
+"avail": "Verified",
+"src": "Derive from strength 5; Bush OA"
+},
+{
+"k": 6,
+"n": 340,
+"avail": null,
+"src": "simulated annealing (CKRS)"
+},
+{
+"k": 7,
+"n": 384,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 8,
+"n": 416,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 9,
+"n": 448,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 12,
+"n": 496,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 17,
+"n": 508,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 18,
+"n": 703,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 20,
+"n": 748,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 21,
+"n": 760,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 22,
+"n": 870,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 23,
+"n": 890,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 24,
+"n": 895,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 27,
+"n": 943,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 30,
+"n": 991,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 31,
+"n": 1000,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 33,
+"n": 1012,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 36,
+"n": 1129,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 39,
+"n": 1170,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 40,
+"n": 1198,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 41,
+"n": 1225,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 42,
+"n": 1240,
+"avail": null,
+"src": "2,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 43,
+"n": 1250,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 50,
+"n": 1264,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 51,
+"n": 1300,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 52,
+"n": 1342,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 53,
+"n": 1359,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 54,
+"n": 1385,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 55,
+"n": 1390,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 58,
+"n": 1414,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 59,
+"n": 1425,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 60,
+"n": 1433,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 61,
+"n": 1454,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 62,
+"n": 1469,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 64,
+"n": 1500,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 66,
+"n": 1516,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 76,
+"n": 1531,
+"avail": null,
+"src": "CPHF IPO 6 (WCS)"
+},
+{
+"k": 77,
+"n": 1602,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 78,
+"n": 1608,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 79,
+"n": 1612,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 80,
+"n": 1620,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 81,
+"n": 1625,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 82,
+"n": 1636,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 83,
+"n": 1644,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 84,
+"n": 1654,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 85,
+"n": 1658,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 86,
+"n": 1671,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 87,
+"n": 1681,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 88,
+"n": 1692,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 90,
+"n": 1712,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 91,
+"n": 1720,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 92,
+"n": 1729,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 93,
+"n": 1735,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 94,
+"n": 1747,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 95,
+"n": 1760,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 96,
+"n": 1769,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 97,
+"n": 1780,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 99,
+"n": 1782,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 108,
+"n": 1786,
+"avail": null,
+"src": "CPHF IPO 7 (WCS)"
+},
+{
+"k": 117,
+"n": 1844,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 462,
+"n": 1848,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 558,
+"n": 2232,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 614,
+"n": 2452,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 654,
+"n": 2612,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 678,
+"n": 2708,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 702,
+"n": 2804,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 734,
+"n": 2932,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 758,
+"n": 3028,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 774,
+"n": 3092,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 798,
+"n": 3188,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 966,
+"n": 3219,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 1200,
+"n": 3404,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 1376,
+"n": 3571,
+"avail": null,
+"src": "CPHF IPO 14 (WCS)"
+},
+{
+"k": 1656,
+"n": 3627,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 1800,
+"n": 3629,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 1928,
+"n": 3687,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 2400,
+"n": 3714,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 2607,
+"n": 3805,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 3600,
+"n": 4019,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 4800,
+"n": 4179,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 5400,
+"n": 4225,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 7200,
+"n": 4410,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 8400,
+"n": 4877,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+},
+{
+"k": 10000,
+"n": 5101,
+"avail": null,
+"src": "CPHF 3-stage (IM-TJ-AJ-AG)"
+}
+],
+"4/5": [
+{
+"k": 6,
+"n": 625,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 7,
+"n": 910,
+"avail": null,
+"src": "cross-sum (CKRS)"
+},
+{
+"k": 11,
+"n": 1125,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 14,
+"n": 1225,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 16,
+"n": 1245,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 20,
+"n": 1249,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 22,
+"n": 1745,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 25,
+"n": 1845,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 27,
+"n": 1865,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 31,
+"n": 2245,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 33,
+"n": 2345,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 36,
+"n": 2365,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 41,
+"n": 2465,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 45,
+"n": 2485,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 49,
+"n": 2865,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 52,
+"n": 2965,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 58,
+"n": 2985,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 62,
+"n": 3085,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 74,
+"n": 3105,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 77,
+"n": 3485,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 79,
+"n": 3585,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 88,
+"n": 3605,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 97,
+"n": 3705,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 110,
+"n": 3725,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 120,
+"n": 3745,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 123,
+"n": 4105,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 139,
+"n": 4225,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 146,
+"n": 4325,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 164,
+"n": 4345,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 184,
+"n": 4369,
+"avail": null,
+"src": "CPHF IPO 7 (WCS)"
+},
+{
+"k": 197,
+"n": 4725,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 208,
+"n": 4845,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 236,
+"n": 4945,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 246,
+"n": 4965,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 284,
+"n": 4993,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 309,
+"n": 5345,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 457,
+"n": 5617,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 458,
+"n": 6185,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 464,
+"n": 6205,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 690,
+"n": 6241,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 702,
+"n": 6825,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 1064,
+"n": 6865,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 1600,
+"n": 7489,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 2550,
+"n": 8113,
+"avail": null,
+"src": "CPHF IPO 13 (WCS)"
+},
+{
+"k": 3886,
+"n": 8737,
+"avail": null,
+"src": "CPHF IPO 14 (WCS)"
+},
+{
+"k": 5000,
+"n": 9361,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 8958,
+"n": 9985,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+},
+{
+"k": 10000,
+"n": 10609,
+"avail": null,
+"src": "Restricted CPHF Sim Annealing (TJ-IM)"
+}
+],
+"4/6": [
+{
+"k": 5,
+"n": 1296,
+"avail": null,
+"src": "Derive from strength 5"
+},
+{
+"k": 6,
+"n": 1653,
+"avail": null,
+"src": "Augment OA"
+},
+{
+"k": 7,
+"n": 1844,
+"avail": null,
+"src": "orthogonal array fuse postop NCK"
+},
+{
+"k": 8,
+"n": 1975,
+"avail": null,
+"src": "orthogonal array fuse postop NCK"
+},
+{
+"k": 9,
+"n": 2768,
+"avail": null,
+"src": "Density (Bryce-Colbourn) postop NCK"
+},
+{
+"k": 10,
+"n": 3208,
+"avail": null,
+"src": "Density (Bryce-Colbourn) postop NCK"
+},
+{
+"k": 11,
+"n": 3671,
+"avail": null,
+"src": "Density Cyclic (Colbourn) postop NCK"
+},
+{
+"k": 12,
+"n": 3944,
+"avail": null,
+"src": "Density (Bryce-Colbourn) postop NCK"
+},
+{
+"k": 13,
+"n": 4027,
+"avail": null,
+"src": "SCPHF Tabu Search (Walker-Colbourn) fuse postop NCK"
+},
+{
+"k": 14,
+"n": 4080,
+"avail": null,
+"src": "SCPHF Tabu Search (Walker-Colbourn) fuse postop NCK"
+},
+{
+"k": 15,
+"n": 4132,
+"avail": null,
+"src": "SCPHF Tabu Search (Walker-Colbourn) fuse postop NCK"
+},
+{
+"k": 16,
+"n": 4203,
+"avail": null,
+"src": "SCPHF Tabu Search (Walker-Colbourn) fuse postop NCK"
+},
+{
+"k": 17,
+"n": 4259,
+"avail": null,
+"src": "SCPHF Tabu Search (Walker-Colbourn) fuse postop NCK"
+},
+{
+"k": 18,
+"n": 4315,
+"avail": null,
+"src": "SCPHF Tabu Search (Walker-Colbourn) fuse postop NCK"
+},
+{
+"k": 19,
+"n": 4793,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 20,
+"n": 5584,
+"avail": null,
+"src": "Density Cyclic (Colbourn) postop NCK"
+},
+{
+"k": 21,
+"n": 5743,
+"avail": null,
+"src": "Density Cyclic (Colbourn) postop NCK"
+},
+{
+"k": 22,
+"n": 5895,
+"avail": null,
+"src": "Density Cyclic (Colbourn) postop NCK"
+},
+{
+"k": 23,
+"n": 6062,
+"avail": null,
+"src": "Density Cyclic (Colbourn) postop NCK"
+},
+{
+"k": 24,
+"n": 6176,
+"avail": null,
+"src": "Density Cyclic (Colbourn) postop NCK"
+},
+{
+"k": 25,
+"n": 6325,
+"avail": null,
+"src": "Density Cyclic (Colbourn) postop NCK"
+},
+{
+"k": 26,
+"n": 6456,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 27,
+"n": 6606,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 28,
+"n": 6714,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 29,
+"n": 6809,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 31,
+"n": 6851,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 32,
+"n": 7023,
+"avail": null,
+"src": "SCPHF Conditional Expectation (CLS) postop NCK"
+},
+{
+"k": 34,
+"n": 7145,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 36,
+"n": 7187,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 37,
+"n": 7199,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 38,
+"n": 7812,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 39,
+"n": 7902,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 40,
+"n": 7992,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 41,
+"n": 8094,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 42,
+"n": 8184,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 43,
+"n": 8256,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 44,
+"n": 8352,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 45,
+"n": 8436,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 46,
+"n": 8508,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 47,
+"n": 8586,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 48,
+"n": 8670,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 49,
+"n": 8760,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 50,
+"n": 8826,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 51,
+"n": 8910,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 52,
+"n": 8982,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 53,
+"n": 9054,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 54,
+"n": 9120,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 55,
+"n": 9186,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 58,
+"n": 9257,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 59,
+"n": 9456,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 60,
+"n": 9516,
+"avail": null,
+"src": "Density Cyclic (Colbourn)"
+},
+{
+"k": 69,
+"n": 9581,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 70,
+"n": 9599,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 71,
+"n": 10676,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 72,
+"n": 10744,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 73,
+"n": 10758,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 74,
+"n": 10821,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 75,
+"n": 10882,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 76,
+"n": 10959,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 77,
+"n": 10992,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 78,
+"n": 11017,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 79,
+"n": 11100,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 80,
+"n": 11121,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 81,
+"n": 11187,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 82,
+"n": 11219,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 83,
+"n": 11282,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 89,
+"n": 11303,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 90,
+"n": 11591,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 100,
+"n": 11597,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 104,
+"n": 11639,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 114,
+"n": 11891,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 119,
+"n": 11933,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 120,
+"n": 11975,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 126,
+"n": 11999,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 127,
+"n": 12944,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 128,
+"n": 13007,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 130,
+"n": 13024,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 131,
+"n": 13065,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 132,
+"n": 13082,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 134,
+"n": 13137,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 135,
+"n": 13196,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 136,
+"n": 13216,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 137,
+"n": 13252,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 138,
+"n": 13281,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 139,
+"n": 13306,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 140,
+"n": 13335,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 141,
+"n": 13360,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 142,
+"n": 13387,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 143,
+"n": 13425,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 144,
+"n": 13446,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 145,
+"n": 13472,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 146,
+"n": 13510,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 147,
+"n": 13528,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 148,
+"n": 13558,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 149,
+"n": 13606,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 150,
+"n": 13613,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 151,
+"n": 13638,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 152,
+"n": 13641,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 153,
+"n": 13694,
+"avail": null,
+"src": "IPOGF postop MPO (TJ-RC)"
+},
+{
+"k": 161,
+"n": 13697,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 170,
+"n": 13715,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 180,
+"n": 13991,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 185,
+"n": 14033,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 189,
+"n": 14285,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 222,
+"n": 14369,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 225,
+"n": 14399,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 247,
+"n": 15755,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 250,
+"n": 15773,
+"avail": null,
+"src": "Fusion"
+},
+{
+"k": 2648,
+"n": 15888,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 2768,
+"n": 16608,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 2978,
+"n": 17862,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3020,
+"n": 18114,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3260,
+"n": 19560,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3272,
+"n": 19626,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3320,
+"n": 19914,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3332,
+"n": 19992,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3344,
+"n": 20058,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3464,
+"n": 20778,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3500,
+"n": 20994,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3584,
+"n": 21498,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3608,
+"n": 21642,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3632,
+"n": 21786,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3644,
+"n": 21858,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3692,
+"n": 22146,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3728,
+"n": 22362,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3824,
+"n": 22938,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3848,
+"n": 23082,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3908,
+"n": 23442,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3932,
+"n": 23586,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 3944,
+"n": 23658,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 4004,
+"n": 24018,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 4028,
+"n": 24162,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 6043,
+"n": 24172,
+"avail": null,
+"src": "Cyclotomy shift (Colbourn)"
+},
+{
+"k": 6607,
+"n": 26428,
+"avail": null,
+"src": "Cyclotomy shift (Colbourn)"
+},
+{
+"k": 9283,
+"n": 27849,
+"avail": null,
+"src": "Cyclotomy shift (Colbourn)"
+},
+{
+"k": 9739,
+"n": 29217,
+"avail": null,
+"src": "Cyclotomy shift (Colbourn)"
+},
+{
+"k": 9883,
+"n": 29649,
+"avail": null,
+"src": "Cyclotomy shift (Colbourn)"
+},
+{
+"k": 9931,
+"n": 29793,
+"avail": null,
+"src": "Cyclotomy shift (Colbourn)"
+},
+{
+"k": 10000,
+"n": 30297,
+"avail": null,
+"src": "Cyclotomy shift (Colbourn)"
+}
+],
+"4/7": [
+{
+"k": 8,
+"n": 2401,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 9,
+"n": 3569,
+"avail": null,
+"src": "orthogonal array fuse postop NCK"
+},
+{
+"k": 15,
+"n": 4459,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 18,
+"n": 4753,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 19,
+"n": 4795,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 24,
+"n": 6517,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 29,
+"n": 6811,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 31,
+"n": 6853,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 34,
+"n": 7147,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 36,
+"n": 7189,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 37,
+"n": 7201,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 40,
+"n": 8575,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 46,
+"n": 8911,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 50,
+"n": 8917,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 52,
+"n": 9205,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 54,
+"n": 9211,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 55,
+"n": 9253,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 58,
+"n": 9259,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 59,
+"n": 9505,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 69,
+"n": 9583,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 70,
+"n": 9601,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 89,
+"n": 11305,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 100,
+"n": 11599,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 104,
+"n": 11641,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 114,
+"n": 11893,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 119,
+"n": 11935,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 120,
+"n": 11977,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 126,
+"n": 12001,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 128,
+"n": 13363,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 144,
+"n": 13657,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 161,
+"n": 13699,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 170,
+"n": 13717,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 180,
+"n": 13993,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 185,
+"n": 14035,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 189,
+"n": 14287,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 222,
+"n": 14371,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 225,
+"n": 14401,
+"avail": null,
+"src": "CPHF IPO 6 (WCS)"
+},
+{
+"k": 247,
+"n": 15757,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 250,
+"n": 15775,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 267,
+"n": 16093,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 290,
+"n": 16117,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 312,
+"n": 16429,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 324,
+"n": 16681,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 379,
+"n": 16723,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 409,
+"n": 16801,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 427,
+"n": 18175,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 500,
+"n": 18517,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 543,
+"n": 19033,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 593,
+"n": 19075,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 640,
+"n": 19117,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 678,
+"n": 19201,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 800,
+"n": 20575,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 840,
+"n": 20917,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 986,
+"n": 21385,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 1218,
+"n": 21601,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 1399,
+"n": 22975,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 1500,
+"n": 23317,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 1778,
+"n": 23779,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 2065,
+"n": 24001,
+"avail": null,
+"src": "CPHF IPO 10 (WCS)"
+},
+{
+"k": 2387,
+"n": 25375,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 2899,
+"n": 26173,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 3493,
+"n": 26401,
+"avail": null,
+"src": "CPHF IPO 11 (WCS)"
+},
+{
+"k": 5758,
+"n": 28801,
+"avail": null,
+"src": "CPHF column backtracking"
+},
+{
+"k": 10000,
+"n": 31201,
+"avail": null,
+"src": "CPHF column backtracking"
+}
+],
+"4/8": [
+{
+"k": 9,
+"n": 4096,
+"avail": "Verified",
+"src": "Bush OA"
+},
+{
+"k": 10,
+"n": 6125,
+"avail": null,
+"src": "orthogonal array fuse postop NCK"
+},
+{
+"k": 15,
+"n": 7680,
+"avail": null,
+"src": "3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 19,
+"n": 8128,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 20,
+"n": 8184,
+"avail": null,
+"src": "SCPHF Tabu Search (Walker-Colbourn)"
+},
+{
+"k": 33,
+"n": 11768,
+"avail": null,
+"src": "3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 37,
+"n": 12216,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 38,
+"n": 12272,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 53,
+"n": 15352,
+"avail": null,
+"src": "3,3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 58,
+"n": 15800,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 60,
+"n": 15856,
+"avail": null,
+"src": "3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 66,
+"n": 16248,
+"avail": null,
+"src": "2,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 67,
+"n": 16304,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 74,
+"n": 16381,
+"avail": null,
+"src": "CPHF IPO 4 (WCS)"
+},
+{
+"k": 94,
+"n": 19440,
+"avail": null,
+"src": "3,3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 104,
+"n": 19888,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 109,
+"n": 19944,
+"avail": null,
+"src": "3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 116,
+"n": 20336,
+"avail": null,
+"src": "2,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 118,
+"n": 20392,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 121,
+"n": 20448,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 149,
+"n": 20476,
+"avail": null,
+"src": "CPHF IPO 5 (WCS)"
+},
+{
+"k": 155,
+"n": 23528,
+"avail": null,
+"src": "3,3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 173,
+"n": 23976,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 184,
+"n": 24032,
+"avail": null,
+"src": "3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 212,
+"n": 24424,
+"avail": null,
+"src": "2,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 214,
+"n": 24480,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 218,
+"n": 24536,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 267,
+"n": 24571,
+"avail": null,
+"src": "CPHF IPO 6 (WCS)"
+},
+{
+"k": 281,
+"n": 27616,
+"avail": null,
+"src": "3,3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 306,
+"n": 28064,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 324,
+"n": 28120,
+"avail": null,
+"src": "3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 361,
+"n": 28512,
+"avail": null,
+"src": "2,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 368,
+"n": 28568,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 378,
+"n": 28624,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 491,
+"n": 28666,
+"avail": null,
+"src": "CPHF IPO 7 (WCS)"
+},
+{
+"k": 534,
+"n": 32152,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 574,
+"n": 32208,
+"avail": null,
+"src": "3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 631,
+"n": 32600,
+"avail": null,
+"src": "2,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 660,
+"n": 32656,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 674,
+"n": 32712,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 935,
+"n": 32761,
+"avail": null,
+"src": "CPHF IPO 8 (WCS)"
+},
+{
+"k": 956,
+"n": 36240,
+"avail": null,
+"src": "3,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 974,
+"n": 36296,
+"avail": null,
+"src": "3-Restricted SCPHF RE (CL)"
+},
+{
+"k": 1092,
+"n": 36688,
+"avail": null,
+"src": "2,2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 1163,
+"n": 36744,
+"avail": null,
+"src": "2-Restricted SCPHF RE (CL)"
+},
+{
+"k": 1175,
+"n": 36800,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 1407,
+"n": 36856,
+"avail": null,
+"src": "CPHF IPO 9 (WCS)"
+},
+{
+"k": 1815,
+"n": 40888,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 1894,
+"n": 40951,
+"avail": null,
+"src": "CPHF Random Extension (CLS)"
+},
+{
+"k": 2716,
+"n": 44976,
+"avail": null,
+"src": "SCPHF Random Extension (CLS)"
+},
+{
+"k": 2812,
+"n": 45046,
+"avail": null,
+"src": "CPHF Random Extension (CLS)"
+},
+{
+"k": 2813,
+"n": 58038,
+"avail": null,
+"src": "Add a factor"
+},
+{
+"k": 2814,
+"n": 61622,
+"avail": null,
+"src": "Add a factor"
+},
+{
+"k": 2888,
+"n": 66144,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 2944,
+"n": 66200,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 3024,
+"n": 66256,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 3928,
+"n": 66298,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 4096,
+"n": 69784,
+"avail": null,
+"src": "Colbourn-Martirosyan-TVT-Walker"
+},
+{
+"k": 8762,
+"n": 70088,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 8970,
+"n": 71752,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 9050,
+"n": 72392,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 9338,
+"n": 74696,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 9722,
+"n": 77768,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 9818,
+"n": 78536,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 9834,
+"n": 78664,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+},
+{
+"k": 10000,
+"n": 80072,
+"avail": null,
+"src": "Cyclotomy (Colbourn)"
+}
+]
+}

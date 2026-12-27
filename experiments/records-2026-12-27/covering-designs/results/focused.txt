@@ -1,0 +1,7 @@
+26 12 5 b=170 unc=2928 best_unc=2786
+19 12 8 b=354 unc=1765 best_unc=1676
+17_12_7_61.txt: end: b=61 unc=195 best_unc=145 iters=91136
+20_8_5_396.txt: end: b=396 unc=1343 best_unc=1250 iters=1300480
+23_15_6_54.txt: end: b=54 unc=1232 best_unc=1115 iters=16384
+24_16_6_46.txt: end: b=46 unc=1554 best_unc=1333 iters=10240
+26_12_5_230.txt: end: b=230 unc=473 best_unc=400 iters=104448

@@ -1,0 +1,52 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let\[A = \left\{ \sum_{n\in S}n! : S\subset \mathbb{N}\textrm{ finite}\right\}.\]If $k\geq 2$, then does $A$ contain only finitely many $k$th powers? Does it contain only finitely many powerful numbers?
+#1108: [Ob1]
+number theory | 
+factorials
+Asked by Erdős at Oberwolfach in 1988. It is open even whether there are infinitely many squares of the form $1+n!$ (see [398]).
+This was motivated in part by a problem of Mahler which he discussed with Erdős a few days before his death in 1988: if $k\geq 5$ and\[A_k= \left\{ \sum_{n\in S}k^n : S\subset \mathbb{N}\textrm{ finite}\right\}\]then does $A_k$ contain only finitely many squares? Mahler showed that there are infinitely many squares in $A_k$ for $k\leq 4$, and found only one square for $k\geq 5$, namely\[1+7+7^2+7^3=400.\]Brindza and Erdős [BrEr91] proved that, for any $r$, if $n_1!+\cdots+n_r!$ is powerful then $n_1\ll_r 1$.
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+This page was last edited 04 November 2025.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #1108, https://www.erdosproblems.com/1108, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A051761, 
+ A115645, 
+ A025494
+Archived content: 
+ Comments (2)
+ Proof claims (0)
+ No proof claims have been submitted yet.
+ Submit your own proof claim

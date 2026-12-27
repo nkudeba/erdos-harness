@@ -1,0 +1,3 @@
+v=17 k=10 t=7 group 1x17+0: 1144 t-orbits, 1144 full k-orbits, setup 0.1s
+greedy: 25 orbits = 425 blocks
+TIMEOUT m<=17 after 90.0s (97s)

@@ -1,0 +1,4 @@
+v=20 k=12 t=7 group 1x19+1: 4080 t-orbits, 6630 full k-orbits (3.8s)
+greedy 18 orbits = 342 blocks
+cover 18 orbits = 342 blocks (8s)
+cover 17 orbits = 323 blocks (43s)

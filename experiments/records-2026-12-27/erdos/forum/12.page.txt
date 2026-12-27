@@ -1,0 +1,53 @@
+12 | Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $A$ be an infinite set such that there are no distinct $a,b,c\in A$ such that $a\mid (b+c)$ and $b,c>a$. Is there such an $A$ with\[\liminf \frac{\lvert A\cap\{1,\ldots,N\}\rvert}{N^{1/2}}>0?\]Does there exist some absolute constant $c>0$ such that there are always infinitely many $N$ with\[\lvert A\cap\{1,\ldots,N\}\rvert<N^{1-c}?\]Is it true that\[\sum_{n\in A}\frac{1}{n}<\infty?\]
+#12: [ErSa70][Er73][Er75b][Er77c][Er80,p.113][Er92c][Er95c][Er97][Er97b][Er97e][Er98]
+number theory
+Asked by Erdős and Sárközy [ErSa70], who proved that $A$ must have density $0$. They also prove that this is essentially best possible, in that given any function $f(x)\to \infty$ as $x\to \infty$ there exists a set $A$ with this property and infinitely many $N$ such that\[\lvert A\cap\{1,\ldots,N\}\rvert>\frac{N}{f(N)}.\](Their example is given by all integers in $(y_i,\frac{3}{2}y_i)$ congruent to $1$ modulo $(2y_{i-1})!$, where $y_i$ is some sufficiently quickly growing sequence.)
+An example of an $A$ with this property where\[\liminf \frac{\lvert A\cap\{1,\ldots,N\}\rvert}{N^{1/2}}\log N>0\]is given by the set of $p^2$, where $p\equiv 3\pmod{4}$ is prime.
+Elsholtz and Planitzer [ElPl17] have constructed such an $A$ with\[\lvert A\cap\{1,\ldots,N\}\rvert\gg \frac{N^{1/2}}{(\log N)^{1/2}(\log\log N)^2(\log\log\log N)^2}.\]Schoen [Sc01] proved that if all elements in $A$ are pairwise coprime then\[\lvert A\cap\{1,\ldots,N\}\rvert \ll N^{2/3}\]for infinitely many $N$. Baier [Ba04] has improved this to $\ll N^{2/3}/\log N$.
+For the finite version see [13].
+ Recent developments
+To help readers keep track of recent (i.e. 2026 onwards) work on this problem. Inclusion here is not an endorsement of the correctness of any claims. This is not intended to be a comprehensive record of the history of AI-generated work on this problem, but rather to record what seems most mathematically significant. I may replace links as better sources become available. If you are aware of any flaws in the proofs linked to here, please let me know.
+ A discussion in the comments provides a construction that shows the answer to the second question is no (and hence the answer to the first question is yes). In particular there exists an $A$ with this property such that, for all large $N$,\[\lvert A\cap \{1,\ldots,N\}\rvert \geq \frac{N}{(\log N)^{O(\log\log\log N)}}.\]This formalisation claims to prove that $\sum_{n\in A}\frac{1}{n}<\infty$ always.
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Nat Sothanaphan, GTsoukalas, and Terence Tao
+This page was last edited 20 December 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #12, https://www.erdosproblems.com/12, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+Archived content: 
+ Comments (13)
+ Proof claims (1)
+ Previous
+ Next

@@ -1,0 +1,54 @@
+409 | Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+How many iterations of $n\mapsto \phi(n)+1$ are needed before a prime is reached? Can infinitely many $n$ reach the same prime? What is the density of $n$ which reach any fixed prime?
+#409: [ErGr80,p.81]
+number theory | 
+iterated functions
+A problem of Finucane. One can also ask similar questions about $n\mapsto \sigma(n)-1$: do iterates of this always reach a prime? If so, how soon? (It is easily seen that iterates of this cannot reach the same prime infinitely often, since they are non-decreasing.)
+This problem is somewhat ambiguously phrased. Let $F(n)$ count the number of iterations of $n\mapsto \phi(n)+1$ before reaching a prime. The number of iterations required is A039651 in the OEIS.
+Cambie notes in the comments that $F(n)=o(n)$ is trivial, and $F(n)=1$ infinitely often. Presumably the intended question is to find 'good' upper bounds for $F(n)$.
+This is discussed in problem B41 of Guy's collection [Gu04]. 
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Stijn Cambie and Terence Tao
+This page was last edited 20 December 2025.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #409, https://www.erdosproblems.com/409, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A039651, 
+ A229487
+Archived content: 
+ Comments (8)
+ Proof claims (0)
+ Previous
+ Next

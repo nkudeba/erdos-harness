@@ -1,0 +1,52 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Is there an absolute constant $K$ such that, for every $C>0$, if $n$ is sufficiently large then $n$ has at most $K$ divisors in $(n^{1/2},n^{1/2}+C n^{1/4})$. 
+#887: [ErRo97]
+number theory | 
+divisors
+A question of Erdős and Rosenfeld [ErRo97], who proved that there are infinitely many $n$ with $4$ divisors in $(n^{1/2},n^{1/2}+n^{1/4})$, and ask whether $4$ is best possible here. They also proved that, if $n$ is large enough depending on $C$, then $n$ has at most $1+C^2$ divisors in $(n^{1/2},n^{1/2}+C n^{1/4})$. 
+Chan [Ch14] has resolved this when $n$ is a square, proving that if $n$ is a square then $n$ has at most $5$ divisors in\[[ n^{1/2}-n^{1/4}(\log n)^{1/7}, n^{1/2}+n^{1/4}(\log n)^{1/7}].\]In [Ch15] Chan further proves that if $n=(N-a)(N-b)$ for some $0\leq a\leq b\leq \exp((\log n)^{2/7})$ then $n$ has at most $18$ divisors in\[[ n^{1/2}-n^{1/4}(\log n)^{1/14}, n^{1/2}+n^{1/4}(\log n)^{1/14}].\]See also [886].
+ Recent developments
+To help readers keep track of recent (i.e. 2026 onwards) work on this problem. Inclusion here is not an endorsement of the correctness of any claims. This is not intended to be a comprehensive record of the history of AI-generated work on this problem, but rather to record what seems most mathematically significant. I may replace links as better sources become available. If you are aware of any flaws in the proofs linked to here, please let me know.
+ This project claims to prove this is true with $K=5$.
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: KoishiChan
+This page was last edited 21 December 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #887, https://www.erdosproblems.com/887, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+Archived content: 
+ Comments (4)
+ Proof claims (0)
+ No proof claims have been submitted yet.
+ Submit your own proof claim

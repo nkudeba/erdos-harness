@@ -1,0 +1,55 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $f(n)$ denote the minimal $m\geq 1$ such that\[n! = a_1\cdots a_t\]with $a_1<\cdots <a_t=a_1+m$. What is the behaviour of $f(n)$?
+#393: [ErGr80,p.76]
+number theory | 
+factorials
+Erdős and Graham write that they do not even know whether $f(n)=1$ infinitely often (i.e. whether a factorial is the product of two consecutive integers infinitely often).
+Let $F_m(N)$ count the number of $n\leq N$ such that $f(n)=m$. Berend and Osgood [BeOs92] proved that, for each fixed $m$, $F_m(N)=o(N)$. Bui, Pratt, and Zaharescu [BPZ23] have shown that\[F_m(N)\ll_m N^{33/34}.\]A result of Luca [Lu02] implies that $f(n)\to \infty$ as $n\to \infty$, conditional on the ABC conjecture.
+ Recent developments
+To help readers keep track of recent (i.e. 2026 onwards) work on this problem. Inclusion here is not an endorsement of the correctness of any claims. This is not intended to be a comprehensive record of the history of AI-generated work on this problem, but rather to record what seems most mathematically significant. I may replace links as better sources become available. If you are aware of any flaws in the proofs linked to here, please let me know.
+ The recent resolution of the ABC conjecture makes Luca's result unconditional.
+This project claims to prove that $f(n)=n-O(\log n)$.
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Hung Bui and Desmond Weisenberg
+This page was last edited 21 December 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #393, https://www.erdosproblems.com/393, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A388302
+Archived content: 
+ Comments (8)
+ Proof claims (0)
+ No proof claims have been submitted yet.
+ Submit your own proof claim

@@ -1,0 +1,27 @@
+CERT-OK k=10 lambda=17771263/10000000=1.777126300000 gamma>=log2(lambda)=0.8295462170 min relative slack=5.648e-10 cmax/cmin=64.9799
+INF-OK k=10 LP infeasible at lambda=17771264/10000000=1.777126400000
+CERT-OK k=11 lambda=17922310/10000000=1.792231000000 gamma>=log2(lambda)=0.8417565978 min relative slack=2.682e-10 cmax/cmin=98.401
+INF-OK k=11 LP infeasible at lambda=17922311/10000000=1.792231100000
+CERT-OK k=12 lambda=18064236/10000000=1.806423600000 gamma>=log2(lambda)=0.8531362394 min relative slack=9.305e-10 cmax/cmin=146.968
+INF-OK k=12 LP infeasible at lambda=18064237/10000000=1.806423700000
+CERT-OK k=13 lambda=18188237/10000000=1.818823700000 gamma>=log2(lambda)=0.8630057082 min relative slack=3.176e-09 cmax/cmin=223.528
+INF-OK k=13 LP infeasible at lambda=18188238/10000000=1.818823800000
+CERT-OK k=2 lambda=13534000/10000000=1.353400000000 gamma>=log2(lambda)=0.4365882937 min relative slack=4.686e-08 cmax/cmin=1.83169
+INF-OK k=2 LP infeasible at lambda=13534001/10000000=1.353400100000
+CERT-OK k=3 lambda=15275951/10000000=1.527595100000 gamma>=log2(lambda)=0.6112621974 min relative slack=1.715e-12 cmax/cmin=3.48819
+INF-OK k=3 LP infeasible at lambda=15275952/10000000=1.527595200000
+CERT-OK k=4 lambda=16122873/10000000=1.612287300000 gamma>=log2(lambda)=0.6891088464 min relative slack=8.607e-09 cmax/cmin=5.4952
+INF-OK k=4 LP infeasible at lambda=16122874/10000000=1.612287400000
+CERT-OK k=5 lambda=16627598/10000000=1.662759800000 gamma>=log2(lambda)=0.7335797739 min relative slack=4.629e-09 cmax/cmin=9.07562
+INF-OK k=5 LP infeasible at lambda=16627599/10000000=1.662759900000
+CERT-OK k=6 lambda=16944520/10000000=1.694452000000 gamma>=log2(lambda)=0.7608187691 min relative slack=1.230e-09 cmax/cmin=12.8769
+INF-OK k=6 LP infeasible at lambda=16944521/10000000=1.694452100000
+CERT-OK k=7 lambda=17201909/10000000=1.720190900000 gamma>=log2(lambda)=0.7825686784 min relative slack=1.796e-09 cmax/cmin=20.1964
+INF-OK k=7 LP infeasible at lambda=17201910/10000000=1.720191000000
+CERT-OK k=8 lambda=17449634/10000000=1.744963400000 gamma>=log2(lambda)=0.8031967767 min relative slack=4.858e-09 cmax/cmin=29.1315
+INF-OK k=8 LP infeasible at lambda=17449635/10000000=1.744963500000
+CERT-OK k=9 lambda=17615324/10000000=1.761532400000 gamma>=log2(lambda)=0.8168310107 min relative slack=1.323e-09 cmax/cmin=43.3393
+INF-OK k=9 LP infeasible at lambda=17615325/10000000=1.761532500000
+INF-OK k=10 LP infeasible at lambda=17771270/10000000=1.777127000000
+INF-OK k=2 LP infeasible at lambda=13534010/10000000=1.353401000000
+INF-OK k=3 LP infeasible at lambda=15275960/10000000=1.527596000000

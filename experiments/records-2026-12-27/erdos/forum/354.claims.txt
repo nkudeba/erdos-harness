@@ -1,0 +1,71 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $\alpha,\beta\in \mathbb{R}_{>0}$ such that $\alpha/\beta$ is irrational. Is the multiset\[\{ \lfloor \alpha\rfloor,\lfloor 2\alpha\rfloor,\lfloor 4\alpha\rfloor,\ldots\}\cup \{ \lfloor \beta\rfloor,\lfloor 2\beta\rfloor,\lfloor 4\beta\rfloor,\ldots\}\]complete? That is, can all sufficiently large natural numbers $n$ be written as\[n=\sum_{s\in S}\lfloor 2^s\alpha\rfloor+\sum_{t\in T}\lfloor 2^t\beta\rfloor\]for some finite $S,T\subset \mathbb{N}$?
+What if $2$ is replaced by some $\gamma\in(1,2)$?
+#354: [ErGr80,p.58]
+number theory | 
+complete sequences
+This question was first mentioned by Graham [Gr71]. 
+Hegyvári [He89] proved that this holds if $\alpha=m/2^n$ is a dyadic rational and $\beta$ is not. He later [He91] proved that, for any fixed $\alpha>0$, the set of $\beta$ for which this holds either has measure $0$ or infinite measure. In [He94] he proved that the set of $(\alpha,\beta)$ for which the corresponding set of sums does not contain an infinite arithmetic progression has cardinality continuum.
+Hegyvári [He89] proved that the sequence is not complete if $\alpha\geq 2$ and $\beta =2^k\alpha$ for some $k\geq 0$. Jiang and Ma [JiMa24] and Fang and He [FaHe25] prove that the sequence is not complete if $1<\alpha<2$ and $\beta=2^k\alpha$ for some sufficiently large $k$.
+It is likely (and Hegyvári conjectures) that the assumption $\alpha/\beta$ irrational can be weakened to $\alpha/\beta \neq 2^k$ and either $\alpha$ or $\beta$ not a dyadic rational.
+In the comments van Doorn proves the sequence is complete if $\alpha < 2<\beta<3$, and also proves that if either $\alpha$ or $\beta$ is not a dyadic rational then the corresponding sequence with ceiling functions replacing the floor functions is complete.
+ Recent developments
+To help readers keep track of recent (i.e. 2026 onwards) work on this problem. Inclusion here is not an endorsement of the correctness of any claims. This is not intended to be a comprehensive record of the history of AI-generated work on this problem, but rather to record what seems most mathematically significant. I may replace links as better sources become available. If you are aware of any flaws in the proofs linked to here, please let me know.
+ This claims a proof of the first question, so that the multiset of $\lfloor 2^n\alpha\rfloor$ and $\lfloor 2^n\beta\rfloor$ is (strongly) complete whenever $\alpha/\beta$ is irrational.
+This paper claims to construct a $\gamma\in (1,2)$ for which the corresponding sequence is not complete.
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Wouter van Doorn
+This page was last edited 21 December 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #354, https://www.erdosproblems.com/354, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+Archived content: 
+ Comments (11)
+ Proof claims (1)
+ There is 1 proof claim (partial or full) for this problem.
+ Appearing on this page is no guarantee of proof correctness, and does not mean that anyone associated with this site has examined any part of the proof.
+ Submit your own proof claim
+A proof 
+claimed by Yingzhe Yu, Kani Chen (using Chatgpt-6 Astra).
+ Summary:
+ We prove that, for all positive real numbers \(\alpha,\beta\) with irrational ratio, the nonzero values of \(\lfloor2^n\alpha\rfloor\) and \(\lfloor2^n\beta\rfloor\) form a strongly complete set: after any finite deletion, every sufficiently large integer is a sum of distinct remaining values. This answers Erdős Problem 354(i). An explicit finite coefficient certificate produces integer meshes whose gap bounds persist through subsequent layers and changes of modulus. Under incompleteness, these meshes yield permanent descent of a modular gap invariant, forcing bounded ratios between consecutive binary-event positions. Finite-event decay and digit-budget estimates produce sparse rational-approximation windows. Compactness of ratios of sparse binary sums then supplies a lower bound on return costs, which a counting argument shows to be incompatible with the event-spacing constraint.
+| 
+ External link to proof
+ |
+ External link to formalisation
+ |
+ Submitted 2026-09-13 15:48:40 by 
+ Andrewy
+ ▶
+ Comments (0)

@@ -1,0 +1,68 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $f(N)$ be the largest size of $A\subseteq \{1,\ldots,N\}$ with the property that there are no distinct $a,b,c\in A$ such that\[[a,b]=[b,c]=[a,c],\]where $[a,b]$ denotes the least common multiple.
+Estimate $f(N)$ - in particular, is it true that $f(N)=o(N)$?
+#536: [Er64,p.646][Er70,p.124][Er73,p.124]
+number theory
+The corresponding quantity is $\gg N$ if we ask for four elements with the same pairwise least common multiple, as shown by Erdős [Er62] (with a proof given in [Er70]).
+This was also asked by Erdős at the 1991 problem session of West Coast Number Theory.
+Abbott and Gardner [AbGa67] proved\[f(N) \geq (1-o(1))(\log\log N)\frac{N}{\log N}.\]In the comments Weisenberg sketches a proof that, for some function $\omega(N)\to \infty$ as $N\to \infty$,\[(\log\log N)^{\omega(N)}\frac{N}{\log N}\ll f(N) \leq \left(\frac{221}{225}+o(1)\right)N.\]See also [535], [537], and [856]. A related combinatorial problem is asked at [857].
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Desmond Weisenberg
+This page was last edited 29 April 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #536, https://www.erdosproblems.com/536, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A401118
+Archived content: 
+ Comments (11)
+ Proof claims (1)
+ There is 1 proof claim (partial or full) for this problem.
+ Appearing on this page is no guarantee of proof correctness, and does not mean that anyone associated with this site has examined any part of the proof.
+ Submit your own proof claim
+A proof 
+claimed by Shouqiao Wang (using GPT-5.6 Sol).
+ Summary:
+ We prove that \(f(N)=o(N)\). Every forbidden triple can be written as \((txy,\,txz,\,tyz)\), with \(x,y,z\) pairwise coprime. For squarefree integers, this becomes three prime supports with the same pairwise unions.
+We arrange these supports in an \(\mathbb{F}_3\)-cube: each coordinate contains three disjoint prime blocks, and a vertex chooses two of them. Every affine line then gives a forbidden triple, so the cap-set bound gives an exponential saving.
+The cutoff \((n\le N)\) means that the cube vertices must have almost equal products while still looking like ordinary random prime supports. Separated prime bands make this possible.
+A first-moment estimate produces enough balanced choices; a two-pivot second-moment estimate controls the bias introduced by conditioning on balance; and randomizing over many spare bands removes the remaining bias.
+The resulting cubes carry the cap-set saving through the cutoff, giving \(f(N)=o(N)\).
+| 
+ External link to proof
+ |
+ Submitted 2026-07-14 11:19:58 by 
+ ShouqiaoWang
+ ▶
+ Comments (4)

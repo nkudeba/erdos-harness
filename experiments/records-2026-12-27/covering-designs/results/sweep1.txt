@@ -1,0 +1,10 @@
+16 6 3 b=37 unc=23 best_unc=5
+16 7 3 b=23 unc=13 best_unc=3
+17 8 3 b=17 unc=11 best_unc=8
+18 7 3 b=31 unc=12 best_unc=7
+18 9 3 b=15 unc=6 best_unc=1
+18 10 3 b=11 unc=8 best_unc=8
+18 11 3 b=9 unc=10 best_unc=3
+19 6 3 b=59 unc=23 best_unc=15
+19 7 3 b=34 unc=26 best_unc=4
+19 8 3 b=26 unc=14 best_unc=1

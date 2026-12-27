@@ -1,0 +1,104 @@
+28 Discussion Thread | Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+ $500
+If $A\subseteq \mathbb{N}$ is such that $A+A$ contains all but finitely many integers then $\limsup 1_A\ast 1_A(n)=\infty$.
+#28: [ErTu41][Er56][Er57][Er59][Er61][Er65][Er65b][Er69][Er70c][Er73][Er77c][Er80,p.98][ErGr80][Er81][Er85c][Er89d][Er90][Er94b][Er95][Er97c][Er97f][Va99,1.16]
+number theory | 
+additive basis
+Conjectured by Erdős and Turán. They also suggest the stronger conjecture that $\limsup 1_A\ast 1_A(n)/\log n>0$. 
+Another stronger conjecture would be that the hypothesis $\lvert A\cap [1,N]\rvert \gg N^{1/2}$ for all large $N$ suffices.
+See also [40], and [1145] for a stronger generalisation.
+This is discussed in problem C9 of Guy's collection [Gu04].
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+This page was last edited 06 April 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #28, https://www.erdosproblems.com/28, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+Archived content: 
+ Comments (5)
+ Proof claims (0)
+Order by
+ oldest first or
+ newest first. (The most recent comments are highlighted in a red border.)
+ If I unfolded the quantifiers correctly, I think at least one of #28 and #749 must be true: a counterexample to #28 generates an example to #749 for every epsilon.
+ TerenceTao
+ — 17:06 on 05 Apr 2026
+ 👍
+ 1
+ 📝
+ 0
+ 🤖
+ 0
+ I just want to check my understanding here: it seems to me that the hypothesis "all but finitely many" can be changed to "all"?
+That's because if $A+A$ contains all but finitely many [non-negative] integers, it seems we can enlarge $A$ by finitely many terms so that $A+A$ now contains literally all [non-negative] integers and in doing so we don't change whether $\limsup 1_A * 1_A(n)$ is finite. I was wondering whether someone could confirm this simple reasoning, because I feel that the modified conjecture sounds better.
+ BorisAlexeev
+ — 03:46 on 29 Nov 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Partially, yes. If we allow $0 \in A$ (as otherwise $1$ is not representable), then the conjectures are indeed equivalent. But to me the modified conjecture does not sound better, to be honest. When considering additive bases (e.g. Waring's problem or Goldbach's conjecture) one generally only cares about being able to represent large enough integers. Perhaps because of that, the assumption $\mathbb{N} \subseteq A + A$ feels at first glance unusually strong to me, weakening the (perceived) strength of the conjecture. Even though, as you note, they are actually equivalent. But as so often in maths; there's many ways to prove or state a result, and it sometimes just comes down to personal preference :)
+By the way, in this regard it is interesting to note that for the Erdős and Sárközy conjecture (Edit: which has since been moved to #1145) the equality $A + B = \mathbb{N}$ is written.
+ Woett
+ — 08:51 on 29 Nov 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Thanks. In applications, and just as a mathematical statement, I definitely see the naturality of the sufficiently large assumption, but isolated by itself, I like the version without it. Nonetheless, it's notable that Goldbach's original conjecture was "*Every* positive even integer can be written as the sum of two primes", by including $1$ as a prime. And with Waring's problem, there are two versions: (following Wikipedia's notation) representing all integers is $g(k)$ while only sufficiently sufficiently large is $G(k)$. And we literally know only 3 total values of $G(k)$, as compared with $g(k)$ where it's known for almost all $k$!
+Re 0: maybe this page https://www.erdosproblems.com/definitions should specify whether $0\in\mathbb{N}$.
+ BorisAlexeev
+ — 12:14 on 29 Nov 2025
+ 👍
+ 1
+ 📝
+ 0
+ 🤖
+ 0
+ I'd rather leave it ambiguous whether $0\in \mathbb{N}$ - sometimes this makes sense, sometimes not. I think it's almost always obvious from the context whether $0$ is included or not (e.g. whether the statement is trivially true or false at $0$). 
+If anyone knows of any places on this site where it actually makes a non-trivial difference I'd be interested to know.
+ Thomas Bloom
+ — 15:50 on 29 Nov 2025
+ 👍
+ 1
+ 📝
+ 0
+ 🤖
+ 0
+All comments are the responsibility of the user. Comments appearing on this page are not verified for correctness. Please keep posts mathematical and on topic.
+The ability to post new comments has been suspended.
+Back to the forum

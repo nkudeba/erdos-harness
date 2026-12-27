@@ -1,0 +1,94 @@
+302 Discussion Thread | Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $f(N)$ be the size of the largest $A\subseteq \{1,\ldots,N\}$ such that there are no solutions to\[\frac{1}{a}= \frac{1}{b}+\frac{1}{c}\]with distinct $a,b,c\in A$?
+Estimate $f(N)$. In particular, is $f(N)=(\tfrac{1}{2}+o(1))N$?
+#302: [ErGr80]
+number theory | 
+unit fractions
+The colouring version of this is [303], which was solved by Brown and Rödl [BrRo91]. One can take either $A$ to be all odd integers in $[1,N]$ or all integers in $[N/2,N]$ to show $f(N)\geq (1/2+o(1))N$.
+Wouter van Doorn has proved (see this note) that\[f(N) \leq (9/10+o(1))N.\]Stijn Cambie has observed that\[f(N)\geq (5/8+o(1))N,\]taking $A$ to be all odd integers $\leq N/4$ and all integers in $[N/2,N]$.
+Stijn Cambie has also observed that, if we allow $b=c$, then there is a solution to this equation when $\lvert A\rvert \geq (\tfrac{2}{3}+o(1))N$, since then there must exist some $n,2n\in A$.
+See also [301] and [327].
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Stijn Cambie, Zachary Hunter, Mehtaab Sawhney, and Wouter van Doorn
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #302, https://www.erdosproblems.com/302, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A390395
+Archived content: 
+ Comments (2)
+ Proof claims (2)
+Order by
+ oldest first or
+ newest first. (The most recent comments are highlighted in a red border.)
+ I, Kenta Kitamura (KitaKen1 on GitHub), have submitted to Formal Conjectures a Lean-verified upper bound for Problem #302. Together with Cambie's lower bound, the bounds are now
+$(5/8+o(1))N \leq f(N) \leq (0.8461739827964010+o(1))N.$
+The upper bound improves van Doorn's $9/10$.
+The formal statement, proof, and verification materials are available at the links below.
+GitHub: KitaKen1/erdos-302-upper-bound
+Formal Conjectures submission: PR #6580
+Lean4Web: open the standalone proof (Lean/mathlib v4.35.0-rc2).
+Verification: both complete proof versions passed Lean compilation, and the standalone file also runs in Lean4Web. For the final theorems, '#print axioms' reports only 'propext', 'Classical.choice', and 'Quot.sound'; no 'sorryAx'.
+AI Usage Disclosure: This formalization, computer-assisted proof development, documentation, and repository packaging were developed by Kenta Kitamura (KitaKen1), with assistance from ChatGPT and OpenAI Codex using GPT-6 Astra, and Claude Code using Claude Opus 5.5.
+Note: The upper bound also improves those in the proof claims for this problem on this forum, $373/420 \approx 0.888$ and $140803024/163562355 \approx 0.8609$.
+ KentaKitamura
+ — 03:22 on 25 Sep 2026
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ One can slightly improve Cambie's construction using Stef's theorem on consecutive divisors. Namely,\[
+f(N)\ge {5N\over8}+{N\over(\log N)^{\beta+o(1)}},
+\qquad
+\beta=1-\frac{1+\log\log3}{\log3}=0.004154751497404\ldots .
+\]Let \(A_0=\{n\le N/4:n\ {\rm odd}\}\cup[N/2,N]\). The identity \(1/a=1/b+1/c\iff (b-a)(c-a)=a^2\) shows that \(A_0\) is solution-free and \(|A_0|=5N/8+O(1)\). Call an odd integer \(a\) half-isolated if no divisor \(d\mid a^2\) lies in \([a/2,a)\). If \(E\subset(N/4,N/2)\) consists of half-isolated odd integers, then \(A_0\cup E\) is still solution-free: any new solution has \(a\in E\), so \(b,c\) are even and hence in \([N/2,N]\); then \(d=\min(b-a,c-a)\) satisfies \(d\mid a^2\), \(d<a\), and \(d\ge\max(N/2-a,a^2/(N-a))\ge a/2\), contradiction.
+For ordered divisors \(d_i(n)\), put \(r(n)=\min_i d_{i+1}(n)/d_i(n)\). Stef proved that \(S(x,2):=\#\{n\le x:r(n)\ge2\}\ge x/(\log x)^{\beta+o(1)}\), with the above \(\beta\). Let \(\mathcal H=\{m\ {\rm odd}:r(m)\ge2\}\). Every \(m\in\mathcal H\) is half-isolated, since \(d\mid m^2\) and \(d/m\in[1/2,1)\) would give \(d/m=u/v\) with divisors \(u<v\le2u\) of \(m\).
+The odd part of every integer counted by \(S(x,2)\) lies in \(\mathcal H\), and a fixed odd part \(m\) occurs at most \(1+\log_2(x/m)\) times. Thus, integrating against \(dx/x^2\),\[
+\sum_{\substack{m\le X\\m\in\mathcal H}}{1\over m}\gg \int_3^X {S(x,2)\over x^2}\,dx\gg(\log X)^{1-\beta-o(1)}. \tag{1}
+\]Finally set \(E_N=\{mp:m\in\mathcal H,\ m\le N^{1/2}/10,\ p\ {\rm prime},\ N/(4m)<p<N/(2m)\}\). Then \(E_N\subset(N/4,N/2)\), and since \(p>2m\), each \(mp\) is half-isolated whenever \(m\) is; also the representation \(mp\) is unique. Hence, by the prime number theorem and (1),\[
+|E_N|\gg {N\over\log N}\sum_{\substack{m\le N^{1/2}/10\\m\in\mathcal H}}{1\over m}\gg {N\over(\log N)^{\beta+o(1)}}.
+\]Therefore \(A_0\cup E_N\) is solution-free, proving the claim.
+ SamKorsky
+ — 21:11 on 05 Jul 2026
+ 👍
+ 1
+ 📝
+ 0
+ 🤖
+ 0
+All comments are the responsibility of the user. Comments appearing on this page are not verified for correctness. Please keep posts mathematical and on topic.
+The ability to post new comments has been suspended.
+Back to the forum

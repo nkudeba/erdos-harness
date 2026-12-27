@@ -1,0 +1,55 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $m=m(n,k)$ be minimal such that in any collection of sets $A_1,\ldots,A_m\subseteq \{1,\ldots,n\}$ there must exist a sunflower of size $k$ - that is, some collection of $k$ of the $A_i$ which pairwise have the same intersection.
+Estimate $m(n,k)$. In particular, is it true that, for some $c_k>0$,\[m(n,k) \leq (2-c_k)^n?\]
+#857: [Er70][Er71,p.105][ErSz78b]
+combinatorics
+In [Er70] Erdős asks this in the equivalent formulation with intersection replaced by union.
+This is sometimes known as the weak sunflower problem, or the Erdős-Szemerédi sunflower problem (see [20] for the strong sunflower problem, also known as the Erdős-Rado sunflower problem).
+When $k=3$ this is strongly connected to the cap set problem (finding the maximal size of subsets of $\mathbb{F}_3^n$ with no three-term arithmetic progressions), as observed by Alon, Shpilka, and Umans [ASU13]). Naslund and Sawin [NaSa17] have proved that\[m(n,3) \leq (3/2^{2/3})^{(1+o(1))n}.\]See also [20], [536], and [856]. 
+ Recent developments
+To help readers keep track of recent (i.e. 2026 onwards) work on this problem. Inclusion here is not an endorsement of the correctness of any claims. This is not intended to be a comprehensive record of the history of AI-generated work on this problem, but rather to record what seems most mathematically significant. I may replace links as better sources become available. If you are aware of any flaws in the proofs linked to here, please let me know.
+ It is now known that, for all $k\geq 3$,\[m(n,k)\ll \left(2-\frac{1}{16k^3}\right)^n.\]An account of this proof is given by Bucić, He, and Lee.
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Noga Alon
+This page was last edited 20 December 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #857, https://www.erdosproblems.com/857, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ Possible
+Archived content: 
+ Comments (1)
+ Proof claims (0)
+ No proof claims have been submitted yet.
+ Submit your own proof claim

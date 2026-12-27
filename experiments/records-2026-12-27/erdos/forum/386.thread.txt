@@ -1,0 +1,247 @@
+386 Discussion Thread | Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $2\leq k\leq n-2$. Can $\binom{n}{k}$ be the product of consecutive primes infinitely often? For example\[\binom{21}{2}=2\cdot 3\cdot 5\cdot 7.\]
+#386: [ErGr80,p.74]
+number theory | 
+binomial coefficients
+Erdős and Graham write that 'a proof that this cannot happen infinitely often for $\binom{n}{2}$ seems hopeless; probably this can never happen for $\binom{n}{k}$ if $3\leq k\leq n-3$.'
+Weisenberg has provided four easy examples that show Erdős and Graham were too optimistic here:\[\binom{7}{3}=5\cdot 7,\]\[\binom{10}{4}= 2\cdot 3\cdot 5\cdot 7,\]\[\binom{14}{4} = 7\cdot 11\cdot 13,\]and\[\binom{15}{6}=5\cdot 7\cdot 11\cdot 13.\]The known values of $n$ for which $\binom{n}{2}$ is the product of consecutive primes are $4,6,15,21,715$ (see A280992).
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Desmond Weisenberg
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #386, https://www.erdosproblems.com/386, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A280992
+Archived content: 
+ Comments (14)
+ Proof claims (1)
+Order by
+ oldest first or
+ newest first. (The most recent comments are highlighted in a red border.)
+ **$k=2$: making StijnC's argument explicit, and a bounded verification. Not a solution.**
+Building on @StijnC's observation (24 Aug 2025) that $2\prod_{I} p_i$ and $\prod_{J} p_j$ must differ by exactly $1$, so that each fixed block length allows only finitely many solutions, I tried to make this fully explicit and push it as far as possible. Code, logs and proofs: https://github.com/sriharimysore/erdos-386-k2
+**1. A quantitative form of the balance argument.**
+*Statement.* If $n\ge 4$ and every prime factor of $\binom{n}{2}$ lies in $[p,r]$ with $p\ge 5$, then
+$$\left(\frac{r}{p}\right)^{\lfloor k/2\rfloor}\ \ge\ 2-\frac{1}{p},\qquad k=\Omega\!\left(\tbinom{n}{2}\right).$$
+*Proof idea.* Write $\binom{n}{2}=A\cdot O$ with $O=2A\pm 1$ ($A=E/2$, where $E$ and $O$ are the even and odd members of $\{n,n-1\}$). Split the primes as $A=\prod S$ and $O=\prod T$. There are three cases: $|S|=|T|$, $|S|<|T|$, $|S|>|T|$.
+*Sharpness.* $n=14$: $\binom{14}{2}=91=7\cdot 13$ and $13/7=2-1/7$. This example is not a consecutive block.
+*Lean.* The block form is machine-checked in Lean 4 + Mathlib, stated with the upstream objects
+'n.choose 2 = ∏ i ∈ Finset.Ico a b, Nat.nth Nat.Prime i' ($a\ge 2$). No 'sorry', no 'native_decide'.
+**2. Explicit consequences.** These are conditional on one prime-gap theorem: Dusart, *Ramanujan J.* 45 (2018), Cor. 5.5. For $x\ge 468{,}991{,}632$ there is a prime in $\left(x,\ x\left(1+\frac{1}{5000\ln^2 x}\right)\right]$. I use it for starting primes $\ge 1.07\cdot 10^{10}$, with a computer search below that.
+- **For all $n$**, any further solution is a product of **at least $1924$ consecutive primes**. This makes StijnC's "finitely many for each fixed length" explicit: there are none with $\le 1923$ primes.
+- No solutions besides $n=4,6,15,21,715$ for **$n\le 10^{9614}$**. This extends Desmond's search ($n>10^{500}$, per StijnC's comment), and it also covers Corneth's OEIS A280992 bound (any further term has a prime factor $>17389$).
+**3. Computation only** (no prime-gap input; ordinary C/Python, not formally verified).
+- No further solution for $n\le 10^{12}$. Three independent programs agree up to $10^9$, and one C program was run to $10^{12}$.
+- Blocks starting at any prime $<100$ and ending at a prime $\le 4\cdot 10^9$ give nothing new. In particular, $n(n-1)=r\#$ has no new solution for $r\le 4\cdot 10^9$.
+**4. A remark on why the long-block case looks hard.** The $n$ with $2P\mid n(n-1)$ are $2^k$ residues mod $2P$. For blocks starting at $2$ or $3$, the least one tracks the random-model prediction $\lambda=n(n-1)/(2P)\approx P/(2\cdot 4^k)$, up to $\lambda\approx 10^{22}$ ($r\le 97$). As far as I can tell, abc gives nothing here, since $n(n-1)$ is squarefree up to the factor $2$.
+**Disclosure.** I used ai to generate the lean proofs. Corrections are very welcome, especially on the explicit constants in part 2.
+ srii
+ — 12:00 on 30 Sep 2026
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Perhaps, a "product of consecutive primes" was meant to be a primorial, which would explain why they missed small counterxamples.
+ Dogmachine
+ — 15:34 on 31 Mar 2026
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Ah, nice! I see that Granville and Ramare solved Erdos #175 with these methods also.
+ TerenceTao
+ — 15:27 on 27 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ A back of the envelope calculation suggests that one can rule out $\binom{n}{k}$ being square-free (and a fortiori, rule out being a product of consecutive primes) for $\exp(\log^{2/3+\varepsilon} n) \leq k \leq n/2$ and $n$ sufficiently large as in the Singmaster conjecture paper. A sketch is as follows. Select a scale $P$ with $P \lll k \ll n \lll \exp(\log^{3/2-\varepsilon} P)$. By the Legendre formula, for any prime $p \sim P$, the number of times $p$ divides $\binom{n}{k}$ is
+$$ \sum_{j=1}^\infty \left\{\frac{k}{p^j}\right\} + \left\{\frac{n-k}{p^j}\right\} - \left\{\frac{n}{p^j}\right\}.$$
+Each summand is non-negative, so we can truncate at say $j=1,2,3$. The equidistribution estimates in Proposition 1.12 of https://arxiv.org/pdf/2106.03335 basically tell us that each of these summands has a mean of 1/2 as $p$ varies, so this quantity is at least $3/2$ on the average, contradicting square-freeness. (One can also use just the $j=1,2$ terms for this analysis if one also calculates the variance in addition to the mean.)
+ TerenceTao
+ — 15:08 on 26 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Precisely that bound seems to be the content of Theorem 2 in this paper by Granville and Ramaré.
+ Vjeko_Kovac
+ — 06:16 on 27 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Theorem 4 (and conjecture 3) therein indicate that the idea indeed works, except for $k$ smaller than polylog n.
+For this problem, consistent with the previous conclusions drawn from Cramer's conjecture.
+ StijnC
+ — 07:25 on 27 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ @StijnC, yes It still seems undoable. Because It usually requires ABC conjecture to settle It. Unconditional proof seems very far from being real.
+ Dogmachine
+ — 12:47 on 24 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Just some additional intuition that the answer is likely no.
+For fixed $k$, if $\binom{n}{k}$ is the product of consecutive primes for large $n$,
+then $n, n-1, \ldots, n-k+1$ are all the product of some of the primes and some divisors of $k!$.
+Since $k!$ is not a perfect power, the divisors differ by at least some constant.
+(For large $k$, by AM-GM and a prime near $k$ (see also [#391]), there are some of the $k$ divisors of $k!$ which differ by at least $e-o(1)$.)
+This implies that when $n$ is large, the range of consecutive primes needs to be quite large. 
+But then there are very few options compared to what is needed to expect many solutions.
+***
+For $k=2$, this can be explained more explicit (and so for larger $k$ this was analogous).
+We have that $n(n-1)$ equals $2$ times the product of some consecutive primes.
+So $2 \prod_I p_i $ and $\prod_J p_j$ (where $I \cup J$ is an interval of integers) need to differ by at most one.
+So for fixed size $\lvert I \cup J \rvert$, there are finitely many solutions (large consecutive primes are of the same order, by the results on prime gaps).
+So there are finitely many solutions where $\binom n2$ is the product of at most $10$ consecutive primes.
+For every bound $x$, there are at most $\Theta( x^{1/11} / \log(x) )$ products of $11$ or more consecutive primes bounded by $x$.
+There are $\Theta(x^{1/2})$ many values of the form $\binom{n}{2}$ (actually of the form $\binom nk$ with $2 \le k \le n-2$) bounded by $x$.
+Hence if those two sequences behave slightly random, we do not expect many common elements.
+**
+An independent computer search from Desmond did not result in any additional example, and based on the above, it seems reasonable to think there are no other examples.
+[e.g. a new solution for $k=2$ would need $n>10^{500}$ (if no machine errors happened and some estimates work out)]
+**
+Nevertheless, the statement of Erdos and Graham that it seems undoable (at the moment) proving for $k=2$ there are finitely many solutions, still holds?
+ StijnC
+ — 03:37 on 24 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Extending the improvement by Desmond, we conclude that both $((n-k/2,n/2]$ and $(n-k,n]$ should not contain any primes once $n$ is sufficiently large.
+For $n$ sufficiently large.
+*If $k$ satisfies $n^{0.525}<k \le n/3$, then there are primes in $p \in (n-k,n]$, $q \in (n/2,n-k]$ and $r \in ((n-k)/2,n/2]$.
+So $p$<$q$$n^{k-1}$ and thus it is not equal to the product of the primes in $(n-k,n]$ (at most $k-1$)
+For $7\le k \le \sqrt n$,
+$\binom{n}{k}$>$n^{k/2}$, while there are less than $k/2$ primes in $(n-k,n]$, so again $\binom{n}{k} $>$ \prod_{n-k+1 \le p\le n} p.$
+If $\sqrt n $<$ k \le n^{0.6}$,
+then $\binom{n}{k} \gg n^{0.4k}$, while less than $k/3$ values in $(n-k,n]$ are primes. So again $\binom{n}{k} \not= \prod_{n-k+1\le p\le n} p.$
+Note that if $((n-k)/2,n/2]$ contains any primes, while $(n-k,n]$ contains no primes and thus $k$<$n^{0.525}$, one would need $\binom{n}{k}= \prod_{(n-k+1)/2 \le p\le n/2} p.$ Now the same estimates as above are even clearer and it is not possible.
+Thus both $((n-k)/2,n/2]$ and $(n-k,n]$ should not contain any primes.
+Cramer's conjecture predicts that $k=O(\log^2 n)$, or updated by others to $\log^{2+o(1)}(n)$, is rather small in that case.
+ StijnC
+ — 04:37 on 22 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ No doubt this can be improved significantly, but in the spirit of ruling out examples in the interior of Pascal's triangle, here's a nice result to start us off: let $n$ be large, and suppose $\frac{n}{3} < k \leq \frac{n}{2}$. Then $\binom{n}{k}$ is not a product of consecutive primes.
+To prove this, we start with four facts that aren't too hard to verify under the given hypotheses:
+Fact 1: $\binom{n}{k}$ is not a multiple of any primes in $(\frac{n}{3}, k]$.
+Fact 2: $\binom{n}{k}$ is a multiple of every prime in $(k, \frac{n}{2}]$.
+Fact 3: $\binom{n}{k}$ is not a multiple of any primes in $(\frac{n}{2}, n - k]$.
+Fact 4: $\binom{n}{k}$ is a multiple of every prime in $(n - k, n]$.
+Using facts 2, 3, and 4, we see that if there are primes in both $(k, \frac{n}{2}]$ and $(\frac{n}{2}, n - k]$, then $\binom{n}{k}$ is not a product of consecutive primes. So suppose at least one of those intervals does not have any primes. Then we must have $k \sim \frac{n}{2}$. If $k \sim \frac{n}{2}$, then by Stirling's approximation, we have $\binom{n}{k} = (2 + o(1))^n$.
+For the sake of contradiction, suppose $\binom{n}{k}$ is the product of consecutive primes. It is well-known that the product of primes up to $x$ is $e^{(1 + o(1))x}$. Combined with facts 1 and 4, it follows that $\binom{n}{k} = e^{(\frac{1}{2} + o(1))n}$. However, $e^\frac{1}{2} \not= 2$, so we have a contradiction.
+ DesmondWeisenberg
+ — 10:12 on 21 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Very nice Desmond! This feels like it can be strengthened significantly also (e.g. Fact 1 was overkill, since just missing out a single prime $\sim k$ would suffice). Presumably a version of this argument (perhaps importing a little technology from the paper Tao mentions) would suffice to rule out $k\in [\epsilon n, n/2]$ for $n\gg_\epsilon 1$.
+ Thomas Bloom
+ — 11:33 on 21 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ After thinking about it more, yes, I actually can prove the following (which is the same as what you suggested): let $2 \leq k \leq \frac{n}{2}$, and suppose $\binom{n}{k}$ is a product of consecutive primes. Then $k = o(n)$. No advanced machinery is needed - again, this just follows from Stirling's approximation and the primorial estimate.
+We only need two facts this time:
+Fact 1: $\binom{n}{k}$ is not a multiple of any primes in $(\frac{n}{2}, n - k]$.
+Fact 2: $\binom{n}{k}$ is a multiple of every prime in $(n - k, n]$.
+Since I proved in my previous comment that $k \leq \frac{n}{3}$ for all large $n$, it follows that for all large $n$ there is a prime in $(\frac{n}{2}, n - k]$. So, assuming $k$ is large enough for there to be a prime in $(n - k, n]$, the value of $\binom{n}{k}$ is at most the product of all primes in $(n - k, n]$.
+Now, for the sake of contradiction, suppose $k \not= o(n)$. Then by standard results in analysis, we can choose some constant $c \in \left(0, \frac{1}{3}\right]$ and assume that $k \sim cn$. The product of all primes in $(n - k, n]$ is then $(e^c + o(1))^n$, so $\binom{n}{k} \leq (e^c + o(1))^n$. However, Stirling's approximation tells us that $\binom{n}{k} = \left(\frac{1}{c^c(1-c)^{1-c}} + o(1)\right)^n$. For all $c \in \left(0, \frac{1}{3}\right]$, we have
+\begin{equation*}
+\frac{1}{c^c(1-c)^{1-c}} > e^c,
+\end{equation*}
+so we have reached a contradiction.
+This completes the proof that $k = o(n)$, but I still feel like we're just starting out - I used compactness for simplicity, but I'm sure my argument could be made more explicit and probably significantly improved. One goal might be to prove (assuming $n$ is sufficiently large and $k \leq \frac{n}{2}$) that $k$ must be small enough so there are no primes in $(n - k, n]$.
+ DesmondWeisenberg
+ — 20:58 on 21 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ It is possible that the arguments from my paper with Matomaki, Radziwill, Shao, and Teravainen can be adapted to prove a similar result here, namely that one can exclude the possibility of a counterexample in the "interior" region of Pascal's triangle.
+ TerenceTao
+ — 16:37 on 10 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ A result of Sander discussed in [175] shows that there are no squarefree numbers far enough in the interior of Pascal's triangle. So that should be a good start.
+ DesmondWeisenberg
+ — 00:36 on 13 Aug 2025
+ 👍
+ 0
+ 📝
+ 0
+ 🤖
+ 0
+ Show 4 more comments
+All comments are the responsibility of the user. Comments appearing on this page are not verified for correctness. Please keep posts mathematical and on topic.
+The ability to post new comments has been suspended.
+Back to the forum

@@ -1,0 +1,53 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $k\geq 3$ and $g_k(N)$ be minimal such that if $A\subseteq \{1,\ldots,2N\}$ has $\lvert A\rvert \geq N+g_k(N)$ then there exist integers $b_1,\ldots,b_k$ such that all $\binom{k}{2}$ pairwise sums are in $A$ (but the $b_i$ themselves need not be in $A$).
+Estimate $g_k(N)$.
+#866: [CES75][Er92c,p.41]
+number theory | 
+additive combinatorics
+A problem of Choi, Erdős, and Szemerédi. It is clear that, for the set of odd numbers in $\{1,\ldots,2N\}$, no such $b_i$ exist, whence $g_k(N)\geq 0$ always. Choi, Erdős, and Szemerédi proved that $g_3(N)=2$ and $g_4(N) \ll 1$. van Doorn has shown that $g_4(N)\leq 2032$.
+Choi, Erdős, and Szemerédi also proved that\[g_5(N)\asymp \log N\]and\[g_6(N)\asymp N^{1/2}.\]In general they proved that\[g_k(N) \ll_k N^{1-2^{-k}}\]and for every $\epsilon>0$ if $k$ is sufficiently large then\[g_k(N) > N^{1-\epsilon}.\]As an example, taking $A$ to be the set of all odd integers and the powers of $2$ shows that $g_5(N)\gg \log N$.
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Wouter van Doorn
+This page was last edited 01 December 2025.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #866, https://www.erdosproblems.com/866, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ No
+ (create one)
+ OEIS
+ Possible
+Archived content: 
+ Comments (5)
+ Proof claims (0)
+ No proof claims have been submitted yet.
+ Submit your own proof claim

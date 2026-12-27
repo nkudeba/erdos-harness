@@ -1,0 +1,62 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $2\leq k\leq n-2$. Can $\binom{n}{k}$ be the product of consecutive primes infinitely often? For example\[\binom{21}{2}=2\cdot 3\cdot 5\cdot 7.\]
+#386: [ErGr80,p.74]
+number theory | 
+binomial coefficients
+Erdős and Graham write that 'a proof that this cannot happen infinitely often for $\binom{n}{2}$ seems hopeless; probably this can never happen for $\binom{n}{k}$ if $3\leq k\leq n-3$.'
+Weisenberg has provided four easy examples that show Erdős and Graham were too optimistic here:\[\binom{7}{3}=5\cdot 7,\]\[\binom{10}{4}= 2\cdot 3\cdot 5\cdot 7,\]\[\binom{14}{4} = 7\cdot 11\cdot 13,\]and\[\binom{15}{6}=5\cdot 7\cdot 11\cdot 13.\]The known values of $n$ for which $\binom{n}{2}$ is the product of consecutive primes are $4,6,15,21,715$ (see A280992).
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Desmond Weisenberg
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #386, https://www.erdosproblems.com/386, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A280992
+Archived content: 
+ Comments (14)
+ Proof claims (1)
+ There is 1 proof claim (partial or full) for this problem.
+ Appearing on this page is no guarantee of proof correctness, and does not mean that anyone associated with this site has examined any part of the proof.
+ Submit your own proof claim
+A proof 
+claimed by Pedro Martins.
+ Summary:
+ This article studies representations of binomial coefficients as products of consecutive primes. It develops structural and asymptotic restrictions on possible solutions using p-adic valuations, squarefreeness properties of binomial coefficients, estimates for primes in short intervals, and Diophantine methods. Particular attention is given to the case k = 2, which reduces to primorial equations involving consecutive integers and captures a central obstruction to a general finiteness result. The work also investigates bounds on the prime endpoints and block length, sparsity of admissible solutions, conditional finiteness criteria, and computational verification over a large explicit range.
+| 
+ External link to proof
+ |
+ Submitted 2026-09-29 14:15:43 by 
+ PedroMartins
+ ▶
+ Comments (0)

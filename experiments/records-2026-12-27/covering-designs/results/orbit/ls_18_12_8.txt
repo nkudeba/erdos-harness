@@ -1,0 +1,5 @@
+v=18 k=12 t=8 group 1x17+1: 2574 t-orbits, 1092 full k-orbits (0.3s)
+greedy 18 orbits = 306 blocks
+cover 18 orbits = 306 blocks (1s)
+cover 17 orbits = 289 blocks (1s)
+cover 16 orbits = 272 blocks (13s)

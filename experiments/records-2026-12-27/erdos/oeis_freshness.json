@@ -1,0 +1,1108 @@
+{
+ "A000445": {
+  "problems": [
+   436
+  ],
+  "survey_terms": 6,
+  "survey_known": 6,
+  "survey_revision": 61,
+  "survey_revised": "2025-10-17",
+  "live_terms": 7,
+  "live_revision": 65,
+  "live_time": "2026-11-23T04:47:37-05:00",
+  "keywords": "nonn,nice,more,hard",
+  "name": "Latest possible occurrence of the first consecutive pair of n-th power residues, modulo any prime."
+ },
+ "A000791": {
+  "problems": [
+   165,
+   544,
+   1030
+  ],
+  "survey_terms": 9,
+  "survey_known": 9,
+  "survey_revision": 112,
+  "survey_revised": "2025-09-10",
+  "live_terms": 9,
+  "live_revision": 112,
+  "live_time": "2025-09-10T17:33:34-04:00",
+  "keywords": "nonn,hard,more,nice",
+  "name": "Ramsey numbers R(3,n)."
+ },
+ "A001220": {
+  "problems": [
+   11
+  ],
+  "survey_terms": 2,
+  "survey_known": 2,
+  "survey_revision": 402,
+  "survey_revised": "2026-07-28",
+  "live_terms": 2,
+  "live_revision": 403,
+  "live_time": "2026-12-15T01:16:01-05:00",
+  "keywords": "nonn,hard,bref,nice,more,changed",
+  "name": "Wieferich primes: primes p such that p^2 divides 2^(p-1) - 1."
+ },
+ "A001438": {
+  "problems": [
+   724
+  ],
+  "survey_terms": 8,
+  "survey_known": 8,
+  "survey_revision": 96,
+  "survey_revised": "2026-05-30",
+  "live_terms": 8,
+  "live_revision": 98,
+  "live_time": "2026-12-02T13:13:04-05:00",
+  "keywords": "nonn,hard,more,nice",
+  "name": "Maximum number of mutually orthogonal Latin squares (or MOLS) of order n."
+ },
+ "A001661": {
+  "problems": [
+   345
+  ],
+  "survey_terms": 7,
+  "survey_known": 7,
+  "survey_revision": 107,
+  "survey_revised": "2026-10-09",
+  "live_terms": 7,
+  "live_revision": 107,
+  "live_time": "2026-10-09T18:43:40-04:00",
+  "keywords": "nonn,nice,more,hard",
+  "name": "Largest number not the sum of distinct positive n-th powers."
+ },
+ "A003022": {
+  "problems": [
+   30,
+   155
+  ],
+  "survey_terms": 27,
+  "survey_known": 27,
+  "survey_revision": 121,
+  "survey_revised": "2026-06-28",
+  "live_terms": 27,
+  "live_revision": 140,
+  "live_time": "2026-12-18T19:14:46-05:00",
+  "keywords": "nonn,hard,nice,more,changed",
+  "name": "Length of shortest (or optimal) Golomb ruler with n marks."
+ },
+ "A003035": {
+  "problems": [
+   669
+  ],
+  "survey_terms": 16,
+  "survey_known": 16,
+  "survey_revision": 132,
+  "survey_revised": "2026-10-04",
+  "live_terms": 16,
+  "live_revision": 134,
+  "live_time": "2026-12-02T13:13:25-05:00",
+  "keywords": "nonn,nice,hard,more",
+  "name": "Maximum number of 3-tree rows in n-tree orchard problem."
+ },
+ "A003135": {
+  "problems": [
+   373
+  ],
+  "survey_terms": 3,
+  "survey_known": 3,
+  "survey_revision": 23,
+  "survey_revised": "2015-12-17",
+  "live_terms": 3,
+  "live_revision": 23,
+  "live_time": "2015-12-17T02:51:21-05:00",
+  "keywords": "nonn,bref,more,hard",
+  "name": "n! is a nontrivial product of factorials. It is conjectured that the list is complete."
+ },
+ "A003829": {
+  "problems": [
+   104
+  ],
+  "survey_terms": 6,
+  "survey_known": 6,
+  "survey_revision": 31,
+  "survey_revised": "2026-08-31",
+  "live_terms": 6,
+  "live_revision": 31,
+  "live_time": "2026-08-31T02:37:47-04:00",
+  "keywords": "nonn,more",
+  "name": "Maximal number of unit circles through n points in plane, each circle containing 3 of the points."
+ },
+ "A005113": {
+  "problems": [
+   1055
+  ],
+  "survey_terms": 21,
+  "survey_known": 21,
+  "survey_revision": 69,
+  "survey_revised": "2026-10-10",
+  "live_terms": 21,
+  "live_revision": 97,
+  "live_time": "2026-12-20T19:43:14-05:00",
+  "keywords": "nonn,changed",
+  "name": "Smallest prime in class n (sometimes written n+) according to the Erd\u0151s-Selfridge classification of primes."
+ },
+ "A005115": {
+  "problems": [
+   200
+  ],
+  "survey_terms": 26,
+  "survey_known": 26,
+  "survey_revision": 65,
+  "survey_revised": "2026-02-21",
+  "live_terms": 26,
+  "live_revision": 65,
+  "live_time": "2026-02-21T09:09:23-05:00",
+  "keywords": "nonn,hard,more,nice",
+  "name": "Let i, i+d, i+2d, ..., i+(n-1)d be an n-term arithmetic progression of primes; choose the one which minimizes the last t"
+ },
+ "A005346": {
+  "problems": [
+   169,
+   138
+  ],
+  "survey_terms": 6,
+  "survey_known": 6,
+  "survey_revision": 74,
+  "survey_revised": "2026-06-28",
+  "live_terms": 6,
+  "live_revision": 81,
+  "live_time": "2026-11-03T22:46:00-05:00",
+  "keywords": "nonn,hard,more",
+  "name": "Van der Waerden numbers W(2,n)."
+ },
+ "A005432": {
+  "problems": [
+   1162
+  ],
+  "survey_terms": 19,
+  "survey_known": 19,
+  "survey_revision": 71,
+  "survey_revised": "2026-04-19",
+  "live_terms": 19,
+  "live_revision": 71,
+  "live_time": "2026-04-19T14:54:33-04:00",
+  "keywords": "nonn,hard,more,nice",
+  "name": "Number of permutation groups of degree n (or, number of distinct subgroups of symmetric group S_n, counting conjugates a"
+ },
+ "A006065": {
+  "problems": [
+   101,
+   588,
+   669
+  ],
+  "survey_terms": 20,
+  "survey_known": 20,
+  "survey_revision": 101,
+  "survey_revised": "2025-11-05",
+  "live_terms": 20,
+  "live_revision": 103,
+  "live_time": "2026-12-02T13:15:17-05:00",
+  "keywords": "nonn,hard,nice,more",
+  "name": "Maximum number of 4-tree rows in n-tree orchard problem."
+ },
+ "A006560": {
+  "problems": [
+   141
+  ],
+  "survey_terms": 6,
+  "survey_known": 6,
+  "survey_revision": 94,
+  "survey_revised": "2026-10-09",
+  "live_terms": 6,
+  "live_revision": 94,
+  "live_time": "2026-10-09T12:27:05-04:00",
+  "keywords": "nonn,hard,more,nice",
+  "name": "Smallest starting prime for n consecutive primes in arithmetic progression."
+ },
+ "A006585": {
+  "problems": [
+   148
+  ],
+  "survey_terms": 8,
+  "survey_known": 8,
+  "survey_revision": 51,
+  "survey_revised": "2024-02-21",
+  "live_terms": 8,
+  "live_revision": 52,
+  "live_time": "2026-12-15T02:41:10-05:00",
+  "keywords": "nonn,nice,hard,more,changed",
+  "name": "Egyptian fractions: number of solutions to 1 = 1/x_1 + ... + 1/x_n in positive integers x_1 < ... < x_n."
+ },
+ "A006672": {
+  "problems": [
+   85,
+   552
+  ],
+  "survey_terms": 38,
+  "survey_known": 38,
+  "survey_revision": 47,
+  "survey_revised": "2026-08-19",
+  "live_terms": 38,
+  "live_revision": 47,
+  "live_time": "2026-08-19T22:44:58-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "a(n) = smallest m such that for every red-blue edge-coloring of the graph K_{m} there exists either a red 4-cycle or a b"
+ },
+ "A006855": {
+  "problems": [
+   60
+  ],
+  "survey_terms": 40,
+  "survey_known": 40,
+  "survey_revision": 86,
+  "survey_revised": "2026-03-03",
+  "live_terms": 40,
+  "live_revision": 93,
+  "live_time": "2026-12-15T13:54:21-05:00",
+  "keywords": "nonn,more,changed",
+  "name": "Maximum number of edges in an n-node squarefree graph, or, in a graph containing no 4-cycle, or no C_4."
+ },
+ "A006856": {
+  "problems": [
+   573
+  ],
+  "survey_terms": 53,
+  "survey_known": 53,
+  "survey_revision": 61,
+  "survey_revised": "2025-11-05",
+  "live_terms": 53,
+  "live_revision": 63,
+  "live_time": "2026-12-10T23:20:59-05:00",
+  "keywords": "nonn,more",
+  "name": "Maximum number of edges in n-node graph of girth at least 5."
+ },
+ "A007539": {
+  "problems": [
+   1053
+  ],
+  "survey_terms": 7,
+  "survey_known": 8,
+  "survey_revision": 86,
+  "survey_revised": "2023-04-03",
+  "live_terms": 7,
+  "live_revision": 86,
+  "live_time": "2023-04-03T10:36:09-04:00",
+  "keywords": "nonn,nice,more",
+  "name": "a(n) = first n-fold perfect (or n-multiperfect) number."
+ },
+ "A008997": {
+  "problems": [
+   588,
+   669
+  ],
+  "survey_terms": 24,
+  "survey_known": 24,
+  "survey_revision": 60,
+  "survey_revised": "2026-10-14",
+  "live_terms": 24,
+  "live_revision": 60,
+  "live_time": "2026-10-14T20:30:06-04:00",
+  "keywords": "nonn,nice,hard,more",
+  "name": "Orchard problem with 5 trees in a row."
+ },
+ "A015940": {
+  "problems": [
+   479
+  ],
+  "survey_terms": 13,
+  "survey_known": 13,
+  "survey_revision": 14,
+  "survey_revised": "2016-09-22",
+  "live_terms": 13,
+  "live_revision": 14,
+  "live_time": "2016-09-22T02:22:31-04:00",
+  "keywords": "nonn,more",
+  "name": "Positive integers n such that 2^n == -3 (mod n)."
+ },
+ "A025494": {
+  "problems": [
+   1108
+  ],
+  "survey_terms": 16,
+  "survey_known": 16,
+  "survey_revision": 33,
+  "survey_revised": "2025-11-08",
+  "live_terms": 16,
+  "live_revision": 33,
+  "live_time": "2025-11-08T10:42:07-05:00",
+  "keywords": "nonn,more",
+  "name": "Squares which are the sum of factorials of distinct integers (probably finite)."
+ },
+ "A030126": {
+  "problems": [
+   483
+  ],
+  "survey_terms": 5,
+  "survey_known": 5,
+  "survey_revision": 70,
+  "survey_revised": "2025-12-01",
+  "live_terms": 5,
+  "live_revision": 74,
+  "live_time": "2026-10-23T12:04:46-04:00",
+  "keywords": "nonn,hard,nice,more",
+  "name": "Schur's numbers (version 1)."
+ },
+ "A039669": {
+  "problems": [
+   236,
+   1142
+  ],
+  "survey_terms": 7,
+  "survey_known": 7,
+  "survey_revision": 49,
+  "survey_revised": "2026-06-28",
+  "live_terms": 7,
+  "live_revision": 49,
+  "live_time": "2026-06-28T00:06:22-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Positive numbers m such that m - 2^k is a prime for all k > 0 with 2^k < m."
+ },
+ "A048892": {
+  "problems": [
+   945
+  ],
+  "survey_terms": 18,
+  "survey_known": 18,
+  "survey_revision": 28,
+  "survey_revised": "2026-10-13",
+  "live_terms": 18,
+  "live_revision": 28,
+  "live_time": "2026-10-13T09:19:26-04:00",
+  "keywords": "nonn,nice,more",
+  "name": "Start of n consecutive integers with distinct number of divisors."
+ },
+ "A050259": {
+  "problems": [
+   479
+  ],
+  "survey_terms": 5,
+  "survey_known": 5,
+  "survey_revision": 49,
+  "survey_revised": "2025-12-18",
+  "live_terms": 5,
+  "live_revision": 49,
+  "live_time": "2025-12-18T19:10:23-05:00",
+  "keywords": "nonn,more,hard",
+  "name": "Numbers k such that 2^k == 3 (mod k)."
+ },
+ "A051761": {
+  "problems": [
+   1108
+  ],
+  "survey_terms": 21,
+  "survey_known": 21,
+  "survey_revision": 19,
+  "survey_revised": "2025-11-08",
+  "live_terms": 21,
+  "live_revision": 19,
+  "live_time": "2025-11-08T09:04:44-05:00",
+  "keywords": "nonn,more",
+  "name": "Numbers that are simultaneously a sum of factorials of distinct integers and of the form a^b with b >= 2."
+ },
+ "A054377": {
+  "problems": [
+   313
+  ],
+  "survey_terms": 8,
+  "survey_known": 8,
+  "survey_revision": 198,
+  "survey_revised": "2026-09-30",
+  "live_terms": 8,
+  "live_revision": 209,
+  "live_time": "2026-12-04T13:31:51-05:00",
+  "keywords": "nonn,more,hard",
+  "name": "Primary pseudoperfect numbers: numbers k > 1 such that 1/k + sum 1/p = 1, where the sum is over the primes p | k."
+ },
+ "A066063": {
+  "problems": [
+   791
+  ],
+  "survey_terms": 51,
+  "survey_known": 51,
+  "survey_revision": 29,
+  "survey_revised": "2026-05-31",
+  "live_terms": 66,
+  "live_revision": 33,
+  "live_time": "2026-12-09T23:54:50-05:00",
+  "keywords": "nonn,more",
+  "name": "Size of the smallest subset S of T={0,1,2,...,n} such that each element of T is the sum of two elements of S."
+ },
+ "A087280": {
+  "problems": [
+   647
+  ],
+  "survey_terms": 5,
+  "survey_known": 5,
+  "survey_revision": 59,
+  "survey_revised": "2026-09-26",
+  "live_terms": 5,
+  "live_revision": 71,
+  "live_time": "2026-12-19T15:10:59-05:00",
+  "keywords": "nonn,more,changed",
+  "name": "Solutions k of max(m+d(m)) = k+2 for m<k; d(m) is the number of divisors of m."
+ },
+ "A098565": {
+  "problems": [
+   849
+  ],
+  "survey_terms": 7,
+  "survey_known": 7,
+  "survey_revision": 41,
+  "survey_revised": "2026-06-28",
+  "live_terms": 7,
+  "live_revision": 41,
+  "live_time": "2026-06-28T15:47:52-04:00",
+  "keywords": "nonn,more",
+  "name": "Numbers that appear as binomial coefficients exactly 6 times."
+ },
+ "A105206": {
+  "problems": [
+   1016
+  ],
+  "survey_terms": 20,
+  "survey_known": 20,
+  "survey_revision": 22,
+  "survey_revised": "2025-09-11",
+  "live_terms": 65,
+  "live_revision": 25,
+  "live_time": "2026-11-15T22:58:55-05:00",
+  "keywords": "nonn,more",
+  "name": "Number of edges in a pancyclic graph on n+2 vertices with the fewest possible edges."
+ },
+ "A115645": {
+  "problems": [
+   1108
+  ],
+  "survey_terms": 26,
+  "survey_known": 26,
+  "survey_revision": 10,
+  "survey_revised": "2024-02-24",
+  "live_terms": 26,
+  "live_revision": 10,
+  "live_time": "2024-02-24T11:04:40-05:00",
+  "keywords": "nonn,more",
+  "name": "Powerful(1) numbers (A001694) that are sums of distinct factorials."
+ },
+ "A119242": {
+  "problems": [
+   942
+  ],
+  "survey_terms": 13,
+  "survey_known": 13,
+  "survey_revision": 17,
+  "survey_revised": "2020-07-10",
+  "live_terms": 13,
+  "live_revision": 17,
+  "live_time": "2020-07-10T22:05:10-04:00",
+  "keywords": "nonn,more",
+  "name": "Least number k such that there are exactly n powerful numbers between k^2 and (k+1)^2."
+ },
+ "A131628": {
+  "problems": [
+   89
+  ],
+  "survey_terms": 7,
+  "survey_known": 7,
+  "survey_revision": 28,
+  "survey_revised": "2026-05-30",
+  "live_terms": 7,
+  "live_revision": 29,
+  "live_time": "2026-12-15T02:41:16-05:00",
+  "keywords": "nonn,more,changed",
+  "name": "Maximal size of an n-distance set in the plane."
+ },
+ "A141399": {
+  "problems": [
+   398
+  ],
+  "survey_terms": 28,
+  "survey_known": 28,
+  "survey_revision": 74,
+  "survey_revised": "2026-08-25",
+  "live_terms": 28,
+  "live_revision": 86,
+  "live_time": "2026-12-07T11:00:49-05:00",
+  "keywords": "nonn,more",
+  "name": "Positive integers k such that the distinct primes that divide k or k+1 form a set of consecutive primes. In other words,"
+ },
+ "A175769": {
+  "problems": [
+   503
+  ],
+  "survey_terms": 8,
+  "survey_known": 8,
+  "survey_revision": 18,
+  "survey_revised": "2025-03-28",
+  "live_terms": 22,
+  "live_revision": 30,
+  "live_time": "2026-12-16T10:13:33-05:00",
+  "keywords": "nonn,more,hard,changed",
+  "name": "Maximum cardinality of isosceles sets in E^n."
+ },
+ "A180058": {
+  "problems": [
+   849
+  ],
+  "survey_terms": 4,
+  "survey_known": 4,
+  "survey_revision": 25,
+  "survey_revised": "2026-06-28",
+  "live_terms": 4,
+  "live_revision": 25,
+  "live_time": "2026-06-28T15:47:57-04:00",
+  "keywords": "nonn,more",
+  "name": "Smallest number occurring in exactly n rows of Pascal's triangle."
+ },
+ "A186704": {
+  "problems": [
+   89,
+   91,
+   661,
+   1083
+  ],
+  "survey_terms": 13,
+  "survey_known": 13,
+  "survey_revision": 73,
+  "survey_revised": "2026-04-09",
+  "live_terms": 13,
+  "live_revision": 78,
+  "live_time": "2026-10-27T10:34:42-04:00",
+  "keywords": "nonn,hard,more,nice",
+  "name": "The minimum number of distinct distances determined by n points in the Euclidean plane."
+ },
+ "A186705": {
+  "problems": [
+   1085
+  ],
+  "survey_terms": 21,
+  "survey_known": 21,
+  "survey_revision": 100,
+  "survey_revised": "2026-05-28",
+  "live_terms": 21,
+  "live_revision": 100,
+  "live_time": "2026-05-28T19:34:52-04:00",
+  "keywords": "nonn,hard,more,nice",
+  "name": "The Erd\u0151s unit distance problem: the maximum number of occurrences of the same distance among n points in the plane."
+ },
+ "A192881": {
+  "problems": [
+   295
+  ],
+  "survey_terms": 17,
+  "survey_known": 17,
+  "survey_revision": 64,
+  "survey_revised": "2026-10-12",
+  "live_terms": 21,
+  "live_revision": 79,
+  "live_time": "2026-12-15T02:41:17-05:00",
+  "keywords": "nonn,more,hard,changed",
+  "name": "Number of terms for the shortest Egyptian fraction representation of 1 starting with 1/n."
+ },
+ "A193838": {
+  "problems": [
+   1208
+  ],
+  "survey_terms": 14,
+  "survey_known": 14,
+  "survey_revision": 87,
+  "survey_revised": "2026-05-30",
+  "live_terms": 14,
+  "live_revision": 87,
+  "live_time": "2026-05-30T16:40:35-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Size k of smallest square of k X k lattice points from which n points with distinct mutual distances can be chosen."
+ },
+ "A227590": {
+  "problems": [
+   30,
+   155
+  ],
+  "survey_terms": 28,
+  "survey_known": 28,
+  "survey_revision": 42,
+  "survey_revised": "2025-09-10",
+  "live_terms": 28,
+  "live_revision": 42,
+  "live_time": "2025-09-10T17:28:26-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "a(n) = A003022(n)+1 with a(1)=1."
+ },
+ "A245762": {
+  "problems": [
+   86
+  ],
+  "survey_terms": 6,
+  "survey_known": 6,
+  "survey_revision": 38,
+  "survey_revised": "2026-09-02",
+  "live_terms": 7,
+  "live_revision": 48,
+  "live_time": "2026-11-30T22:16:28-05:00",
+  "keywords": "nonn,more",
+  "name": "Maximum number of edges in a C_4 free subgraph of the n-cube."
+ },
+ "A271490": {
+  "problems": [
+   1208
+  ],
+  "survey_terms": 17,
+  "survey_known": 17,
+  "survey_revision": 59,
+  "survey_revised": "2026-07-13",
+  "live_terms": 18,
+  "live_revision": 69,
+  "live_time": "2026-12-26T11:20:32-05:00",
+  "keywords": "nonn,hard,more,nice,changed",
+  "name": "Size of largest subset of points of n X n grid such that no two points are at the same distance."
+ },
+ "A280992": {
+  "problems": [
+   386
+  ],
+  "survey_terms": 7,
+  "survey_known": 7,
+  "survey_revision": 75,
+  "survey_revised": "2025-09-10",
+  "live_terms": 7,
+  "live_revision": 75,
+  "live_time": "2025-09-10T00:43:56-04:00",
+  "keywords": "nonn,more",
+  "name": "Squarefree triangular numbers that are products of consecutive primes."
+ },
+ "A287116": {
+  "problems": [
+   242
+  ],
+  "survey_terms": 3,
+  "survey_known": 3,
+  "survey_revision": 26,
+  "survey_revised": "2025-11-06",
+  "live_terms": 3,
+  "live_revision": 27,
+  "live_time": "2026-12-15T02:41:26-05:00",
+  "keywords": "bref,nonn,hard,more,changed",
+  "name": "Nonsquare integers that cannot be represented in the form 4M-d, where (a*b)|M and d|(a+b) for some positive integers a,b"
+ },
+ "A292528": {
+  "problems": [
+   1013,
+   1104
+  ],
+  "survey_terms": 5,
+  "survey_known": 5,
+  "survey_revision": 35,
+  "survey_revised": "2026-01-10",
+  "live_terms": 5,
+  "live_revision": 35,
+  "live_time": "2026-01-10T11:49:54-05:00",
+  "keywords": "nonn,hard,more",
+  "name": "Minimal number of vertices in a triangle-free graph with chromatic number n."
+ },
+ "A297867": {
+  "problems": [
+   939
+  ],
+  "survey_terms": 2,
+  "survey_known": 2,
+  "survey_revision": 20,
+  "survey_revised": "2024-08-06",
+  "live_terms": 2,
+  "live_revision": 20,
+  "live_time": "2024-08-06T10:22:56-04:00",
+  "keywords": "nonn,hard,bref,more",
+  "name": "3-powerful numbers that can be written as the sum of two coprime 3-powerful numbers."
+ },
+ "A332077": {
+  "problems": [
+   20
+  ],
+  "survey_terms": 17,
+  "survey_known": 17,
+  "survey_revision": 68,
+  "survey_revised": "2025-11-11",
+  "live_terms": 17,
+  "live_revision": 70,
+  "live_time": "2026-12-01T13:19:38-05:00",
+  "keywords": "nonn,tabl,hard,more,nice",
+  "name": "Square array of sunflower numbers Sun(m,n) = minimum number of distinct sets of cardinality <= m such that there is a su"
+ },
+ "A343101": {
+  "problems": [
+   850
+  ],
+  "survey_terms": 32,
+  "survey_known": 32,
+  "survey_revision": 67,
+  "survey_revised": "2025-09-11",
+  "live_terms": 32,
+  "live_revision": 67,
+  "live_time": "2025-09-11T13:26:05-04:00",
+  "keywords": "nonn,tabf,hard,more",
+  "name": "Pairs of integers (k, m) ordered by m with 1 < k < m such that k has the same prime divisors as m, and, k+1 has the same"
+ },
+ "A343507": {
+  "problems": [
+   727
+  ],
+  "survey_terms": 9,
+  "survey_known": 9,
+  "survey_revision": 29,
+  "survey_revised": "2021-05-07",
+  "live_terms": 13,
+  "live_revision": 41,
+  "live_time": "2026-12-18T15:16:12-05:00",
+  "keywords": "nonn,hard,more,changed",
+  "name": "a(n) is the smallest nonnegative integer k such that (2*k)! / (k+n)!^2 is an integer."
+ },
+ "A362137": {
+  "problems": [
+   902
+  ],
+  "survey_terms": 7,
+  "survey_known": 7,
+  "survey_revision": 43,
+  "survey_revised": "2026-05-06",
+  "live_terms": 7,
+  "live_revision": 43,
+  "live_time": "2026-05-06T23:19:54-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Smallest size of an n-paradoxical tournament built as a directed Paley graph."
+ },
+ "A364132": {
+  "problems": [
+   357
+  ],
+  "survey_terms": 22,
+  "survey_known": 22,
+  "survey_revision": 26,
+  "survey_revised": "2025-12-02",
+  "live_terms": 29,
+  "live_revision": 30,
+  "live_time": "2026-11-05T11:20:46-05:00",
+  "keywords": "nonn,hard,more",
+  "name": "a(n) is the smallest positive integer such that from the set {1, 2, ..., a(n)} one can choose an increasing sequence (s("
+ },
+ "A364153": {
+  "problems": [
+   357
+  ],
+  "survey_terms": 13,
+  "survey_known": 13,
+  "survey_revision": 20,
+  "survey_revised": "2025-12-02",
+  "live_terms": 19,
+  "live_revision": 25,
+  "live_time": "2026-11-05T11:20:21-05:00",
+  "keywords": "nonn,hard,more",
+  "name": "a(n) is the smallest positive integer such that from the set {1, 2, ..., a(n)} one can choose a sequence (s(1), s(2), .."
+ },
+ "A375077": {
+  "problems": [
+   396
+  ],
+  "survey_terms": 16,
+  "survey_known": 16,
+  "survey_revision": 70,
+  "survey_revised": "2026-07-28",
+  "live_terms": 16,
+  "live_revision": 70,
+  "live_time": "2026-07-28T09:49:08-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Smallest k such that Product_{i=0..n} (k-i) divides C(2*k,k)."
+ },
+ "A377587": {
+  "problems": [
+   11
+  ],
+  "survey_terms": 12,
+  "survey_known": 12,
+  "survey_revision": 35,
+  "survey_revised": "2026-05-30",
+  "live_terms": 12,
+  "live_revision": 35,
+  "live_time": "2026-05-30T16:40:50-04:00",
+  "keywords": "nonn,more",
+  "name": "a(n) is the smallest odd integer m with m-2^k not squarefree for all 1<=k<=n."
+ },
+ "A385316": {
+  "problems": [
+   979
+  ],
+  "survey_terms": 5,
+  "survey_known": 5,
+  "survey_revision": 32,
+  "survey_revised": "2025-09-30",
+  "live_terms": 6,
+  "live_revision": 43,
+  "live_time": "2026-11-05T19:08:03-05:00",
+  "keywords": "nonn,hard,more",
+  "name": "Smallest number that is the sum of 3 cubes of primes in exactly n different ways."
+ },
+ "A385657": {
+  "problems": [
+   668
+  ],
+  "survey_terms": 21,
+  "survey_known": 21,
+  "survey_revision": 18,
+  "survey_revised": "2025-09-09",
+  "live_terms": 21,
+  "live_revision": 18,
+  "live_time": "2025-09-09T10:00:25-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Number of nonisomorphic maximally dense unit-distance graphs on n vertices."
+ },
+ "A386439": {
+  "problems": [
+   168
+  ],
+  "survey_terms": 35,
+  "survey_known": 35,
+  "survey_revision": 50,
+  "survey_revised": "2025-09-29",
+  "live_terms": 87,
+  "live_revision": 58,
+  "live_time": "2026-12-16T12:19:02-05:00",
+  "keywords": "nonn,cons,changed",
+  "name": "Decimal expansion of the maximal density of a set of positive integers free of subsets of the form {n, 2n, 3n}."
+ },
+ "A387897": {
+  "problems": [
+   528
+  ],
+  "survey_terms": 13,
+  "survey_known": 13,
+  "survey_revision": 6,
+  "survey_revised": "2025-09-12",
+  "live_terms": 13,
+  "live_revision": 6,
+  "live_time": "2025-09-12T00:49:02-04:00",
+  "keywords": "nonn,cons,more",
+  "name": "Decimal expansion of the connective constant of the square lattice."
+ },
+ "A388850": {
+  "problems": [
+   382
+  ],
+  "survey_terms": 14,
+  "survey_known": 14,
+  "survey_revision": 22,
+  "survey_revised": "2026-10-12",
+  "live_terms": 16,
+  "live_revision": 27,
+  "live_time": "2026-12-13T21:13:04-05:00",
+  "keywords": "nonn,hard,more,changed",
+  "name": "Initial term of first maximal bad interval of width n, i.e., initial term of the first run of exactly n+1 consecutive in"
+ },
+ "A389335": {
+  "problems": [
+   556
+  ],
+  "survey_terms": 6,
+  "survey_known": 6,
+  "survey_revision": 27,
+  "survey_revised": "2025-10-05",
+  "live_terms": 6,
+  "live_revision": 27,
+  "live_time": "2025-10-05T12:14:52-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "a(n) is the smallest m such that for every red-green-blue edge-coloring of the graph K_{m} there exists at least one red"
+ },
+ "A389646": {
+  "problems": [
+   23
+  ],
+  "survey_terms": 23,
+  "survey_known": 23,
+  "survey_revision": 67,
+  "survey_revised": "2026-07-23",
+  "live_terms": 23,
+  "live_revision": 71,
+  "live_time": "2026-12-17T20:42:58-05:00",
+  "keywords": "nonn,hard,more,changed",
+  "name": "Maximum number of edges that need to be removed from a triangle-free graph on n vertices to make it bipartite."
+ },
+ "A389839": {
+  "problems": [
+   854
+  ],
+  "survey_terms": 11,
+  "survey_known": 11,
+  "survey_revision": 32,
+  "survey_revised": "2025-12-23",
+  "live_terms": 11,
+  "live_revision": 32,
+  "live_time": "2025-12-23T00:10:41-05:00",
+  "keywords": "nonn,more",
+  "name": "Smallest even number which cannot be written as the difference of two consecutive numbers which are relatively prime to "
+ },
+ "A390256": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 43,
+  "survey_known": 43,
+  "survey_revision": 7,
+  "survey_revised": "2025-11-01",
+  "live_terms": 43,
+  "live_revision": 7,
+  "live_time": "2025-11-01T15:10:45-04:00",
+  "keywords": "nonn,more",
+  "name": "Minimum size of maximum clique or independent set of a graph on n vertices."
+ },
+ "A390257": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 21,
+  "survey_known": 21,
+  "survey_revision": 30,
+  "survey_revised": "2026-04-16",
+  "live_terms": 21,
+  "live_revision": 30,
+  "live_time": "2026-04-16T09:58:01-04:00",
+  "keywords": "nonn,more",
+  "name": "Minimum size of maximum regular induced subgraph of a graph on n vertices."
+ },
+ "A392342": {
+  "problems": [
+   1107
+  ],
+  "survey_terms": 45,
+  "survey_known": 45,
+  "survey_revision": 20,
+  "survey_revised": "2026-02-18",
+  "live_terms": 45,
+  "live_revision": 20,
+  "live_time": "2026-02-18T22:56:54-05:00",
+  "keywords": "nonn,more",
+  "name": "Numbers that are not the sum of at most four cubefull numbers."
+ },
+ "A392636": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 14,
+  "survey_known": 14,
+  "survey_revision": 55,
+  "survey_revised": "2026-07-10",
+  "live_terms": 14,
+  "live_revision": 55,
+  "live_time": "2026-07-10T05:52:16-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Number of graphs with n vertices that have no induced regular subgraph of order 6 or greater."
+ },
+ "A393584": {
+  "problems": [
+   36
+  ],
+  "survey_terms": 33,
+  "survey_known": 33,
+  "survey_revision": 52,
+  "survey_revised": "2026-03-28",
+  "live_terms": 33,
+  "live_revision": 58,
+  "live_time": "2026-12-06T22:42:10-05:00",
+  "keywords": "nonn,more",
+  "name": "a(n) is the minimum, over all partitions {X, Y} of {1..2n} with |X| = |Y|, of the maximum number of pairs (x, y) with th"
+ },
+ "A394462": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 14,
+  "survey_known": 14,
+  "survey_revision": 30,
+  "survey_revised": "2026-07-10",
+  "live_terms": 14,
+  "live_revision": 30,
+  "live_time": "2026-07-10T05:57:05-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Number of graphs with n vertices that have no induced regular subgraph of order 6."
+ },
+ "A394563": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 5,
+  "survey_known": 5,
+  "survey_revision": 19,
+  "survey_revised": "2026-07-10",
+  "live_terms": 5,
+  "live_revision": 19,
+  "live_time": "2026-07-10T22:12:36-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Least integer a(n) such that every graph on a(n) vertices has an induced regular subgraph of order at least n."
+ },
+ "A394564": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 5,
+  "survey_known": 5,
+  "survey_revision": 20,
+  "survey_revised": "2026-07-10",
+  "live_terms": 5,
+  "live_revision": 20,
+  "live_time": "2026-07-10T22:12:56-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Least integer a(n) such that every graph on a(n) vertices has an induced regular subgraph of order n."
+ },
+ "A394574": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 28,
+  "survey_known": 28,
+  "survey_revision": 26,
+  "survey_revised": "2026-07-10",
+  "live_terms": 28,
+  "live_revision": 26,
+  "live_time": "2026-07-10T22:14:35-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "a(n) is the greatest k such that every graph on n vertices has an induced regular subgraph of order k."
+ },
+ "A394930": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 13,
+  "survey_known": 13,
+  "survey_revision": 24,
+  "survey_revised": "2026-07-10",
+  "live_terms": 13,
+  "live_revision": 24,
+  "live_time": "2026-07-10T22:14:57-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Number of graphs with n vertices that have no induced regular subgraph of order 7."
+ },
+ "A394933": {
+  "problems": [
+   82
+  ],
+  "survey_terms": 13,
+  "survey_known": 13,
+  "survey_revision": 14,
+  "survey_revised": "2026-07-10",
+  "live_terms": 13,
+  "live_revision": 14,
+  "live_time": "2026-07-10T22:15:19-04:00",
+  "keywords": "nonn,hard,more",
+  "name": "Number of graphs with n vertices that have no induced regular subgraph of order 7 or greater."
+ },
+ "A399654": {
+  "problems": [
+   84
+  ],
+  "survey_terms": 13,
+  "survey_known": 13,
+  "survey_revision": 22,
+  "survey_revised": "2026-09-09",
+  "live_terms": 19,
+  "live_revision": 35,
+  "live_time": "2026-12-25T07:20:05-05:00",
+  "keywords": "nonn,hard,more,changed",
+  "name": "Number of distinct sets of cycle lengths realized by simple graphs on n vertices."
+ }
+}

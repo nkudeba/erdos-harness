@@ -1,0 +1,89 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $k\geq 2$ and let $g_k(n)$ be the largest possible size of $A\subseteq \{1,\ldots,n\}$ such that every $m$ has $<k$ solutions to $m=a_1a_2$ with $a_1<a_2\in A$.
+Is it true that\[g_3(n)=\frac{\log\log n}{\log n}n+(c+o(1))\frac{n}{\log n}\]for some constant $c$?
+#796: [Er69,p.80]
+number theory
+Erdős [Er64d] proved that if $2^{r-1}<k\leq 2^r$ then\[g_k(n) \sim \frac{(\log\log n)^{r-1}}{(r-1)!\log n}n\](which is the asymptotic count of those integers $\leq n$ with $r$ distinct prime factors).
+In particular the asymptotics of $g_k(n)$ are known; in [Er69b] Erdős discussed the second order terms, and this question is implicit (especially when compared to the explicit question [425] he asked on several occasions). 
+In [Er69] this question actually appears with a denominator of $(\log n)^2$ in the second term. Furthermore, for $k=3$ he claims he could prove the existence of some $0<c_1\leq c_2$ such that\[\frac{\log\log n}{\log n}n+c_1\frac{n}{(\log n)^2}\leq g_3(n)\leq \frac{\log\log n}{\log n}n+c_2\frac{n}{(\log n)^2}.\]This is strange, since in [Er64d] both the upper and lower bound techniques that he used in fact prove\[\frac{\log\log n}{\log n}n+c_1\frac{n}{\log n}\leq g_3(n)\leq \frac{\log\log n}{\log n}n+c_2\frac{n}{\log n}\]for some constants $0<c_1\leq c_2$. My best guess is that the denominator of $(\log n)^2$ in [Er69] is just an unfortunate repeated typo, and $\log n$ was intended in both the reported bounds and the main question.
+This correction is thanks to Tang, who noted independently (see the comments) the improved lower bound given above (indeed with an improvement in the constant $c_1$).
+The special case $k=2$ is the subject of [425].
+ Recent developments
+To help readers keep track of recent (i.e. 2026 onwards) work on this problem. Inclusion here is not an endorsement of the correctness of any claims. This is not intended to be a comprehensive record of the history of AI-generated work on this problem, but rather to record what seems most mathematically significant. I may replace links as better sources become available. If you are aware of any flaws in the proofs linked to here, please let me know.
+ This project claims a proof.
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Rishika Agrawal, Terence Tao, and Quanyu Tang
+This page was last edited 21 December 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #796, https://www.erdosproblems.com/796, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A401834
+Archived content: 
+ Comments (4)
+ Proof claims (2)
+ There are 2 proof claims (partial or full) for this problem.
+ Appearing on this page is no guarantee of proof correctness, and does not mean that anyone associated with this site has examined any part of the proof.
+ Submit your own proof claim
+A proof 
+claimed by Rishikesh Gajjala (using GPT 5.6 Sol).
+ Summary:
+ There exists a constant c lying between 1 and 15 for which the problem statement is true. The proof uses the similar techniques as Erdős (1964). His bookkeeping only had enough resolution to handle the leading term, this proof goes a level deeper to handle this introducing the cofactor-family optimization. The starting point of the result is the Note by Tang (2026).
+| 
+ External link to proof
+ |
+ External link to formalisation
+ |
+ Submitted 2026-07-15 04:48:51 by 
+ rishikeshgajjala
+ ▶
+ Comments (0)
+A proof 
+claimed by Colin Snyder (using GPT 5.6 (custom harness)).
+ Summary:
+ We claim the answer is yes: the constant $c$ exists, and equals the Mertens constant plus an explicit variational limit. Formally, with $g_3(n)$ the largest size of $A\subseteq{1,\dots,n}$ such that every $m$ has fewer than $3$ representations $m=a_1a_2$ with $a_1<a_2\in A$, the normalized residual
+[\frac{g_3(n)-n\log\log n/\log n}{n/\log n}]
+converges. Proved in Lean 4 / Mathlib (closed theorem Erdos796.erdos796_statement, hypothesis-free), standard axioms only, no sorry.
+Idea: the main term comes from taking primes and near-primes; the second-order term is a trade-off between smooth numbers kept below the threshold and the multiplication-collision budget. The upper bound is closed by two gates (a smooth-remainder gate and an extracted-tail gate) that convert every admissible set's excess into that budget; a matching construction attains the same variational value. Both meet at $c=M+\lim$ of the explicit variational sequence, where $M$ is the Mertens constant.
+ Notes:
+ The formal statement was pre-registered and audited quantifier-for-quantifier against the problem text ($a_1<a_2$, so $b=c$ squares are excluded, matching the site). The workspace contains incidental native_decide lemmas and the PrimeNumberTheoremAnd fork; the kernel axiom report ([propext, Classical.choice, Quot.sound], no sorryAx, no ofReduceBool) proves neither enters the final theorem's dependency cone, as documented in the bundle README. Verify: run check_answer/verify.sh (8,737 jobs), then "#print axioms Erdos796.erdos796_statement".
+| 
+ External link to proof
+ |
+ External link to formalisation
+ |
+ Submitted 2026-07-15 01:50:31 by 
+ coffeewithcolin
+ ▶
+ Comments (0)

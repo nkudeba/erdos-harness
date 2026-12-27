@@ -1,0 +1,78 @@
+Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Let $f(N)$ be the size of the largest $A\subseteq \{1,\ldots,N\}$ such that there are no solutions to\[\frac{1}{a}= \frac{1}{b}+\frac{1}{c}\]with distinct $a,b,c\in A$?
+Estimate $f(N)$. In particular, is $f(N)=(\tfrac{1}{2}+o(1))N$?
+#302: [ErGr80]
+number theory | 
+unit fractions
+The colouring version of this is [303], which was solved by Brown and Rödl [BrRo91]. One can take either $A$ to be all odd integers in $[1,N]$ or all integers in $[N/2,N]$ to show $f(N)\geq (1/2+o(1))N$.
+Wouter van Doorn has proved (see this note) that\[f(N) \leq (9/10+o(1))N.\]Stijn Cambie has observed that\[f(N)\geq (5/8+o(1))N,\]taking $A$ to be all odd integers $\leq N/4$ and all integers in $[N/2,N]$.
+Stijn Cambie has also observed that, if we allow $b=c$, then there is a solution to this equation when $\lvert A\rvert \geq (\tfrac{2}{3}+o(1))N$, since then there must exist some $n,2n\in A$.
+See also [301] and [327].
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Stijn Cambie, Zachary Hunter, Mehtaab Sawhney, and Wouter van Doorn
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #302, https://www.erdosproblems.com/302, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ A390395
+Archived content: 
+ Comments (2)
+ Proof claims (2)
+ There are 2 proof claims (partial or full) for this problem.
+ Appearing on this page is no guarantee of proof correctness, and does not mean that anyone associated with this site has examined any part of the proof.
+ Submit your own proof claim
+A proof 
+claimed by Dmitry Khanukov (using GPT-6 Astra, GPT-5.6 Sol).
+ Summary:
+ Lower bound 5/8 becomes 5/8 + δ (>0) (Della Pietra's proof of Problem 301 and add all odd numbers up to a quarter of N)
+Upper bound 9/10 becomes ~0.86085, exactly 140803024/163562355
+Full Lean 4 formalizations and the finite certificate are included in GitHub
+| 
+ External link to proof
+ |
+ External link to formalisation
+ |
+ Submitted 2026-09-13 23:45:02 by 
+ khanukov
+ ▶
+ Comments (0)
+A proof 
+claimed by Robert Schuh (using GPT 5.6, Kimi 2.6).
+| 
+ External link to proof
+ |
+ Submitted 2026-07-20 17:18:00 by 
+ 15Redstones
+ ▶
+ Comments (0)

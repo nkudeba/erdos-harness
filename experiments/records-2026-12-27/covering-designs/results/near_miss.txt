@@ -1,0 +1,2 @@
+18 9 3 b=15 (record 16 since 1997, LJCR lower bound 14): end: b=15 unc=5 best_unc=1 iters=10357760
+19 8 3 b=26 (record 27 since 2000, LJCR lower bound 24): end: b=26 unc=2 best_unc=1 iters=16941056

@@ -1,0 +1,2 @@
+v=18 k=10 t=7 group 1x17+1: 1872 t-orbits, 2574 full k-orbits, setup 0.9s
+greedy: 39 orbits = 663 blocks

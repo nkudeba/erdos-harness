@@ -1,0 +1,60 @@
+872 | Erdős Problems
+ Forum
+ Inbox 
+ Favourites
+ Tags 
+ More
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Forum
+ Menu
+ Inbox 
+ Favourites
+ Tags 
+ FAQ
+ Prizes
+ Problem Lists
+ Definitions
+ Links
+ Go
+ Go
+ Random
+Consider the two-player game in which players alternately choose integers from $\{2,3,\ldots,n\}$ to be included in some set $A$ (the same set for both players) such that no $a\mid b$ for $a\neq b\in A$. 
+The game ends when no legal move is possible. One player wants the game to last as long as possible, the other wants the game to end quickly. How long can the game be guaranteed to last for? 
+At least $\epsilon n$ moves? (For $\epsilon>0$ and $n$ sufficiently large.) At least $(1-\epsilon)\frac{n}{2}$ moves?
+#872: [Er92c,p.47]
+number theory | 
+primitive sets
+A number theoretic variant of a combinatorial game of Hajnal, in which players alternately add edges to a graph while keeping it triangle-free. This graph theoretic game must trivially end in at most $n^2/4$ moves, and Füredi and Seress [FuSe91] proved that it can be guaranteed to last for $\gg n\log n$ moves. Biró, Horn, and Wildstrom [BPW16] proved that it must end in at most $(\frac{26}{121}+o(1))n^2<0.215n^2$ moves.
+This type of game is known as a saturation game.
+Erdős does not specify which player goes first, which may result in different answers.
+Let $L(n)$ be the guaranteed game length. Since all primes in $(n/2,n]$ must eventually be chosen, we must have\[L(n)\gg \frac{n}{\log n}.\]
+ Recent developments
+To help readers keep track of recent (i.e. 2026 onwards) work on this problem. Inclusion here is not an endorsement of the correctness of any claims. This is not intended to be a comprehensive record of the history of AI-generated work on this problem, but rather to record what seems most mathematically significant. I may replace links as better sources become available. If you are aware of any flaws in the proofs linked to here, please let me know.
+ This paper claims to prove that\[L(n) \leq (\frac{23}{48}+o(1))n,\]giving a negative answer to the final question.
+This paper claims to prove that $L(n)=o(n)$.
+This project claims to prove that\[L(n)\gg \frac{(\log\log n)^2}{\log n}n.\]
+Expositions (0)
+If you would like to contribute an exposition of a proof related to this problem, please message a moderator or email [email protected]
+ No proof expositions yet.
+ More information
+Additional thanks to: Om Buddhdev, Liam Price, Xiao Hu, and Desmond Weisenberg
+This page was last edited 21 December 2026.
+ (View history) (View the LaTeX source)
+When referring to this problem, please use the original sources of Erdős. If you wish to acknowledge this website, the recommended citation format is:
+T. F. Bloom, Erdős Problem #872, https://www.erdosproblems.com/872, accessed 2026-12-27
+From the external database. (You can
+ help update
+ this.)
+ Formalised statement?
+ Yes
+ OEIS
+ in progress
+Archived content: 
+ Comments (36)
+ Proof claims (1)
+ Previous
+ Next
