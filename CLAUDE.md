@@ -304,6 +304,9 @@ length between integers coprime to 199#:
 
 So, for existence, run many short seeds of a local search, and keep the solver for UNSAT and small leftovers. `SOLVER_LINE`
 says this to model-written scripts (`tests/test_sat_slices.py`).
+- **Start from the neighbour's solution** when the instances form a ladder (gap g, then g + 2). Gap 660 at 199#, the maximal
+  gap, came in 173 s from the gap-658 witness's classes, after three cold runs had missed it (`e854/lswarm.c`). That is one data
+  point. The chains run the same way at 211# and 197# are logged in `experiments/records-2026-12-27/erdos/e854/F46.md`.
 
 ## Reductions before search — and every reduction is checked
 
