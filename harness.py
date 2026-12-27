@@ -1443,7 +1443,11 @@ SOLVER_LINE = ("  PLUS the SAT solver `pysat` (python-sat), which IS available: 
                "`s.conf_budget(2000); r = s.solve_limited()` in a loop that reads the clock (r is None while undecided). "
                "CaDiCaL has no `interrupt()`: a threading.Timer calling it raises inside its thread, unseen, and the solve runs on "
                "until the outer timeout kills the script with nothing printed. For an UNSAT claim build the solver with "
-               "`with_proof=True` and print `len(s.get_proof())` with the verdict."
+               "`with_proof=True` and print `len(s.get_proof())` with the verdict. "
+               "To FIND a large object near an extreme (a covering, a design, a gap of near-maximal length), run a local "
+               "search with many short random restarts beside the solver or before it: on #854 CaDiCaL left every cube "
+               "undecided, while a focused local search found the object, and its time to success varied over 10x between "
+               "seeds, so many short seeds beat a few long runs. Keep the solver for UNSAT and for small leftover cases."
                if SOLVER_AVAILABLE else
                "  (no SAT solver is installed in this environment; enumerate carefully instead)")
 

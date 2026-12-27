@@ -294,6 +294,17 @@ range. #273's search aborted on a timer one step below its first real candidate;
 this replaces. It is not a magic wand — #273 at lcm 55,440 (212k vars) was still undecided after 75 min —
 but the harness can now attempt the class at all.
 
+**To FIND an object near an extreme, local search with restarts beats the solver** (2026-12-27, #854). Gaps of near-maximal
+length between integers coprime to 199#:
+- CaDiCaL on the whole problem did not find a known gap in 2 minutes. On cubes fixing the primes up to 23, it left every cube
+  undecided at 200,000 conflicts (17 s each).
+- A SAT repair of the local search's near-solutions found nothing either.
+- A 100-line focused local search found every cell. Its time to success near the maximum varied more than tenfold between
+  seeds: gap 658 took 107 s on one seed after six runs of 120 s had missed it.
+
+So, for existence, run many short seeds of a local search, and keep the solver for UNSAT and small leftovers. `SOLVER_LINE`
+says this to model-written scripts (`tests/test_sat_slices.py`).
+
 ## Reductions before search — and every reduction is checked
 
 `stage_reduce` runs after triage, before construct/research/search (`--reduce auto|off|always`, auto = on

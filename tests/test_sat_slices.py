@@ -43,7 +43,8 @@ class Note(unittest.TestCase):
         import harness as H
         if not H.SOLVER_AVAILABLE:
             self.skipTest("no solver here, so the note says so instead")
-        for words in ("conf_budget", "solve_limited", "no `interrupt()`", "with_proof=True"):
+        for words in ("conf_budget", "solve_limited", "no `interrupt()`", "with_proof=True", "many short random restarts",
+                      "Keep the solver for UNSAT"):
             self.assertIn(words, H.SOLVER_LINE)
 
 
