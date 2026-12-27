@@ -95,6 +95,16 @@ definition on the problem page (`erdos/forum/854.page.txt`).
   200,000 conflicts and about 17 s a cube, undecided. More seeds of the plain search did work. Its time to solution
   varies by more than 10× across seeds near the maximal gap, so many short seeds beat a few long runs.
 
+### #854 at 211#: gap 684 occurs, so gap 682 alone decides F(47)
+
+- Gap 684 at 211# was found by a cold seed of `lsgap.c` (seed 4003, 200 s). It passes my checker and Lean
+  (`lean/Gap684_47.lean`, 88 s, no axioms).
+- With every even g ≤ 680 (the chain), 684 (ours) and 686 (the published maximal gap, A048670(47)), F(47) is 682 if gap
+  682 does not occur, and 688 if it does.
+- Gap 682 missed 8 warm-start seeds from the 680 witness and 2 cold seeds, all 300 s, each ending with one offset uncovered.
+  At 197#, gap 634 missed 8 warm-start seeds. Those cells may not exist: the Atlas, as cited in a public README, lists
+  634–640 at 197# without an example.
+
 ### #393
 
 Reproduces A388302 for n ≤ 41. The public frontier is n = 505, so nothing is new here.
