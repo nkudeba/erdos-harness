@@ -1404,6 +1404,38 @@ class LiteratureGate(unittest.TestCase):
         H.engine_run(call, FakeSession(lambda l, p: ""), "PROBLEM", LEAN, s, checkpoint=ck, lit_search=self.search)
         self.assertEqual(len(call.prompts("engine-literature-queries")), 1)
 
+    def test_the_front_check_reaches_the_map_and_is_never_asked_twice(self):
+        """2026-12-27: a covering-arrays agent spent 1.5 h on entries a live GitHub table had beaten weeks before."""
+        fronts = []
+
+        def front(qs):
+            fronts.append(list(qs))
+            return {"verdict": "fast", "line": "fast: 40 record(s) since 2026-11-27 (zenodo 20, github-repos 20)",
+                    "tables": [["someone/ca-tools", "The Covering Array Table", "https://github.com/someone/ca-tools", "2026-12-27"]],
+                    "newest": [["2026-12-26", "zenodo", "1", "Covering arrays of pull request #361", "https://zenodo.org/records/1"]]}
+        search, ck = H.LiteratureSearch(self.search, front=front), {}
+        call = FakeCall(self.script(False), cost=0.05)
+        s = H.EngineSettings(sessions=0, literature_scan=True)
+        H.engine_run(call, FakeSession(lambda l, p: ""), "PROBLEM", LEAN, s, checkpoint=ck, lit_search=search)
+        p = call.prompts("engine-frontier")[0]
+        self.assertIn("HOW FAST THIS TOPIC MOVES", p)
+        self.assertIn("live table: someone/ca-tools (last change 2026-12-27)", p)
+        self.assertIn("is not a record", p)
+        self.assertEqual(fronts, [["Owings sumset question monochromatic", "monochromatic sumset infinite colouring"]])
+        H.engine_run(call, FakeSession(lambda l, p: ""), "PROBLEM", LEAN, s, checkpoint=ck, lit_search=search)
+        self.assertEqual(len(fronts), 1)
+
+    def test_a_front_check_that_did_not_finish_says_its_silence_means_nothing(self):
+        self.assertIn("WAS NOT ESTABLISHED", H.front_block({"verdict": "unchecked", "line": "unchecked: NOT answered: zenodo"}))
+        self.assertEqual((H.front_block(None), H.front_block({})), ("", ""))
+
+        def broken(qs):
+            raise OSError("down")
+        call = FakeCall(self.script(False), cost=0.05)
+        H.engine_run(call, FakeSession(lambda l, p: ""), "PROBLEM", LEAN, H.EngineSettings(sessions=0, literature_scan=True),
+                     lit_search=H.LiteratureSearch(self.search, front=broken))
+        self.assertIn("WAS NOT ESTABLISHED (the front check failed (OSError))", call.prompts("engine-frontier")[0])
+
     def test_no_search_means_no_gate(self):
         # a benchmark or masked run passes no search: a paper could reveal the published answer
         call = FakeCall(self.script(True), cost=0.05)

@@ -194,5 +194,29 @@
   "url": "https://api.github.com/search/repositories?q=zzqqxvkk",
   "fetched": "2026-12-25",
   "trimmed": "ten fields of each repository kept"
+ },
+ "rstation-index.xml": {
+  "status": 200,
+  "url": "https://rstation.ai/sitemap.xml",
+  "fetched": "2026-12-27",
+  "trimmed": "written by hand on 2026-12-27 in the format of the live sitemap read that day (robots.txt allows it); entries invented"
+ },
+ "rstation-problems.xml": {
+  "status": 200,
+  "url": "https://rstation.ai/sitemaps/problems/0.xml",
+  "fetched": "2026-12-27",
+  "trimmed": "written by hand on 2026-12-27 in the format of the live sitemap read that day (robots.txt allows it); entries invented"
+ },
+ "rstation-papers.xml": {
+  "status": 200,
+  "url": "https://rstation.ai/sitemaps/papers/0.xml",
+  "fetched": "2026-12-27",
+  "trimmed": "written by hand on 2026-12-27 in the format of the live sitemap read that day (robots.txt allows it); entries invented"
+ },
+ "proofatlas-sitemap.xml": {
+  "status": 200,
+  "url": "https://proofatlas.ai/sitemap.xml",
+  "fetched": "2026-12-27",
+  "trimmed": "written by hand on 2026-12-27 in the format of the live sitemap read that day (robots.txt allows it); entries invented"
  }
 }

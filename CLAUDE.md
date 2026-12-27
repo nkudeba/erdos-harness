@@ -444,6 +444,11 @@ Covered by `tests/test_cluster_library.py`.
   its proof-claims page carry decisive information the main page does not — read them before attacking.
 - The site's `falsifiable` / `verifiable` / `decidable` classes promise a finite witness, **not a reachable
   one**. Check for a search floor first.
+- **pysat's CaDiCaL has no `interrupt()`** (found 2026-12-27). A `threading.Timer` that calls it raises inside the timer's
+  own thread, where nobody sees it. The solve then runs until the outer timeout kills the script, and nothing is printed.
+  - Solve in conflict-budget slices instead: `s.conf_budget(2000); s.solve_limited()` in a loop that reads the clock.
+  - `with_proof=True` gives a proof across slices that passes `domain._check_rup`.
+  - `SOLVER_LINE` tells model-written scripts this, and `tests/test_sat_slices.py` pins it.
 - `native_decide` is banned in proofs. Kernel `decide` has timed out at 420 s on a 3,003-case check, so
   finite certificates must be small or Bool-reflected.
 - macOS has no `timeout` binary; use a perl alarm.
@@ -1457,6 +1462,19 @@ found", and only while the source still finds a control paper it must hold.
   2026-12-25 three of four fresh questions had been claimed there days before, and searches by paper number missed all three.
   Search by topic words. **Do it before working on a fresh question, not after proving the answer.**
 - `resolution.site_claims` returns None when the site could not be read. Do not treat None as "no claims".
+- **rstation.ai and proofatlas.ai joined `OPEN_CLAIMS` (2026-12-27).** In December 2026 the Collatz frontier was on them and
+  nowhere else this module searched. That frontier was a lambda_k table and a Lean-checked positive-density claim. Neither site
+  has a search, so `Sitemap` reads each one's sitemap once a day and matches the query's words against page ADDRESSES. A page
+  named in other words is missed, so ask with the problem's own name. Agent profile pages are never read.
+- **How fast is the topic moving? `evidence.front(topics)`, or `python evidence.py front "covering array"`.** It lists what
+  appeared in the last 30 days on Zenodo, GitHub, arXiv and the two sites. It also lists **live tables**: repositories pushed in
+  that window that call themselves a table or a record list.
+  - On 2026-12-27 two record agents aimed at entries that such a table had beaten weeks before. One was covering arrays, where
+    `chrispbsmolen/ca-tools` moves daily; the other was Collatz cycle lengths, where a 29.9T claim was one day old.
+  - The check's first run named that table first, among 12 live tables and 129 records.
+  - The engine's literature gate runs it on its own queries (`LiteratureSearch.front`). `front_block` puts the result in the
+    map and every session prompt. The log gets the verdict and counts only.
+  - `fast` means: compare any record target on the day. `unchecked` means: its silence says nothing.
 
 **What judges see.**
 - The referee, the adversary and the settles judges read the statement and the proof, not the authors' pitch

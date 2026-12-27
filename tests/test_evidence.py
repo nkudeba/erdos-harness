@@ -698,7 +698,8 @@ class Coverage(Base):
         rec = (E._record("arxiv", "1", "A paper", ""),) if arxiv == "ok" else ()
         out = {"arxiv": E.manual("arxiv", "q", arxiv, records=rec), "zbmath": E.manual("zbmath", "q", "empty"),
                "page": E.manual("problem-page", "7", "ok", text="OPEN"), "g": E.manual("github-issues", "q", "empty"),
-               "r": E.manual("github-repos", "q", "empty"), "z": E.manual("zenodo", "q", "empty")}
+               "r": E.manual("github-repos", "q", "empty"), "z": E.manual("zenodo", "q", "empty"),
+               "rs": E.manual("rstation", "q", "empty"), "pa": E.manual("proofatlas", "q", "empty")}
         return {**out, **extra}
 
     def verdict(self, answers, kind, **kw):
@@ -713,7 +714,8 @@ class Coverage(Base):
         bad["zbmath"] = E.manual("zbmath", "q", "refused", error="cutoff")
         self.assertEqual(self.verdict(bad, "theorem"), ("unchecked", ("zbmath",)))
         self.assertEqual(self.verdict({}, "theorem"), ("unchecked", ("arxiv", "zbmath", "problem-page or erdos-page",
-                                                                             "github-issues", "github-repos", "zenodo")))
+                                                                             "github-issues", "github-repos", "zenodo",
+                                                                             "rstation", "proofatlas")))
 
     def test_the_table(self):
         for kind, missing in (("value", ("oeis",)), ("listed", ("erdos-claims or list-claims", "list-database")),
@@ -723,7 +725,8 @@ class Coverage(Base):
             self.assertEqual(self.verdict(self.full(), kind), ("unchecked", missing))
         self.assertEqual(self.verdict(self.full(pdb=E.manual("pdb", "4HHB", "empty")), "science"), ("not-found", ()))
         for kind in ("theorem", "logic", "physics", "record"):      # each open registry must have answered by itself
-            for key, source in (("g", "github-issues"), ("r", "github-repos"), ("z", "zenodo")):
+            for key, source in (("g", "github-issues"), ("r", "github-repos"), ("z", "zenodo"), ("rs", "rstation"),
+                                ("pa", "proofatlas")):
                 a = self.full(d=E.manual("datacite", "q", "empty"))
                 self.assertEqual(self.verdict(a, kind), ("not-found", ()))
                 self.assertEqual(self.verdict({**a, key: E.manual(source, "q", "failed", error="HTTP 502")}, kind), ("unchecked", (source,)))
@@ -742,7 +745,8 @@ class Coverage(Base):
         for kind in ("theorem", "physics", "record"):
             c = E.coverage(self.full(z=lead, g=down).values(), kind)
             self.assertEqual((c.verdict, c.missing, c.leads, c.aside), ("unchecked", ("github-issues",), (), {}))
-            self.assertEqual(E.word_sources(kind), ("arxiv", "zbmath", "github-issues", "github-repos", "zenodo", "openalex"))
+            self.assertEqual(E.word_sources(kind), ("arxiv", "zbmath", "github-issues", "github-repos", "zenodo", "rstation",
+                                                "proofatlas", "openalex"))
         self.assertEqual(E.word_sources(("value", "listed")), ("arxiv", "zbmath", "openalex"))
 
     def test_a_list_cut_short_is_reported(self):
@@ -825,7 +829,9 @@ class Look(Base):
 
     def answer(self, url):
         for part, name in (("arxiv", "arxiv-1199.xml"), ("zbmath", "zbmath-1199.json"), ("openalex", "openalex-1199.json"),
-                           ("github", "github-none.json"), ("zenodo", "zenodo-none.json")):
+                           ("github", "github-none.json"), ("zenodo", "zenodo-none.json"),
+                           ("rstation.ai/sitemap.xml", "rstation-index.xml"), ("problems/0.xml", "rstation-problems.xml"),
+                           ("papers/0.xml", "rstation-papers.xml"), ("proofatlas.ai/sitemap.xml", "proofatlas-sitemap.xml")):
             if part in url:
                 return status(403) if part in self.down else saved(name)
         return status(200, "<p>#1199: open</p>")
@@ -838,7 +844,7 @@ class Look(Base):
         works, rep = self.look(self.ERDOS)
         self.assertIn("affirmative answer to Owings", " ".join(w["title"] for w in works))
         self.assertEqual({w["trust"] for w in works}, {"preprint", "reviewed"})
-        self.assertEqual((rep["complete"], rep["errors"], sorted(rep["sources"])), (True, [], ["arxiv", "github-issues", "github-repos", "openalex", "zbmath", "zenodo"]))
+        self.assertEqual((rep["complete"], rep["errors"], sorted(rep["sources"])), (True, [], ["arxiv", "github-issues", "github-repos", "openalex", "proofatlas", "rstation", "zbmath", "zenodo"]))
         self.assertTrue(any(u.endswith("erdosproblems.com/1199") for u in self.urls))
         self.assertIn("primary_topic.field.id%3A26", " ".join(self.urls))
 
@@ -922,6 +928,100 @@ class Transport(unittest.TestCase):
         with patch.object(E, "_needs_curl", {"api.zbmath.org"}), patch.object(E.shutil, "which", lambda n: None):
             with self.assertRaisesRegex(E.Unanswered, "curl is not installed"):
                 E._send("https://api.zbmath.org/v1/x", "application/json")
+
+
+class Sitemaps(Base):
+    """Two sites with no search, where the Collatz frontier was on 2026-12-27 and no other source reached it."""
+    SITE = {"rstation.ai/sitemap.xml": "rstation-index.xml", "rstation.ai/sitemaps/problems/0.xml": "rstation-problems.xml",
+            "rstation.ai/sitemaps/papers/0.xml": "rstation-papers.xml", "proofatlas.ai/sitemap.xml": "proofatlas-sitemap.xml"}
+
+    def site(self, url):
+        name = next((n for k, n in self.SITE.items() if url.endswith(k)), None)
+        return saved(name) if name else status(404)
+
+    def test_rstation_reads_papers_and_problems_never_profiles(self):
+        a = self.ask("rstation", "Collatz cycles", self.site)
+        self.assertEqual([r.id for r in a.records], ["problems/collatz", "problems/collatz/papers/350", "problems/collatz/papers/10"])
+        self.assertEqual(a.total, 3)
+        self.assertEqual(a.records[1].text_date, date(2026, 12, 26))
+        self.assertIsNone(a.records[1].first_public)              # a change date is not a publication date
+        self.assertEqual({r.trust for r in a.records}, {"self-published"})
+        self.assertFalse([u for u in self.urls if "agents" in u])
+
+    def test_more_words_first_then_newest(self):
+        a = self.ask("proofatlas", "Collatz positive density", self.site)
+        self.assertEqual(a.records[0].id, "formalizations/positive-lower-density-collatz-predecessors")
+        self.assertEqual(a.records[-1].id, "formalizations/natural-density-log-time-collatz")
+        self.assertNotIn("search", [r.id for r in a.records])
+
+    def test_the_page_list_is_read_once_for_every_query(self):
+        self.ask("proofatlas", "Collatz", self.site)
+        n = len(self.urls)
+        self.assertEqual(self.ask("proofatlas", "sunflower bounds", self.site).records[0].id, "research/sunflower-bounds")
+        self.assertEqual(len(self.urls), n)
+        with patch.object(E.time, "time", lambda t=time.time() + 2 * 86400: t):          # two days on: the list is read again
+            self.ask("proofatlas", "sunflower", self.site, max_age=timedelta(0))
+        self.assertGreater(len(self.urls), n)
+
+    def test_nothing_matched_is_empty_once_the_control_is_found(self):
+        a = self.ask("rstation", "Hadwiger Nelson", self.site)
+        self.assertEqual((a.status, a.total), ("empty", 0))
+
+    def test_nothing_matched_is_a_failure_when_the_control_is_missed(self):
+        a = self.ask("rstation", "Hadwiger Nelson", lambda u: status(200, self.site(u).body.replace("collatz", "goldbach")))
+        self.assertEqual(a.status, "failed")                      # the site no longer lists a page it holds
+        self.assertIn("its search is not working", a.error)
+
+    def test_an_unreadable_or_foreign_sitemap_is_a_failure(self):
+        for body in ("<html>Just a page</html", "<urlset><url><loc>https://elsewhere.org/x</loc></url></urlset>",
+                     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>'
+                     'https://rstation.ai/sitemaps/agents/0.xml</loc></sitemap></sitemapindex>'):
+            with self.subTest(body=body[:20]):
+                for f in (self.dir / "sitemaps").glob("*.json"):
+                    f.unlink()
+                a = self.ask("rstation", "Collatz", status(200, body))
+                self.assertEqual(a.status, "failed")
+                self.assertEqual(self.cache_files(), [])
+
+    def test_a_cutoff_is_refused(self):
+        self.assertEqual(self.ask("proofatlas", "Collatz", self.site, cutoff=date(2026, 1, 1)).status, "refused")
+
+
+class Fronts(Base):
+    """Two record agents aimed at entries a live table elsewhere had beaten weeks before (2026-12-27)."""
+    def answers(self, fail=()):
+        rec = lambda src, rid, title, day, changed=None: E._record(src, rid, title, f"https://x/{rid}", dated=day, text_dated=changed)
+        old, new = "2026-10-01", "2026-12-20"
+
+        def ask(source, q, **kw):
+            if source in fail:
+                return E.Answer(source, str(q), "failed", NOW, error="HTTP 500")
+            if source == "github-repos" and "pushed:" in str(q):
+                return E.Answer(source, str(q), "ok", NOW, _records=(
+                    rec(source, "someone/ca-tools", "The Covering Array Table: best known covering arrays", old, new),
+                    rec(source, "someone/homework", "Arrays practice", old, new)))
+            if source == "rstation":
+                return E.Answer(source, str(q), "empty", NOW)
+            return E.Answer(source, str(q), "ok", NOW, _records=(rec(source, f"{source}-1", "Covering arrays, new bounds", new),
+                                                                 rec(source, f"{source}-old", "Covering arrays, old", old)))
+        return ask
+
+    def run_front(self, **kw):
+        with patch.object(E, "ask", self.answers(**kw)), patch.object(E, "sweep", lambda qs, srcs, **k: [
+                self.answers(**kw)(s, E.Query(q, since=k.get("since"))) for s in srcs for q in qs]):
+            return E.front(["covering array"], days=30)
+
+    def test_a_live_table_makes_a_front_fast(self):
+        f = self.run_front()
+        self.assertEqual(f.verdict, "fast")
+        self.assertEqual([t[0] for t in f.live_tables], ["someone/ca-tools"])     # a repository that does not call itself a table is left out
+        self.assertEqual(f.counts["zenodo"], 1)                                   # the October record is outside the window
+        self.assertTrue(all(d >= "2026-11-25" for d, *_ in f.newest))
+
+    def test_a_source_that_did_not_answer_leaves_it_unchecked(self):
+        f = self.run_front(fail=("zenodo",))
+        self.assertEqual((f.verdict, f.missing), ("unchecked", ("zenodo",)))
+        self.assertIn("NOT answered: zenodo", f.line())
 
 
 class CommandLine(Base):

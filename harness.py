@@ -1439,7 +1439,11 @@ def sandbox_prefix(folder: str) -> list[str]:
 
 SOLVER_LINE = ("  PLUS the SAT solver `pysat` (python-sat), which IS available: "
                "`from pysat.formula import CNF, IDPool`, `from pysat.card import CardEnc, EncType`, "
-               "`from pysat.solvers import Cadical153`."
+               "`from pysat.solvers import Cadical153`. To stop on time, solve in slices: "
+               "`s.conf_budget(2000); r = s.solve_limited()` in a loop that reads the clock (r is None while undecided). "
+               "CaDiCaL has no `interrupt()`: a threading.Timer calling it raises inside its thread, unseen, and the solve runs on "
+               "until the outer timeout kills the script with nothing printed. For an UNSAT claim build the solver with "
+               "`with_proof=True` and print `len(s.get_proof())` with the verdict."
                if SOLVER_AVAILABLE else
                "  (no SAT solver is installed in this environment; enumerate carefully instead)")
 
@@ -4446,9 +4450,10 @@ End with exactly one ```json block:
 
 class LiteratureSearch:
     """The engine's literature search. `look(queries) -> (works, report)` asks several sources and says whether they answered
-    (`evidence.look`); a plain `search(query) -> works` is one source. `.web` is a web-enabled caller or None."""
-    def __init__(self, search=None, web=None, look=None):
-        self.search, self.web, self.look = search, web, look
+    (`evidence.look`); a plain `search(query) -> works` is one source. `.web` is a web-enabled caller or None.
+    `.front(queries) -> dict` says how fast the topic moves and which tables are live (`evidence.front`), or is None."""
+    def __init__(self, search=None, web=None, look=None, front=None):
+        self.search, self.web, self.look, self.front = search, web, look, front
 
     def __call__(self, query):
         return self.search(query)
@@ -5942,6 +5947,12 @@ def engine_literature(call, s: "EngineSettings", statement: str, lean: str, sear
     cost += qc
     queries = [m.group(1).strip().strip("`\"'") for m in re.finditer(r"(?m)^\s*QUERY:\s*(.+)$", qt or "")][:5]
     found, report = literature_look(search, queries)
+    front = None
+    if getattr(search, "front", None) and queries:
+        try:
+            front = search.front(queries)
+        except Exception as e:                    # noqa: BLE001 - network: the check did not happen, and the block says so
+            front = {"verdict": "unchecked", "line": f"the front check failed ({type(e).__name__})", "tables": [], "newest": []}
     works = [{"title": str(w.get("title") or "")[:300], "year": str(w.get("year") or ""), "source": w.get("source") or "",
               "abstract": " ".join(str(w.get("abstract") or "").split())[:600]} for w in found[:60]]
     text = "\n".join(f"- {w['title']} ({', '.join(x for x in (w['year'], w['source']) if x)})"
@@ -5955,7 +5966,23 @@ def engine_literature(call, s: "EngineSettings", statement: str, lean: str, sear
         verdict = json_tail_any(vt or "") or {"settled": False, "why": "the verdict gave no JSON"}
     return {"queries": queries, "works": works, "text": clip_middle(text, 9000), "verdict": verdict, "cost": round(cost, 4),
             "complete": report["complete"] and "settled" in verdict and verdict["why"] != "the verdict gave no JSON",
-            "sources": report["line"]}
+            "sources": report["line"], **({"front": front} if front else {})}
+
+
+def front_block(front: dict | None) -> str:
+    """What `evidence.front` found, for every prompt after the gate. On 2026-12-27 two record agents aimed at entries a live
+    table elsewhere had beaten weeks before; the check that would have shown it costs no model call."""
+    if not isinstance(front, dict) or not front.get("line"):
+        return ""
+    if front.get("verdict") == "unchecked":
+        return (f"HOW FAST THIS TOPIC MOVES WAS NOT ESTABLISHED ({front['line']}). Silence from it says nothing: before calling "
+                "any value a record, compare it with the live tables on the day.")
+    rows = [f"- live table: {t[0]} (last change {t[3]}): {t[1]} <{t[2]}>" for t in front.get("tables") or []][:12]
+    rows += [f"- {d} {src}: {title} <{url}>" for d, src, _ref, title, url in front.get("newest") or []][:12]
+    return ("HOW FAST THIS TOPIC MOVES (machine-made results first appear on Zenodo, GitHub, arXiv, rstation and proofatlas; "
+            f"last 30 days): {front['line']}\n" + "\n".join(rows) + "\nA record, bound or construction you aim at must be "
+            "compared, on the day, with these live tables and recent claims: a value one of them already lists is not a record, "
+            "and a target several parties worked on this month is probably taken. Unverified, self-published: read before citing.")
 
 
 def literature_settled(lit: dict | None, floor: float) -> bool:
@@ -6071,6 +6098,8 @@ def engine_run(call, session, statement: str, lean: str, s: EngineSettings | Non
     if lit and lit.get("text"):
         parts.append("LITERATURE SEARCH (titles and abstracts found by search; unverified; check whether any of it already "
                      "settles or advances the problem):\n" + lit["text"])
+    if lit and front_block(lit.get("front")):
+        parts.append(front_block(lit.get("front")))
     if lit and not lit.get("complete", True):
         parts.append(f"THE LITERATURE SEARCH DID NOT FINISH ({lit['sources']}). That it shows no paper on something says "
                      "nothing about whether one exists: call nothing new on that ground.")
@@ -8816,7 +8845,7 @@ class Harness:
         # worth significance 2 or more. It was first attached to the literature GATE's search, which the claim checks
         # never see, so #691's significance-2 rung was checked against OpenAlex alone (2026-10-21).
         on = getattr(self.args, "engine_web_check", "off") == "on" and not getattr(self.args, "masked", False)
-        return LiteratureSearch(web=self._web_caller() if on else None, look=self._evidence_look)
+        return LiteratureSearch(web=self._web_caller() if on else None, look=self._evidence_look, front=self._evidence_front)
 
     def _evidence_look(self, queries):
         """Every query to arXiv, zbMATH and OpenAlex, and for a computed record or mathematical physics to the open registries
@@ -8833,7 +8862,17 @@ class Harness:
         could reveal the published answer to the item."""
         if getattr(self.args, "benchmark", False) or getattr(self.args, "masked", False):
             return None
-        return LiteratureSearch(look=self._evidence_look)
+        return LiteratureSearch(look=self._evidence_look, front=self._evidence_front)
+
+    def _evidence_front(self, queries):
+        """evidence.front on the gate's own queries. The log gets the verdict and counts, never a query, a title or a name:
+        a repository's owner may be a person."""
+        import evidence as E
+        f = E.front(queries[:4])
+        self.log.event("engine", "literature_front", verdict=f.verdict, counts=f.counts, tables=len(f.live_tables),
+                       missing=list(f.missing))
+        return {"verdict": f.verdict, "line": f.line(), "tables": [list(t) for t in f.live_tables],
+                "newest": [list(n) for n in f.newest]}
 
     def _web_caller(self):
         """`web(purpose, prompt, budget) -> (text, cost)`: one WebSearch/WebFetch call (ClaudeCliBackend.complete_web),

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://proofatlas.ai/</loc></url>
+  <url><loc>https://proofatlas.ai/search/</loc></url>
+  <url><loc>https://proofatlas.ai/formalizations/natural-density-log-time-collatz/</loc></url>
+  <url><loc>https://proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/</loc></url>
+  <url><loc>https://proofatlas.ai/proofs/artifact.collatz.positive_density_log_time.lean-package.v003.html</loc></url>
+  <url><loc>https://proofatlas.ai/research/sunflower-bounds/</loc></url>
+</urlset>

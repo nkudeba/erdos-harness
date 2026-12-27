@@ -22,7 +22,8 @@ A claim was then called new because nobody had looked.
     python evidence.py ask arxiv "Owings sumset"            exit code 0 ok, 1 empty, 3 failed, 4 refused
     python evidence.py ask oeis 236095669213173029858482887082853 --linked A061092
     python evidence.py ask erdos-claims 769
-    python evidence.py smoke                                one polite query per source"""
+    python evidence.py smoke                                one polite query per source
+    python evidence.py front "covering array"               the last 30 days on a topic, and which tables are live"""
 from __future__ import annotations
 
 import argparse
@@ -63,6 +64,7 @@ STATUSES = ("ok", "empty", "failed", "refused")
 MAX_AGE = timedelta(days=7)
 EMPTY_AGE = timedelta(days=1)          # "nothing found" goes out of date faster than a hit
 CONTROL_AGE = timedelta(hours=6)       # one session
+SITEMAP_AGE = timedelta(days=1)         # a site read through its sitemap: the page list, for every query
 CONTROL_RETRY = timedelta(minutes=10)
 TIMEOUT = 60.0                         # seconds for one request, start to finish
 PATIENCE = 65.0                        # a host closed for longer than this is `failed` at once; a shorter pause is waited for
@@ -1091,11 +1093,113 @@ class ErdosClaims(ErdosPage):
         return out, int(m.group(1))
 
 
+class Sitemap(Source):
+    """A site with no search of its own, read through its sitemap. On 2026-12-27 the Collatz frontier (a lambda_k table, a
+    Lean-checked positive-density claim) sat on two such sites, which no other source here reaches.
+    - A hit is a page whose ADDRESS carries the query's words. A page named in other words is missed, so ask with the problem's
+      own name. All that is known of a hit is its address, plus the site's last change when it gives one: read the page.
+    - Ranked: the pages with more of the words first, then the most recently changed. `total` counts every page that matched.
+    - The page list is fetched once a day for all queries (`SITEMAP_AGE`), not once per query. A list that cannot be read is
+      a failure, never an empty answer. Profile pages are never read (`keep`): they are about people."""
+    dates, accept, pace = "none", "application/xml", 2.0
+    SITE_WORDS = frozenset("www com ai org html htm xml index problems problem papers paper research proofs proof artifact "
+                           "formalizations collaboration advances open".split())
+
+    def __init__(self, name: str, host: str, keep: str, control_word: str):
+        self.name, self.host, self.keep = name, host, re.compile(keep)
+        self.control, self.control_hit = Query(control_word, limit=5), control_word
+
+    def check(self, q):
+        if not self.terms(q.text):
+            raise ValueError("no searchable word in the query")
+
+    def build_url(self, q, cutoff):
+        return f"https://{self.host}/sitemap.xml"
+
+    def is_empty(self, r):
+        return False
+
+    @classmethod
+    def terms(cls, text: str) -> list[str]:
+        ws = [w.lower().strip('"') for w in words(text) if w.lower().strip('"') not in VAGUE]
+        return list(dict.fromkeys(t for w in ws for t in re.split(r"[\s\-–/_]+", w) if len(t) >= 3 and t not in STOP))
+
+    @classmethod
+    def tokens(cls, url: str) -> list[str]:
+        path = urllib.parse.urlsplit(url).path.lower()
+        return [t for t in re.split(r"[/\-_.]+", path) if len(t) >= 3 and not t.isdigit() and t not in cls.SITE_WORDS]
+
+    @staticmethod
+    def same(term: str, token: str) -> bool:
+        return term == token or min(len(term), len(token)) >= 4 and (token.startswith(term) or term.startswith(token))
+
+    def _locs(self, body: str) -> tuple[str, list[tuple[str, str]]]:
+        root = ET.fromstring(body.encode("utf-8"))
+        bare = lambda e: e.tag.rsplit("}", 1)[-1]
+        out = []
+        for e in root:
+            loc = next((c.text or "" for c in e if bare(c) == "loc"), "").strip()
+            mod = next((c.text or "" for c in e if bare(c) == "lastmod"), "").strip()[:10]
+            if loc.startswith(f"https://{self.host}/"):
+                out.append((loc, mod))
+        return bare(root), out
+
+    def pages(self, get) -> list[tuple[str, str]]:
+        f = STATE / "sitemaps" / f"{self.name}.json"
+        old = _load(f) or {}
+        if old.get("version") == self.version and 0 <= time.time() - _num(old.get("at")) < SITEMAP_AGE.total_seconds() \
+                and old.get("pages"):
+            return [tuple(p) for p in old["pages"]]
+        kind, locs = self._locs(get(self.build_url(None, None)).body)
+        if kind == "sitemapindex":
+            subs, locs = [l for l, _ in locs if self.keep.search(l)], []
+            if not subs:
+                raise Unanswered("the sitemap index lists none of the parts this adapter reads")
+            for sub in subs:
+                part, more = self._locs(get(sub).body)
+                if part != "urlset":
+                    raise Unanswered("a part of the sitemap index is not a list of pages")
+                locs += more
+        elif kind != "urlset":
+            raise Unanswered("the sitemap is neither a list of pages nor an index of lists")
+        locs = [(l, m) for l, m in locs if self.keep.search(l)]
+        if not locs:
+            raise Unanswered("the sitemap lists no page this adapter reads")
+        with contextlib.suppress(OSError):
+            _save(f, {"version": self.version, "at": time.time(), "pages": locs})
+        return locs
+
+    def run(self, get, q, cutoff):
+        terms, hits = self.terms(q.text), []
+        for loc, mod in self.pages(get):
+            toks = self.tokens(loc)
+            n = sum(any(self.same(t, w) for w in toks) for t in terms)
+            if n:
+                hits.append((n, mod, loc))
+        if not hits:
+            return [], 0, []
+        hits.sort(key=lambda h: h[2])
+        hits.sort(key=lambda h: h[1], reverse=True)          # newest first ...
+        hits.sort(key=lambda h: -h[0])                       # ... within the pages that carry the most words
+        out = []
+        for n, mod, loc in hits[:q.limit]:
+            path = urllib.parse.urlsplit(loc).path.strip("/")
+            out.append(_record(self.name, path, f"{self.host}: " + path.replace("/", " / ").replace("-", " "), loc,
+                               text_dated=mod, kind="claim", trust="self-published",
+                               text=f"Address only, page not read. {n} of {len(terms)} query words in the address. "
+                                    f"Last change by the site's own account: {mod or 'not given'}."))
+        return out, len(hits), []
+
+
 SOURCES: dict[str, Source] = {s.name: s for s in (
     Arxiv(), ZbMath(), OpenAlex(), Oeis(), Crossref(), MathOverflow(), EuropePmc(), DataCite(), GithubIssues(), GithubRepos(),
     Zenodo(),
     ErdosClaims("erdos-claims", "/forum/thread/{n}/proof-claims"), ErdosPage("erdos-page", "/{n}"),
-    ErdosPage("erdos-thread", "/forum/thread/{n}"))}
+    ErdosPage("erdos-thread", "/forum/thread/{n}"),
+    # robots.txt of both allowed every content page on 2026-12-27. Agent profiles (rstation /agents/) are never read.
+    Sitemap("rstation", "rstation.ai", r"/sitemaps/(?:papers|problems|posts)/|/problems/", "collatz"),
+    Sitemap("proofatlas", "proofatlas.ai", r"proofatlas\.ai/(?:research|formalizations|advances|open-problems|collaboration|proofs)/",
+            "collatz"))}
 
 
 # ---------------------------------------------------------------- ask
@@ -1271,7 +1375,8 @@ def tally(answers) -> dict:
 PAGE = ("problem-page", "erdos-page")
 # Where machine-made results appear first, and often only. Required for theorems too since 2026-12-25: three of the four open
 # questions one agent chose that day had been claimed there days before, and a search by paper number missed all three.
-OPEN_CLAIMS = ("github-issues", "github-repos", "zenodo")
+# rstation and proofatlas joined on 2026-12-27: the Collatz frontier of that month was on them and nowhere else searched here.
+OPEN_CLAIMS = ("github-issues", "github-repos", "zenodo", "rstation", "proofatlas")
 REQUIRED: dict[str, tuple] = {
     "theorem": ("arxiv", "zbmath", PAGE, *OPEN_CLAIMS),
     "value": ("arxiv", "zbmath", PAGE, "oeis"),                         # OEIS asked BY VALUE, linked b-files included
@@ -1412,6 +1517,60 @@ def look(queries, problem: dict, *, record: bool = False, since: date | None = N
                         "errors": sorted({f"{a.source}: {a.error}" for a in got if a.error})}
 
 
+# ---------------------------------------------------------------- how fast a front moves
+
+FRONT_SOURCES = ("zenodo", "github-repos", "github-issues", "arxiv", "rstation", "proofatlas")
+FAST = 5                               # records on the topic first public (or changed) inside the window that make a front fast
+TABLE_RE = re.compile(r"(?i)\b(?:tables?|records?|best[- ]known|bounds|leaderboard|catalog(?:ue)?s?)\b")
+
+
+@dataclass(frozen=True)
+class Front:
+    """How busy a topic is right now. Two record agents on 2026-12-27 aimed at entries that a live table elsewhere had beaten
+    weeks before: covering arrays against covering-arrays.org while a GitHub table moved daily, and Collatz cycle lengths while
+    a 29.9T claim was one day old. `fast` says: re-check the target on the day, against `live_tables` and `newest`.
+    `quiet` is only as good as the sources that answered; `unchecked` names those that did not."""
+    since: date
+    verdict: str                         # fast | quiet | unchecked
+    counts: dict                         # source -> distinct records inside the window
+    newest: tuple                        # (day, source, ref, title, url), newest first
+    live_tables: tuple                   # (ref, title, url, last change): repositories pushed inside the window that call themselves a table
+    missing: tuple                       # sources that did not answer every query
+
+    def line(self) -> str:
+        n = sum(self.counts.values())
+        return (f"{self.verdict}: {n} record(s) since {self.since} ("
+                + ", ".join(f"{s} {k}" for s, k in self.counts.items() if k) + ")"
+                + (f"; live tables: {', '.join(t[0] for t in self.live_tables)}" if self.live_tables else "")
+                + (f"; NOT answered: {', '.join(self.missing)}" if self.missing else ""))
+
+
+def front(topics, *, days: int = 30, sources=FRONT_SOURCES) -> Front:
+    """What appeared on these topics in the last `days` days, in the places machine-made results appear first. Ask with the
+    topic's own words ("covering array", "Collatz cycle"), several wordings. Never for a benchmark or masked run."""
+    topics, since = [t for t in topics if words(t)], _now().date() - timedelta(days=days)
+    dated = [s for s in sources if SOURCES[s].dates != "none"]
+    got = sweep(topics, dated, since=since) if dated else []
+    got += [ask(s, Query(t, limit=25)) for s in sources if s not in dated for t in topics]
+    pushed = [ask("github-repos", Query(f"{' '.join(words(t))} pushed:>={since}", limit=25))
+              for t in topics] if "github-repos" in sources else []
+    missing = sorted({a.source for a in [*got, *pushed] if a.status not in ("ok", "empty") or a.stale})
+    seen: dict[tuple, tuple] = {}
+    for a in got:
+        for r in a.records if a.status == "ok" else ():
+            day = r.first_public or r.text_date
+            if day and day >= since:
+                seen.setdefault((r.source, r.id), (day.isoformat(), r.source, r.ref, r.title, r.url))
+    tables = {}
+    for a in pushed:
+        for r in a.records if a.status == "ok" else ():
+            if r.text_date and r.text_date >= since and TABLE_RE.search(f"{r.id} {r.title} {r.text}"):
+                tables.setdefault(r.id, (r.id, r.title, r.url, r.text_date.isoformat()))
+    counts = {s: sum(1 for k in seen if k[0] == s) for s in sources}
+    verdict = "unchecked" if missing else "fast" if sum(counts.values()) >= FAST or tables else "quiet"
+    return Front(since, verdict, counts, tuple(sorted(seen.values(), reverse=True)[:12]), tuple(tables.values()), tuple(missing))
+
+
 # ---------------------------------------------------------------- command line
 
 def _show(a: Answer, room: int) -> None:
@@ -1440,7 +1599,18 @@ def main(argv=None) -> int:
     p.add_argument("--text", type=int, default=0, metavar="N", help="also print N characters of each record's text")
     p = sub.add_parser("smoke", help="one polite query per source, never from the cache")
     p.add_argument("--only", nargs="*", choices=sorted(SOURCES), default=[])
+    p = sub.add_parser("front", help="what appeared on these topics lately, and which tables are live")
+    p.add_argument("topics", nargs="+", help="the topic's own words, one wording per argument")
+    p.add_argument("--days", type=int, default=30)
     args = ap.parse_args(argv)
+    if args.cmd == "front":
+        f = front(args.topics, days=args.days)
+        print(f.line())
+        for t in f.live_tables:
+            print(f"live table: {t[0]}  last change {t[3]}  {t[2]}  {t[1]}")
+        for d, s, ref, title, url in f.newest:
+            print(f"- {d}  {s}  {ref}  {title}  {url}")
+        return {"fast": 0, "quiet": 1, "unchecked": 3}[f.verdict]
     if args.cmd == "ask":
         a = ask(args.source, Query(args.query, since=args.since, limit=args.limit, linked=args.linked), cutoff=args.cutoff,
                 max_age=timedelta(days=args.max_age_days))
