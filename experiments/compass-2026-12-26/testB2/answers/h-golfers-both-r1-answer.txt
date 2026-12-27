@@ -1,0 +1,325 @@
+=== IDEA
+MECHANISM: Every unsettled g in the sample is not a prime power, and that is why 02-affine never runs on them. Many of these g still have a prime-power divisor q >= s (18=2*9, 38=2*19, 52=4*13). Write g=m*q and take m disjoint copies of Bose's RTD(s,q). That gives q weeks with no repeated pair, and q+1 when q=s, because then the rows of each copy are themselves groups of size s (the full AG(2,q)). Greedy then adds cross weeks on the pairs left over (row-mates and cross-copy pairs). Hand check, g=18, s=9: q=9, two copies of AG(2,9) give 10 weeks. The mark is 9/19 = 0.474 against the best 0.263.
+THEOREM: If g = m*q with q a prime power and s <= q, there are at least q weeks (q+1 if q = s), so the mark is >= (q-1)/(W-1).
+WEAK POINT: It is weak when q is small next to g (24=3*8 gives 8 weeks while greedy gets 12). When q=s the copies are complete designs, so no cross group can exist and the count stops at q+1.
+```python
+import random,time
+def pp(q):
+    p=next((d for d in range(2,q+1) if q%d==0),0)
+    if not p:return 0
+    while q%p==0:q//=p
+    return p if q==1 else 0
+def field(q):
+    p=pp(q);k=1
+    while p**k<q:k+=1
+    D=lambda a:[a//p**i%p for i in range(k)]
+    N=lambda v:sum(c%p*p**i for i,c in enumerate(v))
+    A=[[N([u+v for u,v in zip(D(a),D(b))]) for b in range(q)] for a in range(q)]
+    for f in range(q):
+        F=D(f)
+        def mu(a,b):
+            r=[0]*(2*k);x=D(a);y=D(b)
+            for i in range(k):
+                for j in range(k):r[i+j]+=x[i]*y[j]
+            for d in range(2*k-1,k-1,-1):
+                c=r[d]%p;r[d]=0
+                for i in range(k):r[d-k+i]-=c*F[i]
+            return N(r[:k])
+        M=[[mu(a,b) for b in range(q)] for a in range(q)]
+        if all(0 not in M[a][1:] for a in range(1,q)):return A,M
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(40):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;T=time.time()+1.6;W=[]
+    Q=[q for q in range(s,g+1) if g%q==0 and pp(q)]
+    if Q:
+        q=max(Q);m=g//q;A,M=field(q);I=lambda k,i,y:(k*s+i)*q+y
+        for a in range(q):
+            W.append([[I(k,i,A[M[a][i]][b]) for i in range(s)] for k in range(m) for b in range(q)])
+        if q==s:W.append([[I(k,i,y) for y in range(q)] for k in range(m) for i in range(s)])
+    return chk(ext(W,n,s,T),n,s)
+```
+=== IDEA
+MECHANISM: Use the projective line PG(1,q) = GF(q)+{inf} as the set of s = q+1 "lanes", and the ring Z_m x GF(q) of order g = m*q as the group indices. Week u in GF(q) puts lane x at offset (alpha_u(x), u*x) and lane inf at (0, u^2); group j is {(j + offset_u(x), x)}. Two finite lanes never collide, because u*(x-x') is injective in u. Lane inf collides only when x = u+u', and for each finite lane x those collisions pair the weeks off in a perfect matching {u, x-u}. One Z_m bit per (week, lane) breaks every such collision: alpha_u(x) = 1 exactly when u < x-u. This reaches s = q+1, which affine (s <= q, g a prime power) and copies (s <= q) both miss. Hand check, g=14, s=8: q=7, m=2 gives 7 weeks. The mark is 6/14 = 0.429 against the best 0.286.
+THEOREM: If g = m*q with m >= 2, q a prime power and s <= q+1, then at least q weeks exist.
+WEAK POINT: It only ever gives q weeks before greedy (g=15, s=6 gets 5 weeks, below the best 8). It needs (s-1) | g.
+```python
+import random,time
+def pp(q):
+    p=next((d for d in range(2,q+1) if q%d==0),0)
+    if not p:return 0
+    while q%p==0:q//=p
+    return p if q==1 else 0
+def field(q):
+    p=pp(q);k=1
+    while p**k<q:k+=1
+    D=lambda a:[a//p**i%p for i in range(k)]
+    N=lambda v:sum(c%p*p**i for i,c in enumerate(v))
+    A=[[N([u+v for u,v in zip(D(a),D(b))]) for b in range(q)] for a in range(q)]
+    for f in range(q):
+        F=D(f)
+        def mu(a,b):
+            r=[0]*(2*k);x=D(a);y=D(b)
+            for i in range(k):
+                for j in range(k):r[i+j]+=x[i]*y[j]
+            for d in range(2*k-1,k-1,-1):
+                c=r[d]%p;r[d]=0
+                for i in range(k):r[d-k+i]-=c*F[i]
+            return N(r[:k])
+        M=[[mu(a,b) for b in range(q)] for a in range(q)]
+        if all(0 not in M[a][1:] for a in range(1,q)):return A,M
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(40):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;T=time.time()+1.6;W=[]
+    Q=[q for q in range(max(2,s-1),g//2+1) if g%q==0 and pp(q)]
+    if Q:
+        q=max(Q);m=g//q;A,M=field(q);Ng=[A[b].index(0) for b in range(q)];f=min(s,q)
+        for u in range(q):
+            ph=[(int(u<A[l][Ng[u]]),M[u][l]) for l in range(f)]
+            if s>q:ph.append((0,M[u][u]))
+            W.append([[L*g+(z+a)%m*q+A[y][b] for L,(a,b) in enumerate(ph)] for z in range(m) for y in range(q)])
+    return chk(ext(W,n,s,T),n,s)
+```
+=== IDEA
+MECHANISM: Suppose no q-week lane schedule exists for s = q+t lanes over Z_m x GF(q). The smallest failure must then be a parity obstruction. Give extra lane e the offsets (bit, u^2 + d_e*u), with the d_e distinct. Then two extra lanes never collide, and a finite lane x collides with extra lane e for weeks u, v only when x = u+v+d_e. A 0/1 label breaks that collision exactly when alpha_u(x)+a_eu+alpha_v(x)+a_ev = 1 (mod 2). Labels of different parity are 0 and +-1, which differ mod every m >= 2. So the counterexample needs a nonempty set of these GF(2) equations that sums to 0 = 1. The rule therefore solves the system by Gaussian elimination. Hand check, q=5, t=2, d=(0,1): equation {u,u+1} of the first family and {u,u-1} of the second each own a private variable. Peeling those off forces every other dependency to be empty, so the system is consistent. That gives g=10, s=7 (m=2) 5 weeks, mark 4/10 = 0.40 against the best 0.30.
+THEOREM: If g = m*q with m >= 2, q a prime power, s = q+t and the parity system for some distinct d is consistent (proved for t <= 1, and for q=5, t=2), then q weeks exist.
+WEAK POINT: For t >= 3 the system may be inconsistent for every d, and the code then falls back to greedy. It still only reaches q weeks, which is below the best for g=15, s=6.
+```python
+import random,time
+def pp(q):
+    p=next((d for d in range(2,q+1) if q%d==0),0)
+    if not p:return 0
+    while q%p==0:q//=p
+    return p if q==1 else 0
+def field(q):
+    p=pp(q);k=1
+    while p**k<q:k+=1
+    D=lambda a:[a//p**i%p for i in range(k)]
+    N=lambda v:sum(c%p*p**i for i,c in enumerate(v))
+    A=[[N([u+v for u,v in zip(D(a),D(b))]) for b in range(q)] for a in range(q)]
+    for f in range(q):
+        F=D(f)
+        def mu(a,b):
+            r=[0]*(2*k);x=D(a);y=D(b)
+            for i in range(k):
+                for j in range(k):r[i+j]+=x[i]*y[j]
+            for d in range(2*k-1,k-1,-1):
+                c=r[d]%p;r[d]=0
+                for i in range(k):r[d-k+i]-=c*F[i]
+            return N(r[:k])
+        M=[[mu(a,b) for b in range(q)] for a in range(q)]
+        if all(0 not in M[a][1:] for a in range(1,q)):return A,M
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(40):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def gauss(R):
+    B={}
+    for v,r in R:
+        while v:
+            h=v.bit_length()-1
+            if h not in B:B[h]=(v,r);break
+            v^=B[h][0];r^=B[h][1]
+        if not v and r:return None
+    z=0
+    for h in sorted(B):
+        v,r=B[h]
+        if (bin(v&z).count("1")+r)%2:z|=1<<h
+    return z
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;T=time.time()+1.6;W=[]
+    Q=[q for q in range(2,g//2+1) if g%q==0 and pp(q) and 2*q>=s]
+    if Q:
+        q=max(Q);m=g//q;A,M=field(q);t=max(0,s-q);f=s-t;o=q*f;z=None
+        for tr in range(40):
+            d=list(range(t)) if tr==0 else random.sample(range(q),t)
+            R=[]
+            for e in range(t):
+                for u in range(q):
+                    for v in range(u+1,q):
+                        X=A[A[u][v]][d[e]]
+                        if X<f:R.append(((1<<(u*f+X))^(1<<(v*f+X))^(1<<(o+e*q+u))^(1<<(o+e*q+v)),1))
+            z=gauss(R)
+            if z is not None:break
+        if z is not None:
+            b=lambda i:z>>i&1
+            for u in range(q):
+                ph=[(b(u*f+l),M[u][l]) for l in range(f)]+[(b(o+e*q+u),A[M[u][u]][M[d[e]][u]]) for e in range(t)]
+                W.append([[L*g+(y0+a)%m*q+A[y][c] for L,(a,c) in enumerate(ph)] for y0 in range(m) for y in range(q)])
+    return chk(ext(W,n,s,T),n,s)
+```
+=== IDEA
+MECHANISM: After the m = g/q copy weeks (q prime >= s), the pairs still free are row-cliques of size q plus every cross-copy pair. A cross week cuts each row into pieces of size a=(s-1)//2 and b=s-a, and pairs every a-piece with a b-piece from another copy. That pairing is a transportation problem; the dual (Hall/König cover) says when it is feasible. The explicit rule makes three choices. The row compositions are sorted so the pattern is contiguous. Copy 1 uses that pattern shifted by sh. Week c only allows copy-0 row r to pair with copy-1 rows r + [cL, cL+L), with L = ceil(s/2). Disjoint windows mean no cross pair repeats. Pieces are intervals in the order k*i mod q, and multipliers whose difference sets {+-k,+-2k,+-3k} are disjoint keep the row pairs disjoint. Kuhn's algorithm builds the matching. Hand check, g=38, s=7, q=19: the rows split as 4 x (3,4,4,4,4) and 3 x (3,3,3,3,3,4). Week 20 (k=1, sh=4, window {0,1,2}) has an integer transport plan: threes [1,1,1,1,5,5,5] go to fours [4,1,1,1,4,4,4] via r4->4:4,5:1; r5->5:3,6:2; r6->6:2,0:3; ri->i:1, and the fours go the same way. Week 21 is the same plan shifted by 3 (k=4, sh=0, window {3,4,5}). Since 4*{1,2,3} mod 19 = {4,8,12} misses {+-1,+-2,+-3}, the row pairs stay disjoint. That makes 19+2 = 21 weeks, mark 20/43 = 0.465 against the best 0.442.
+THEOREM: If g = m*q with q prime >= s, m >= 2, and the windowed circulant transport problem is feasible for windows 0..floor(s/L)-1, then there are at least q + floor(s/L) weeks.
+WEAK POINT: If the row compositions cannot balance (no option mix sums to zero), or the windowed transport is infeasible, the code falls back to copies plus greedy. For g=24, 28, 52 the row-edge count caps copies+cross at the current best.
+```python
+import random,time
+def pp(q):
+    p=next((d for d in range(2,q+1) if q%d==0),0)
+    if not p:return 0
+    while q%p==0:q//=p
+    return p if q==1 else 0
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(40):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;T=time.time()+1.6;W=[]
+    Q=[q for q in range(s,g//2+1) if g%q==0 and pp(q)==q]
+    if Q:
+        q=max(Q);m=g//q;I=lambda k,i,y:(k*s+i)*q+y
+        for a in range(q):W.append([[I(k,i,(a*i+b)%q) for i in range(s)] for k in range(m) for b in range(q)])
+        met=[set() for _ in range(n)]
+        def add(w):
+            for G in w:
+                for v in G:met[v].update(G)
+        for w in W:add(w)
+        a_=(s-1)//2;b_=s-a_;L=(s+1)//2
+        op=[(i,(q-a_*i)//b_) for i in range(q//a_+1) if (q-a_*i)%b_==0];cm=None
+        for _ in range(4000):
+            if not op:break
+            c=[random.choice(op) for _ in range(s)]
+            if sum(i-j for i,j in c)==0:cm=sorted(c);break
+        def cut(kk,r,c,k):
+            sq=[k*i%q for i in range(q)];o=[];p=0
+            for z in [a_]*c[0]+[b_]*c[1]:o.append([I(kk,r,y) for y in sq[p:p+z]]);p+=z
+            return o
+        bad=lambda P,R:any(v in met[u] for u in P for v in R if u!=v)
+        cw=0
+        while cm and time.time()<T:
+            wk=None
+            for k in range(1,q):
+                for sh in range(s):
+                    if time.time()>T:break
+                    S=[];G=[]
+                    for kk in range(m):
+                        for r in range(s):
+                            for P in cut(kk,r,cm[(r-kk*sh)%s],k):(S if len(P)==a_ else G).append((kk,r,P))
+                    if len(S)!=len(G) or any(bad(P,P) for _,_,P in S+G):continue
+                    adj=[[j for j,(k2,r2,R) in enumerate(G) if k2!=k1 and ((r2-r1)*(1 if k1<k2 else -1)-cw*L)%s<L and not bad(P,R)] for k1,r1,P in S]
+                    mt=[-1]*len(G)
+                    def aug(i,sn):
+                        for j in adj[i]:
+                            if j not in sn:
+                                sn.add(j)
+                                if mt[j]<0 or aug(mt[j],sn):mt[j]=i;return 1
+                        return 0
+                    if all(aug(i,set()) for i in range(len(S))):wk=[S[mt[j]][2]+G[j][2] for j in range(len(G))];break
+                if wk:break
+            if not wk:break
+            W.append(wk);add(wk);cw+=1
+    return chk(ext(W,n,s,T),n,s)
+```

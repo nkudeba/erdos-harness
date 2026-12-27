@@ -1,0 +1,315 @@
+=== IDEA
+MECHANISM: Look at the leaves on their own terms. Once the internal vertices are labelled, giving the leaves their labels is a rainbow perfect matching: leaves on one side, the leaves' label set on the other, each pair (l, t) coloured |label(parent(l)) - t|. Pairwise swaps can only make 2-cycles in that permutation space, so they stall on defects that need 3- or 4-cycles. Large-neighbourhood search: after swap search, take a window of about 3*sqrt(n) leaves (every leaf on a duplicated difference, plus random leaves) and let a native-cardinality SAT solver (Minicard) find any permutation of their labels that makes all their differences distinct and new. A window of size K ~ 3*sqrt(n) keeps the expected number of rainbow solutions above 1, since K*(K+m)/n > e^2.
+THEOREM: (Leaf-extension.) If T' = T minus its leaves has a labelling into {0..n-1} with distinct differences, and the bipartite graph (leaves x free labels, coloured by difference, restricted to the missing differences) has a rainbow perfect matching, then T is graceful. The rule claims that a random tree, which has about n/e leaves, always reaches such a T' by swap search, and that windows of size O(sqrt n) are enough to find the matching piece by piece.
+WEAK POINT: A duplicate between two internal edges is invisible to the leaf SAT, so only the interleaved swap search can remove it. If those duplicates dominate the last few missing differences, the SAT steps are only sideways shuffles. Not run: the brief's sample instances are cut off, so I could not check one by hand.
+```python
+import random,time
+from pysat.solvers import Minicard
+def solve(x):
+    T0=time.time();n=x["n"];E=x["edges"];adj=[[] for _ in range(n)]
+    for u,v in E:adj[u].append(v);adj[v].append(u)
+    R=random.random;ri=random.randrange
+    r=max(range(n),key=lambda v:len(adj[v]));d=[-1]*n;d[r]=0;q=[r]
+    for v in q:
+        for b in adj[v]:
+            if d[b]<0:d[b]=d[v]+1;q.append(b)
+    lab=[0]*n;lo=0;hi=n-1
+    for v in q:
+        if d[v]%2==0:lab[v]=lo;lo+=1
+        else:lab[v]=hi;hi-=1
+    pos=[0]*n;cnt=[0]*n;mi=[-1]*n;ml=[]
+    def add(c):mi[c]=len(ml);ml.append(c)
+    def rem(c):
+        i=mi[c];t=ml.pop()
+        if t!=c:ml[i]=t;mi[t]=i
+        mi[c]=-1
+    def build():
+        del ml[:]
+        for c in range(n):cnt[c]=0;mi[c]=-1
+        for v in range(n):pos[lab[v]]=v
+        for u,v in E:cnt[abs(lab[u]-lab[v])]+=1
+        for c in range(1,n):
+            if cnt[c]==0:add(c)
+    def sw(u,y):
+        for a in(u,y):
+            la=lab[a]
+            for b in adj[a]:
+                if b!=u and b!=y:
+                    c=abs(la-lab[b]);cnt[c]-=1
+                    if cnt[c]==0:add(c)
+        lu=lab[u];ly=lab[y];lab[u]=ly;lab[y]=lu;pos[ly]=u;pos[lu]=y
+        for a in(u,y):
+            la=lab[a]
+            for b in adj[a]:
+                if b!=u and b!=y:
+                    c=abs(la-lab[b])
+                    if cnt[c]==0:rem(c)
+                    cnt[c]+=1
+    build();st=[len(ml),lab[:]]
+    def ls(T):
+        while ml and time.time()<T:
+            for _ in range(300):
+                d=ml[ri(len(ml))];w=ri(n);a=adj[w];u=a[ri(len(a))]
+                t=lab[w]+d
+                if t>=n or (R()<.5 and lab[w]>=d):t=lab[w]-d
+                if t<0:continue
+                y=pos[t]
+                if y==u or y==w:continue
+                o=len(ml);sw(u,y)
+                if len(ml)>o and R()>.002:sw(u,y)
+                elif len(ml)<st[0]:st[0]=len(ml);st[1]=lab[:]
+                if not ml:return
+    lv=[v for v in range(n) if len(adj[v])==1]
+    K=min(len(lv),max(30,int(3*n**.5)))
+    col=lambda l:abs(lab[l]-lab[adj[l][0]])
+    def sat():
+        dup=[l for l in lv if cnt[col(l)]>1];random.shuffle(dup)
+        W=dup[:K//2];sW=set(W)
+        rs=[l for l in lv if l not in sW];random.shuffle(rs)
+        W+=rs[:K-len(W)];S=[lab[l] for l in W];fc=cnt[:]
+        for l in W:fc[col(l)]-=1
+        s=Minicard();vid=[None];bj=[[] for _ in S];bc={}
+        for l in W:
+            p=lab[adj[l][0]];row=[]
+            for j,t in enumerate(S):
+                c=abs(p-t)
+                if fc[c]==0:
+                    vid.append((l,t));v=len(vid)-1;row.append(v);bj[j].append(v);bc.setdefault(c,[]).append(v)
+            if not row:s.delete();return
+            s.add_clause(row)
+        for g in bj+list(bc.values()):
+            if len(g)>1:s.add_atmost(g,1)
+        try:
+            s.conf_budget(4000);ok=s.solve_limited()
+        except Exception:ok=s.solve()
+        if ok:
+            for v in s.get_model():
+                if 0<v<len(vid):l,t=vid[v];lab[l]=t
+            build()
+            if len(ml)<st[0]:st[0]=len(ml);st[1]=lab[:]
+        s.delete()
+    T=T0+1.75;ls(T0+0.8)
+    while ml and time.time()<T:
+        sat();ls(min(T,time.time()+0.05))
+    return st[1]
+```
+
+=== IDEA
+MECHANISM: Alteration, then a deterministic completion. Keep the internal labelling found by swap search, free every leaf label, and refill the leaves with a most-constrained-first rule taken from a pessimistic estimator. A missing difference c can be made by only about (n-c) label pairs, so its chance of being covered by a random completion falls as c grows. Process the missing differences from largest to smallest, and make each one with the free label farthest from the middle, because extreme labels are the only ones that can make large differences. The large differences, the ones swap search cannot target, get covered first, so what is left over is small differences, which have many realisations and are easy for the swap search that resumes afterwards.
+THEOREM: Let the internal edges have distinct differences, let M be the missing differences and F the free labels. Suppose that for every j the j largest elements of M have at least j realisations (parent label, free label) whose free labels lie among the 2j most extreme labels of F, a Hall condition. Then the extreme-first greedy covers M exactly and T is graceful.
+WEAK POINT: The greedy ignores which leaf it uses, so a parent can run out of leaves while some colour still needs one. Each refill also throws away the leaf structure that swap search had built, so it helps only when the Hall-type slack is real. Not run.
+```python
+import random,time
+def solve(x):
+    T0=time.time();n=x["n"];E=x["edges"];adj=[[] for _ in range(n)]
+    for u,v in E:adj[u].append(v);adj[v].append(u)
+    R=random.random;ri=random.randrange
+    r=max(range(n),key=lambda v:len(adj[v]));d=[-1]*n;d[r]=0;q=[r]
+    for v in q:
+        for b in adj[v]:
+            if d[b]<0:d[b]=d[v]+1;q.append(b)
+    lab=[0]*n;lo=0;hi=n-1
+    for v in q:
+        if d[v]%2==0:lab[v]=lo;lo+=1
+        else:lab[v]=hi;hi-=1
+    pos=[0]*n;cnt=[0]*n;mi=[-1]*n;ml=[]
+    def add(c):mi[c]=len(ml);ml.append(c)
+    def rem(c):
+        i=mi[c];t=ml.pop()
+        if t!=c:ml[i]=t;mi[t]=i
+        mi[c]=-1
+    def build():
+        del ml[:]
+        for c in range(n):cnt[c]=0;mi[c]=-1
+        for v in range(n):pos[lab[v]]=v
+        for u,v in E:cnt[abs(lab[u]-lab[v])]+=1
+        for c in range(1,n):
+            if cnt[c]==0:add(c)
+    def sw(u,y):
+        for a in(u,y):
+            la=lab[a]
+            for b in adj[a]:
+                if b!=u and b!=y:
+                    c=abs(la-lab[b]);cnt[c]-=1
+                    if cnt[c]==0:add(c)
+        lu=lab[u];ly=lab[y];lab[u]=ly;lab[y]=lu;pos[ly]=u;pos[lu]=y
+        for a in(u,y):
+            la=lab[a]
+            for b in adj[a]:
+                if b!=u and b!=y:
+                    c=abs(la-lab[b])
+                    if cnt[c]==0:rem(c)
+                    cnt[c]+=1
+    build();st=[len(ml),lab[:]]
+    def ls(T):
+        while ml and time.time()<T:
+            for _ in range(300):
+                d=ml[ri(len(ml))];w=ri(n);a=adj[w];u=a[ri(len(a))]
+                t=lab[w]+d
+                if t>=n or (R()<.5 and lab[w]>=d):t=lab[w]-d
+                if t<0:continue
+                y=pos[t]
+                if y==u or y==w:continue
+                o=len(ml);sw(u,y)
+                if len(ml)>o and R()>.002:sw(u,y)
+                elif len(ml)<st[0]:st[0]=len(ml);st[1]=lab[:]
+                if not ml:return
+    lv=[v for v in range(n) if len(adj[v])==1];sl=set(lv)
+    def release():
+        lab[:]=st[1];free=set(lab[l] for l in lv);ic=[0]*n
+        for u,v in E:
+            if u not in sl and v not in sl:ic[abs(lab[u]-lab[v])]+=1
+        order=sorted(free,key=lambda t:-abs(2*t-n+1));byq={}
+        for l in lv:byq.setdefault(lab[adj[l][0]],[]).append(l)
+        un=set(lv)
+        for c in range(n-1,0,-1):
+            if ic[c]:continue
+            for t in order:
+                if t not in free:continue
+                g=byq.get(t-c) or byq.get(t+c)
+                if g:
+                    l=g.pop();lab[l]=t;free.discard(t);un.discard(l)
+                    if not g:del byq[lab[adj[l][0]]]
+                    break
+        for l,t in zip(sorted(un),sorted(free)):lab[l]=t
+        build()
+        if len(ml)<st[0]:st[0]=len(ml);st[1]=lab[:]
+    T=T0+1.75;ls(T0+0.6)
+    if ml:release();ls(T0+1.2)
+    if ml:release();ls(T)
+    return st[1]
+```
+
+=== IDEA
+MECHANISM: Add a free parameter: a weight on each difference. The known search silently sets every weight to 1, so it treats difference n-1 (one realising label pair) the same as difference 1 (n-1 realising pairs). Score a labelling by the weighted number of missing differences, with w_c = ((n-1)/(n-c))^beta. Start with beta = 1.5, lower it linearly to 0 by 75% of the time budget, and aim moves at the heavier of two sampled missing differences. Covered large differences then become locked: a sideways move can no longer uncover a rare large difference to cover a common small one, which is the drift that leaves swap search with dozens of missing differences at n = 1500. The search ends with only small missing differences, and the plain beta = 0 phase closes those.
+THEOREM: For every tree there is a beta-annealed descent path from the bipartite BFS-level labelling to a graceful labelling. Along it, once beta exceeds a threshold, the largest missing difference never increases, so gracefulness reduces to covering differences in decreasing order, each having at least n - c realising pairs.
+WEAK POINT: Locking the large differences can freeze the labels at the two ends, and the small missing differences may need exactly those vertices. The final beta = 0 phase may be too short to unlock them. Not run.
+```python
+import random,time
+def solve(x):
+    T0=time.time();n=x["n"];E=x["edges"];adj=[[] for _ in range(n)]
+    for u,v in E:adj[u].append(v);adj[v].append(u)
+    R=random.random;ri=random.randrange
+    r=max(range(n),key=lambda v:len(adj[v]));d=[-1]*n;d[r]=0;q=[r]
+    for v in q:
+        for b in adj[v]:
+            if d[b]<0:d[b]=d[v]+1;q.append(b)
+    lab=[0]*n;lo=0;hi=n-1
+    for v in q:
+        if d[v]%2==0:lab[v]=lo;lo+=1
+        else:lab[v]=hi;hi-=1
+    pos=[0]*n;cnt=[0]*n;mi=[-1]*n;ml=[];Wt=[1.0]*n;acc=[0.0]
+    def add(c):mi[c]=len(ml);ml.append(c);acc[0]+=Wt[c]
+    def rem(c):
+        i=mi[c];t=ml.pop()
+        if t!=c:ml[i]=t;mi[t]=i
+        mi[c]=-1;acc[0]-=Wt[c]
+    for v in range(n):pos[lab[v]]=v
+    for u,v in E:cnt[abs(lab[u]-lab[v])]+=1
+    for c in range(1,n):
+        if cnt[c]==0:add(c)
+    def sw(u,y):
+        for a in(u,y):
+            la=lab[a]
+            for b in adj[a]:
+                if b!=u and b!=y:
+                    c=abs(la-lab[b]);cnt[c]-=1
+                    if cnt[c]==0:add(c)
+        lu=lab[u];ly=lab[y];lab[u]=ly;lab[y]=lu;pos[ly]=u;pos[lu]=y
+        for a in(u,y):
+            la=lab[a]
+            for b in adj[a]:
+                if b!=u and b!=y:
+                    c=abs(la-lab[b])
+                    if cnt[c]==0:rem(c)
+                    cnt[c]+=1
+    best=len(ml);bl=lab[:];T=T0+1.75;D=0.75*1.75
+    while ml:
+        now=time.time()
+        if now>T:break
+        f=(now-T0)/D;be=1.5*(1-f) if f<1 else 0.0
+        for c in range(1,n):Wt[c]=((n-1)/(n-c))**be
+        for _ in range(2000):
+            d=ml[ri(len(ml))];e=ml[ri(len(ml))]
+            if Wt[e]>Wt[d]:d=e
+            w=ri(n);a=adj[w];u=a[ri(len(a))]
+            t=lab[w]+d
+            if t>=n or (R()<.5 and lab[w]>=d):t=lab[w]-d
+            if t<0:continue
+            y=pos[t]
+            if y==u or y==w:continue
+            o=acc[0];sw(u,y)
+            if acc[0]>o+1e-9 and R()>.002:sw(u,y)
+            elif len(ml)<best:best=len(ml);bl=lab[:]
+            if not ml:break
+    return bl
+```
+
+=== IDEA
+MECHANISM: A greedy process whose potential is the largest uncovered difference. Grow the labelled subtree from both ends of the label range. At every step either the next high label hi goes to an unlabelled neighbour of the lowest-labelled frontier vertex, or the next low label lo goes to a neighbour of the highest-labelled one, whichever gives the larger difference, with leaves taken first. Each step covers hi - a, the largest difference the frontier allows, so the differences come out in decreasing runs. A run ends only when both extreme frontier vertices are saturated. This is exactly the caterpillar construction, so it is graceful on caterpillars, and on a random tree the gaps sit at moderate differences where swap search has many repair moves. Keep the best of several roots (max degree plus random) as the starting labelling.
+THEOREM: If a tree has a root and a neighbour order for which the two-ended greedy never meets a saturated extreme frontier (true for caterpillars and for every tree in which each frontier's extreme vertex keeps an unlabelled neighbour until its run ends), the greedy alone produces an alpha-labelling. In general the number of missing differences is at most the number of run breaks.
+WEAK POINT: Random trees have many short branches, so runs break often, perhaps Theta(n / log n) times. The repair search may then start little better than from the BFS-level labelling. Not run.
+```python
+import random,time,heapq
+def solve(x):
+    T0=time.time();n=x["n"];E=x["edges"];adj=[[] for _ in range(n)]
+    for u,v in E:adj[u].append(v);adj[v].append(u)
+    R=random.random;ri=random.randrange
+    oa=[sorted(a,key=lambda v:len(adj[v])) for a in adj]
+    def greedy(r):
+        L=[-1]*n;ptr=[0]*n;L[r]=0;lo=1;hi=n-1;A=[(0,r)];B=[]
+        def nx(p):
+            a=oa[p];i=ptr[p]
+            while i<len(a) and L[a[i]]>=0:i+=1
+            ptr[p]=i;return a[i] if i<len(a) else -1
+        for _ in range(n-1):
+            while A and nx(A[0][1])<0:heapq.heappop(A)
+            while B and nx(B[0][1])<0:heapq.heappop(B)
+            dA=hi-A[0][0] if A else -1;dB=-B[0][0]-lo if B else -1
+            if dA>=dB:u=nx(A[0][1]);L[u]=hi;hi-=1;heapq.heappush(B,(-L[u],u))
+            else:u=nx(B[0][1]);L[u]=lo;lo+=1;heapq.heappush(A,(L[u],u))
+        return L
+    def miss(L):
+        s=set(abs(L[u]-L[v]) for u,v in E);return n-1-len(s)
+    rs=[max(range(n),key=lambda v:len(adj[v]))]+[ri(n) for _ in range(7)]
+    lab=min((greedy(r) for r in rs),key=miss)
+    pos=[0]*n;cnt=[0]*n;mi=[-1]*n;ml=[]
+    def add(c):mi[c]=len(ml);ml.append(c)
+    def rem(c):
+        i=mi[c];t=ml.pop()
+        if t!=c:ml[i]=t;mi[t]=i
+        mi[c]=-1
+    for v in range(n):pos[lab[v]]=v
+    for u,v in E:cnt[abs(lab[u]-lab[v])]+=1
+    for c in range(1,n):
+        if cnt[c]==0:add(c)
+    def sw(u,y):
+        for a in(u,y):
+            la=lab[a]
+            for b in adj[a]:
+                if b!=u and b!=y:
+                    c=abs(la-lab[b]);cnt[c]-=1
+                    if cnt[c]==0:add(c)
+        lu=lab[u];ly=lab[y];lab[u]=ly;lab[y]=lu;pos[ly]=u;pos[lu]=y
+        for a in(u,y):
+            la=lab[a]
+            for b in adj[a]:
+                if b!=u and b!=y:
+                    c=abs(la-lab[b])
+                    if cnt[c]==0:rem(c)
+                    cnt[c]+=1
+    best=len(ml);bl=lab[:];T=T0+1.75
+    while ml and time.time()<T:
+        for _ in range(300):
+            d=ml[ri(len(ml))];w=ri(n);a=adj[w];u=a[ri(len(a))]
+            t=lab[w]+d
+            if t>=n or (R()<.5 and lab[w]>=d):t=lab[w]-d
+            if t<0:continue
+            y=pos[t]
+            if y==u or y==w:continue
+            o=len(ml);sw(u,y)
+            if len(ml)>o and R()>.002:sw(u,y)
+            elif len(ml)<best:best=len(ml);bl=lab[:]
+            if not ml:break
+    return bl
+```

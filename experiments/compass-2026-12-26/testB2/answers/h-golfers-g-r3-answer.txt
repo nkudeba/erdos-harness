@@ -1,0 +1,310 @@
+=== IDEA
+MECHANISM: i5 (cyclic, r=1, exact SAT, capped at g weeks) and i7 (r base groups over Z_{g/r}, greedy week-by-week 300-node DFS) are both special cases of one object: a week is a map from the r*s lanes to Z_g, read as (block, offset), and each lane pair may use each Z_{g/r}-difference at most once over the weeks where the two lanes share a block. Encode that object once, for every r in {1} plus the divisors 2..4 of g, as one incremental SAT instance. Add one week per solve call. The solver keeps its learned clauses and may change earlier weeks, so the search is joint and exact. i7 fixes each week greedily and never revisits it; i5 has only r=1, so it cannot use the larger r cap (g/r)(rs-1)/(s-1).
+THEOREM: Every r-semi-cyclic schedule with k <= (g/r)(rs-1)/(s-1) weeks lies in the search space, so with enough budget the rule finds the largest one, which for r=1 is i5's optimum and for r>1 is at least i7's result. Hand check, g=14, s=8, r=2 (best known 8 weeks): the space contains every Z_7-lift of the 15 hyperplane classes of AG(4,2) on 16 lanes, so it contains idea 4's subfamily. The first-moment count there is positive up to about 11 weeks (E ~ e^48 at 11 weeks), so a joint exact search should reach 9 or more weeks: mark >= 8/14 = 0.571 against 0.500.
+WEAK POINT: Each week adds C(rs,2)*g*(g/r) clauses, so for g >= 40 with r >= 2 only a few weeks are encoded before time runs out. The 20000-conflict budget can stop the search before the true optimum, and the first-moment count is not a proof that the solutions exist.
+```python
+import random,time
+from pysat.solvers import Solver
+from pysat.card import CardEnc,EncType
+def ext(W,n,s,T):
+    M=[set() for _ in range(n)]
+    def ad(w):
+        for G in w:
+            for v in G:M[v].update(G)
+    for w in W:ad(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            F=set(range(n));wk=[]
+            while F:
+                a=max(F,key=lambda v:len(M[v])+random.random());G=[a];F.remove(a);c=list(F);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in M[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                F-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);ad(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def semi(g,s,r,T):
+    h=g//r;L=r*s;S=Solver(name="g4");nv=[0];U={};Ys=[];C=[[l//s*h for l in range(L)]]
+    def nw():
+        nv[0]+=1;return nv[0]
+    def card(l,b):
+        e=CardEnc.equals(lits=l,bound=b,top_id=nv[0],encoding=EncType.seqcounter);nv[0]=max(nv[0],e.nv)
+        for c in e.clauses:S.add_clause(c)
+    while time.time()<T:
+        Y=[[nw() for z in range(g)] for l in range(L)];Ys.append(Y)
+        for l in range(L):card(Y[l],1)
+        S.add_clause([Y[0][0]])
+        if r>1:
+            for b in range(r):card([Y[l][b*h+x] for l in range(L) for x in range(h)],s)
+        for l in range(L):
+            if time.time()>T:return C
+            for m in range(l):
+                for d in range(h):
+                    t=nw()
+                    for z in range(g):
+                        b,x=divmod(z,h);S.add_clause([-Y[l][z],-Y[m][b*h+(x-d)%h],t])
+                    if d==0 and l//s==m//s:S.add_clause([-t])
+                    P=U.setdefault((l,m,d),[])
+                    for u in P:S.add_clause([-t,-u])
+                    P.append(t)
+        S.conf_budget(20000)
+        if not S.solve_limited():break
+        M=set(v for v in S.get_model() if v>0)
+        C=C[:1]+[[next(z for z in range(g) if Y[l][z] in M) for l in range(L)] for Y in Ys]
+    return C
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;t0=time.time()
+    R=[1]+[r for r in (2,3,4) if g%r==0];best=(0,1,[])
+    for i,r in enumerate(R):
+        C=semi(g,s,r,t0+1.3*(i+1)/len(R))
+        if len(C)>best[0]:best=(len(C),r,C)
+    _,r,C=best;h=g//r;W=[]
+    for v in C:W.append([[l*h+(v[l]%h+t)%h for l in range(r*s) if v[l]//h==b] for b in range(r) for t in range(h)])
+    return chk(ext(W,n,s,t0+1.75),n,s)
+```
+
+=== IDEA
+MECHANISM: The discrete logarithm turns GF(q)* into Z_{q-1}. Put lane i (a distinct point e_i of GF(q)) at log(a+e_i) in week a, for a in GF(q) minus {-e_i}, and at 0 in week infinity. The pair ratio (a+e_i)/(a+e_j) is a Moebius map of a and therefore injective, so the s x (q+1-s) matrix of logarithms is a difference matrix over Z_{q-1}. This is the cyclotomic (Bose-Chowla) construction: the "code" is the family of Moebius maps evaluated through log. It needs g = m(q-1), not q | g, so it reaches g = 18, 24, 28, 52. None of these is a prime power, and their prime-power factors give fewer weeks. i5's SAT never reaches these column counts because of its size cap (s-1)(s-2)kg^2 < 3e5.
+THEOREM: For every prime power q >= s with (q-1) | g, there is a schedule with q+1-s weeks: s lanes over Z_m x Z_{q-1}. Proof: if (a+e_i)/(a+e_j) = (a'+e_i)/(a'+e_j), then (a-a')(e_j-e_i) = 0; week infinity gives ratio 1, which a finite week reaches only if e_i = e_j. Hand check: g=24, s=7, q=25 gives 19 weeks, mark 18/26 = 0.692 against 0.577. g=28, s=7, q=29 gives 23 weeks, mark 22/31 = 0.710 against 0.613. g=52, s=7, q=53 gives 47 weeks, mark 46/59 = 0.780 against 0.610. g=18, s=9, q=19 gives 11 weeks, mark 10/19 = 0.526 against 0.474. All of these come before greedy extension adds anything.
+WEAK POINT: It applies only when g/m + 1 is a prime power, and it gives few weeks when q is close to s. Examples: g=15, s=6, q=16 gives 11 weeks, which only ties the best; g=10, s=7, q=11 gives 5 weeks against 8. g=14 and g=38 get nothing new. Beyond the structured part, the extra weeks are left to plain greedy.
+```python
+import random,time,itertools as I
+def ext(W,n,s,T):
+    M=[set() for _ in range(n)]
+    def ad(w):
+        for G in w:
+            for v in G:M[v].update(G)
+    for w in W:ad(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            F=set(range(n));wk=[]
+            while F:
+                a=max(F,key=lambda v:len(M[v])+random.random());G=[a];F.remove(a);c=list(F);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in M[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                F-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);ad(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def pp(q):
+    p=next(d for d in range(2,q+1) if q%d==0);k=0
+    while q%p==0:q//=p;k+=1
+    return (p,k) if q==1 else None
+def fld(p,k):
+    q=p**k;o=(1,)+(0,)*(k-1)
+    for c in I.product(range(p),repeat=k):
+        if not c[0]:continue
+        e=o;lg={}
+        for t in range(q-1):
+            if e in lg:break
+            lg[e]=t;u=e[-1];e=(0,)+e[:-1];e=tuple((e[i]+u*c[i])%p for i in range(k))
+        if len(lg)==q-1:return lg
+def dm(g,s):
+    bw=0;W=[]
+    for d in range(1,g+1):
+        if g%d:continue
+        for q,kd in ((d+1,1),(d,0)):
+            f=pp(q) if q>1 else None
+            if f and q>=s:
+                w=q+1-s if kd else q
+                if w>=bw:bw,B=w,(q,kd,f)
+    if bw<2:return W
+    q,kd,(p,k)=B;lg=fld(p,k);ex={t:e for e,t in lg.items()};z0=(0,)*k
+    el=[z0]+list(lg);E=el[:s];h=q-kd;m=g//h
+    ad=lambda u,v:tuple((a+b)%p for a,b in zip(u,v))
+    if kd:
+        C=[[0]*s]
+        for a in el:
+            Z=[ad(a,e) for e in E]
+            if z0 not in Z:C.append([lg[v] for v in Z])
+        for L in C:W.append([[i*g+c*h+(b+L[i])%h for i in range(s)] for c in range(m) for b in range(h)])
+    else:
+        ix={e:j for j,e in enumerate(el)}
+        mu=lambda u,v:z0 if z0 in(u,v) else ex[(lg[u]+lg[v])%(q-1)]
+        for a in el:W.append([[i*g+c*h+ix[ad(mu(a,E[i]),b)] for i in range(s)] for c in range(m) for b in el])
+    return W
+def solve(x):
+    g,s=x["g"],x["s"];t0=time.time()
+    return chk(ext(dm(g,s),g*s,s,t0+1.7),g*s,s)
+```
+
+=== IDEA
+MECHANISM: Three choices every known method makes without argument: (1) every structured group takes exactly one golfer from each lane; (2) the translation group is additive; (3) the all-zero week is always included. This idea reverses (1). Choice (1) means lane-mate pairs are never spent by the structured part, which caps it at g weeks although W = g + floor((g-1)/(s-1)). When s | g, each lane of g golfers is itself an instance (g/s, s). Solve it recursively with the same rule, copy it into every lane, and take the cross-lane weeks from the best algebraic difference matrix (Moebius over GF(q)* when (q-1) | g, otherwise Bose when q | g). The two families are pair-disjoint by construction: one uses only lane-mate pairs, the other only cross-lane pairs.
+THEOREM: weeks(g,s) >= DM(g,s) + [s|g]*weeks(g/s,s), where DM(g,s) >= max( q+1-s over prime powers q >= s with (q-1)|g , q over prime powers q >= s with q|g ). Hand check: g=28, s=7 gives 23 Moebius weeks over GF(29)* plus 1 lane week (each lane of 28 split into 4 groups of 7) = 24 weeks, mark 23/31 = 0.742 against 0.613. g=18, s=9 gives 11 weeks over GF(19)* plus 1 lane week (each lane of 18 split into 2 groups of 9) = 12 weeks, mark 11/19 = 0.579 against 0.474. When g/s >= s is a prime power, the lane part alone adds g/s or more weeks.
+WEAK POINT: The lane part needs s | g, and it adds only one week unless g >= s^2. Greedy extension can sometimes find an equivalent mixed week by itself. The cross-lane part is shared with the cyclotomic idea, so most of the gain on these two instances comes from that part.
+```python
+import random,time,itertools as I
+def ext(W,n,s,T):
+    M=[set() for _ in range(n)]
+    def ad(w):
+        for G in w:
+            for v in G:M[v].update(G)
+    for w in W:ad(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            F=set(range(n));wk=[]
+            while F:
+                a=max(F,key=lambda v:len(M[v])+random.random());G=[a];F.remove(a);c=list(F);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in M[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                F-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);ad(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def pp(q):
+    p=next(d for d in range(2,q+1) if q%d==0);k=0
+    while q%p==0:q//=p;k+=1
+    return (p,k) if q==1 else None
+def fld(p,k):
+    q=p**k;o=(1,)+(0,)*(k-1)
+    for c in I.product(range(p),repeat=k):
+        if not c[0]:continue
+        e=o;lg={}
+        for t in range(q-1):
+            if e in lg:break
+            lg[e]=t;u=e[-1];e=(0,)+e[:-1];e=tuple((e[i]+u*c[i])%p for i in range(k))
+        if len(lg)==q-1:return lg
+def dm(g,s):
+    bw=0;W=[]
+    for d in range(1,g+1):
+        if g%d:continue
+        for q,kd in ((d+1,1),(d,0)):
+            f=pp(q) if q>1 else None
+            if f and q>=s:
+                w=q+1-s if kd else q
+                if w>=bw:bw,B=w,(q,kd,f)
+    if bw<2:return W
+    q,kd,(p,k)=B;lg=fld(p,k);ex={t:e for e,t in lg.items()};z0=(0,)*k
+    el=[z0]+list(lg);E=el[:s];h=q-kd;m=g//h
+    ad=lambda u,v:tuple((a+b)%p for a,b in zip(u,v))
+    if kd:
+        C=[[0]*s]
+        for a in el:
+            Z=[ad(a,e) for e in E]
+            if z0 not in Z:C.append([lg[v] for v in Z])
+        for L in C:W.append([[i*g+c*h+(b+L[i])%h for i in range(s)] for c in range(m) for b in range(h)])
+    else:
+        ix={e:j for j,e in enumerate(el)}
+        mu=lambda u,v:z0 if z0 in(u,v) else ex[(lg[u]+lg[v])%(q-1)]
+        for a in el:W.append([[i*g+c*h+ix[ad(mu(a,E[i]),b)] for i in range(s)] for c in range(m) for b in el])
+    return W
+def rec(g,s,dp=0):
+    W=dm(g,s)
+    if g%s==0 and dp<3:
+        for w in rec(g//s,s,dp+1):W.append([[i*g+v for v in G] for i in range(s) for G in w])
+    return W or [[list(range(i*s,i*s+s)) for i in range(g)]]
+def solve(x):
+    g,s=x["g"],x["s"];t0=time.time()
+    return chk(ext(rec(g,s),g*s,s,t0+1.7),g*s,s)
+```
+
+=== IDEA
+MECHANISM: Settle the instance modulo the translation group Z_h, h = g/q. The quotient is a resolvable design on L = q^n lanes with blocks of size s = q^(n-1): the hyperplane parallel classes of AG(n,q), that is AG(4,2) for s=8, AG(3,3) for s=9 and AG(2,7) for s=7. In it every lane pair shares a block in exactly lambda = (q^(n-1)-1)/(q-1) classes per pass. Glue the h translates with voltages x(week,lane) in Z_h, and cycle through the classes again for as long as differences remain. The only obstruction to gluing is a lane pair getting the same voltage difference in two of its co-block weeks. The free choice that removes it is the voltage, found by incremental SAT, which is tiny because the blocks are fixed by the geometry. Two lane counts are new: L=27 with r=3 for s=9, and L=49 with r=7 for s=7. No i7 run (r <= 4, searched blocks) and no r=1 method reaches them.
+THEOREM: A voltage assignment for w quotient weeks gives a w-week schedule, with w <= (h/lambda)*(q^n-1)/(q-1) = h(qs-1)/(s-1), which is W when s=7, g=28. Hand check by first moment over the voltages. g=28, s=7, AG(2,7), h=4, lambda=1, 8 classes per pass: 3 passes = 24 weeks need 3 distinct differences out of 4 for each of the 1176 lane pairs, E = 4^(24*42) * (3/8)^1176 = e^(1397-1153) = e^244, giving mark 23/31 = 0.742 against 0.613. g=18, s=9, AG(3,3), h=6, lambda=4, 13 classes: E = 6^(13*24) * (5/18)^351 = e^(559-450) = e^109, giving 13 weeks, mark 12/19 = 0.632 against 0.474. g=14, s=8, AG(4,2), h=7, lambda=7: all 15 weeks (= W) has E = e^-203, but E stays above 1 up to about 11 weeks, mark 10/14 = 0.714 against 0.500.
+WEAK POINT: It applies only to s in {7,8,9} with q = 7, 2 or 3 dividing g. A positive first-moment count does not prove that the voltages exist. The conflict budget can stop before a pass is complete, and since constraints are never retracted, one budget failure ends the structured part; greedy does the rest.
+```python
+import random,time
+from pysat.solvers import Solver
+from pysat.card import CardEnc,EncType
+def ext(W,n,s,T):
+    M=[set() for _ in range(n)]
+    def ad(w):
+        for G in w:
+            for v in G:M[v].update(G)
+    for w in W:ad(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            F=set(range(n));wk=[]
+            while F:
+                a=max(F,key=lambda v:len(M[v])+random.random());G=[a];F.remove(a);c=list(F);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in M[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                F-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);ad(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;t0=time.time();W=[]
+    Q=[(q,k) for q in (2,3,5,7) for k in range(2,9) if q**(k-1)==s and g%q==0]
+    if Q:
+        q,k=Q[0];h=g//q;L=q**k
+        V=[[v//q**j%q for j in range(k)] for v in range(L)]
+        F=[f for f in V if any(f) and f[[j for j in range(k) if f[j]][0]]==1]
+        B=[[sum(a*b for a,b in zip(f,v))%q for v in V] for f in F]
+        S=Solver(name="g4");nv=[0];U={};Xs=[];a=0
+        def nw():
+            nv[0]+=1;return nv[0]
+        while time.time()<t0+1.2:
+            bl=B[a%len(F)];a+=1
+            X=[[nw() for _ in range(h)] for l in range(L)];Xs.append((bl,X))
+            for l in range(L):
+                e=CardEnc.equals(lits=X[l],bound=1,top_id=nv[0],encoding=EncType.seqcounter);nv[0]=max(nv[0],e.nv)
+                for c in e.clauses:S.add_clause(c)
+            for b in range(q):S.add_clause([X[bl.index(b)][0]])
+            for l in range(L):
+                for m in range(l):
+                    if bl[l]!=bl[m]:continue
+                    for d in range(h):
+                        t=nw()
+                        for y in range(h):S.add_clause([-X[l][y],-X[m][(y-d)%h],t])
+                        P=U.setdefault((l,m,d),[])
+                        for u in P:S.add_clause([-t,-u])
+                        P.append(t)
+            S.conf_budget(20000)
+            if not S.solve_limited():break
+            M=set(v for v in S.get_model() if v>0)
+            W=[[[l*h+(next(y for y in range(h) if X[l][y] in M)+t)%h for l in range(L) if bl[l]==b] for b in range(q) for t in range(h)] for bl,X in Xs]
+    return chk(ext(W,n,s,t0+1.75),n,s)
+```

@@ -1,0 +1,310 @@
+=== IDEA
+MECHANISM: What the unsettled instances share is a tiny prime-power factor (2, 3 or 4) that caps MacNeish. Yet each one sits just above a multiple of a large prime power: n = m*t + u with 0 <= u <= t, where m, m+1 and u have no tiny factor. Wilson's truncated-group construction uses exactly that. Take TD(k+1,t) from GF(t) and cut its last group down to u points. Give every point in the other groups weight m. Fill each block with TD(k,m), or with TD(k,m+1) minus one block when the block meets the cut group. Finally lay TD(k,u) over the new points. Every ingredient is built recursively (GF(q), direct products, Wilson again).
+THEOREM: N(mt+u) >= min(N(t)-1, N(m), N(m+1), N(u)) for 0 <= u <= t, applied recursively. Checked by hand: 30 = 3*9+3 gives 2 squares; 26 = 3*7+5 gives 2; 110 = 3*29+23 gives 2; 33 = 4*8+1 gives 3 (mark 0.317, best was 0.200); 54 = 7*7+5 gives 4 (TD(8,7), TD(6,7), TD(6,8), TD(6,5)), mark 0.349.
+WEAK POINT: It needs a split with u <= t where m, m+1 and u are all good. That fails for 35, 72 and 108 (108 = 7*13+17 has u > t). Orders near 10, 14 or 18 still have no good ingredient, so some n = 2 mod 4 stay at 2 squares or get nothing.
+```python
+from functools import lru_cache
+@lru_cache(None)
+def pp(n):
+    if n<2:return 0
+    p=2
+    while n%p:p+=1
+    while n%p<1:n//=p
+    return n==1
+@lru_cache(None)
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=1
+    while p**e<q:e+=1
+    P=[p**i for i in range(e)]
+    D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+    for f in range(q):
+        r=D[f];ex=[1];a=1
+        for _ in range(q-2):
+            d=D[a];c=d[-1]
+            a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+        if 0 not in ex and len(set(ex))==q-1:break
+    lg={v:i for i,v in enumerate(ex)}
+    A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+    M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+    return A,M
+@lru_cache(None)
+def oag(k,q):
+    A,M=gf(q)
+    return [tuple([x]+[A[M[a][x]][y] for a in range(k-1)]) for x in range(q) for y in range(q)]
+@lru_cache(None)
+def can(k,n):
+    if n<2:return 1,
+    if pp(n):return (2,) if k<=n+1 else None
+    for a in range(2,int(n**.5)+1):
+        if n%a<1 and can(k,a) and can(k,n//a):return 3,a
+    for t in range(k,n):
+        if pp(t):
+            for m in range(1,n//t+1):
+                u=n-m*t
+                if u<=t and can(k,m) and can(k,m+1) and can(k,u):return 4,t,m,u
+    return None
+def bld(k,n):
+    if n<1:return []
+    if n<2:return [(0,)*k]
+    c=can(k,n)
+    if c[0]==2:return oag(k,n)
+    if c[0]==3:
+        a=c[1];b=n//a;B=bld(k,b)
+        return [tuple(r[i]*b+s[i] for i in range(k)) for r in bld(k,a) for s in B]
+    _,t,m,u=c
+    Om=bld(k,m);O1=bld(k,m+1);z=O1[0]
+    O1=[tuple(m if v==z[i] else z[i] if v==m else v for i,v in enumerate(s)) for s in O1[1:]]
+    o=[]
+    for r in oag(k+1,t):
+        y=r[k]
+        for s in (O1 if y<u else Om):
+            o.append(tuple(r[i]*m+s[i] if s[i]<m else t*m+y for i in range(k)))
+    return o+[tuple(t*m+v for v in s) for s in bld(k,u)]
+def solve(x):
+    n=x["n"]
+    if not can(3,n):return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+    k=3
+    while k<=n and can(k+1,n):k+=1
+    L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+    for r in bld(k,n):
+        for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+    return L
+```
+
+=== IDEA
+MECHANISM: Use the projective completion of the affine plane over GF(q). Add j points of the line at infinity, one for each of j parallel classes, and optionally delete d points of one affine line. Every pair of points then lies in exactly one line, so this is a pairwise balanced design on n = q^2 + j - d points. On each line of size s, place the s-2 idempotent linear squares a*x + (1-a)*y over GF(s), a not 0 or 1 (the Bose-Shrikhande-Parker closure). Being idempotent is what lets the squares on different lines join into one square of order n.
+THEOREM: If every line size s >= 2 of AG(2,q) with j ideal points and d collinear points deleted is a prime power, then N(q^2+j-d) >= min(s-2). Checked by hand: 54 = 7^2 + 5 has lines of size 8 and 7 and a line at infinity of size 5, giving 3 squares of order 54 (mark 0.277; MacNeish gives 1).
+WEAK POINT: It only reaches n between q^2-q and q^2+q+1, it loses one square compared with Wilson, and every line size must be a prime power (sizes 6, 10, 12 kill it). Of the samples it settles only 54. 26 = 25+1 fails because of lines of size 6.
+```python
+from functools import lru_cache
+@lru_cache(None)
+def pp(n):
+    if n<2:return 0
+    p=2
+    while n%p:p+=1
+    while n%p<1:n//=p
+    return n==1
+@lru_cache(None)
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=1
+    while p**e<q:e+=1
+    P=[p**i for i in range(e)]
+    D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+    for f in range(q):
+        r=D[f];ex=[1];a=1
+        for _ in range(q-2):
+            d=D[a];c=d[-1]
+            a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+        if 0 not in ex and len(set(ex))==q-1:break
+    lg={v:i for i,v in enumerate(ex)}
+    A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+    M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+    return A,M
+def fill(bl,n,r):
+    L=[[[i if i==j else 0 for j in range(n)] for i in range(n)] for _ in range(r)]
+    G={}
+    for B in bl:
+        s=len(B)
+        if s<2:continue
+        if s not in G:
+            A,M=gf(s);G[s]=A,M,[A[a].index(1) for a in range(s)]
+        A,M,W=G[s]
+        for h in range(r):
+            a=h+2;X=L[h];Ma=M[a];Mw=M[W[a]]
+            for p in range(s):
+                Y=X[B[p]];Ap=A[Ma[p]]
+                for q in range(s):
+                    if p!=q:Y[B[q]]=B[Ap[Mw[q]]]
+    return L
+def solve(x):
+    n=x["n"];bs=(0,)
+    q=2
+    while q*q-q<=n:
+        if pp(q):
+            for d in range(q+1):
+                j=n-q*q+d
+                if j<0 or j>q+(d<1):continue
+                if d<1:
+                    S={q+1} if j else set()
+                    if j<=q:S.add(q)
+                else:
+                    S={q-d,q}
+                    if j:S|={q,q+1} if d<q else {q}
+                    if j<q:S.add(q-1)
+                S.add(j)
+                r=min([s-2 if pp(s) else -1 for s in S if s>1])
+                if r>bs[0]:bs=(r,q,j,d)
+        q+=1
+    if bs[0]<1:return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+    r,q,j,d=bs;A,M=gf(q)
+    pts=[(a,b) for a in range(q) for b in range(q) if a or b>=d]
+    ix={p:i for i,p in enumerate(pts)};v=len(pts);bl=[]
+    for c in range(q+1):
+        for b in range(q):
+            ln=[(z,A[M[c][z]][b]) for z in range(q)] if c<q else [(b,z) for z in range(q)]
+            bl.append([ix[p] for p in ln if p in ix]+([v+c] if c<j else []))
+    if j>1:bl.append(list(range(v,v+j)))
+    return fill(bl,n,r)
+```
+
+=== IDEA
+MECHANISM: Take the least n that the single-group Wilson rule misses. For every good pair (m, m+1) and good t, its remainder n - m*t falls in (t, 2t]: one cut group is too small to hold it. Examples are 108 = 7*13+17 and 110 = 7*13+19. That unavoidable feature is the construction: split the remainder over two cut groups of TD(k+2,t). A block now meets 0, 1 or 2 new points. It gets TD(k,m), TD(k,m+1) minus a block, or TD(k,m+2) minus two disjoint blocks. The consecutive triple 7, 8, 9 of prime powers gives the large k.
+THEOREM: N(mt+u1+u2) >= min(N(t)-2, N(m), N(m+1), N(m+2), N(u1), N(u2)) for 0 <= u1, u2 <= t, with k <= m+2 so that disjoint blocks exist. Checked by hand: 108 = 7*13+8+9 needs TD(10,13), TD(8,7), TD(8,8) and TD(8,9), giving 6 squares (mark 0.383; best was 0.235). 110 = 7*13+8+11 also gives 6 squares (mark 0.382; known methods give 1).
+WEAK POINT: It needs three consecutive good orders m, m+1, m+2 (in practice 7, 8, 9, or 3, 4, 5 for k = 4) and a large t, so small n gain nothing new. It does nothing for 35 or 72 (mt > n for every good triple).
+```python
+from functools import lru_cache
+@lru_cache(None)
+def pp(n):
+    if n<2:return 0
+    p=2
+    while n%p:p+=1
+    while n%p<1:n//=p
+    return n==1
+@lru_cache(None)
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=1
+    while p**e<q:e+=1
+    P=[p**i for i in range(e)]
+    D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+    for f in range(q):
+        r=D[f];ex=[1];a=1
+        for _ in range(q-2):
+            d=D[a];c=d[-1]
+            a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+        if 0 not in ex and len(set(ex))==q-1:break
+    lg={v:i for i,v in enumerate(ex)}
+    A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+    M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+    return A,M
+@lru_cache(None)
+def oag(k,q):
+    A,M=gf(q)
+    return [tuple([x]+[A[M[a][x]][y] for a in range(k-1)]) for x in range(q) for y in range(q)]
+@lru_cache(None)
+def can(k,n):
+    if n<2:return 1,
+    if pp(n):return (2,) if k<=n+1 else None
+    for a in range(2,int(n**.5)+1):
+        if n%a<1 and can(k,a) and can(k,n//a):return 3,a
+    for t in range(k+1,n):
+        if pp(t):
+            for m in range(1,n//t+1):
+                r=n-m*t
+                if r>2*t or not(can(k,m) and can(k,m+1)):continue
+                g=k<=m+2 and can(k,m+2)
+                for a in range(max(0,r-t),r//2+1):
+                    if (a<1 or g) and can(k,a) and can(k,r-a):return 4,t,m,a,r-a
+    return None
+def bld(k,n):
+    if n<1:return []
+    if n<2:return [(0,)*k]
+    c=can(k,n)
+    if c[0]==2:return oag(k,n)
+    if c[0]==3:
+        a=c[1];b=n//a;B=bld(k,b)
+        return [tuple(r[i]*b+s[i] for i in range(k)) for r in bld(k,a) for s in B]
+    _,t,m,a,b=c
+    def nm(j):
+        O=bld(k,m+j);R=[O[0]]
+        if j>1:R.append(next(s for s in O if all(s[i]!=O[0][i] for i in range(k))))
+        P=[]
+        for i in range(k):
+            h=[w[i] for w in R]
+            P.append({v:e for e,v in enumerate([v for v in range(m+j) if v not in h]+h)})
+        return [tuple(P[i][s[i]] for i in range(k)) for s in O if s not in R]
+    S=[bld(k,m),nm(1),nm(2) if a else []]
+    o=[]
+    for r in oag(k+2,t):
+        f=([t*m+r[k]] if r[k]<a else [])+([t*m+a+r[k+1]] if r[k+1]<b else [])
+        for s in S[len(f)]:
+            o.append(tuple(r[i]*m+s[i] if s[i]<m else f[s[i]-m] for i in range(k)))
+    return o+[tuple(t*m+v for v in s) for s in bld(k,a)]+[tuple(t*m+a+v for v in s) for s in bld(k,b)]
+def solve(x):
+    n=x["n"]
+    if not can(3,n):return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+    k=3
+    while k<=n and can(k+1,n):k+=1
+    L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+    for r in bld(k,n):
+        for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+    return L
+```
+
+=== IDEA
+MECHANISM: This uses point-block duality. Wilson puts weights on points and fills blocks with full TDs. The dual keeps unit weights and fills blocks with idempotent squares. The dual object is the pairwise balanced design made of the blocks of a TD(k+2,t) over GF(t) whose last two groups are cut to u1 and u2 points, together with all groups as blocks; it has kt+u1+u2 points. The explicit rule is a*x+(1-a)*y over GF(s) on each block. Choosing (t, k, u1, u2) is a bottleneck transport problem. Spread the remainder n-kt over two groups of capacity t so that the scarcest block size s (the dual price s-2) is as large as possible. A short exact enumeration solves it.
+THEOREM: If t is a prime power, k+2 <= t+1, 0 <= u2 <= u1 <= t, and every size in {k, k+1, k+2, t, u1, u2} that is at least 2 is a prime power, then N(kt+u1+u2) >= min(s-2) over those sizes. Checked by hand: 108 = 7*13+8+9 has sizes {7, 8, 9, 13, 8, 9}, giving 5 squares (mark 0.344; best was 0.235). 110 = 7*13+11+8 also gives 5 (known methods give 1). 54 = 7*7+5 gives 3.
+WEAK POINT: It is always one square weaker than the matching Wilson fill. It needs every block size to be a prime power, so remainders such as 6, 10 or 12 kill it. It does nothing for 26, 30, 33, 35 or 72.
+```python
+from functools import lru_cache
+@lru_cache(None)
+def pp(n):
+    if n<2:return 0
+    p=2
+    while n%p:p+=1
+    while n%p<1:n//=p
+    return n==1
+@lru_cache(None)
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=1
+    while p**e<q:e+=1
+    P=[p**i for i in range(e)]
+    D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+    for f in range(q):
+        r=D[f];ex=[1];a=1
+        for _ in range(q-2):
+            d=D[a];c=d[-1]
+            a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+        if 0 not in ex and len(set(ex))==q-1:break
+    lg={v:i for i,v in enumerate(ex)}
+    A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+    M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+    return A,M
+def fill(bl,n,r):
+    L=[[[i if i==j else 0 for j in range(n)] for i in range(n)] for _ in range(r)]
+    G={}
+    for B in bl:
+        s=len(B)
+        if s<2:continue
+        if s not in G:
+            A,M=gf(s);G[s]=A,M,[A[a].index(1) for a in range(s)]
+        A,M,W=G[s]
+        for h in range(r):
+            a=h+2;X=L[h];Ma=M[a];Mw=M[W[a]]
+            for p in range(s):
+                Y=X[B[p]];Ap=A[Ma[p]]
+                for q in range(s):
+                    if p!=q:Y[B[q]]=B[Ap[Mw[q]]]
+    return L
+def solve(x):
+    n=x["n"];bs=(0,)
+    for t in range(2,n+1):
+        if not pp(t):continue
+        for k in range(max(2,n//t-2),n//t+1):
+            R=n-k*t
+            if R>2*t:continue
+            for b in range(max(0,R-t),R//2+1):
+                a=R-b
+                if k+(a>0)+(b>0)>t+1:continue
+                S=[t,k,a,b]+[k+1]*(a>0)+[k+2]*(b>0)
+                r=min([s-2 if pp(s) else -1 for s in S if s>1])
+                if r>bs[0]:bs=(r,t,k,a,b)
+    if bs[0]<1:return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+    r,t,k,a,b=bs;c=k+(a>0)+(b>0);A,M=gf(t)
+    bl=[[i*t+z for z in range(t)] for i in range(k)]+[[k*t+y for y in range(a)],[k*t+a+y for y in range(b)]]
+    for z in range(t):
+        for y in range(t):
+            w=[z]+[A[M[e][z]][y] for e in range(c-1)]
+            B=[i*t+w[i] for i in range(k)]
+            if a and w[k]<a:B.append(k*t+w[k])
+            if b and w[k+1]<b:B.append(k*t+a+w[k+1])
+            bl.append(B)
+    return fill(bl,n,r)
+```

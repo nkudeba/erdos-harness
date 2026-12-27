@@ -1,0 +1,325 @@
+=== IDEA
+MECHANISM: Both known methods are one construction, S = {a + M*t : a in A, t in T}. Here A is a 3-AP-free set in Z_M with M odd, so it is free mod M, and T is any 3-AP-free set in [0, floor(N/M)). The ternary set is A = ternary digits mod 3^j with T = ternary. Product-fill is A = [0,s)-block mod 2s-1 with T = ternary. The product needs the cyclic, no-doubling block at the bottom and the searched block on top, where no carry room is lost, and neither known method puts it that way round. So: A = ternary digits mod 3^j, which is free mod 3^j and wastes no room, and T = a swap local search on [0, N/3^j). Of the j values that leave 30 <= K <= 900, the program tries the two that score best, then fills greedily. Hand check, N=1464 (best 128 = ternary): with j=2, K=162 = 2*81 is the worst spot for ternary, which gives only 32 there, so 4*32 = 128 is a tie. Any 33-set in [0,162) gives 4*33 = 132, mark 0.327 > 0.292. N=1038: j=2 gives K=115, ternary(115)=28 so 4*28=112 is a tie, and r(115) >= 29 gives 116, mark 0.45 > 0.407. Needs r3(162) >= 33 and r3(115) >= 29. That is my estimate (I recall r3(100) = 27; not checked), not something I verified, and nothing was run.
+THEOREM: For every odd M, r3(N) >= r3cyc(M) * r3(floor(N/M)). In particular r3(N) >= 2^j * r3(floor(N/3^j)) for every j. Ternary and product-fill are the cases where the top factor is taken to be ternary.
+WEAK POINT: When K is a ternary sweet spot (K near (3^i+1)/2), ternary is near-optimal and local search gains nothing. For huge N it gains only a constant factor and keeps the ternary exponent.
+```python
+import random,time,math
+def L(n,T,init=(),cy=0,sd=1):
+    R=random.Random(sd);h=(n+1)//2;c=[0]*n;S=[];P=[-1]*n;tb=[0]*n
+    def cp(y,z):
+        if cy:return((2*z-y)%n,(2*y-z)%n,(y+z)*h%n)
+        r=[w for w in(2*z-y,2*y-z)if 0<=w<n]
+        if(y+z)%2<1:r.append((y+z)//2)
+        return r
+    def up(y,d):
+        for z in S:
+            for w in cp(y,z):c[w]+=d
+    def ad(y):up(y,1);P[y]=len(S);S.append(y)
+    def rm(y):
+        i=P[y];l=S.pop()
+        if l!=y:S[i]=l;P[l]=i
+        P[y]=-1;up(y,-1)
+    for y in init:
+        if P[y]<0 and c[y]<1:ad(y)
+    B=S[:];it=0;e=time.time()+T
+    while time.time()<e:
+        it+=1;Z=[];O=[]
+        for x in range(n):
+            if P[x]<0 and tb[x]<it:
+                if c[x]<1:Z.append(x)
+                elif c[x]<2:O.append(x)
+        if Z:ad(R.choice(Z))
+        elif O:
+            x=R.choice(O);v=-1
+            for y in S:
+                for w in cp(x,y):
+                    if P[w]>=0:v=R.choice((y,w));break
+                if v>=0:break
+            if v<0:tb[x]=it+5;continue
+            rm(v);tb[v]=it+2+R.randrange(8);ad(x)
+        elif S:
+            v=R.choice(S);rm(v);tb[v]=it+8
+        if len(S)>len(B):B=S[:]
+    return B
+def tern(K):
+    v=[0];p=1
+    while p<K:v+=[a+p for a in v];p*=3
+    return[a for a in v if a<K]
+def fill(S,N,T):
+    e=time.time()+T;F=bytearray(N);S=list(S)
+    for s in S:F[s]=1
+    for x in range(N):
+        if F[x]:continue
+        if x%128<1 and time.time()>e:break
+        for y in S:
+            u=2*y-x;w=2*x-y
+            if 0<=u<N and F[u] or 0<=w<N and F[w]:break
+        else:F[x]=1;S.append(x)
+    return S
+def solve(x):
+    N=x["N"];t0=time.time();C=[];j=0
+    while N//3**j>=30:
+        K=N//3**j
+        if K<=900:C.append((2**j*K**.715,j))
+        j+=1
+    C=sorted(C)[-2:];B=[]
+    for _,j in C:
+        M=3**j;K=N//M
+        T=L(K,1.3/len(C),tern(K),0,j+1)
+        S=[a+M*t for a in tern(M) for t in T]
+        if len(S)>len(B):B=S
+    return[s+1 for s in fill(B,N,max(.05,1.85-time.time()+t0))]
+```
+
+=== IDEA
+MECHANISM: Coding theory: a 3-AP-free set is a code whose parity checks are the triples x+z-2y=0, and the product is a concatenated code. The inner code is a cyclic code A in Z_m, m in {9,27,81}, made exactly optimal by a SAT solver (pysat, cardinality "at least |A|+1", with a conflict budget). It is repeated over k levels, x = sum b_i m^i + m^k t. The outer code T on [0, N/m^k) gets local search, then SAT tries to add one element at a time. The inner code is only cyclic-free, so no level wastes the factor 2 that product-fill's [0,s)-block mod 2s-1 wastes. If some Z_m has a cyclic-free set larger than 2^(log_3 m), for example 9 points in Z_27, every level beats the ternary exponent. Hand check, N=1464: the (m,k) score picks m=3,k=2 (K=162), or m=27 if SAT finds 9 points in Z_27 (K=54). The first gives 4*r(162) >= 132 > 128 under the same r3(162) >= 33 estimate as idea 1. The second gives 9*15 = 135 if r(54) >= 15. Ternary on [0,54) already gives 16, so the second holds outright whenever SAT finds the 9 points.
+THEOREM: r3(N) >= r3cyc(m)^k * r3(floor(N/m^k)). If r3cyc(m) > m^(log2/log3) for some m, then r3(N) >= c*N^(log r3cyc(m)/log m), a better exponent than ternary for all N.
+WEAK POINT: pysat may be missing, or the conflict budget too small (the code then falls back to ternary inner codes and local search). r3cyc(27) and r3cyc(81) may not beat 8 and 16, in which case this reduces to idea 1 with a smaller top.
+```python
+import random,time
+def L(n,T,init=(),cy=0,sd=1):
+    R=random.Random(sd);h=(n+1)//2;c=[0]*n;S=[];P=[-1]*n;tb=[0]*n
+    def cp(y,z):
+        if cy:return((2*z-y)%n,(2*y-z)%n,(y+z)*h%n)
+        r=[w for w in(2*z-y,2*y-z)if 0<=w<n]
+        if(y+z)%2<1:r.append((y+z)//2)
+        return r
+    def up(y,d):
+        for z in S:
+            for w in cp(y,z):c[w]+=d
+    def ad(y):up(y,1);P[y]=len(S);S.append(y)
+    def rm(y):
+        i=P[y];l=S.pop()
+        if l!=y:S[i]=l;P[l]=i
+        P[y]=-1;up(y,-1)
+    for y in init:
+        if P[y]<0 and c[y]<1:ad(y)
+    B=S[:];it=0;e=time.time()+T
+    while time.time()<e:
+        it+=1;Z=[];O=[]
+        for x in range(n):
+            if P[x]<0 and tb[x]<it:
+                if c[x]<1:Z.append(x)
+                elif c[x]<2:O.append(x)
+        if Z:ad(R.choice(Z))
+        elif O:
+            x=R.choice(O);v=-1
+            for y in S:
+                for w in cp(x,y):
+                    if P[w]>=0:v=R.choice((y,w));break
+                if v>=0:break
+            if v<0:tb[x]=it+5;continue
+            rm(v);tb[v]=it+2+R.randrange(8);ad(x)
+        elif S:
+            v=R.choice(S);rm(v);tb[v]=it+8
+        if len(S)>len(B):B=S[:]
+    return B
+def tern(K):
+    v=[0];p=1
+    while p<K:v+=[a+p for a in v];p*=3
+    return[a for a in v if a<K]
+def fill(S,N,T):
+    e=time.time()+T;F=bytearray(N);S=list(S)
+    for s in S:F[s]=1
+    for x in range(N):
+        if F[x]:continue
+        if x%128<1 and time.time()>e:break
+        for y in S:
+            u=2*y-x;w=2*x-y
+            if 0<=u<N and F[u] or 0<=w<N and F[w]:break
+        else:F[x]=1;S.append(x)
+    return S
+def X(n,tr,lb,T):
+    try:
+        from pysat.solvers import Solver
+        from pysat.card import CardEnc
+    except Exception:return lb
+    e=time.time()+T;H=[[-a-1,-b-1,-c-1]for a,b,c in tr]
+    while time.time()<e and len(lb)<n:
+        try:
+            q=CardEnc.atleast(lits=list(range(1,n+1)),bound=len(lb)+1,top_id=n)
+            s=Solver(name='g3',bootstrap_with=H+q.clauses);s.conf_budget(4000)
+            r=s.solve_limited();m=set(s.get_model() or[])if r else 0;s.delete()
+        except Exception:return lb
+        if not r:break
+        lb=[i for i in range(n)if i+1 in m]
+    return lb
+def solve(x):
+    N=x["N"];t0=time.time();A={3:[0,1]}
+    for m in(9,27,81):A[m]=X(m,{tuple(sorted((a,(a+d)%m,(a+2*d)%m)))for a in range(m)for d in range(1,m)},tern(m),.1)
+    b=(0,3,1)
+    for m in A:
+        k=1
+        while m**k<=N:
+            K=N//m**k;v=len(A[m])**k*K**.715
+            if 20<=K<=400 and v>b[0]:b=(v,m,k)
+            k+=1
+    _,m,k=b;M=m**k;K=N//M;lo=[0]
+    for i in range(k):lo=[a+m**i*c for a in lo for c in A[m]]
+    T=L(K,.5,tern(K))
+    T=X(K,[(a,a+d,a+2*d)for a in range(K)for d in range(1,(K+1-a)//2)],T,1.25-time.time()+t0)
+    return[s+1 for s in fill([a+M*t for a in lo for t in T],N,max(.05,1.85-time.time()+t0))]
+```
+
+=== IDEA
+MECHANISM: Three choices every known method makes without argument: (a) insertion in increasing order, never deleting; (b) the set crowds the bottom with no symmetry, so the ternary set at N=1464 leaves (1094,1464] empty; (c) the structured piece is the smallest digit. This idea reverses (a) and (b) together. It searches only reflection-symmetric sets S = N-1-S, by swap local search on orbits {x, N-1-x} with plateau swaps and tabu. The seed is T ∪ mirror(T), with T = ternary on [0, floor((N+1)/3)). That seed is AP-free because 3L < N+2: no cross AP can have its middle or third point inside S. Hand check, N=1464: L=488 and ternary(488)=64, so the seed is 128, equal to the best. One improving orbit move gives 130 > 128. One such move exists whenever r3(488) >= 65, which would give 2*65 = 130 (I expect r3(488) is far above 65; not verified). N=1038: L=346, ternary(346)=56, seed 112, and the first orbit gain gives 114 > 112. For N > 6000, T is ternary digits times a symmetric-searched top piece, then mirrored.
+THEOREM: If T in [0,L) is 3-AP-free and 3L < N+2, then T ∪ (N-1-T) is 3-AP-free in [0,N). Hence r3(N) >= 2*r3(floor((N+1)/3)), and symmetric sets reach at least that bound.
+WEAK POINT: The best set may not be symmetric. Each orbit move costs O(N + |S|), so near N = 6000 the search gets few moves in 2 s. Above that it rests on the product.
+```python
+import random,time
+def O(n,T,init,sd=3):
+    R=random.Random(sd);c=[0]*n;S=[];P=[-1]*n;tb=[0]*n;H=(n+1)//2
+    def cp(y,z):
+        r=[w for w in(2*z-y,2*y-z)if 0<=w<n]
+        if(y+z)%2<1:r.append((y+z)//2)
+        return r
+    def up(y,d):
+        for z in S:
+            for w in cp(y,z):c[w]+=d
+    def ad(y):up(y,1);P[y]=len(S);S.append(y)
+    def rm(y):
+        i=P[y];l=S.pop()
+        if l!=y:S[i]=l;P[l]=i
+        P[y]=-1;up(y,-1)
+    def ao(x):
+        if c[x] or P[x]>=0:return 0
+        ad(x);u=n-1-x
+        if u!=x:
+            if c[u] or P[u]>=0:rm(x);return 0
+            ad(u)
+        return 1
+    def ro(y):
+        u=n-1-y;rm(y)
+        if u!=y and P[u]>=0:rm(u)
+    for y in init:ao(y)
+    B=S[:];it=0;e=time.time()+T
+    while time.time()<e:
+        it+=1;Z=[];Q=[]
+        for x in range(H):
+            if P[x]<0 and tb[x]<it:
+                if c[x]<1:Z.append(x)
+                elif c[x]<2:Q.append(x)
+        if Z:
+            x=R.choice(Z)
+            if not ao(x):tb[x]=it+20
+        elif Q:
+            x=R.choice(Q);v=-1
+            for y in S:
+                for w in cp(x,y):
+                    if P[w]>=0:v=R.choice((y,w));break
+                if v>=0:break
+            if v<0:tb[x]=it+5;continue
+            ro(v);tb[min(v,n-1-v)]=it+2+R.randrange(8);ao(x)
+        elif S:
+            v=R.choice(S);ro(v);tb[min(v,n-1-v)]=it+8
+        if len(S)>len(B):B=S[:]
+    return B
+def tern(K):
+    v=[0];p=1
+    while p<K:v+=[a+p for a in v];p*=3
+    return[a for a in v if a<K]
+def fill(S,N,T):
+    e=time.time()+T;F=bytearray(N);S=list(S)
+    for s in S:F[s]=1
+    for x in range(N):
+        if F[x]:continue
+        if x%128<1 and time.time()>e:break
+        for y in S:
+            u=2*y-x;w=2*x-y
+            if 0<=u<N and F[u] or 0<=w<N and F[w]:break
+        else:F[x]=1;S.append(x)
+    return S
+def solve(x):
+    N=x["N"];t0=time.time();h=(N+1)//3
+    if N<=6000:S=O(N,1.55,tern(h))
+    else:
+        j=0
+        while h//3**j>1500:j+=1
+        M=3**j;K=h//M
+        T=[a+M*t for a in tern(M) for t in O(K,1.2,tern((K+1)//3))]
+        S=T+[N-1-t for t in T]
+    return[s+1 for s in fill(S,N,max(.05,1.85-time.time()+t0))]
+```
+
+=== IDEA
+MECHANISM: Local to global by residues. Solve mod m first: find A, a cyclic-AP-free set in Z_m (m = 3^j up to 243, by cyclic local search seeded with ternary digits). Then glue, x = a + m*t. Gluing can only fail through a carry: a_x + a_z - 2a_y = +-m. A free mod m forces a_x = a_y = a_z, which removes the carry. So any AP lies inside one residue class, and the fibers T_a can be chosen freely and independently. Each fiber is solved on its own exact length K_a = floor((N-1-a)/m)+1, which uses the ragged top that a common T wastes. The construction recurses until pieces are at most 200 long, where local search is near-exact. Hand check, N=1464: m=9, A={0,1,3,4}, every K_a = 163, so S = 4*r(163) >= 4*33 = 132 > 128 (mark 0.327). N=1038: K_a = 116,116,115,115, so 2r(116)+2r(115) >= 116 > 112 (mark 0.45). Same unverified r3 estimates as idea 1.
+THEOREM: For any odd m and any A in Z_m free of 3-APs mod m, r3(N) >= sum over a in A of r3(floor((N-1-a)/m)+1). Iterating it with the best cyclic block per level gives r3(N) >= c*N^(log|A|/log m).
+WEAK POINT: Cyclic local search on Z_81 or Z_243 in 0.1 s may not beat ternary's 16 or 32, so the exponent stays the ternary one. The ragged-top gain is at most one row per fiber. Leaves that land near a ternary sweet spot gain nothing.
+```python
+import random,time
+def L(n,T,init=(),cy=0,sd=1):
+    R=random.Random(sd);h=(n+1)//2;c=[0]*n;S=[];P=[-1]*n;tb=[0]*n
+    def cp(y,z):
+        if cy:return((2*z-y)%n,(2*y-z)%n,(y+z)*h%n)
+        r=[w for w in(2*z-y,2*y-z)if 0<=w<n]
+        if(y+z)%2<1:r.append((y+z)//2)
+        return r
+    def up(y,d):
+        for z in S:
+            for w in cp(y,z):c[w]+=d
+    def ad(y):up(y,1);P[y]=len(S);S.append(y)
+    def rm(y):
+        i=P[y];l=S.pop()
+        if l!=y:S[i]=l;P[l]=i
+        P[y]=-1;up(y,-1)
+    for y in init:
+        if P[y]<0 and c[y]<1:ad(y)
+    B=S[:];it=0;e=time.time()+T
+    while time.time()<e:
+        it+=1;Z=[];O=[]
+        for x in range(n):
+            if P[x]<0 and tb[x]<it:
+                if c[x]<1:Z.append(x)
+                elif c[x]<2:O.append(x)
+        if Z:ad(R.choice(Z))
+        elif O:
+            x=R.choice(O);v=-1
+            for y in S:
+                for w in cp(x,y):
+                    if P[w]>=0:v=R.choice((y,w));break
+                if v>=0:break
+            if v<0:tb[x]=it+5;continue
+            rm(v);tb[v]=it+2+R.randrange(8);ad(x)
+        elif S:
+            v=R.choice(S);rm(v);tb[v]=it+8
+        if len(S)>len(B):B=S[:]
+    return B
+def tern(K):
+    v=[0];p=1
+    while p<K:v+=[a+p for a in v];p*=3
+    return[a for a in v if a<K]
+def fill(S,N,T):
+    e=time.time()+T;F=bytearray(N);S=list(S)
+    for s in S:F[s]=1
+    for x in range(N):
+        if F[x]:continue
+        if x%128<1 and time.time()>e:break
+        for y in S:
+            u=2*y-x;w=2*x-y
+            if 0<=u<N and F[u] or 0<=w<N and F[w]:break
+        else:F[x]=1;S.append(x)
+    return S
+def solve(x):
+    N=x["N"];t0=time.time();A={3:[0,1]};D={};V=set()
+    def bk(m):
+        if m not in A:A[m]=L(m,.03 if m<81 else .12,tern(m),1)
+        return A[m]
+    def pl(n):
+        if n<=200:return 0
+        m=3
+        while n//m>200 and m<243:m*=3
+        return m
+    def co(n):
+        if n in D:return
+        D[n]=1;m=pl(n)
+        if not m:V.add(n);return
+        for a in bk(m):co((n-1-a)//m+1)
+    co(N);D={}
+    tl=max(.02,1.35-time.time()+t0)/len(V)
+    for n in V:D[n]=L(n,tl,tern(n),0,n)
+    def bd(n):
+        if n not in D:
+            m=pl(n);D[n]=[a+m*t for a in bk(m) for t in bd((n-1-a)//m+1)]
+        return D[n]
+    return[s+1 for s in fill(bd(N),N,max(.05,1.85-time.time()+t0))]
+```

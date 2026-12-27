@@ -1,0 +1,335 @@
+=== IDEA
+MECHANISM: The leftovers are almost all n = 4*odd (116,156,188,244,260,268,292), so doubling can never reach them; they must be hit by a direct rule at order exactly n, and the known Paley rule is only run on PRIME q, while some leftovers have n-1 or n/2-1 a prime POWER (244: 243 = 3^5 = 3 mod 4, also 122 = 121+1 with 121 = 11^2 = 1 mod 4). Build GF(p^k) from a polynomial f for which x has multiplicative order p^k-1 (checked by walking the powers of x), read the quadratic character off the parity of the discrete log, and run Paley I/II plus doubling over that field.
+THEOREM: For every prime power q = 3 mod 4 there is a Hadamard matrix of order 2^t(q+1), and for every prime power q = 1 mod 4 one of order 2^t*2(q+1) (Paley over GF(p^k), Jacobsthal Q[a][b] = chi(b-a) with Q Q^T = qI - J, QJ = 0 in any odd finite field).
+WEAK POINT: Only reaches n with n/2^t - 1 or n/2^(t+1) - 1 a prime power with exponent >= 2, a thin set (misses 116,156,188,260,268,292 of the sample); field build plus Jacobsthal is O(q^2) list work, so very large n may hit the 2 s limit. Hand check: 244 -> q = 243 = 3^5, 243 mod 4 = 3 -> Paley I order 244.
+```python
+def pp(q):
+    if q<3:return 0
+    p=2
+    while p*p<=q and q%p:p+=1
+    if q%p:p=q
+    k=0
+    while q%p==0:q//=p;k+=1
+    return q==1 and (p,k)
+
+def jac(p,k):
+    q=p**k;c=[-1]*q;c[0]=0
+    if k==1:
+        for x in range(1,q):c[x*x%q]=1
+    else:
+        for f in range(1,q):
+            g=[f//p**i%p for i in range(k)]
+            if g[0]==0:continue
+            c=[0]*q;v=[1]+[0]*(k-1);s=1;ok=1
+            for i in range(q-1):
+                e=sum(v[j]*p**j for j in range(k))
+                if c[e]:ok=0;break
+                c[e]=s;s=-s;t=v[-1];v=[0]+v[:-1]
+                v=[(v[j]-t*g[j])%p for j in range(k)]
+            if ok:break
+    R=[]
+    for a in range(q):
+        L=[0]
+        for d in range(k):
+            P=p**d;b=a//P%p
+            L=[y+(t-b)%p*P for t in range(p) for y in L]
+        R.append([c[e] for e in L])
+    return R
+
+def base(m):
+    if m<3:return [[1]] if m==1 else [[1,1],[1,-1]]
+    q=m-1;z=pp(q)
+    if z and q%4==3:
+        Q=jac(*z);H=[[1]*m]
+        for i in range(q):
+            r=[-1]+Q[i];r[i+1]=1;H.append(r)
+        return H
+    q=m//2-1;z=pp(q)
+    if m%4==0 and z and q%4==1:
+        Q=jac(*z);c=q+1;C=[[0]+[1]*q]+[[1]+r for r in Q];H=[];G=[]
+        for i in range(c):
+            a=C[i][:];a[i]=1;b=C[i][:];b[i]=-1;H.append(a+b)
+            a=C[i][:];a[i]=-1;b=[-v for v in C[i]];b[i]=-1;G.append(a+b)
+        return H+G
+    return None
+
+def toi(H):return [int(''.join('1' if v<0 else '0' for v in r)[::-1],2) for r in H]
+
+def solve(x):
+    n=x["n"];m=n;t=0
+    while 1:
+        H=base(m)
+        if H:break
+        if m%2:return None
+        m//=2;t+=1
+    R=toi(H)
+    for _ in range(t):
+        M=(1<<m)-1;R=[r|r<<m for r in R]+[r|(~r&M)<<m for r in R];m*=2
+    return R
+```
+
+=== IDEA
+MECHANISM: Representation theory of Z4: a skew signed permutation X = I_(h/2) (x) [[0,1],[-1,0]] is a complex structure (X^2 = -I, X^T = -X). Tensor it against a symmetric conference matrix C of order c = q+1 (q = 1 mod 4 prime power, C^2 = (c-1)I, zero diagonal): M = (XH) (x) C + H (x) I. C and I have complementary supports so M is +-1, and M M^T = h(c-1)I + hI + h(X+X^T)(x)C = hcI because X is skew. This multiplies any Hadamard order h by any conference order c, reaching 8*odd orders whose half is not an order (doubling dead) and whose n-1, n/2-1 are not prime powers (Paley dead).
+THEOREM: If h is an even Hadamard order and q = 1 mod 4 is a prime power, then h(q+1) is a Hadamard order; closing this under Paley over GF(p^k) and doubling.
+WEAK POINT: hc = 0 mod 8 whenever h = 0 mod 4, so it never touches the n = 4 mod 8 leftovers (7 of the 8 sampled); it only adds orders like 520. Hand check: 520: 519 = 3*173 and 259 = 7*37 not prime powers; 260 fails (259, 129 = 3*43; hc splits 10*26, 26*10, 130*2 all need an order 26/10/2-with-129); but 520 = 52*10 with 52 = 2(25+1) Paley II over GF(25) and C of order 10 from GF(9) -> settled.
+```python
+from functools import lru_cache
+def pp(q):
+    if q<3:return 0
+    p=2
+    while p*p<=q and q%p:p+=1
+    if q%p:p=q
+    k=0
+    while q%p==0:q//=p;k+=1
+    return q==1 and (p,k)
+
+def jac(p,k):
+    q=p**k;c=[-1]*q;c[0]=0
+    if k==1:
+        for x in range(1,q):c[x*x%q]=1
+    else:
+        for f in range(1,q):
+            g=[f//p**i%p for i in range(k)]
+            if g[0]==0:continue
+            c=[0]*q;v=[1]+[0]*(k-1);s=1;ok=1
+            for i in range(q-1):
+                e=sum(v[j]*p**j for j in range(k))
+                if c[e]:ok=0;break
+                c[e]=s;s=-s;t=v[-1];v=[0]+v[:-1]
+                v=[(v[j]-t*g[j])%p for j in range(k)]
+            if ok:break
+    R=[]
+    for a in range(q):
+        L=[0]
+        for d in range(k):
+            P=p**d;b=a//P%p
+            L=[y+(t-b)%p*P for t in range(p) for y in L]
+        R.append([c[e] for e in L])
+    return R
+
+def base(m):
+    if m<3:return [[1]] if m==1 else [[1,1],[1,-1]]
+    q=m-1;z=pp(q)
+    if z and q%4==3:
+        Q=jac(*z);H=[[1]*m]
+        for i in range(q):
+            r=[-1]+Q[i];r[i+1]=1;H.append(r)
+        return H
+    q=m//2-1;z=pp(q)
+    if m%4==0 and z and q%4==1:
+        Q=jac(*z);c=q+1;C=[[0]+[1]*q]+[[1]+r for r in Q];H=[];G=[]
+        for i in range(c):
+            a=C[i][:];a[i]=1;b=C[i][:];b[i]=-1;H.append(a+b)
+            a=C[i][:];a[i]=-1;b=[-v for v in C[i]];b[i]=-1;G.append(a+b)
+        return H+G
+    return None
+
+def toi(H):return [int(''.join('1' if v<0 else '0' for v in r)[::-1],2) for r in H]
+
+def hc(H,c,Q):
+    C=[[0]+[1]*(c-1)]+[[1]+r for r in Q];N=[[-v for v in r] for r in C];h=len(H)
+    X=[H[a+1] if a%2==0 else [-v for v in H[a-1]] for a in range(h)];R=[]
+    for a in range(h):
+        for i in range(c):
+            w=[]
+            for b in range(h):
+                s=(C[i] if X[a][b]>0 else N[i])[:];s[i]=H[a][b];w+=s
+            R.append(w)
+    return R
+
+@lru_cache(None)
+def had(m):
+    H=base(m)
+    if H:return H
+    if m%4==0:
+        h=had(m//2)
+        if h:return [r+r for r in h]+[r+[-v for v in r] for r in h]
+    for c in range(6,m//2+1,4):
+        if m%c==0 and m//c%2==0:
+            z=pp(c-1)
+            if z:
+                h=had(m//c)
+                if h:return hc(h,c,jac(*z))
+    return None
+
+def solve(x):
+    H=had(x["n"]);return toi(H) if H else None
+```
+
+=== IDEA
+MECHANISM: Suppose n0 is the least order with no Hadamard matrix. Then n0 = 4 mod 8 (else n0/2 is a smaller multiple of 4, hence an order, and doubling settles n0); n0 is no Kronecker product of smaller orders; n0-1 and n0/2-1 are not prime powers; and n0 carries no regular Hadamard difference set. Each item becomes a rule: Paley over GF(p^k), Kronecker closure, and the one regular-difference-set family with an explicit rule, the Stanton-Sprott twin prime power set D = {(x,y): chi(x)chi'(y)=1} u {(x,0)} in GF(q) x GF(q+2), bordered to order (q+1)^2. The program is the closure of all of these, so a counterexample must dodge every one at once.
+THEOREM: If q and q+2 are both odd prime powers, there is a Hadamard matrix of order (q+1)^2; together with Paley over prime powers, Kronecker products and doubling.
+WEAK POINT: The new piece only hits perfect squares (q+1)^2, none of which is in the sample (it settles e.g. 324 = 18^2 from 17,19, where 323 = 17*19, 161 = 7*23, 81 odd and no Kronecker split exists). On the sample it settles 244 only through its GF(p^k) Paley layer (243 = 3^5). I checked D on q=3: it maps to the classical (15,7,3) set {0,1,2,4,5,8,10} in Z15.
+```python
+from functools import lru_cache
+def pp(q):
+    if q<3:return 0
+    p=2
+    while p*p<=q and q%p:p+=1
+    if q%p:p=q
+    k=0
+    while q%p==0:q//=p;k+=1
+    return q==1 and (p,k)
+
+def jac(p,k):
+    q=p**k;c=[-1]*q;c[0]=0
+    if k==1:
+        for x in range(1,q):c[x*x%q]=1
+    else:
+        for f in range(1,q):
+            g=[f//p**i%p for i in range(k)]
+            if g[0]==0:continue
+            c=[0]*q;v=[1]+[0]*(k-1);s=1;ok=1
+            for i in range(q-1):
+                e=sum(v[j]*p**j for j in range(k))
+                if c[e]:ok=0;break
+                c[e]=s;s=-s;t=v[-1];v=[0]+v[:-1]
+                v=[(v[j]-t*g[j])%p for j in range(k)]
+            if ok:break
+    R=[]
+    for a in range(q):
+        L=[0]
+        for d in range(k):
+            P=p**d;b=a//P%p
+            L=[y+(t-b)%p*P for t in range(p) for y in L]
+        R.append([c[e] for e in L])
+    return R
+
+def base(m):
+    if m<3:return [[1]] if m==1 else [[1,1],[1,-1]]
+    q=m-1;z=pp(q)
+    if z and q%4==3:
+        Q=jac(*z);H=[[1]*m]
+        for i in range(q):
+            r=[-1]+Q[i];r[i+1]=1;H.append(r)
+        return H
+    q=m//2-1;z=pp(q)
+    if m%4==0 and z and q%4==1:
+        Q=jac(*z);c=q+1;C=[[0]+[1]*q]+[[1]+r for r in Q];H=[];G=[]
+        for i in range(c):
+            a=C[i][:];a[i]=1;b=C[i][:];b[i]=-1;H.append(a+b)
+            a=C[i][:];a[i]=-1;b=[-v for v in C[i]];b[i]=-1;G.append(a+b)
+        return H+G
+    return None
+
+def toi(H):return [int(''.join('1' if v<0 else '0' for v in r)[::-1],2) for r in H]
+
+def twin(m):
+    r=int(m**.5+.5)
+    if r*r!=m or r%2:return None
+    q=r-1;s=q+2;z=pp(q);y=pp(s)
+    if not(z and y):return None
+    A=jac(*z);B=jac(*y);H=[[1]*m]
+    for a2 in range(s):
+        P=B[a2][:];P[a2]=1;N=[-v for v in B[a2]];N[a2]=1;Z=[-1]*s;Z[a2]=1
+        T={1:P,-1:N,0:Z}
+        for a1 in range(q):
+            w=[1]
+            for t in A[a1]:w+=T[t]
+            H.append(w)
+    return H
+
+@lru_cache(None)
+def had(m):
+    H=base(m) or twin(m)
+    if H:return H
+    if m%4==0:
+        h=had(m//2)
+        if h:return [r+r for r in h]+[r+[-v for v in r] for r in h]
+    for a in range(4,int(m**.5)+1,4):
+        if m%a==0 and m//a%4==0:
+            A=had(a);B=A and had(m//a)
+            if B:return [[u*v for u in p for v in r] for p in A for r in B]
+    return None
+
+def solve(x):
+    H=had(x["n"]);return toi(H) if H else None
+```
+
+=== IDEA
+MECHANISM: Complementary slackness as a construction (Agayan). Split H1 (order h1) into column halves [A|B] and set E = (A+B)/2, F = (A-B)/2: a primal/dual pair with exactly complementary supports (at each entry exactly one is nonzero), EE^T+FF^T = (h1/2)I. Split H2 (order h2) into row halves C, D: CC^T = DD^T = h2 I and CD^T = 0 (orthogonal pair, zero duality gap). Then K = E(x)C + F(x)D is +-1 and KK^T = (h1/2)h2 I. Explicit rule: orders 4a, 4b give 8ab, which reaches 8*odd orders whose half is not an order, where doubling is dead.
+THEOREM: Hadamard orders are closed under (h1,h2) -> h1*h2/2; with Paley over prime powers and doubling, every 8ab with 4a and 4b in that closure is a Hadamard order (this also contains every Kronecker product and every h(q+1) above).
+WEAK POINT: 8ab = 0 mod 8, so it never reaches n = 4 mod 8 (7 of 8 sampled leftovers); it pays only on 8*odd orders. Hand check: 520 = 20*52/2, 20 = 19+1 (Paley I, 19 prime), 52 = 2(25+1) (Paley II over GF(25)); 520-1 = 3*173, 259 = 7*37, and 520/2 = 260 is itself unsettled, so no older route.
+```python
+from functools import lru_cache
+def pp(q):
+    if q<3:return 0
+    p=2
+    while p*p<=q and q%p:p+=1
+    if q%p:p=q
+    k=0
+    while q%p==0:q//=p;k+=1
+    return q==1 and (p,k)
+
+def jac(p,k):
+    q=p**k;c=[-1]*q;c[0]=0
+    if k==1:
+        for x in range(1,q):c[x*x%q]=1
+    else:
+        for f in range(1,q):
+            g=[f//p**i%p for i in range(k)]
+            if g[0]==0:continue
+            c=[0]*q;v=[1]+[0]*(k-1);s=1;ok=1
+            for i in range(q-1):
+                e=sum(v[j]*p**j for j in range(k))
+                if c[e]:ok=0;break
+                c[e]=s;s=-s;t=v[-1];v=[0]+v[:-1]
+                v=[(v[j]-t*g[j])%p for j in range(k)]
+            if ok:break
+    R=[]
+    for a in range(q):
+        L=[0]
+        for d in range(k):
+            P=p**d;b=a//P%p
+            L=[y+(t-b)%p*P for t in range(p) for y in L]
+        R.append([c[e] for e in L])
+    return R
+
+def base(m):
+    if m<3:return [[1]] if m==1 else [[1,1],[1,-1]]
+    q=m-1;z=pp(q)
+    if z and q%4==3:
+        Q=jac(*z);H=[[1]*m]
+        for i in range(q):
+            r=[-1]+Q[i];r[i+1]=1;H.append(r)
+        return H
+    q=m//2-1;z=pp(q)
+    if m%4==0 and z and q%4==1:
+        Q=jac(*z);c=q+1;C=[[0]+[1]*q]+[[1]+r for r in Q];H=[];G=[]
+        for i in range(c):
+            a=C[i][:];a[i]=1;b=C[i][:];b[i]=-1;H.append(a+b)
+            a=C[i][:];a[i]=-1;b=[-v for v in C[i]];b[i]=-1;G.append(a+b)
+        return H+G
+    return None
+
+def toi(H):return [int(''.join('1' if v<0 else '0' for v in r)[::-1],2) for r in H]
+
+def ag(A,B):
+    a=len(A)//2;b=len(B)//2;C=B[:b];D=B[b:]
+    Cn=[[-v for v in r] for r in C];Dn=[[-v for v in r] for r in D];R=[]
+    for r in A:
+        for k in range(b):
+            w=[]
+            for j in range(a):
+                if r[j]==r[j+a]:w+=C[k] if r[j]>0 else Cn[k]
+                else:w+=D[k] if r[j]>0 else Dn[k]
+            R.append(w)
+    return R
+
+@lru_cache(None)
+def had(m):
+    H=base(m)
+    if H:return H
+    if m%4==0:
+        h=had(m//2)
+        if h:return [r+r for r in h]+[r+[-v for v in r] for r in h]
+    for h1 in range(4,m//2+1,4):
+        h2=2*m//h1
+        if 2*m%h1==0 and h2%4==0 and h2>=h1:
+            A=had(h1);B=A and had(h2)
+            if B:return ag(A,B)
+    return None
+
+def solve(x):
+    H=had(x["n"]);return toi(H) if H else None
+```

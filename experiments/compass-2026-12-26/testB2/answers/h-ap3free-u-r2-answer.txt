@@ -1,0 +1,366 @@
+=== IDEA
+MECHANISM: Write N in mixed radix, N ~ (2s1-1)(2s2-1)...(2sk-1)*M. The low digits hold exact optimal blocks and carry nothing, so the only free object is the top digit set T in [0,M). That is an independent-set problem in a 3-uniform hypergraph on at most 200 vertices, which we restate as CNF (one clause per 3-AP plus an at-least-k cardinality constraint) and give to a SAT solver. The known methods put ternary digits there, and those are weakest when M falls between ternary peaks. By hand: N=1464, s=14 (8 elements, base 27) gives M=54. Ternary or product gives 16 in [0,54). A 17-element set exists: {0,1,5,6,8,13,14,17,19} together with 39+{0,1,3,4,9,10,12,13}. So SAT(54,17) is satisfiable and the result has 8*17=136 elements (mark 0.362, against 0.292).
+THEOREM: r3(N) >= max over block chains of prod r3(s_i) * r3(M), where M is the top span and the SAT solver certifies r3(M) (or a lower bound for it) for M <= 200. In particular r3(1464) >= 8*r3(54) >= 136.
+WEAK POINT: Near-optimal k for M between 100 and 200 can exceed the conflict budget, and then the result falls back to the product value. If pysat is missing, this reduces to the known product method. For huge N the gain is one constant factor at the top digit, so the mark gain shrinks like 1/log N.
+```python
+import time,heapq
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,9,9,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16]
+def tern(n):
+ o=[0];p=1
+ while p<n:o+=[v+p for v in o if v+p<n];p*=3
+ return o
+try:
+ from pysat.solvers import Solver
+ from pysat.card import CardEnc,EncType
+except Exception:Solver=None
+def sat(n,k,bu):
+ if Solver is None or k>n:return None
+ try:
+  cl=[[-a-1,-a-d-1,-a-2*d-1] for d in range(1,(n+1)//2) for a in range(n-2*d)]
+  cl+=CardEnc.atleast(lits=list(range(1,n+1)),bound=k,top_id=n,encoding=EncType.seqcounter).clauses
+  with Solver(name='g4',bootstrap_with=cl) as s:
+   s.conf_budget(bu)
+   if s.solve_limited():m=s.get_model();return [i for i in range(n) if m[i]>0]
+ except Exception:pass
+ return None
+def fill(S,N,te):
+ I=bytearray(N+2);F=bytearray(N+2);S=sorted(S)
+ for v in S:I[v]=1
+ def mk(a,b):
+  for w in(2*b-a,2*a-b):
+   if 0<w<=N:F[w]=1
+  if(a+b)%2==0:F[(a+b)//2]=1
+ for i in range(len(S)):
+  for j in range(i):mk(S[j],S[i])
+ if any(F[v] for v in S):return None
+ for v in range(1,N+1):
+  if not I[v] and not F[v]:
+   if time.time()>te:break
+   for a in S:mk(a,v)
+   S.append(v);I[v]=1
+ return S
+def solve(x):
+ N=x["N"];t0=time.time()
+ E={1:[0],2:[0,1],4:[0,1,3],5:[0,1,3,4],9:[0,1,3,7,8],20:[0,1,5,6,8,13,14,17,19]}
+ for n in(11,13,14,41):E[n]=tern(n)
+ for n in(24,26,30,32,36,40):E[n]=sat(n,R[n],40000) or []
+ B=[[]]
+ for n in range(1,42):
+  c=E.get(n,[]);B.append(c if len(c)>len(B[-1]) else B[-1])
+ SB=[s for s in range(2,42) if len(B[s])>len(B[s-1])]
+ H=min(200,N);V=[list(b) for b in B]
+ for n in range(42,H+1):
+  c=V[n-1]
+  for s in SB:
+   M=(n-s)//(2*s-1)+1
+   if len(B[s])*len(V[M])>len(c):c=[a+(2*s-1)*t for t in V[M] for a in B[s]]
+  V.append(c)
+ W={N:(1,0,0)};hq=[-N]
+ while hq:
+  n=-heapq.heappop(hq)
+  if n<=H:continue
+  for s in SB:
+   M=(n-s)//(2*s-1)+1;v=W[n][0]*len(B[s])
+   if M not in W:heapq.heappush(hq,-M)
+   if M not in W or W[M][0]<v:W[M]=(v,n,s)
+ C=[m for m in W if m<=H]
+ bm=max(C,key=lambda m:W[m][0]*len(V[m]));bT=V[bm]
+ for m in sorted([m for m in C if m>41],key=lambda m:-W[m][0]*(len(V[m])+1))[:8]:
+  k=len(V[m])+1
+  while W[m][0]*k>W[bm][0]*len(bT) and time.time()<t0+1.4:
+   T=sat(m,k,20000)
+   if not T:break
+   bm,bT=m,T;k=len(T)+1
+ X=bT;n=bm
+ while n!=N:
+  _,p,s=W[n];X=[a+(2*s-1)*t for t in X for a in B[s]];n=p
+ S=[v+1 for v in X]
+ if len(S)<=900 and time.time()-t0<1.5:
+  T=fill(S,N,t0+1.85);S=T if T else [v+1 for v in tern(N)]
+ return S
+```
+=== IDEA
+MECHANISM: Alteration. Overlay a lower product set X (span p) and an upper product set Y placed at shift c. The bad events are only the cross 3-APs. Every c >= max(2p-1, p+|span Y|-1) has none, which turns the random-shift argument into a deterministic choice. A bigger upper piece that overlaps slightly costs a few cross APs, and a greedy transversal (delete the point in the most bad triples) kills them. We scan p over a geometric grid (exhaustive derandomisation) and keep the best. This reaches N that sit between two product sizes, where a single product wastes the top of the range. By hand: N=1464. X = tern(41)+81*{0,1,3,4} (64 elements, span 365). Y = B20+39*tern(14) (72 elements, span 527). The shift c=937 is >= 891, so there is no conflict and the result has 136 elements (mark 0.362, against 0.292). N=1038: 64+52=116 (mark 0.45, against 0.407).
+THEOREM: r3(N) >= max over p,q,c of |X_p| + |Y_q| - tau(X_p, c+Y_q), where tau is the transversal number of the cross 3-APs. With tau=0 this gives r3(2p+q-1) >= r3(p)+r3(q) for q <= p, and r3(p+2q-1) >= r3(p)+r3(q) for q >= p.
+WEAK POINT: The greedy transversal can delete more points than the overlap gains, and |X||Y| limits how many overlap trials fit for large N. The pieces are pure products, so the gain is a constant factor at the top level only.
+```python
+import time
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,9,9,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16]
+def tern(n):
+ o=[0];p=1
+ while p<n:o+=[v+p for v in o if v+p<n];p*=3
+ return o
+def dfs(n,t,T1):
+ bs=[];cu=[]
+ def go(st,fb):
+  if len(cu)>len(bs):bs[:]=cu
+  if len(cu)>=t or time.time()>T1:return 1
+  for c in range(st,n):
+   if len(cu)+R[n-c]<t:return 0
+   if fb>>c&1:continue
+   nf=fb
+   for a in cu:
+    if 2*c-a<n:nf|=1<<(2*c-a)
+   cu.append(c)
+   if go(c+1,nf):return 1
+   cu.pop()
+  return 0
+ go(0,0);return bs
+def blocks(T1):
+ E={1:[0],2:[0,1],4:[0,1,3],5:[0,1,3,4],9:[0,1,3,7,8],20:[0,1,5,6,8,13,14,17,19]}
+ for n in(11,13,14,41):E[n]=tern(n)
+ for n in(24,26,30,32,36,40):E[n]=dfs(n,R[n],T1)
+ B=[[]]
+ for n in range(1,42):
+  c=E.get(n,[]);B.append(c if len(c)>len(B[-1]) else B[-1])
+ return B
+def fill(S,N,te):
+ I=bytearray(N+2);F=bytearray(N+2);S=sorted(S)
+ for v in S:I[v]=1
+ def mk(a,b):
+  for w in(2*b-a,2*a-b):
+   if 0<w<=N:F[w]=1
+  if(a+b)%2==0:F[(a+b)//2]=1
+ for i in range(len(S)):
+  for j in range(i):mk(S[j],S[i])
+ if any(F[v] for v in S):return None
+ for v in range(1,N+1):
+  if not I[v] and not F[v]:
+   if time.time()>te:break
+   for a in S:mk(a,v)
+   S.append(v);I[v]=1
+ return S
+def alt(X,U):
+ sx=set(X);Z=sx|set(U);su=set(U)-sx;tr=set()
+ for a in X:
+  for u in su:
+   for w in(2*a-u,2*u-a,(a+u)//2 if(a+u)%2==0 else -9):
+    if w in Z:tr.add(tuple(sorted((a,u,w))))
+  if len(tr)>3000:return None
+ while tr:
+  cn={}
+  for t in tr:
+   for e in t:cn[e]=cn.get(e,0)+1
+  e=max(cn,key=cn.get);Z.discard(e);tr={t for t in tr if e not in t}
+ return sorted(Z)
+def solve(x):
+ N=x["N"];t0=time.time();B=blocks(t0+.5)
+ SB=[s for s in range(2,42) if len(B[s])>len(B[s-1])];fm={}
+ def f(n):
+  if n<42:return len(B[n])
+  if n not in fm:fm[n]=max((len(B[s])*f((n-s)//(2*s-1)+1),s) for s in SB)
+  return fm[n][0]
+ def F(n):
+  if n<42:return list(B[n])
+  f(n);s=fm[n][1];b=2*s-1
+  return [a+b*t for t in F((n-s)//b+1) for a in B[s]]
+ G=sorted({int(N*.97**i) for i in range(99) if N*.97**i>=13})
+ bS=F(N);cd=[]
+ for p in G:
+  if 2*p>N:break
+  X=F(p);sp=X[-1]+1;h=(N-sp+1)//2
+  q=max(min(sp,N-2*sp+1),h if h>=sp else 0)
+  if q<13:continue
+  Y=F(q);sy=Y[-1]+1;c=N-sy
+  if c>=max(2*sp-1,sp+sy-1) and len(X)+len(Y)>len(bS):bS=X+[c+y for y in Y]
+  for r in G:
+   if r>q and f(r)>len(Y):cd.append((len(X)+f(r),p,r));break
+ cd.sort(reverse=True)
+ for v,p,r in cd:
+  if v<=len(bS) or time.time()>t0+1.3:break
+  X=F(p);Z=F(r);sz=Z[-1]+1;c=N-sz
+  if c<0 or len(X)*len(Z)>40000:continue
+  for U in([c+z for z in Z],[c+sz-1-z for z in Z]):
+   T=alt(X,U)
+   if T and len(T)>len(bS):bS=T
+ S=[v+1 for v in bS]
+ if len(S)<=900 and time.time()-t0<1.5:
+  T=fill(S,N,t0+1.85);S=T if T else [v+1 for v in tern(N)]
+ return S
+```
+=== IDEA
+MECHANISM: The ternary and product step S -> S u (S+2p-1) quietly glues two EQUAL pieces. The free parameter is the size of the second piece. A lower piece of span p and an upper piece of span q <= p, shifted by 2p-1, are 3-AP-free together, because z=2y-x from the lower piece stays below 2p-1 and x=c+2v-w from the upper piece stays at or above p. So r3(2p+q-1) >= r3(p)+r3(q). Closing the exact values n <= 41 under this unequal concatenation and the product rule, by DP up to 3000 and products above that, gives top blocks that fit every M rather than only ternary-aligned ones. By hand: g(54) >= 9+8 = 17 (B20 plus 39+tern(14)), so N=1464 gives 8*17=136 (mark 0.362, against 0.292). Also g(103) >= 14+13, g(346) >= 32+27=59, so N=1038 gives 2*59=118 (mark 0.470, against 0.407).
+THEOREM: Let g(n)=r3(n) for n <= 41, and g(n) = max( g(n-1), g(p)+g(min(p,n-2p+1)), r3(s)*g(floor((n-s)/(2s-1))+1) ). Then r3(n) >= g(n) for all n. In particular r3(1464) >= 136 and r3(1038) >= 118.
+WEAK POINT: Above n=3000 only products are used, so for huge N the gain is the top-level constant ratio g(M)/M^theta. At N where ternary is perfectly aligned the DP may only tie the known method.
+```python
+import time
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,9,9,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16]
+def tern(n):
+ o=[0];p=1
+ while p<n:o+=[v+p for v in o if v+p<n];p*=3
+ return o
+def dfs(n,t,T1):
+ bs=[];cu=[]
+ def go(st,fb):
+  if len(cu)>len(bs):bs[:]=cu
+  if len(cu)>=t or time.time()>T1:return 1
+  for c in range(st,n):
+   if len(cu)+R[n-c]<t:return 0
+   if fb>>c&1:continue
+   nf=fb
+   for a in cu:
+    if 2*c-a<n:nf|=1<<(2*c-a)
+   cu.append(c)
+   if go(c+1,nf):return 1
+   cu.pop()
+  return 0
+ go(0,0);return bs
+def blocks(T1):
+ E={1:[0],2:[0,1],4:[0,1,3],5:[0,1,3,4],9:[0,1,3,7,8],20:[0,1,5,6,8,13,14,17,19]}
+ for n in(11,13,14,41):E[n]=tern(n)
+ for n in(24,26,30,32,36,40):E[n]=dfs(n,R[n],T1)
+ B=[[]]
+ for n in range(1,42):
+  c=E.get(n,[]);B.append(c if len(c)>len(B[-1]) else B[-1])
+ return B
+def fill(S,N,te):
+ I=bytearray(N+2);F=bytearray(N+2);S=sorted(S)
+ for v in S:I[v]=1
+ def mk(a,b):
+  for w in(2*b-a,2*a-b):
+   if 0<w<=N:F[w]=1
+  if(a+b)%2==0:F[(a+b)//2]=1
+ for i in range(len(S)):
+  for j in range(i):mk(S[j],S[i])
+ if any(F[v] for v in S):return None
+ for v in range(1,N+1):
+  if not I[v] and not F[v]:
+   if time.time()>te:break
+   for a in S:mk(a,v)
+   S.append(v);I[v]=1
+ return S
+def solve(x):
+ N=x["N"];t0=time.time();B=blocks(t0+.5)
+ SB=[s for s in range(2,42) if len(B[s])>len(B[s-1])]
+ L=min(N,3000);g=[0]*(L+1);hw=[0]*(L+1);rc=[]
+ for n in range(1,L+1):
+  if n<42:g[n]=len(B[n]);h=('e',)
+  else:
+   v=g[n-1];h=('s',)
+   for p in rc:
+    q=min(p,n-2*p+1)
+    if q<1:break
+    if g[p]+g[q]>v:v=g[p]+g[q];h=('c',p,q)
+   for s in SB:
+    M=(n-s)//(2*s-1)+1
+    if len(B[s])*g[M]>v:v=len(B[s])*g[M];h=('p',s,M)
+   g[n]=v
+  hw[n]=h
+  if g[n]>g[n-1]:rc.append(n)
+ me={}
+ def bv(n):
+  if n<=L:return g[n]
+  if n not in me:me[n]=max((len(B[s])*bv((n-s)//(2*s-1)+1),s) for s in SB)
+  return me[n][0]
+ def bd(n):
+  if n>L:
+   bv(n);s=me[n][1];h=('p',s,(n-s)//(2*s-1)+1)
+  else:
+   while hw[n][0]=='s':n-=1
+   h=hw[n]
+  if h[0]=='e':return list(B[n])
+  if h[0]=='c':return bd(h[1])+[2*h[1]-1+u for u in bd(h[2])]
+  return [a+(2*h[1]-1)*t for t in bd(h[2]) for a in B[h[1]]]
+ S=[v+1 for v in bd(N)]
+ if len(S)<=900 and time.time()-t0<1.1:
+  T=fill(S,N,t0+1.8);S=T if T else [v+1 for v in tern(N)]
+ return S
+```
+=== IDEA
+MECHANISM: Run a dynamics on the top digit block T in [0,M) of a product chain. The potential cnt[v] is the number of AP-pairs inside T that block v, kept up to date in O(|T|) per move. Each step adds any vertex with cnt=0; otherwise it picks v with cnt 1 or 2 whose blocking pairs all share one member w and swaps w out for v (a plateau move, with w tabu for a few steps). A random kick every 3000 steps escapes plateaus. Size never drops except at kicks, and the best set is kept. The walk stops when its time slice ends. Seeds are the unequal-concatenation/product DP up to 300, and any gain at the top is multiplied by prod r3(s_i) when lifted. By hand: N=1464, chain s=14 gives M=54 with multiplier 8. The seed is already 17 (B20 plus 39+tern(14)), so the result is at least 136 (mark 0.362, against 0.292). The walk can only raise this.
+THEOREM: Every T in [0,M) that is locally maximal under 1-swaps gives r3(N) >= prod r3(s_i)*|T|, along any chain N -> floor((N-s)/(2s-1))+1 -> ... -> M. The seed alone gives r3(1464) >= 136.
+WEAK POINT: Swap walks stall on large plateaus once M is above about 150, and the 0.3 s slices are short. For large N only the top block improves, so gains are a constant factor.
+```python
+import time,random,heapq
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,9,9,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16]
+def tern(n):
+ o=[0];p=1
+ while p<n:o+=[v+p for v in o if v+p<n];p*=3
+ return o
+def dfs(n,t,T1):
+ bs=[];cu=[]
+ def go(st,fb):
+  if len(cu)>len(bs):bs[:]=cu
+  if len(cu)>=t or time.time()>T1:return 1
+  for c in range(st,n):
+   if len(cu)+R[n-c]<t:return 0
+   if fb>>c&1:continue
+   nf=fb
+   for a in cu:
+    if 2*c-a<n:nf|=1<<(2*c-a)
+   cu.append(c)
+   if go(c+1,nf):return 1
+   cu.pop()
+  return 0
+ go(0,0);return bs
+def blocks(T1):
+ E={1:[0],2:[0,1],4:[0,1,3],5:[0,1,3,4],9:[0,1,3,7,8],20:[0,1,5,6,8,13,14,17,19]}
+ for n in(11,13,14,41):E[n]=tern(n)
+ for n in(24,26,30,32,36,40):E[n]=dfs(n,R[n],T1)
+ B=[[]]
+ for n in range(1,42):
+  c=E.get(n,[]);B.append(c if len(c)>len(B[-1]) else B[-1])
+ return B
+def walk(T,m,te,rd):
+ I=bytearray(m);cn=[0]*m;S=[]
+ def up(u,d,o):
+  for a in S:
+   for w in(2*a-u,2*u-a,(a+u)//2 if(a+u)%2==0 else -1):
+    if 0<=w<m:
+     cn[w]+=d
+     if d<0 and cn[w]==0 and not I[w]:o.append(w)
+ for u in T:up(u,1,0);S.append(u);I[u]=1
+ bs=list(S);fr=[v for v in range(m) if not I[v] and cn[v]==0];tb=[0]*m;it=0
+ while time.time()<te:
+  it+=1
+  while fr:
+   v=fr.pop()
+   if not I[v] and cn[v]==0:up(v,1,0);S.append(v);I[v]=1
+  if len(S)>len(bs):bs=list(S)
+  if it%3000==0 and S:
+   w=rd.choice(S);S.remove(w);I[w]=0;up(w,-1,fr);tb[w]=it+40;continue
+  v=rd.randrange(m)
+  if I[v] or not 0<cn[v]<3 or tb[v]>it:continue
+  cm=None
+  for a in S:
+   b=2*v-a
+   if 0<=b<m and I[b] and a<b:cm={a,b} if cm is None else cm&{a,b}
+   if(a+v)%2==0 and I[(a+v)//2]:cm={a,(a+v)//2} if cm is None else cm&{a,(a+v)//2}
+  if not cm:continue
+  w=cm.pop();S.remove(w);I[w]=0;up(w,-1,fr);tb[w]=it+5
+  if cn[v]==0:up(v,1,0);S.append(v);I[v]=1
+ return bs
+def solve(x):
+ N=x["N"];t0=time.time();rd=random.Random(5);B=blocks(t0+.4)
+ SB=[s for s in range(2,42) if len(B[s])>len(B[s-1])]
+ H=min(300,N);V=[list(b) for b in B];rc=[n for n in range(1,42) if len(B[n])>len(B[n-1])]
+ for n in range(42,H+1):
+  c=V[n-1]
+  for s in SB:
+   M=(n-s)//(2*s-1)+1
+   if len(B[s])*len(V[M])>len(c):c=[a+(2*s-1)*t for t in V[M] for a in B[s]]
+  for p in rc:
+   q=min(p,n-2*p+1)
+   if q<1:break
+   if len(V[p])+len(V[q])>len(c):c=V[p]+[2*p-1+u for u in V[q]]
+  V.append(c)
+  if len(c)>len(V[n-1]):rc.append(n)
+ W={N:(1,0,0)};hq=[-N]
+ while hq:
+  n=-heapq.heappop(hq)
+  if n<=H:continue
+  for s in SB:
+   M=(n-s)//(2*s-1)+1;v=W[n][0]*len(B[s])
+   if M not in W:heapq.heappush(hq,-M)
+   if M not in W or W[M][0]<v:W[M]=(v,n,s)
+ C=sorted([m for m in W if m<=H],key=lambda m:-W[m][0]*len(V[m]))
+ bm=C[0];bT=V[bm]
+ for m in C[:4]:
+  if m<20 or time.time()>t0+1.5:continue
+  T=walk(V[m],m,min(time.time()+.3,t0+1.7),rd)
+  if W[m][0]*len(T)>W[bm][0]*len(bT):bm,bT=m,T
+ X=bT;n=bm
+ while n!=N:
+  _,p,s=W[n];X=[a+(2*s-1)*t for t in X for a in B[s]];n=p
+ return [v+1 for v in X]
+```

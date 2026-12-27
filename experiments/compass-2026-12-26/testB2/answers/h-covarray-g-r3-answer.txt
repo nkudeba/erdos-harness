@@ -1,0 +1,358 @@
+=== IDEA
+MECHANISM: i8 (quotient by the symbol group Z_{v-1}, inf fixed) and i5 (column-cyclic starter) are both cases of one object: a starter invariant under Z_{v-1} on the symbols AND Z_n on the columns (k=s*n columns in s orbits), whose rows are m base rows shifted around Z_n plus h rows that are constant on each column orbit. Then N=(v-1)(m*n+h)+1. i8 is n=1 and i5 is m=1,h=0. The descent searches this doubly reduced space (about s^2*n*(v+1) orbit conditions on s*(m*n+h) cells, with breakout weights). Because h is free, b=m*n+h can take every value, so a column orbit of length n no longer forces b=n, and the search can go down one b at a time even for k in the thousands. Hand check (19,3): b=7 is reached as n=7, s=3, m=1, h=0, N=15. Lens 2 below writes down a candidate solution in closed form (the 21 edges of K_7 carrying quadratic-character values). Mark (1/15-1/63)/(1/10-1/63)=.604 > .511.
+THEOREM: If a doubly cyclic starter with parameters (n,s,m,h) exists, then CAN(2,s*n,v) <= (v-1)(m*n+h)+1. The checked case would give CAN(2,21,3) <= 15.
+WEAK POINT: With strong column symmetry (large n, m=1) the instance may simply have no solution at the target b, and then the slice spent on it is wasted. Only the 3 largest-n tuples are tried per b, so a feasible tuple with smaller n can be missed. When s*n > k, the extra columns add constraints that are not needed.
+```python
+import time,random
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def nb(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2];L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q];D={}
+ def G(n,f):
+  if(n,f)not in D:D[n,f]=min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+  return D[n,f]
+ return G(k,1)
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;C=v+1;t0=time.time();rg=random.Random(11)
+ if v<3 or k<3:return None
+ def cl(a,b):
+  if a<g:return(b-a)%g if b<g else g
+  return g+1 if b<g else-1
+ def cand(a,e,c,P,Q):
+  r=[]
+  if c<g:
+   if e<g:r.append(P+((e-c)%g,))
+   if a<g:r.append(Q+((a+c)%g,))
+  elif c==g:
+   if a<g:r.append(Q+(g,))
+   if e==g:r.append(P+(rg.randrange(g),))
+  else:
+   if e<g:r.append(P+(g,))
+   if a==g:r.append(Q+(rg.randrange(g),))
+  return r
+ def run(n,s,m,h,T):
+  B=[[[rg.randrange(v)for _ in range(n)]for _ in range(s)]for _ in range(m)]+[[[rg.randrange(v)]for _ in range(s)]for _ in range(h)]
+  K=s*s*n*C;ct=[0]*K;W=[1]*K
+  def tm(u,o,x,z):
+   L=[];R=B[u]
+   for p in range(s):
+    if u<m:
+     P=R[p];b=(o*s+p)*n;e=(p*s+o)*n
+     for d in range(p==o,n):
+      c=cl(z,P[(x+d)%n])
+      if c>=0:L.append((b+d)*C+c)
+      c=cl(P[(x-d)%n],z)
+      if c>=0:L.append((e+d)*C+c)
+    elif p==o:
+     if z<g:L+=[((o*s+o)*n+d)*C for d in range(1,n)]
+    else:
+     y=R[p][0];c=cl(z,y)
+     if c>=0:L+=[((o*s+p)*n+d)*C+c for d in range(n)]
+     c=cl(y,z)
+     if c>=0:L+=[((p*s+o)*n+d)*C+c for d in range(n)]
+   return L
+  for u in range(m+h):
+   R=B[u];w=len(R[0])
+   for o in range(s):
+    for p in range(s):
+     b=(o*s+p)*n
+     for d in range(o==p,n):
+      for xx in range(w):
+       c=cl(R[o][xx],R[p][(xx+d)%n if u<m else 0])
+       if c>=0:ct[(b+d)*C+c]+=1
+  U={i for i in range(K)if ct[i]<1 and(i//C%n or i//C//n%(s+1))}
+  def mv(u,o,x,z):
+   D={}
+   for i in tm(u,o,x,B[u][o][x]):D[i]=D.get(i,0)-1
+   for i in tm(u,o,x,z):D[i]=D.get(i,0)+1
+   return sum(W[i]*((ct[i]+q>0)-(ct[i]>0))for i,q in D.items()),D
+  while U:
+   if time.time()>T:return None
+   i=rg.choice(tuple(U));q,c=divmod(i,C);op,d=divmod(q,n);o,p=divmod(op,s);M=[]
+   for u in range(m+h):
+    R=B[u]
+    if u<m:
+     for xx in range(n):y=(xx+d)%n;M+=cand(R[o][xx],R[p][y],c,(u,o,xx),(u,p,y))
+    elif o!=p:M+=cand(R[o][0],R[p][0],c,(u,o,0),(u,p,0))
+    elif c==0 and R[o][0]==g:M.append((u,o,0,rg.randrange(g)))
+   if not M:continue
+   rg.shuffle(M);bs=None
+   for z in M[:24]:
+    G,D=mv(*z)
+    if bs is None or G>bs[0]:bs=(G,z,D)
+   G,(u,o,xx,y),D=bs
+   if G<1:
+    for j in U:W[j]+=1
+   B[u][o][xx]=y
+   for j,q in D.items():
+    ct[j]+=q
+    if ct[j]<1:U.add(j)
+    else:U.discard(j)
+  return B
+ def build(n,s,m,h,B):
+  A=[]
+  for u in range(m+h):
+   for r in range(n if u<m else 1):
+    w=[B[u][o][(c-r)%n if u<m else 0]for o in range(s)for c in range(n)][:k]
+    A+=[[(y+t)%g if y<g else g for y in w]for t in range(g)]
+  return A+[[g]*k]
+ bc=(nb(k,v)-2)//g;best=None
+ while bc>=2 and time.time()-t0<1.8:
+  cs=[];seen=set()
+  for s in range(1,k+1):
+   n=-(-k//s)
+   if n>bc or n in seen:continue
+   seen.add(n);m=bc//n;h=bc-m*n
+   if h<=max(2,n//2):cs.append((n,s,m,h))
+  got=None
+  for z in cs[:3]:
+   rem=1.8-(time.time()-t0)
+   if rem<.02:break
+   r=run(*z,time.time()+min(rem,.5))
+   if r:got=(z,r);break
+  if not got:break
+  best=got;bc-=1
+ if not best:return None
+ A=build(*best[0],best[1])
+ return A if k>150 or all(len({(r[i],r[j])for r in A})==v*v for i in range(k)for j in range(i+1,k))else None
+```
+
+=== IDEA
+MECHANISM: Cyclotomic codewords plus a clique search. Take a prime power Q = 1 mod (v-1) and let chi = ind mod (v-1). The code is the set of length-Q words r -> chi(lambda*(r-c1)(r-c2)) and chi(lambda*(r-c)), with inf at the roots, so each word has 1 or 2 infs. Two words may share a CA when they show (fin,inf), (inf,fin) and all v-1 differences. Weil-type character sums make most pairs pass, so a greedy clique of k words gives N=(v-1)Q+1. Unlike i2 (only the linear words, so k <= Q), the quadratic words allow k up to about Q^2/2. Hand check (19,3), Q=7, squares {1,2,4}: the words (r-c)^2-a have inf at c +/- sqrt(a), which gives all 21 edges of K_7. Pair r^2-1 vs r^2-4: both finite at r=0,3,4 with character products +,-,- (both differences); (fin,inf) at r=2, (inf,fin) at r=1. Pair r^2-1 vs (r-1)^2-1: both finite at r=3,4,5 with products -,+,-; (fin,inf) at r=0, (inf,fin) at r=1. AGL(1,7) maps this family to itself, so the 210 pairs fall into a few orbits; two are checked here and the program checks every pair. A 19-clique gives N=15, mark .604 > .511.
+THEOREM: If the cyclotomic quadratic words over GF(Q) contain a k-clique, then CAN(2,k,v) <= (v-1)Q+1. By the Weil bound every pair passes once sqrt(Q) > 3(v-2)+1, which gives k ~ Q^2/2 at N ~ vQ, i.e. N = O(v*sqrt(k)) for fixed v.
+WEAK POINT: For small Q the Weil bound proves nothing, and the clique may stop short of k (I checked only 2 pair orbits). It only helps when Q = 1 mod (v-1) falls just above the right size. For v >= 5 it needs Q >> v^2, which is usually worse than products.
+```python
+import time,random
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ n=round(__import__('math').log(q,p))
+ D=lambda a:[a//p**i%p for i in range(n)]
+ E=lambda d:sum(c*p**i for i,c in enumerate(d))
+ A=[[E([(x+y)%p for x,y in zip(D(a),D(b))])for b in range(q)]for a in range(q)]
+ for f in range(q):
+  F=D(f)
+  def m(a,b):
+   r=[0]*2*n
+   for i,x in enumerate(D(a)):
+    for j,y in enumerate(D(b)):r[i+j]+=x*y
+   for i in range(2*n-1,n-1,-1):
+    c=r[i];r[i]=0
+    for j in range(n):r[i-n+j]-=c*F[j]
+   return E([x%p for x in r[:n]])
+  M=[[m(a,b)for b in range(q)]for a in range(q)]
+  if all(1 in M[a]for a in range(1,q)):return A,M
+def nb(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2];L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q];D={}
+ def G(n,f):
+  if(n,f)not in D:D[n,f]=min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+  return D[n,f]
+ return G(k,1)
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;t0=time.time();rg=random.Random(9)
+ if v<3 or k<3:return None
+ bd=nb(k,v)
+ for Q in range(v+2,80):
+  if not pp(Q)or(Q-1)%g or g*Q+1>=bd:continue
+  if Q>27 and any(Q%p<1 for p in range(2,int(Q**.5)+1)):continue
+  if time.time()-t0>1.5:break
+  A,M=gf(Q);ng=[A[a].index(0)for a in range(Q)]
+  for pr in range(1,Q):
+   o,e=1,pr
+   while e!=1:e=M[e][pr];o+=1
+   if o==Q-1:break
+  ind=[0]*Q;e=1
+  for i in range(Q-1):ind[e]=i;e=M[e][pr]
+  Ws=set()
+  for c1 in range(Q):
+   L1=[A[r][ng[c1]]for r in range(Q)]
+   for F in[L1]+[[M[L1[r]][A[r][ng[c2]]]for r in range(Q)]for c2 in range(c1,Q)]:
+    for l in range(g):Ws.add(tuple(g if f==0 else(ind[f]+l)%g for f in F))
+  Ws=list(Ws);rg.shuffle(Ws);Ws=Ws[:max(k,int((2e6/Q)**.5))];n=len(Ws)
+  def cp(a,b):
+   f1=f2=0;D=set()
+   for y,z in zip(a,b):
+    if y<g:
+     if z<g:D.add((z-y)%g)
+     else:f1=1
+    elif z<g:f2=1
+   return f1 and f2 and len(D)==g
+  adj=[0]*n
+  for i in range(n):
+   if time.time()-t0>1.7:break
+   for j in range(i+1,n):
+    if cp(Ws[i],Ws[j]):adj[i]|=1<<j;adj[j]|=1<<i
+  rem=1.85-(time.time()-t0)
+  if rem<.05:break
+  T=time.time()+min(.4,rem)
+  while time.time()<T:
+   P=(1<<n)-1;Cq=[]
+   while P:
+    L=[i for i in range(n)if P>>i&1];L=rg.sample(L,min(25,len(L)))
+    c=max(L,key=lambda i:bin(adj[i]&P).count('1')+rg.random());Cq.append(c);P&=adj[c]
+   if len(Cq)>=k:
+    cols=[Ws[i]for i in Cq[:k]]
+    R=[[(w[r]+t)%g if w[r]<g else g for w in cols]for r in range(Q)for t in range(g)]+[[g]*k]
+    if k>150 or all(len({(r[i],r[j])for r in R})==v*v for i in range(k)for j in range(i+1,k)):return R
+ return None
+```
+
+=== IDEA
+MECHANISM: Habits every method shares without argument: (a) inf cells are searched like any other cell, (b) the group is cyclic Z_{v-1} with one fixed point, (c) the descent starts at the product bound. This idea reverses (a). The inf pattern is frozen beforehand as a t-uniform family of distinct t-subsets of the b starter rows (t is the least value with C(b,t) >= k). Equal-size distinct sets form an antichain, which guarantees every (fin,inf) and (inf,fin) class (Sperner/Bollobas), and each pair still has at least b-2t >= v-1 rows where both entries are finite. Breakout search then handles only the v-1 difference classes per pair, with moves that never break the mixed classes, which is where i8's inf moves get stuck. Hand check (19,3): b=7, t=2 (C(7,2)=21 >= 19) leaves 3 or 4 both-finite rows per pair, and a random binary fill fails a pair with probability only 1/4 or 1/8. The 19 edges of K_7 with the quadratic-character values from lens 2 are one solution if they form a clique (2 pair orbits checked). That gives N=15, mark .604 > .511.
+THEOREM: If b-2t >= v-1, C(b,t) >= k and the finite cells admit a difference-complete fill, then CAN(2,k,v) <= (v-1)b+1. For fixed v this needs only b ~ k^(1/t), so for large k it gives N = O(v*t*k^(1/t)) when the fill exists.
+WEAK POINT: Freezing infs throws away good inf patterns, and the random choice of the k subsets ignores overlaps. Tight cases (b-2t = v-1 on disjoint pairs) require exact difference permutations and may be infeasible. For large k, t >= 3 leaves fewer finite rows.
+```python
+import time,random,math
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def nb(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2];L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q];D={}
+ def G(n,f):
+  if(n,f)not in D:D[n,f]=min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+  return D[n,f]
+ return G(k,1)
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;t0=time.time();rg=random.Random(5)
+ if v<3 or k<3 or k*k*g>4e6:return None
+ def run(b,T):
+  t=1
+  while math.comb(b,t)<k:t+=1
+  if b-2*t<g:return None
+  S=set()
+  while len(S)<k:S.add(frozenset(rg.sample(range(b),t)))
+  S=list(S);X=[[g if r in S[c] else rg.randrange(g)for c in range(k)]for r in range(b)]
+  Z=k*k*g;ct=[0]*Z;W=[1]*Z
+  for R in X:
+   F=[c for c in range(k)if R[c]<g]
+   for a,i in enumerate(F):
+    for j in F[a+1:]:ct[(i*k+j)*g+(R[j]-R[i])%g]+=1
+  U={(i*k+j)*g+d for i in range(k)for j in range(i+1,k)for d in range(g)if ct[(i*k+j)*g+d]<1}
+  def mv(r,c,y):
+   R=X[r];z=R[c];D={}
+   for d in range(k):
+    w=R[d]
+    if d==c or w==g:continue
+    if c<d:o=(c*k+d)*g;i0=o+(w-z)%g;i1=o+(w-y)%g
+    else:o=(d*k+c)*g;i0=o+(z-w)%g;i1=o+(y-w)%g
+    if i0!=i1:D[i0]=D.get(i0,0)-1;D[i1]=D.get(i1,0)+1
+   return sum(W[i]*((ct[i]+e>0)-(ct[i]>0))for i,e in D.items()),D
+  while U:
+   if time.time()>T:return None
+   q=rg.choice(tuple(U));p,d=divmod(q,g);i,j=divmod(p,k);M=[]
+   for r in range(b):
+    R=X[r]
+    if R[i]<g and R[j]<g:M+=[(r,j,(R[i]+d)%g),(r,i,(R[j]-d)%g)]
+   rg.shuffle(M);bs=None
+   for z in M[:20]:
+    G,D=mv(*z)
+    if bs is None or G>bs[0]:bs=(G,z,D)
+   G,(r,c,y),D=bs
+   if G<1:
+    for u in U:W[u]+=1
+   X[r][c]=y
+   for u,e in D.items():
+    ct[u]+=e
+    if ct[u]<1:U.add(u)
+    else:U.discard(u)
+  return X
+ b=(nb(k,v)-2)//g;best=None
+ while b>=3 and time.time()-t0<1.8:
+  r=run(b,time.time()+min(.7,1.8-(time.time()-t0)))
+  if not r:break
+  best=r;b-=1
+ if not best:return None
+ A=[[(y+s)%g if y<g else g for y in R]for R in best for s in range(g)]+[[g]*k]
+ return A if k>150 or all(len({(r[i],r[j])for r in A})==v*v for i in range(k)for j in range(i+1,k))else None
+```
+
+=== IDEA
+MECHANISM: Settle the instance modulo v-1 on one block of rows (a Z_{v-1}-starter with fixed point inf plus the all-inf row) and modulo v on another block (a Z_v-starter, developed v times), then glue: a pair counts as covered if either block covers its orbit. Each quotient alone can only reach N = 1 mod (v-1) or N = 0 mod v. That is why i7/i8 jump 25 -> 28 for v=4 and 46 -> 51 for v=6. The union reaches every N = (v-1)b1 + 1 + v*b2, so the descent can stop one row below where a pure quotient fails. The obstruction to gluing is that Z_{v-1} classes (size v-1) and Z_v classes (size v) never coincide, so neither block can hand whole classes to the other. The free choice that removes it is the per-column offset of the Z_v block (its starter values), which sets how its v-element orbits cut across the Z_{v-1} classes. That choice is optimised by breakout weights in the full v^2 pair space. Hand check, counting only: (23,4) at N=26 = 3*7+1+4*1 needs 16 pairs per column pair. Capacity is 7*3+1 (core) + 4 (Z_4 row) = 26 slots, while i8 failed at core b=8 (25 rows, 24+1 slots). Mark at 26 is .601 and at 27 is .573, both > .548. (10,6) at N=47 = 5*8+1+6 would give .752 > .681.
+THEOREM: If the glued union covers, then CAN(2,k,v) <= (v-1)b1+1+v*b2. In particular, the least N reachable by Z_{v-1}+inf or Z_v symmetry drops to the least N reachable by any mix of the two.
+WEAK POINT: Existence is not proved for any sample instance; my hand check only counts slots. The full-space search costs k^2 v^2 memory (capped at 3e6), and moves are v times dearer than in the quotient. A mixed starter may also be no easier to find than an unstructured array.
+```python
+import time,random
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def nb(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2];L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q];D={}
+ def G(n,f):
+  if(n,f)not in D:D[n,f]=min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+  return D[n,f]
+ return G(k,1)
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;vv=v*v;Z=k*k*vv;t0=time.time();rg=random.Random(2)
+ if v<3 or k<3 or Z>3e6:return None
+ def ix(c,d,a,b):return(c*k+d)*vv+a*v+b if c<d else(d*k+c)*vv+b*v+a
+ def dv(p,y,t):return((y+t)%g if y<g else g)if p<1 else(y+t)%v
+ def ex(S):return[[dv(p,y,t)for y in R]for p,R in S for t in range(v-1+p)]+[[g]*k]
+ def run(b1,b2,T):
+  S=[[0,[rg.randrange(v)for _ in range(k)]]for _ in range(b1)]+[[1,[rg.randrange(v)for _ in range(k)]]for _ in range(b2)]
+  ct=[0]*Z;W=[1]*Z
+  for w in ex(S):
+   for i in range(k):
+    o=i*k*vv+w[i]*v
+    for j in range(i+1,k):ct[o+j*vv+w[j]]+=1
+  U={q for q in range(Z)if ct[q]<1 and q%vv!=g*v+g and q//vv//k<q//vv%k}
+  def mv(u,c,y):
+   p,R=S[u];z=R[c];D={}
+   for t in range(v-1+p):
+    a0=dv(p,z,t);a1=dv(p,y,t)
+    if a0!=a1:
+     for d in range(k):
+      if d!=c:e=dv(p,R[d],t);i0=ix(c,d,a0,e);i1=ix(c,d,a1,e);D[i0]=D.get(i0,0)-1;D[i1]=D.get(i1,0)+1
+   return sum(W[i]*((ct[i]+q>0)-(ct[i]>0))for i,q in D.items()),D
+  while U:
+   if time.time()>T:return None
+   q=rg.choice(tuple(U));pr,ab=divmod(q,vv);i,j=divmod(pr,k);a,b=divmod(ab,v);M=[]
+   for u,(p,R) in enumerate(S):
+    x1,x2=R[i],R[j]
+    if p:M+=[(u,j,(b-a+x1)%v),(u,i,(a-b+x2)%v)]
+    else:
+     if a<g and x1<g:t=(a-x1)%g;M.append((u,j,(b-t)%g if b<g else g))
+     if a==g==x1 and b<g:M.append((u,j,b))
+     if b<g and x2<g:t=(b-x2)%g;M.append((u,i,(a-t)%g if a<g else g))
+     if b==g==x2 and a<g:M.append((u,i,a))
+   if not M:continue
+   rg.shuffle(M);bs=None
+   for z in M[:16]:
+    G,D=mv(*z)
+    if bs is None or G>bs[0]:bs=(G,z,D)
+   G,(u,c,y),D=bs
+   if G<1:
+    for o in U:W[o]+=1
+   S[u][1][c]=y
+   for o,e in D.items():
+    ct[o]+=e
+    if ct[o]<1:U.add(o)
+    else:U.discard(o)
+  return S
+ N=nb(k,v)-1;best=None
+ while N>vv and time.time()-t0<1.8:
+  ds=[(b1,(N-1-g*b1)//v)for b1 in range((N-2)//g,0,-1)if(N-1-g*b1)%v<1][:2]
+  got=None
+  for b1,b2 in ds:
+   rem=1.8-(time.time()-t0)
+   if rem<.02:break
+   got=run(b1,b2,time.time()+min(rem,.45))
+   if got:break
+  if ds and not got:break
+  if got:best=got
+  N-=1
+ if not best:return None
+ A=ex(best)
+ return A if k>150 or all(len({(r[i],r[j])for r in A})==vv for i in range(k)for j in range(i+1,k))else None
+```

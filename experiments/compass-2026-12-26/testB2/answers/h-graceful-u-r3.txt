@@ -1,0 +1,47 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+Graceful tree conjecture (Ringel, Kotzig, Rosa): every tree with n vertices has a graceful labelling, that is, its vertices can be given the distinct labels 0, 1, ..., n-1 so that the n-1 edge differences |label(u) - label(v)| are all different, hence exactly 1, 2, ..., n-1. The trees here are uniformly random labelled trees (decoded from a uniformly random Pruefer sequence) with n vertices, n at least 300.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"n": n, "edges": [[u, v], ...]}: n-1 edges on the vertices 0, ..., n-1 that form a tree. The certificate is a list of n integers whose entry i is the label of vertex i; the labels must be 0, 1, ..., n-1 each used exactly once, otherwise the mark is 0. Let D be the number of distinct values |label(u) - label(v)| over the n-1 edges, m = (n-1) - D the number of differences in 1..n-1 that are missing, and h = floor(2n/5). The mark is max(0, 1 - ln(1 + m) / ln(1 + h)): 1 exactly for a graceful labelling (m = 0), 0 when h or more differences are missing (a random labelling misses about 43% of them).
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-bfs-levels: 9%. Bipartite BFS-level labelling from a centre: even levels take the low labels 0, 1, ... and odd levels the high labels n-1, n-2, ..., each side in BFS order (the classical starting labelling, graceful for stars and some caterpillars).
+- 02-swap-search: 40%. Local search by label swaps (hill climbing on the number of distinct differences, sideways moves allowed, most moves aimed at a missing difference), started from the bipartite BFS-level labelling, for 1.2 s of CPU.
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 300: 51%, 700: 62%, 1500: 69%
+
+UNSETTLED INSTANCES, a sample:
+- size 300: {"n": 314, "edges": [[107, 91], [17, 260], [188, 8], [312, 304], [126, 172], [158, 137], [211, 184], [50, 221], [291, 9], [93, 264], [51, 46], [279, 192], [83, 223], [68, 98], [226, 172], [228, 283], [74, 113], [55, 229], [210, 41], [220, 6], [173, 250], [80, 105], [133, 211], [286, 269], [304, 106] (best mark 0.470)
+- size 300: {"n": 306, "edges": [[11, 216], [186, 144], [204, 176], [14, 112], [131, 109], [182, 290], [17, 3], [211, 214], [219, 106], [93, 192], [80, 226], [96, 301], [166, 27], [148, 37], [102, 195], [200, 79], [32, 271], [221, 165], [267, 54], [247, 303], [150, 302], [288, 282], [174, 83], [25, 87], [250, 6 (best mark 0.484)
+- size 300: {"n": 300, "edges": [[58, 114], [11, 217], [109, 112], [82, 227], [34, 81], [192, 298], [292, 106], [216, 275], [265, 130], [103, 224], [284, 126], [228, 5], [238, 280], [117, 157], [127, 148], [50, 189], [259, 122], [19, 120], [217, 284], [78, 130], [218, 202], [43, 80], [73, 54], [20, 75], [211, 1 (best mark 0.450)
+- size 700: {"n": 700, "edges": [[407, 145], [339, 65], [677, 225], [209, 120], [405, 345], [272, 300], [425, 307], [205, 164], [61, 113], [457, 611], [443, 303], [258, 366], [494, 395], [554, 112], [93, 447], [659, 312], [185, 379], [573, 694], [73, 414], [343, 602], [539, 545], [245, 75], [517, 96], [626, 202 (best mark 0.385)
+- size 700: {"n": 726, "edges": [[704, 263], [464, 228], [208, 16], [534, 56], [371, 68], [188, 171], [259, 279], [709, 127], [495, 423], [610, 190], [318, 668], [140, 126], [356, 51], [162, 222], [216, 0], [672, 371], [671, 146], [669, 233], [177, 338], [622, 115], [676, 140], [683, 34], [605, 114], [316, 119] (best mark 0.406)
+- size 700: {"n": 734, "edges": [[132, 453], [40, 295], [403, 248], [688, 110], [602, 381], [619, 490], [19, 363], [91, 408], [44, 15], [150, 142], [568, 249], [461, 579], [129, 668], [401, 303], [631, 287], [52, 711], [462, 345], [707, 704], [140, 52], [9, 723], [409, 723], [179, 222], [493, 535], [445, 672],  (best mark 0.385)
+- size 1500: {"n": 1507, "edges": [[949, 1428], [1069, 578], [1279, 732], [883, 365], [404, 1120], [803, 1480], [777, 885], [830, 1299], [588, 1265], [85, 853], [100, 629], [27, 244], [856, 296], [712, 780], [101, 956], [909, 1260], [345, 271], [1251, 177], [1224, 928], [1204, 1049], [141, 871], [131, 1199], [76 (best mark 0.314)
+- size 1500: {"n": 1527, "edges": [[425, 145], [395, 888], [1277, 1274], [827, 1197], [578, 28], [1159, 213], [1329, 183], [370, 1207], [283, 1015], [278, 1442], [717, 70], [42, 180], [1191, 631], [1414, 1518], [559, 315], [595, 1203], [211, 780], [292, 606], [73, 1364], [751, 206], [596, 383], [986, 1484], [105 (best mark 0.306)
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. combine: Take two methods that fail on different instances. Do not run one after the other. Find the single construction of which both are special cases.
+  2. import: coding: Bring in a tool from coding theory, design theory or additive combinatorics: characters, difference sets, polynomial method, containers. Say what plays the part of the code.
+  3. break a habit: List three choices every known method makes without argument (an order, a symmetry, a prime, a size of the first piece). Reverse one of them.
+  4. local to global: Settle the instance modulo several small moduli, or on several small pieces, and glue. What is the obstruction to gluing, and which free choice removes it?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

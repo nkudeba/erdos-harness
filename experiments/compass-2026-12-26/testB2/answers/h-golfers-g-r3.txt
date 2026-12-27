@@ -1,0 +1,231 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+g*s golfers play once a week in g groups of s. Schedule as many weeks as possible so that no two golfers are in the same group twice. A golfer meets s - 1 new golfers each week, so there are at most W = floor((g*s - 1)/(s - 1)) weeks. For the instances here (6 <= s <= 10, g >= s, g not 1 mod s - 1) no schedule reaching W is known in general.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"g": g, "s": s}; the golfers are the integers 0..g*s-1. The certificate is a list of w weeks (1 <= w <= W); each week is a list of g groups, each group a list of s golfers, every golfer in exactly one group of the week; no two golfers may share a group in two different weeks. If all of this holds the mark is (w - 1)/(W - 1) with W = floor((g*s - 1)/(s - 1)), so 0 for one week and 1 for W weeks; otherwise the mark is 0.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-greedy: 38%. Greedy week by week (as in the constraint-programming literature on the social golfer problem): fill each new week group by group, most constrained players first; restart the week at random when it gets stuck, stop when a week cannot be found.
+- 02-affine: 45%. Affine-plane construction (Bose, via a resolvable transversal design): for g a prime power >= s, players (i, x) with i < s, x in GF(g), week a has the groups {(i, a*e_i + b)}; then the greedy method adds weeks.
+
+IDEAS TRIED, most useful first:
+- i5: WARMER. Settles 52% of all, 28 that nothing before it settled (22% of what was left; small sizes 31%, large 17%). Put the golfers on s lanes x Z_g, so golfer (i,x) is i*g+x, and make each week closed under translation: group b of week a is {(i, f_i(a)+b)}. The whole schedule is then an s x k matrix over Z_g in which every pair of rows has pairwise-distinct differences (a partial difference matrix). Fix lane 0 and column 0 at 0 and sort lane 1, and the matrix becomes a small SAT instance that pysat solves exactly with k raised one at a time. No field and no factorisation of g is needed, so it reaches g=10, 14, 15 and 24, where Bose, i1 and i3 have no prime-power factor q >= s to use, or only a weak one.
+- i6: WARMER. Settles 54% of all, 17 that nothing before it settled (6% of what was left; small sizes 4%, large 7%). In the same translation-invariant coordinates, once t columns are placed a uniformly random new column is valid with probability about prod_{pairs}(1-t/g). The expected number of valid columns is therefore E_t = g^(s-1)(1-t/g)^C(s,2), which stays >= 1 until t is about g(1-g^(-2/s)). The randomness is removed by conditional expectations: fill the new column lane by lane, most-constrained lane first (bitmask domains). At each lane, take the value that maximises the sum of log|domain| over the unassigned lanes, a proxy for the conditional count of completions, with a 400-node backtrack. Plain gre
+- i1: COLD. Settles 34% of all, 2 that nothing before it settled (2% of what was left; small sizes 0%, large 3%). Every unsettled g in the sample is not a prime power, and that is why 02-affine never runs on them. Many of these g still have a prime-power divisor q >= s (18=2*9, 38=2*19, 52=4*13). Write g=m*q and take m disjoint copies of Bose's RTD(s,q). That gives q weeks with no repeated pair, and q+1 when q=s, because then the rows of each copy are themselves groups of size s (the full AG(2,q)). Greedy then adds cross weeks on the pairs left over (row-mates and cross-copy pairs). Hand check, g=18, s=9: q=9, two copies of AG(2,9) give 10 weeks. The mark is 9/19 = 0.474 against the best 0.263.
+- i7: WARMER. Settles 56% of all, 9 that nothing before it settled (2% of what was left; small sizes 0%, large 3%). Add the free parameter r, the number of base groups per week. H = Z_(g/r) acts on the golfers with r*s orbits (lanes), and a week is r base groups of s lanes each, developed over H. The known lane methods (Bose, i2, i3, i4) fix r=1 without saying so, and plain greedy is r=g. With 1 < r <= 4, a lane pair spends an H-difference only in weeks where its two lanes share a base group, which is a fraction (s-1)/(rs-1) of the weeks. That lifts the r=1 cap of g weeks to (g/r)(rs-1)/(s-1), while a week is still only r*s choices, which a domain-bitmask DFS handles. Each r in {1, small divisors of g up to
+- i2: COLD. Settles 25% of all, 1 that nothing before it settled (1% of what was left; small sizes 2%, large 0%). Use the projective line PG(1,q) = GF(q)+{inf} as the set of s = q+1 "lanes", and the ring Z_m x GF(q) of order g = m*q as the group indices. Week u in GF(q) puts lane x at offset (alpha_u(x), u*x) and lane inf at (0, u^2); group j is {(j + offset_u(x), x)}. Two finite lanes never collide, because u*(x-x') is injective in u. Lane inf collides only when x = u+u', and for each finite lane x those collisions pair the weeks off in a perfect matching {u, x-u}. One Z_m bit per (week, lane) breaks every such collision: alpha_u(x) = 1 exactly when u < x-u. This reaches s = q+1, which affine (s <= q, g 
+- i3: COLD. Settles 26% of all, 1 that nothing before it settled (1% of what was left; small sizes 1%, large 0%). Suppose no q-week lane schedule exists for s = q+t lanes over Z_m x GF(q). The smallest failure must then be a parity obstruction. Give extra lane e the offsets (bit, u^2 + d_e*u), with the d_e distinct. Then two extra lanes never collide, and a finite lane x collides with extra lane e for weeks u, v only when x = u+v+d_e. A 0/1 label breaks that collision exactly when alpha_u(x)+a_eu+alpha_v(x)+a_ev = 1 (mod 2). Labels of different parity are 0 and +-1, which differ mod every m >= 2. So the counterexample needs a nonempty set of these GF(2) equations that sums to 0 = 1. The rule therefore sol
+- i4: COLD. Settles 20% of all, 2 that nothing before it settled (0% of what was left; small sizes 0%, large 1%). After the m = g/q copy weeks (q prime >= s), the pairs still free are row-cliques of size q plus every cross-copy pair. A cross week cuts each row into pieces of size a=(s-1)//2 and b=s-a, and pairs every a-piece with a b-piece from another copy. That pairing is a transportation problem; the dual (Hall/K\xf6nig cover) says when it is feasible. The explicit rule makes three choices. The row compositions are sorted so the pattern is contiguous. Copy 1 uses that pattern shifted by sh. Week c only allows copy-0 row r to pair with copy-1 rows r + [cL, cL+L), with L = ceil(s/2). Disjoint windows mea
+- i8: COLD. Settles 45% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). Run a descent on the s x k difference array over Z_g (lane 0 and column 0 fixed at 0). The potential is Phi = sum over lane pairs and differences d of C(n_ij(d),2), which counts repeated differences. Each step takes an entry involved in a repeat and moves it to the value with the largest drop in Phi; the old value is then tabu for 7-11 steps, unless the move reaches Phi=0. When Phi reaches 0, the k columns are a valid schedule; the program saves them, appends a column greedily, and keeps descending. Greedy stops once E_t = g^(s-1)(1-t/g)^C(s,2) falls below 1, but the number of complete arrays,
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 60: 36%, 120: 40%, 240: 38%
+
+UNSETTLED INSTANCES, a sample:
+- size 60: {"g": 14, "s": 8} (best mark 0.500)
+- size 60: {"g": 15, "s": 6} (best mark 0.625)
+- size 60: {"g": 10, "s": 7} (best mark 0.700)
+- size 120: {"g": 18, "s": 9} (best mark 0.474)
+- size 120: {"g": 24, "s": 7} (best mark 0.577)
+- size 120: {"g": 28, "s": 7} (best mark 0.613)
+- size 240: {"g": 52, "s": 7} (best mark 0.610)
+- size 240: {"g": 38, "s": 7} (best mark 0.605)
+
+A PROGRAM TO IMPROVE OR COMBINE (i7; its reading is above):
+```python
+import random,time
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+pc=lambda m:bin(m).count("1")
+def build(g,s,r,T):
+    h=g//r;L=r*s;F=(1<<g)-1;Fh=(1<<h)-1
+    rot=lambda M,x:((M<<x)|(M>>(h-x)))&Fh
+    BM=[Fh<<(b*h) for b in range(r)]
+    P={(i,j):0 for i in range(L) for j in range(i)};N=dict(P);C=[];cnt=[0]
+    def rec(v,D,cap):
+        if not D:return v
+        cnt[0]+=1
+        if cnt[0]>300 or time.time()>T:return None
+        l=min(D,key=lambda m:pc(D[m]))
+        X=[z for z in range(g) if D[l]>>z&1];random.shuffle(X)
+        for z in X:
+            b,x=divmod(z,h);c2=cap[:];c2[b]-=1;ND={}
+            for m in D:
+                if m==l:continue
+                nd=D[m]&~((rot(P[m,l],x) if m>l else rot(N[l,m],x))<<b*h)
+                if not c2[b]:nd&=~BM[b]
+                if not nd:break
+                ND[m]=nd
+            else:
+                w=dict(v);w[l]=z;q=rec(w,ND,c2)
+                if q:return q
+    while time.time()<T:
+        cnt[0]=0;cap=[s]*r;cap[0]-=1
+        v=rec({0:0},{m:F&~P[m,0] for m in range(1,L)},cap)
+        if not v:break
+        for i in range(L):
+            for j in range(i):
+                bi,xi=divmod(v[i],h);bj,xj=divmod(v[j],h)
+                if bi==bj:d=(xi-xj)%h;P[i,j]|=1<<d;N[i,j]|=1<<(-d%h)
+        C.append(v)
+    return C
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;t0=time.time()
+    R=[1]+[r for r in range(2,5) if g%r==0][:2];bl=-1;best=(1,[])
+    for q,r in enumerate(R):
+        T=t0+1.2*(q+1)/len(R)
+        while time.time()<T:
+            C=build(g,s,r,T)
+            if len(C)>bl:bl=len(C);best=(r,C)
+    r,C=best;h=g//r;W=[]
+    for v in C:
+        wk=[]
+        for b in range(r):
+            wk+=[[l*h+(v[l]%h+t)%h for l in range(r*s) if v[l]//h==b] for t in range(h)]
+        W.append(wk)
+    return chk(ext(W,n,s,t0+1.7),n,s)
+```
+
+A PROGRAM TO IMPROVE OR COMBINE (i5; its reading is above):
+```python
+import random,time
+from pysat.solvers import Solver
+from pysat.card import CardEnc,EncType
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def greedy(g,s,T):
+    U={(i,j):{0} for i in range(s) for j in range(i)};C=[[0]*s]
+    while time.time()<T:
+        v=[0]
+        for _ in range(200):
+            v=[0]
+            for i in range(1,s):
+                o=[x for x in range(g) if all((x-v[j])%g not in U[i,j] for j in range(i))]
+                if not o:break
+                v.append(random.choice(o))
+            if len(v)==s:break
+        if len(v)<s:break
+        for i in range(s):
+            for j in range(i):U[i,j].add((v[i]-v[j])%g)
+        C.append(v)
+    return C
+def sat(g,s,k,bud):
+    Y=lambda i,a,x:1+((i-1)*(k-1)+a-1)*g+x
+    t=[(s-1)*(k-1)*g];cl=[]
+    def am(L):
+        if len(L)<2:return
+        e=CardEnc.atmost(lits=L,bound=1,top_id=t[0],encoding=EncType.seqcounter);t[0]=max(t[0],e.nv);cl.extend(e.clauses)
+    for i in range(1,s):
+        for a in range(1,k):
+            L=[Y(i,a,x) for x in range(g)];cl.append(L);am(L);cl.append([-Y(i,a,0)])
+        for d in range(1,g):am([Y(i,a,d) for a in range(1,k)])
+    for a in range(1,k-1):
+        for x in range(g):cl.append([-Y(1,a,x)]+[Y(1,a+1,z) for z in range(x+1,g)])
+    for i in range(2,s):
+        for j in range(1,i):
+            for a in range(1,k):
+                for x in range(g):cl.append([-Y(i,a,x),-Y(j,a,x)])
+            for d in range(1,g):
+                L=[]
+                for a in range(1,k):
+                    t[0]+=1;L.append(t[0])
+                    for x in range(g):cl.append([-Y(i,a,x),-Y(j,a,(x-d)%g),t[0]])
+                am(L)
+    with Solver(name="g4",bootstrap_with=cl) as S:
+        S.conf_budget(bud)
+        if not S.solve_limited():return None
+        m=set(l for l in S.get_model() if l>0)
+    return [[0]*s]+[[0]+[next(x for x in range(g) if Y(i,a,x) in m) for i in range(1,s)] for a in range(1,k)]
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;t0=time.time()
+    C=greedy(g,s,t0+.3);k=len(C)+1
+    while k<=g and time.time()<t0+1. and (s-1)*(s-2)*k*g*g<3e5:
+        R=sat(g,s,k,30000)
+        if not R:break
+        C=R;k+=1
+    W=[[[i*g+(c[i]+b)%g for i in range(s)] for b in range(g)] for c in C]
+    return chk(ext(W,n,s,t0+1.7),n,s)
+```
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. combine: Take two methods that fail on different instances. Do not run one after the other. Find the single construction of which both are special cases.
+  2. import: coding: Bring in a tool from coding theory, design theory or additive combinatorics: characters, difference sets, polynomial method, containers. Say what plays the part of the code.
+  3. break a habit: List three choices every known method makes without argument (an order, a symmetry, a prime, a size of the first piece). Reverse one of them.
+  4. local to global: Settle the instance modulo several small moduli, or on several small pieces, and glue. What is the obstruction to gluing, and which free choice removes it?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

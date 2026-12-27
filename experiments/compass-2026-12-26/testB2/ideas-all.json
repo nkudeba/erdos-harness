@@ -1,0 +1,1374 @@
+{
+"ap3free-g": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.23663454545106363,
+"new": 4,
+"held_gain": 0.003
+},
+{
+"id": "i2",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.25336177019657,
+"new": 4,
+"held_gain": 0.0
+},
+{
+"id": "i3",
+"round": 1,
+"word": "fades",
+"train_cov": 0.27780966350402025,
+"new": 6,
+"held_gain": 0.003
+},
+{
+"id": "i4",
+"round": 1,
+"word": "cold",
+"train_cov": 0.25230126272863057,
+"new": 0,
+"held_gain": 0.003
+},
+{
+"id": "i5",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.3880935189588246,
+"new": 23,
+"held_gain": 0.068
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.31541227764091956,
+"new": 0,
+"held_gain": 0.005
+},
+{
+"id": "i7",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3441432186248771,
+"new": 0,
+"held_gain": 0.007
+},
+{
+"id": "i8",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3193484178830914,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i9",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.38472041196539397,
+"new": 0,
+"held_gain": 0.061
+},
+{
+"id": "i10",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3055214148897407,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.30136231131197605,
+"new": 0,
+"held_gain": 0.007
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.26803140354911065,
+"new": 0,
+"held_gain": 0.0
+}
+],
+"ap3free-u": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.23663454545106363,
+"new": 4,
+"held_gain": 0.003
+},
+{
+"id": "i2",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.25336177019657,
+"new": 4,
+"held_gain": 0.0
+},
+{
+"id": "i3",
+"round": 1,
+"word": "fades",
+"train_cov": 0.27780966350402025,
+"new": 6,
+"held_gain": 0.003
+},
+{
+"id": "i4",
+"round": 1,
+"word": "cold",
+"train_cov": 0.25230126272863057,
+"new": 0,
+"held_gain": 0.003
+},
+{
+"id": "i5",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.3437959314582783,
+"new": 11,
+"held_gain": 0.006
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3364946247533163,
+"new": 1,
+"held_gain": 0.009
+},
+{
+"id": "i7",
+"round": 2,
+"word": "fades",
+"train_cov": 0.3435860075924054,
+"new": 3,
+"held_gain": 0.012
+},
+{
+"id": "i8",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.35486045379053294,
+"new": 8,
+"held_gain": 0.015
+},
+{
+"id": "i9",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3292364214947724,
+"new": 2,
+"held_gain": 0.007
+},
+{
+"id": "i10",
+"round": 3,
+"word": "cold",
+"train_cov": 0.34501388748360073,
+"new": 0,
+"held_gain": 0.008
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.23324365086410262,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3436036851087833,
+"new": 1,
+"held_gain": 0.014
+}
+],
+"graceful-g": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.44856151908282854,
+"new": 34,
+"held_gain": 0.086
+},
+{
+"id": "i2",
+"round": 1,
+"word": "cold",
+"train_cov": 0.39714774134810216,
+"new": 2,
+"held_gain": 0.024
+},
+{
+"id": "i3",
+"round": 1,
+"word": "fades",
+"train_cov": 0.5114157916688591,
+"new": 21,
+"held_gain": 0.033
+},
+{
+"id": "i4",
+"round": 1,
+"word": "cold",
+"train_cov": 0.29658301387730307,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i5",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3344267718053025,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3497556507775064,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i7",
+"round": 2,
+"word": "cold",
+"train_cov": 0.41300232646364976,
+"new": 0,
+"held_gain": 0.042
+},
+{
+"id": "i8",
+"round": 2,
+"word": "cold",
+"train_cov": 0.44647261267963084,
+"new": 1,
+"held_gain": 0.078
+},
+{
+"id": "i9",
+"round": 3,
+"word": "warmer",
+"train_cov": 0.46396949634477164,
+"new": 7,
+"held_gain": 0.094
+},
+{
+"id": "i10",
+"round": 3,
+"word": "warmer",
+"train_cov": 0.4436099445577462,
+"new": 3,
+"held_gain": 0.052
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3488176352401026,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3583274121352191,
+"new": 0,
+"held_gain": 0.016
+}
+],
+"graceful-u": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.44856151908282854,
+"new": 34,
+"held_gain": 0.086
+},
+{
+"id": "i2",
+"round": 1,
+"word": "cold",
+"train_cov": 0.39714774134810216,
+"new": 2,
+"held_gain": 0.024
+},
+{
+"id": "i3",
+"round": 1,
+"word": "fades",
+"train_cov": 0.5114157916688591,
+"new": 21,
+"held_gain": 0.033
+},
+{
+"id": "i4",
+"round": 1,
+"word": "cold",
+"train_cov": 0.29658301387730307,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i5",
+"round": 2,
+"word": "cold",
+"train_cov": 0.266838230453444,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3524408605507584,
+"new": 0,
+"held_gain": 0.058
+},
+{
+"id": "i7",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3194002991632218,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i8",
+"round": 2,
+"word": "cold",
+"train_cov": 0.2708243157210137,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i9",
+"round": 3,
+"word": "cold",
+"train_cov": 0.4185216273147072,
+"new": 0,
+"held_gain": 0.026
+},
+{
+"id": "i10",
+"round": 3,
+"word": "cold",
+"train_cov": 0.406811544465121,
+"new": 0,
+"held_gain": 0.038
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.40435055162481925,
+"new": 0,
+"held_gain": 0.005
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.17277537987739025,
+"new": 0,
+"held_gain": 0.048
+}
+],
+"zarank-g": [
+{
+"id": "i1",
+"round": 1,
+"word": "fades",
+"train_cov": 0.33605655877073615,
+"new": 32,
+"held_gain": 0.173
+},
+{
+"id": "i2",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.3588516158647861,
+"new": 26,
+"held_gain": 0.188
+},
+{
+"id": "i3",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.3540090924210173,
+"new": 0,
+"held_gain": 0.184
+},
+{
+"id": "i4",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.3572600868054133,
+"new": 0,
+"held_gain": 0.183
+},
+{
+"id": "i5",
+"round": 2,
+"word": "fades",
+"train_cov": 0.35804228703794355,
+"new": 3,
+"held_gain": 0.19
+},
+{
+"id": "i6",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.35886940267904827,
+"new": 0,
+"held_gain": 0.19
+},
+{
+"id": "i7",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.35970038486840344,
+"new": 0,
+"held_gain": 0.191
+},
+{
+"id": "i8",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.35953350177231386,
+"new": 0,
+"held_gain": 0.19
+},
+{
+"id": "i9",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.36141550959069546,
+"new": 0,
+"held_gain": 0.186
+},
+{
+"id": "i10",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.3533529846740989,
+"new": 0,
+"held_gain": 0.189
+},
+{
+"id": "i11",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.3498925072838508,
+"new": 0,
+"held_gain": 0.191
+},
+{
+"id": "i12",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.3462716934558989,
+"new": 0,
+"held_gain": 0.187
+}
+],
+"zarank-u": [
+{
+"id": "i1",
+"round": 1,
+"word": "fades",
+"train_cov": 0.33605655877073615,
+"new": 32,
+"held_gain": 0.173
+},
+{
+"id": "i2",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.3588516158647861,
+"new": 26,
+"held_gain": 0.188
+},
+{
+"id": "i3",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.3540090924210173,
+"new": 0,
+"held_gain": 0.184
+},
+{
+"id": "i4",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.3572600868054133,
+"new": 0,
+"held_gain": 0.183
+},
+{
+"id": "i5",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.3588516158647861,
+"new": 0,
+"held_gain": 0.188
+},
+{
+"id": "i6",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.3590962961988164,
+"new": 1,
+"held_gain": 0.19
+},
+{
+"id": "i7",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.3395915600051849,
+"new": 3,
+"held_gain": 0.168
+},
+{
+"id": "i8",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.36124049434092587,
+"new": 0,
+"held_gain": 0.178
+},
+{
+"id": "i9",
+"round": 3,
+"word": "cold",
+"train_cov": 0.22720078213682415,
+"new": 0,
+"held_gain": 0.018
+},
+{
+"id": "i10",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.3588516158647861,
+"new": 0,
+"held_gain": 0.188
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.28023476608708786,
+"new": 0,
+"held_gain": 0.125
+},
+{
+"id": "i12",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.36102365529257097,
+"new": 0,
+"held_gain": 0.169
+}
+],
+"golfers-g": [
+{
+"id": "i1",
+"round": 1,
+"word": "cold",
+"train_cov": 0.3384091408864385,
+"new": 2,
+"held_gain": 0.023
+},
+{
+"id": "i2",
+"round": 1,
+"word": "cold",
+"train_cov": 0.24952820928140915,
+"new": 1,
+"held_gain": 0.023
+},
+{
+"id": "i3",
+"round": 1,
+"word": "cold",
+"train_cov": 0.25546991288647297,
+"new": 1,
+"held_gain": 0.023
+},
+{
+"id": "i4",
+"round": 1,
+"word": "cold",
+"train_cov": 0.19842614940876435,
+"new": 2,
+"held_gain": 0.013
+},
+{
+"id": "i5",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.5237301801860421,
+"new": 28,
+"held_gain": 0.225
+},
+{
+"id": "i6",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.5423212979496078,
+"new": 17,
+"held_gain": 0.271
+},
+{
+"id": "i7",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.5620872568858905,
+"new": 9,
+"held_gain": 0.308
+},
+{
+"id": "i8",
+"round": 2,
+"word": "cold",
+"train_cov": 0.451726572234053,
+"new": 0,
+"held_gain": 0.147
+},
+{
+"id": "i9",
+"round": 3,
+"word": "cold",
+"train_cov": 0.4187271969458113,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i10",
+"round": 3,
+"word": "warmer",
+"train_cov": 0.5393295735393149,
+"new": 11,
+"held_gain": 0.207
+},
+{
+"id": "i11",
+"round": 3,
+"word": "warmer",
+"train_cov": 0.5438649672763552,
+"new": 3,
+"held_gain": 0.213
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.16056956646409642,
+"new": 0,
+"held_gain": 0.0
+}
+],
+"golfers-u": [
+{
+"id": "i1",
+"round": 1,
+"word": "cold",
+"train_cov": 0.3384091408864385,
+"new": 2,
+"held_gain": 0.023
+},
+{
+"id": "i2",
+"round": 1,
+"word": "cold",
+"train_cov": 0.24952820928140915,
+"new": 1,
+"held_gain": 0.023
+},
+{
+"id": "i3",
+"round": 1,
+"word": "cold",
+"train_cov": 0.25546991288647297,
+"new": 1,
+"held_gain": 0.023
+},
+{
+"id": "i4",
+"round": 1,
+"word": "cold",
+"train_cov": 0.19842614940876435,
+"new": 2,
+"held_gain": 0.013
+},
+{
+"id": "i5",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.4730759357676355,
+"new": 24,
+"held_gain": 0.241
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.21726578993339532,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i7",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3735217463602083,
+"new": 0,
+"held_gain": 0.023
+},
+{
+"id": "i8",
+"round": 2,
+"word": "cold",
+"train_cov": 0.445333334643258,
+"new": 2,
+"held_gain": 0.139
+},
+{
+"id": "i9",
+"round": 3,
+"word": "warmer",
+"train_cov": 0.5884855271535384,
+"new": 19,
+"held_gain": 0.619
+},
+{
+"id": "i10",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3484842340181756,
+"new": 0,
+"held_gain": 0.023
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.5890380448113192,
+"new": 0,
+"held_gain": 0.619
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.6127640264320378,
+"new": 0,
+"held_gain": 0.619
+}
+],
+"covarray-g": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.4488921328374789,
+"new": 20,
+"held_gain": 0.062
+},
+{
+"id": "i2",
+"round": 1,
+"word": "cold",
+"train_cov": 0.36528876506131436,
+"new": 1,
+"held_gain": 0.013
+},
+{
+"id": "i3",
+"round": 1,
+"word": "cold",
+"train_cov": 0.16652146152797648,
+"new": 2,
+"held_gain": 0.0
+},
+{
+"id": "i4",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.4612423466430532,
+"new": 16,
+"held_gain": 0.092
+},
+{
+"id": "i5",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.25558071272825467,
+"new": 9,
+"held_gain": 0.111
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.02147520032483418,
+"new": 0,
+"held_gain": 0.002
+},
+{
+"id": "i7",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.28562070154673747,
+"new": 3,
+"held_gain": 0.089
+},
+{
+"id": "i8",
+"round": 2,
+"word": "cold",
+"train_cov": 0.42017843519314496,
+"new": 1,
+"held_gain": 0.101
+},
+{
+"id": "i9",
+"round": 3,
+"word": "warmer",
+"train_cov": 0.34308847410019133,
+"new": 3,
+"held_gain": 0.118
+},
+{
+"id": "i10",
+"round": 3,
+"word": null,
+"train_cov": null,
+"new": null,
+"held_gain": null
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.2664428277878229,
+"new": 0,
+"held_gain": 0.106
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.10345424499714093,
+"new": 0,
+"held_gain": 0.004
+}
+],
+"covarray-u": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.4488921328374789,
+"new": 20,
+"held_gain": 0.062
+},
+{
+"id": "i2",
+"round": 1,
+"word": "cold",
+"train_cov": 0.36528876506131436,
+"new": 1,
+"held_gain": 0.013
+},
+{
+"id": "i3",
+"round": 1,
+"word": "cold",
+"train_cov": 0.16652146152797648,
+"new": 2,
+"held_gain": 0.0
+},
+{
+"id": "i4",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.4612423466430532,
+"new": 16,
+"held_gain": 0.092
+},
+{
+"id": "i5",
+"round": 2,
+"word": "cold",
+"train_cov": 0.2120917929030209,
+"new": 1,
+"held_gain": 0.0
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.3403270197803387,
+"new": 0,
+"held_gain": 0.027
+},
+{
+"id": "i7",
+"round": 2,
+"word": "cold",
+"train_cov": 0.37972469180937535,
+"new": 1,
+"held_gain": 0.042
+},
+{
+"id": "i8",
+"round": 2,
+"word": "cold",
+"train_cov": 0.39958760006594624,
+"new": 0,
+"held_gain": 0.048
+},
+{
+"id": "i9",
+"round": 3,
+"word": "warmer",
+"train_cov": 0.4660076733338786,
+"new": 3,
+"held_gain": 0.074
+},
+{
+"id": "i10",
+"round": 3,
+"word": "cold",
+"train_cov": 0.4225198521996687,
+"new": 0,
+"held_gain": 0.036
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.4548632600507465,
+"new": 0,
+"held_gain": 0.077
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.4124363921793461,
+"new": 0,
+"held_gain": 0.016
+}
+],
+"hadamard-g": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.5277777777777778,
+"new": 5,
+"held_gain": 0.062
+},
+{
+"id": "i2",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.5555555555555556,
+"new": 1,
+"held_gain": 0.125
+},
+{
+"id": "i3",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.5277777777777778,
+"new": 0,
+"held_gain": 0.062
+},
+{
+"id": "i4",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.5555555555555556,
+"new": 0,
+"held_gain": 0.125
+},
+{
+"id": "i5",
+"round": 2,
+"word": "warmer",
+"train_cov": 0.16666666666666666,
+"new": 4,
+"held_gain": 0.0
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.2777777777777778,
+"new": 1,
+"held_gain": 0.0
+},
+{
+"id": "i7",
+"round": 2,
+"word": "cold",
+"train_cov": 0.6111111111111112,
+"new": 1,
+"held_gain": 0.25
+},
+{
+"id": "i8",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.6111111111111112,
+"new": 0,
+"held_gain": 0.25
+},
+{
+"id": "i9",
+"round": 3,
+"word": "cold",
+"train_cov": 0.4166666666666667,
+"new": 2,
+"held_gain": 0.062
+},
+{
+"id": "i10",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3333333333333333,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.6944444444444444,
+"new": 2,
+"held_gain": 0.438
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3333333333333333,
+"new": 1,
+"held_gain": 0.0
+}
+],
+"hadamard-u": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.5277777777777778,
+"new": 5,
+"held_gain": 0.062
+},
+{
+"id": "i2",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.5555555555555556,
+"new": 1,
+"held_gain": 0.125
+},
+{
+"id": "i3",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.5277777777777778,
+"new": 0,
+"held_gain": 0.062
+},
+{
+"id": "i4",
+"round": 1,
+"word": "same wall",
+"train_cov": 0.5555555555555556,
+"new": 0,
+"held_gain": 0.125
+},
+{
+"id": "i5",
+"round": 2,
+"word": "cold",
+"train_cov": 0.25,
+"new": 1,
+"held_gain": 0.0
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.25,
+"new": 1,
+"held_gain": 0.0
+},
+{
+"id": "i7",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.5277777777777778,
+"new": 0,
+"held_gain": 0.062
+},
+{
+"id": "i8",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.5555555555555556,
+"new": 0,
+"held_gain": 0.125
+},
+{
+"id": "i9",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.5555555555555556,
+"new": 0,
+"held_gain": 0.125
+},
+{
+"id": "i10",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.25,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i11",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.5277777777777778,
+"new": 0,
+"held_gain": 0.062
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.3888888888888889,
+"new": 2,
+"held_gain": 0.062
+}
+],
+"mols-g": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.3062570140338754,
+"new": 21,
+"held_gain": 0.214
+},
+{
+"id": "i2",
+"round": 1,
+"word": "cold",
+"train_cov": 0.12999815313929214,
+"new": 1,
+"held_gain": 0.0
+},
+{
+"id": "i3",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.3310902093486788,
+"new": 6,
+"held_gain": 0.237
+},
+{
+"id": "i4",
+"round": 1,
+"word": "cold",
+"train_cov": 0.24897365109180866,
+"new": 0,
+"held_gain": 0.199
+},
+{
+"id": "i5",
+"round": 2,
+"word": "cold",
+"train_cov": 0.0,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.06151624687751672,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i7",
+"round": 2,
+"word": "cold",
+"train_cov": 0.0,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i8",
+"round": 2,
+"word": "cold",
+"train_cov": 0.0,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i9",
+"round": 3,
+"word": "cold",
+"train_cov": 0.036193394566572744,
+"new": 0,
+"held_gain": 0.008
+},
+{
+"id": "i10",
+"round": 3,
+"word": "cold",
+"train_cov": 0.0,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i11",
+"round": 3,
+"word": "cold",
+"train_cov": 0.0,
+"new": 0,
+"held_gain": 0.0
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.0,
+"new": 0,
+"held_gain": 0.0
+}
+],
+"mols-u": [
+{
+"id": "i1",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.3062570140338754,
+"new": 21,
+"held_gain": 0.214
+},
+{
+"id": "i2",
+"round": 1,
+"word": "cold",
+"train_cov": 0.12999815313929214,
+"new": 1,
+"held_gain": 0.0
+},
+{
+"id": "i3",
+"round": 1,
+"word": "warmer",
+"train_cov": 0.3310902093486788,
+"new": 6,
+"held_gain": 0.237
+},
+{
+"id": "i4",
+"round": 1,
+"word": "cold",
+"train_cov": 0.24897365109180866,
+"new": 0,
+"held_gain": 0.199
+},
+{
+"id": "i5",
+"round": 2,
+"word": "cold",
+"train_cov": 0.34256808526517224,
+"new": 0,
+"held_gain": 0.238
+},
+{
+"id": "i6",
+"round": 2,
+"word": "cold",
+"train_cov": 0.19987963652764273,
+"new": 2,
+"held_gain": 0.041
+},
+{
+"id": "i7",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.3062570140338754,
+"new": 0,
+"held_gain": 0.214
+},
+{
+"id": "i8",
+"round": 2,
+"word": "same wall",
+"train_cov": 0.34256808526517224,
+"new": 0,
+"held_gain": 0.238
+},
+{
+"id": "i9",
+"round": 3,
+"word": "cold",
+"train_cov": 0.18772669843668532,
+"new": 0,
+"held_gain": 0.014
+},
+{
+"id": "i10",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.19522535334455435,
+"new": 0,
+"held_gain": 0.041
+},
+{
+"id": "i11",
+"round": 3,
+"word": "same wall",
+"train_cov": 0.3062570140338754,
+"new": 0,
+"held_gain": 0.214
+},
+{
+"id": "i12",
+"round": 3,
+"word": "cold",
+"train_cov": 0.19913883834083573,
+"new": 0,
+"held_gain": 0.0
+}
+]
+}

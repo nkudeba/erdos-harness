@@ -1,0 +1,243 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+Salem-Spencer sets: r_3(N) is the largest size of a set of integers in [1, N] containing no three-term arithmetic progression a, a + d, a + 2d with d >= 1. Roth: r_3(N) = o(N); Behrend: r_3(N) >= N exp(-c sqrt(log N)); the integers whose ternary digits are 0 and 1 give about N^(log 2 / log 3). Exact values are known only for N up to about 200. Find as large a set as possible. The sizes N are at least 1000.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"N": N}. The certificate is a list of distinct integers in [1, N], in any order, no three of which form an arithmetic progression; otherwise the mark is 0. With s the length of the list, e = ln(s) / ln(N) and theta = ln 2 / ln 3, the mark is (e - theta) / (3/4 - theta), clipped to [0, 1]: 0 at s = N^(log 2 / log 3), the size of the ternary-digit set up to a factor between 1 and about 1.6, and 1 at s = N^(3/4).
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-ternary: 23%. The greedy set: 1 + m for every m whose ternary digits are all 0 or 1 (the Szekeres / Erdos-Turan set, which greedy insertion in increasing order produces).
+- 02-product-fill: 32%. Product construction (Salem-Spencer style): {1 + a + (2s - 1) t} with A an exactly optimal 3-AP-free subset of [0, s) (s <= 41) and t over the integers with ternary digits 0 and 1, the best s for this N; then greedy filling in increasing order.
+
+IDEAS TRIED, most useful first:
+- i2: WARMER. Settles 25% of all, 4 that nothing before it settled (2% of what was left; small sizes 1%, large 0%). Cyclic digits: if A is a subset of Z_p with no nontrivial a+c = 2b (mod p), then x = a + p*t is AP-free whenever T is, with base p rather than 2s-1. Unions of cosets of a subgroup H of F_p^* (plus 0 or not) are H-invariant, so an AP check over coset representatives only certifies them. This adds radices and densities the interval blocks cannot reach, and the same DP mixes them with interval blocks and an exact top block. Checked by hand: the cubic residues mod 19, {1,7,8,11,12,18}, have no pair sum in 2H = {2,3,5,14,16,17}, so they are AP-free in Z_19 (6 in base 19, where the best interval blo
+- i3: FADES. Settles 28% of all, 6 that nothing before it settled (1% of what was left; small sizes 3%, large 0%); too slow on 2. Suppose the known product-fill set were optimal at some least N. Then every digit level must already be an extremal AP-free set of its own range, which the ternary top digit is not, since any AP-free T can replace it. The set must also be stable under "remove one element, re-add everything it freed". So seed with the optimal-digit mixed-radix product (128 at N=1038 by the hand computation of idea 1). Then run a plateau walk: keep, for each non-member, the number of pairs it would complete; pick a member x at random; delete it whenever some non-members are blocked only by pairs through x; greed
+- i1: WARMER. Settles 24% of all, 4 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). In every unsettled instance the top quotient q = N/(product of the lower moduli) lands where the 0/1-ternary set is sparse. For example, N=1038 gives 8 blocks of 27 times q=38, and the ternary set has 14 elements below 38 while r_3(38)=16. The top digit of x = a + M*t needs no doubling, because any 3-AP-free T works there. So build a mixed-radix product whose lower digits are optimal blocks A_s in base 2s-1 and whose top digit is an exactly optimal AP-free set of [0,q) found by branch-and-bound, choose the radices by DP, then fill greedily. By hand for N=1038: {a0+3a1+9a2+27t : a_i in {0,1}, t
+- i4: COLD. Settles 25% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). Treat radix selection as a max-product knapsack, i.e. a shortest path in log space. Its Lagrangian dual prices a lower block at log b(s) - theta*log(2s-1), and the remainder goes to one undoubled top digit. Solve that top digit as an integer program (a CNF with all AP clauses plus a cardinality constraint, using pysat with a conflict budget) for q up to 72, which branch-and-bound cannot reach. That widens the menu of top quotients the DP can land on: an exact top block of 20-22 in [0,66]-[0,72] instead of a doubled level. An UNSAT result within budget acts as the dual certificate that lowers t
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 1000: 57%, 4000: 68%, 15000: 72%
+
+UNSETTLED INSTANCES, a sample:
+- size 1000: {"N": 1038} (best mark 0.450)
+- size 1000: {"N": 1464} (best mark 0.336)
+- size 1000: {"N": 1294} (best mark 0.388)
+- size 4000: {"N": 4131} (best mark 0.385)
+- size 4000: {"N": 5879} (best mark 0.289)
+- size 4000: {"N": 5281} (best mark 0.293)
+- size 15000: {"N": 16939} (best mark 0.271)
+- size 15000: {"N": 21308} (best mark 0.281)
+
+A PROGRAM TO IMPROVE OR COMBINE (i2; its reading is above):
+```python
+import time
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+K=41
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BL={};CY=[]
+def t01(m):
+    while m:
+        if m%3==2:return 0
+        m//=3
+    return 1
+def blk(L,dl):
+    if L in BL:return BL[L]
+    best=[m for m in range(L) if t01(m)];tg=R[L];S=[]
+    def rec(i,fb):
+        nonlocal best
+        if len(S)>len(best):best=S[:]
+        if len(best)>=tg or time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+R[L-x]<=len(best):return 0
+            if fb>>x&1:continue
+            f=fb
+            for y in S:
+                z=2*x-y
+                if z<L:f|=1<<z
+            S.append(x)
+            if rec(x+1,f):return 1
+            S.pop()
+        return 0
+    rec(0,0)
+    if len(best)>=tg:BL[L]=best
+    return best
+def cyc():
+    out=[]
+    for p in [7,11,13,19,23,29,31,37,43]:
+        g=next(g for g in range(2,p) if len({pow(g,i,p) for i in range(p-1)})==p-1)
+        i2=(p+1)//2;bs=[]
+        for k in range(2,7):
+            if (p-1)%k:continue
+            C=[[pow(g,i+k*j,p) for j in range((p-1)//k)] for i in range(k)]
+            for msk in range(1,1<<k):
+                ch=[C[i] for i in range(k) if msk>>i&1]
+                for z in (0,1):
+                    U=set(v for c in ch for v in c)
+                    if z:U.add(0)
+                    if len(U)<=max(len(bs),R[(p+1)//2]):continue
+                    reps=[c[0] for c in ch]+([0] if z else [])
+                    if all((a+c)*i2%p not in U for a in reps for c in U if c!=a):bs=sorted(U)
+        if bs:out.append((p,tuple(bs)))
+    return out
+@lru_cache(None)
+def F(n):
+    b=(R[n],(('T',n),)) if n<=K else (0,())
+    for s in LOW:
+        M=2*s-1;q=(n-s)//M+1
+        if q<2:break
+        v=R[s]*F(q)[0]
+        if v>b[0]:b=(v,(('I',s,M),)+F(q)[1])
+    for p,A in CY:
+        q=n//p
+        if q<2:continue
+        v=len(A)*F(q)[0]
+        if v>b[0]:b=(v,(('C',p,A),)+F(q)[1])
+    return b
+def build(N,t0):
+    X=[0];m=1
+    for p in F(N)[1]:
+        d=min(t0+1.2,time.time()+.45)
+        if p[0]=='T':B=blk(p[1],d)
+        elif p[0]=='I':B=blk(p[1],d);
+        else:B=p[2]
+        X=[a+m*b for b in B for a in X]
+        if p[0]=='I':m*=p[2]
+        elif p[0]=='C':m*=p[1]
+    return sorted(X)
+def fill(S,N,dl):
+    if len(S)>1500:return S
+    In=bytearray(N);bad=bytearray(N)
+    def mark(x,L):
+        for y in L:
+            u=2*x-y;w=2*y-x
+            if 0<=u<N:bad[u]=1
+            if 0<=w<N:bad[w]=1
+            if (x+y)%2==0:bad[(x+y)//2]=1
+    for i,x in enumerate(S):
+        In[x]=1;mark(x,S[:i])
+        if time.time()>dl:return S
+    T=list(S)
+    for z in range(N):
+        if not In[z] and not bad[z]:
+            mark(z,T);T.append(z);In[z]=1
+            if time.time()>dl:break
+    return T
+def solve(x):
+    global CY
+    N=x["N"];t0=time.time()
+    if not CY:CY=cyc();F.cache_clear()
+    return [y+1 for y in fill(build(N,t0),N,t0+1.75)]
+```
+
+A PROGRAM TO IMPROVE OR COMBINE (i3; its reading is above):
+```python
+import time,random
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+K=41
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BL={}
+def t01(m):
+    while m:
+        if m%3==2:return 0
+        m//=3
+    return 1
+def blk(L,dl):
+    if L in BL:return BL[L]
+    best=[m for m in range(L) if t01(m)];tg=R[L];S=[]
+    def rec(i,fb):
+        nonlocal best
+        if len(S)>len(best):best=S[:]
+        if len(best)>=tg or time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+R[L-x]<=len(best):return 0
+            if fb>>x&1:continue
+            f=fb
+            for y in S:
+                z=2*x-y
+                if z<L:f|=1<<z
+            S.append(x)
+            if rec(x+1,f):return 1
+            S.pop()
+        return 0
+    rec(0,0)
+    if len(best)>=tg:BL[L]=best
+    return best
+@lru_cache(None)
+def F(n):
+    b=(R[n],(('T',n),)) if n<=K else (0,())
+    for s in LOW:
+        M=2*s-1;q=(n-s)//M+1
+        if q<2:break
+        v=R[s]*F(q)[0]
+        if v>b[0]:b=(v,((s,M),)+F(q)[1])
+    return b
+def build(N,t0):
+    X=[0];m=1
+    for p in F(N)[1]:
+        top=p[0]=='T'
+        B=blk(p[1] if top else p[0],min(t0+1.1,time.time()+.4))
+        X=[a+m*b for b in B for a in X]
+        if not top:m*=p[1]
+    return sorted(X)
+def ls(S,N,dl):
+    if len(S)>1500:return S
+    In=bytearray(N);c=[0]*N;P=[]
+    def upd(x,d):
+        for y in P:
+            if y!=x:
+                u=2*x-y;w=2*y-x
+                if 0<=u<N:c[u]+=d
+                if 0<=w<N:c[w]+=d
+                if (x+y)%2==0:c[(x+y)//2]+=d
+    for x in S:
+        upd(x,1);P.append(x);In[x]=1
+        if time.time()>dl:return S
+    for z in range(N):
+        if not In[z] and c[z]==0:upd(z,1);P.append(z);In[z]=1
+    best=P[:]
+    while time.time()<dl:
+        x=random.choice(P);own={}
+        for y in P:
+            if y!=x:
+                for z in (2*x-y,2*y-x):
+                    if 0<=z<N:own[z]=own.get(z,0)+1
+                if (x+y)%2==0:
+                    z=(x+y)//2;own[z]=own.get(z,0)+1
+        Z=[z for z,k in own.items() if not In[z] and c[z]==k]
+        if not Z:continue
+        P.remove(x);In[x]=0;upd(x,-1)
+        random.shuffle(Z)
+        for z in Z:
+            if c[z]==0 and not In[z]:upd(z,1);P.append(z);In[z]=1
+        if len(P)>len(best):best=P[:]
+    return best
+def solve(x):
+    N=x["N"];t0=time.time()
+    return [y+1 for y in ls(build(N,t0),N,t0+1.8)]
+```
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. other coordinates: Restate the problem in different objects: a graph, a lattice, a polynomial identity, an automaton, a matrix. Choose the form in which the unsettled instances look simple.
+  2. import: probability: Bring in a probabilistic or entropy argument (alteration, local lemma, nibble, concentration), then remove the randomness by an explicit deterministic rule.
+  3. generalise: Prove more. Add a free parameter that the known methods fix without saying so, and use the freedom on the unsettled instances.
+  4. import: dynamics: Bring in an iteration: a descent, a continued fraction, a substitution, a greedy process with a potential function. What does one step do to an unsettled instance, and why does it stop?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

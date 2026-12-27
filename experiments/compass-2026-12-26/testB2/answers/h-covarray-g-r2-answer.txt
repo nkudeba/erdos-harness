@@ -1,0 +1,326 @@
+=== IDEA
+MECHANISM: Change coordinates to s functions B_o: Z_n -> Z_{v-1} u {inf}. Column (o,c) of the starter is B_o shifted by c, and developing by +Z_{v-1} plus one all-inf row gives N=(v-1)n+1 rows for k=s*n columns. Whether two columns are covered then depends only on (o,p,c-c'), so the instance shrinks to about s^2*n/2 correlation conditions on s*n cells. i1's infinity-circulant is the case s=1 (rows = columns), which is exactly why it pays (v-1)k+1 just past each threshold. Hand check (19,3): n=7, s=3 gives N=15, mark .60 > .511. With inf at {0,1},{0,2},{0,3}, the 21 columns' inf-sets are the edges of K_7 (an antichain), so both mixed classes come for free. The bits B_d(u)=[chi_7(u(u-d))=-1] already give both differences for every pair of columns that share an inf-row (orbit representatives {1,6},{1,2},{1,3}: chi((r-b)(r-c)) is non-constant on the 4 free rows). They also do so for disjoint pairs whose 3 free rows form an AP ({4,5,6}: -,+,-). Only the 6 of 30 orbit types whose free rows are a Fano line fail. An independence count gives about 10^2 perfect assignments of the 15 free bits, which WalkSAT finds at once.
+THEOREM: Suppose B_1..B_s: Z_n -> Z_{v-1} u {inf} satisfy, for every (o,p,d) with (o,d) != (p,0): all v-1 differences B_p(u+d)-B_o(u) occur on rows where both are finite, and some row is (finite,inf) and some is (inf,finite). Then CAN(2,s*n,v) <= (v-1)n+1. In particular, CAN(2,21,3) <= 15.
+WEAK POINT: Because the columns are shifts of one another, every inf-pattern comes in an orbit of size n, so for v >= 6 with s >= 2 the search may fail when n is close to v+1. The descent over n stops at the first failure, and returns None if the very first n fails.
+```python
+import random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def n0(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2]
+ L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q]
+ @lru_cache(None)
+ def G(n,f):return min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+ return G(k,1)
+def ok(A,k,v):return k>200 or all(len({(r[i],r[j])for r in A})==v*v for i in range(k)for j in range(i+1,k))
+def mc(n,s,g,T,rg):
+ C=g+2
+ ty=[(o,p,d)for o in range(s)for p in range(o+1,s)for d in range(n)]+[(o,o,d)for o in range(s)for d in range(1,n//2+1)]
+ af=[[[]for u in range(n)]for o in range(s)]
+ for i,(o,p,d)in enumerate(ty):
+  for u in range(n):af[o][u].append((i,u));af[p][(u+d)%n].append((i,u))
+ def cl(a,b):
+  if a<g:return(b-a)%g if b<g else g
+  return g+1 if b<g else-1
+ B=[[rg.randrange(g)for u in range(n)]for o in range(s)]
+ for o in range(s):
+  for a in({0,o+1}if 2*s<n else rg.sample(range(n),3)):B[o][a]=g
+ ct=[[0]*C for _ in ty]
+ for i,(o,p,d)in enumerate(ty):
+  for u in range(n):
+   c=cl(B[o][u],B[p][(u+d)%n])
+   if c>=0:ct[i][c]+=1
+ U={(i,c)for i in range(len(ty))for c in range(C)if ct[i][c]<1}
+ def dl(o,u,y):
+  z=B[o][u];h={}
+  for i,w in af[o][u]:
+   a,p,d=ty[i];w2=(w+d)%n;c0=cl(B[a][w],B[p][w2]);B[o][u]=y;c1=cl(B[a][w],B[p][w2]);B[o][u]=z
+   if c0!=c1:
+    if c0>=0:h[i,c0]=h.get((i,c0),0)-1
+    if c1>=0:h[i,c1]=h.get((i,c1),0)+1
+  return sum((ct[i][c]+e<1)-(ct[i][c]<1)for(i,c),e in h.items()),h
+ while U and time.time()<T:
+  i,c=rg.choice(list(U));o,p,d=ty[i];M=[]
+  for w in range(n):
+   w2=(w+d)%n;a=B[o][w];b=B[p][w2]
+   if c<g:
+    if b<g:M.append((o,w,(b-c)%g))
+    if a<g:M.append((p,w2,(a+c)%g))
+   elif c==g:
+    if a<g:M.append((p,w2,g))
+    elif b==g:M.append((o,w,rg.randrange(g)))
+   elif b<g:M.append((o,w,g))
+   elif a==g:M.append((p,w2,rg.randrange(g)))
+  if not M:continue
+  m=rg.choice(M)if rg.random()<.1 else min(M,key=lambda m:(dl(*m)[0],rg.random()))
+  _,h=dl(*m);B[m[0]][m[1]]=m[2]
+  for(j,e),q in h.items():
+   ct[j][e]+=q
+   if ct[j][e]<1:U.add((j,e))
+   else:U.discard((j,e))
+ return None if U else B
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;t0=time.time()
+ if v<3:return None
+ rg=random.Random(3);best=None;n=min((n0(k,v)-2)//g,k)
+ while n>=g+2 and time.time()-t0<1.75:
+  s=-(-k//n);B=mc(n,s,g,min(t0+1.85,time.time()+.7),rg)
+  if B is None:break
+  cols=[(o,c)for o in range(s)for c in range(n)][:k]
+  S=[[B[o][(r-c)%n]for o,c in cols]for r in range(n)]
+  A=[[(y+t)%g if y<g else g for y in r]for r in S for t in range(g)]+[[g]*k]
+  if ok(A,k,v):best=A
+  n-=1
+ return best
+```
+
+=== IDEA
+MECHANISM: Grow the Z_{v-1} u {inf} starter one column at a time. Each new column's b entries are fixed one at a time by the method of conditional expectations, on the exact pessimistic estimator sum_i sum_class prod_rows(1-P[row covers class]) under uniform completion. A new column faces only (k-1)(v+1) bad events, not k^2v^2/2 as in T, and each event is an orbit of v-1 pairs. So the deterministic rule achieves an alteration/LLL-type bound with the log in T roughly halved, and single-entry flips clean up what is left. Hand check, which is a plausibility estimate rather than a proof: for (10,6) at b=9 (N=46 < 51), the 10th column faces 63 events, with about 9*6*(5/6)^7.5, roughly 14, expected misses before the greedy choice. Each pair has 9 rows for its 7 classes, and the greedy choice plus flips must use that slack to clear them.
+THEOREM: Suppose every column keeps at least u finite entries. Then a new column can always be added while (k-1)(v(1-1/v)^u + v^-(b-u)) < 1, so CAN(2,k,v) <= (v-1)b+1 with b = O(v log(kv)): the log is of k, not k^2. The construction is deterministic and takes O(k^2 b v) time.
+WEAK POINT: Growth is one pass, so a bad early column is inherited by every later one. At the sizes shown the guarantee is far from tight, so success rests on the flips, and the descending b loop stops at the first failure.
+```python
+import random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def n0(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2]
+ L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q]
+ @lru_cache(None)
+ def G(n,f):return min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+ return G(k,1)
+def ok(A,k,v):return k>200 or all(len({(r[i],r[j])for r in A})==v*v for i in range(k)for j in range(i+1,k))
+def grow(k,g,b,rg,T):
+ C=g+2;S=[];q=g/(g+1)
+ def ms(x):
+  t=0
+  for X in S:
+   s=set()
+   for y,z in zip(X,x):
+    if y<g:s.add((z-y)%g if z<g else g)
+    elif z<g:s.add(g+1)
+   t+=C-len(s)
+  return t
+ for j in range(k):
+  if time.time()>T:return None
+  F=[];V=[]
+  for X in S:u=sum(y<g for y in X);F.append([q**u]*(g+1)+[(1-q)**(b-u)]);V.append([0]*C)
+  x=[0]*b
+  for r in rg.sample(range(b),b):
+   sc=[0.0]*(g+1)
+   for X,Fi,Vi in zip(S,F,V):
+    y=X[r]
+    if y<g:
+     for z in range(g+1):
+      c=(z-y)%g if z<g else g
+      if not Vi[c]:sc[z]+=Fi[c]/q
+    elif not Vi[g+1]:
+     w=Fi[g+1]/(1-q)
+     for z in range(g):sc[z]+=w
+   M=max(sc);z=rg.choice([z for z in range(g+1)if sc[z]>=M*(1-1e-9)]);x[r]=z
+   for X,Fi,Vi in zip(S,F,V):
+    y=X[r]
+    if y<g:
+     Vi[(z-y)%g if z<g else g]=1
+     for c in range(g+1):Fi[c]/=q
+    elif z<g:Vi[g+1]=1
+    else:Fi[g+1]/=1-q
+  e=ms(x);it=0
+  while e and it<3*b and time.time()<T:
+   it+=1;r=rg.randrange(b);bz,be=x[r],e
+   for z in range(g+1):
+    x[r]=z;w=ms(x)
+    if w<be or w==be and rg.random()<.5:bz,be=z,w
+   x[r]=bz;e=be
+  if e:return None
+  S.append(x)
+ return S
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;t0=time.time();rg=random.Random(2);best=None
+ if v<3:return None
+ b=min((n0(k,v)-2)//g,k)
+ while b>=g+2 and time.time()-t0<1.8:
+  S=None
+  for _ in range(4):
+   S=grow(k,g,b,rg,t0+1.85)
+   if S or time.time()-t0>1.8:break
+  if not S:break
+  A=[[(X[r]+t)%g if X[r]<g else g for X in S]for r in range(b)for t in range(g)]+[[g]*k]
+  if ok(A,k,v):best=A
+  b-=1
+ return best
+```
+
+=== IDEA
+MECHANISM: Make the number f of fixed symbols a free parameter. Z_{v-f} acts on v-f symbols and fixes the other f, and a b x k starter must show, on every column pair, the v-f differences, 2f mixed classes and the f^2-f ordered fixed pairs; then N=(v-f)b+f. i1-i4 all silently take f=1, but the reachable N differ: for v=6, f=1 gives 41/46/51 and f=2 gives 42/46/50, in steps of 4 rows instead of 5. The program searches f=1 and f=2 by cell-level WalkSAT, descending b, and keeps the smaller array. Hand check: at f=1, b=7 the K_7-edge starter of idea 1 lies in the search space, so (19,3) gets N=15 (mark .60 > .511). For (11,4), f=2 needs b=10 (N=22 < 25), with 10 rows for the 8 classes of each pair.
+THEOREM: CAN(2,k,v) <= min over f of [(v-f)*b_f(k)+f], where b_f(k) is the least b for which such a starter exists, and b_f(k) >= v+f^2.
+WEAK POINT: Each WalkSAT step costs O(bk), and the program gives up when k^2*b > 3e6, so it returns None on the largest hidden instances. f=2 helps only where its N falls between the values f=1 can reach.
+```python
+import random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def n0(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2]
+ L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q]
+ @lru_cache(None)
+ def G(n,f):return min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+ return G(k,1)
+def ok(A,k,v):return k>200 or all(len({(r[i],r[j])for r in A})==v*v for i in range(k)for j in range(i+1,k))
+def cs(k,v,f,b,T,rg):
+ g=v-f;C=g+2*f+f*f
+ if k*k*b>3e6:return None
+ def cl(a,c):
+  if a<g:return(c-a)%g if c<g else c
+  if c<g:return a+f
+  return g+2*f+(a-g)*f+c-g if a!=c else-1
+ S=[[rg.randrange(v)for _ in range(k)]for _ in range(b)];ct=[0]*(k*k*C)
+ for i in range(k):
+  for j in range(i+1,k):
+   p=(i*k+j)*C
+   for a in range(f):ct[p+g+2*f+a*f+a]=9**9
+   for R in S:
+    c=cl(R[i],R[j])
+    if c>=0:ct[p+c]+=1
+ U={o for o in range(k*k*C)if ct[o]<1 and o//C%k>o//C//k}
+ def dl(r,c,y):
+  R=S[r];z=R[c];h=[]
+  for d in range(k):
+   if d!=c:
+    if c<d:p=(c*k+d)*C;c0=cl(z,R[d]);c1=cl(y,R[d])
+    else:p=(d*k+c)*C;c0=cl(R[d],z);c1=cl(R[d],y)
+    if c0!=c1:
+     if c0>=0:h.append((p+c0,-1))
+     if c1>=0:h.append((p+c1,1))
+  return sum((ct[o]==1)if q<0 else-(ct[o]<1)for o,q in h),h
+ while U and time.time()<T:
+  o=rg.choice(list(U));p,c=divmod(o,C);i,j=divmod(p,k);M=[]
+  for r in range(b):
+   a,e=S[r][i],S[r][j]
+   if c<g:
+    if e<g:M.append((r,i,(e-c)%g))
+    if a<g:M.append((r,j,(a+c)%g))
+   elif c<g+f:
+    if a<g:M.append((r,j,c))
+    elif e==c:M.append((r,i,rg.randrange(g)))
+   elif c<g+2*f:
+    if e<g:M.append((r,i,c-f))
+    elif a==c-f:M.append((r,j,rg.randrange(g)))
+   else:
+    q,w=divmod(c-g-2*f,f)
+    if e==g+w:M.append((r,i,g+q))
+    if a==g+q:M.append((r,j,g+w))
+  if not M:continue
+  m=rg.choice(M)if rg.random()<.1 else min(M,key=lambda m:(dl(*m)[0],rg.random()))
+  _,h=dl(*m);S[m[0]][m[1]]=m[2]
+  for o,q in h:
+   ct[o]+=q
+   if ct[o]<1:U.add(o)
+   else:U.discard(o)
+ return None if U else S
+def solve(x):
+ k,v=x["k"],x["v"];t0=time.time();rg=random.Random(5);best=None
+ if v<3:return None
+ N=n0(k,v)
+ for f,sl in((1,.95),(2,1.8)):
+  g=v-f
+  if g<2:continue
+  b=min(((len(best)if best else N)-f-1)//g,k)
+  while b>=g+f*f+f and time.time()-t0<sl:
+   S=cs(k,v,f,b,min(t0+sl,time.time()+.6),rg)
+   if S is None:break
+   A0=[[(y+t)%g if y<g else y for y in R]for R in S for t in range(g)]+[[g+a]*k for a in range(f)]
+   A=[list(r)for r in dict.fromkeys(map(tuple,A0))]
+   if ok(A,k,v)and(best is None or len(A)<len(best)):best=A
+   b-=1
+ return best
+```
+
+=== IDEA
+MECHANISM: Run a descent in the Z_{v-1} u {inf} quotient. Start from a random starter just above the product bound and repair it until it is valid. Then repeatedly delete the starter row with the fewest uniquely covered orbit classes (v-1 real rows at once) and repair with cell moves chosen by weighted gain. Whenever no move has positive gain, the weight of every uncovered class goes up (breakout). The weights are a potential that remembers hard classes across deletions; each step lowers N by v-1, and the process stops only when the weighted repair stalls. Unlike i4 it never touches the product seed, whose rigid OA blocks resist deletion; unlike i3 it needs no exact solver. Hand check: for (19,3) the descent passes b=10,9,8 to b=7 (N=15, mark .60), where the K_7-edge solutions of idea 1 exist (about 10^2). For (39,3), b=9 gives N=19 < 21, with 9 rows for the 4 classes of each pair.
+THEOREM: The breakout dynamics on the quotient terminate at a starter whose N=(v-1)b+1 cannot be lowered by deleting any single row. If every deletion repair succeeds down to b, then CAN(2,k,v) <= (v-1)b+1.
+WEAK POINT: Starting from a random array, the first repair can use up the time on large k (the program also declines when k^2(v+1) > 3e6). The deletion order is myopic, so an early bad deletion can stall the descent one or two levels too high.
+```python
+import random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def n0(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2]
+ L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q]
+ @lru_cache(None)
+ def G(n,f):return min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+ return G(k,1)
+def ok(A,k,v):return k>200 or all(len({(r[i],r[j])for r in A})==v*v for i in range(k)for j in range(i+1,k))
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;C=g+2;t0=time.time();rg=random.Random(4);K=k*k*C
+ if v<3 or K>3e6:return None
+ def cl(a,c):
+  if a<g:return(c-a)%g if c<g else g
+  return g+1 if c<g else-1
+ S=[[rg.randrange(v)for _ in range(k)]for _ in range(min((n0(k,v)-2)//g,k)+1)]
+ ct=[0]*K;W=[1]*K
+ def add(R,s):
+  for i in range(k):
+   for j in range(i+1,k):
+    c=cl(R[i],R[j])
+    if c>=0:ct[(i*k+j)*C+c]+=s
+ for R in S:add(R,1)
+ U=set()
+ def rU():U.clear();U.update(o for o in range(K)if ct[o]<1 and o//C%k>o//C//k)
+ def dl(r,c,y):
+  R=S[r];z=R[c];h=[]
+  for d in range(k):
+   if d!=c:
+    if c<d:p=(c*k+d)*C;c0=cl(z,R[d]);c1=cl(y,R[d])
+    else:p=(d*k+c)*C;c0=cl(R[d],z);c1=cl(R[d],y)
+    if c0!=c1:
+     if c0>=0:h.append((p+c0,-1))
+     if c1>=0:h.append((p+c1,1))
+  return sum(W[o]*(ct[o]<1)if q>0 else-W[o]*(ct[o]==1)for o,q in h),h
+ def fix(T):
+  while U and time.time()<T:
+   o=rg.choice(list(U));p,c=divmod(o,C);i,j=divmod(p,k);M=[]
+   for r in range(len(S)):
+    a,e=S[r][i],S[r][j]
+    if c<g:
+     if e<g:M.append((r,i,(e-c)%g))
+     if a<g:M.append((r,j,(a+c)%g))
+    elif c==g:
+     if a<g:M.append((r,j,g))
+     elif e==g:M.append((r,i,rg.randrange(g)))
+    elif e<g:M.append((r,i,g))
+    elif a==g:M.append((r,j,rg.randrange(g)))
+   if not M:continue
+   G,_,m=max((dl(*m)[0],rg.random(),m)for m in M)
+   if G<1:
+    for u in U:W[u]+=1
+   _,h=dl(*m);S[m[0]][m[1]]=m[2]
+   for o,q in h:
+    ct[o]+=q
+    if ct[o]<1:U.add(o)
+    else:U.discard(o)
+  return not U
+ rU();best=None
+ while time.time()-t0<1.8 and fix(t0+1.85):
+  best=[r[:]for r in S]
+  if len(S)<=g+2:break
+  z=min(range(len(S)),key=lambda r:sum(ct[(i*k+j)*C+c]==1 for i in range(k)for j in range(i+1,k)for c in[cl(S[r][i],S[r][j])]if c>=0))
+  add(S.pop(z),-1);rU()
+ if best is None:return None
+ A=[[(y+t)%g if y<g else g for y in r]for r in best for t in range(g)]+[[g]*k]
+ return A if ok(A,k,v)else None
+```

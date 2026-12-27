@@ -1,0 +1,8 @@
+g - i9: COLD. Settles 42% of all, 2 that nothing before it settled (20% of what was left; small sizes 25%, large 0%). 
+g - i10: COLD. Settles 33% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). 
+g - i11: COLD. Settles 69% of all, 2 that nothing before it settled (25% of what was left; small sizes 33%, large 0%). 
+g - i12: COLD. Settles 33% of all, 1 that nothing before it settled (17% of what was left; small sizes 50%, large 0%). 
+parsed 4
+{"q": "h-hadamard", "g": {"n": 12, "measured": 12, "best": "i11", "best_round": 3, "best_train_cov": 0.694, "best_held_gain": 0.438, "complete": 0, "pool_held_left": 0.375, "pool_train_left": 0.139, "max_held_gain_any": 0.438, "by_round": {"1": 0.125, "2": 0.25, "3": 0.438}}, "u": {"n": 12, "measured": 12, "best": "i2", "best_round": 1, "best_train_cov": 0.556, "best_held_gain": 0.125, "complete": 0, "pool_held_left": 0.584, "pool_train_left": 0.333, "max_held_gain_any": 0.125, "by_round": {"1": 0.125, "2": 0.125, "3": 0.125}}}
+
+[exited with code 0]

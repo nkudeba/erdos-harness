@@ -1,0 +1,331 @@
+=== IDEA
+MECHANISM: Work on the projective line PG(1,q) instead of GF(q). For a prime power q = 2w-1 (q = 1 mod 4), the norm-1 elements of GF(q^2) of order w split the q+1 points into two cyclic orbits {theta^a} and {theta^a mu}, where mu^q = -mu. In these coordinates the Paley conference matrix chi(det(u,v)) becomes [[A,B],[B,-A]] with A and B symmetric circulants of order w, and A^2+B^2 = qI. So (A+I, A-I, B, B) are Williamson matrices (Turyn), and the Baumert-Hall array of order 12 (T-matrices I, P, P^2, 0 composed with the Williamson array, then Goethals-Seidel) gives order 12w. This is 4*odd at order exactly n, where doubling cannot reach, and n-1 and n/2-1 do not need to be prime powers. Worked by hand: 156 = 12*13 with q = 25 = 5^2, and 372 = 12*31 with q = 61. The case q = 5 gives W = (2I-J, -J, 2I-J, 2I-J), and the sum of squares is 12I, as checked by hand.
+THEOREM: For every prime power q = 1 mod 4 there is a Hadamard matrix of order 6(q+1) (and of order 2^k*6(q+1)).
+WEAK POINT: It only hits orders n = 12w*2^k with 2w-1 a prime power. The GF(q^2) step relies on my derivation that B is symmetric when mu^q = -mu. Orders of the form 4*prime (116, 188, 236, 668) are untouched.
+```python
+from functools import lru_cache
+def pp(q):
+ if q<2:return 0
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ k=0
+ while q%p<1:q//=p;k+=1
+ return q==1 and(p,k)
+def fld(p,k):
+ q=p**k
+ if k<2:return(lambda a,b:(a+b)%p),(lambda a,b:a*b%p),(lambda a:a and 2*(pow(a,q//2,q)==1)-1)
+ for f in range(1,q):
+  g=[f//p**i%p for i in range(k)];E=[0]*q;L=[-1]*q;v=[1]+[0]*(k-1);o=g[0]>0
+  for i in range(q-1):
+   e=0
+   for d in v[::-1]:e=e*p+d
+   if L[e]>=0 or not o:o=0;break
+   L[e]=i;E[i]=e;t=v[-1];v=[0]+v[:-1];v=[(v[j]+t*g[j])%p for j in range(k)]
+  if o:break
+ def ad(a,b):
+  r=0;P=1
+  for _ in range(k):r+=(a//P+b//P)%p*P;P*=p
+  return r
+ return ad,(lambda a,b:a and b and E[(L[a]+L[b])%(q-1)]),(lambda a:a and 1-2*(L[a]%2))
+def wil(w):
+ if w<2:return[[1]]*4
+ q=2*w-1;z=pp(q)
+ if w%2<1 or not z:return
+ ad,mu,ch=fld(*z);g=1
+ while ch(g)>-1:g+=1
+ M=lambda x,y:(ad(mu(x[0],y[0]),mu(g,mu(x[1],y[1]))),ad(mu(x[0],y[1]),mu(x[1],y[0])))
+ def pw(x,e):
+  r=(1,0)
+  while e:
+   if e&1:r=M(r,x)
+   x=M(x,x);e>>=1
+  return r
+ c=0
+ while 1:
+  h=pw((c,1),2*q-2)
+  if all(pw(h,w//r)!=(1,0)for r in range(3,w+1,2)if w%r<1 and pp(r)==(r,1)):break
+  c+=1
+ A=[];B=[];x=(1,0)
+ for j in range(w):A+=[ch(x[1])];B+=[ch(x[0])];x=M(x,h)
+ return[[1]+A[1:],[-1]+A[1:],B,B]
+en=lambda v:int(''.join('1'if e<0 else'0'for e in v[::-1]),2)
+def gs(T,W):
+ t=len(T[0]);w=len(W[0]);R=range(t);S=range(w)
+ F=[[sum((k>=0 or-1)*T[j][x]*W[abs(k)][y]for j,k in enumerate(X))for x in R for y in S]for X in((0,1,2,3),(-1,0,-3,2),(-2,3,0,-1),(-3,-2,1,0))]
+ I=[([(a-x)%t*w+(b-y)%w for a in R for b in S],[(-x-a)%t*w+(-y-b)%w for a in R for b in S],[(x+a)%t*w+(y+b)%w for a in R for b in S])for x in R for y in S]
+ H=[]
+ for r in(((0,0,1),(1,1,1),(2,1,1),(3,1,1)),((1,1,-1),(0,0,1),(3,2,1),(2,2,-1)),((2,1,-1),(3,2,-1),(0,0,1),(1,2,1)),((3,1,-1),(2,2,1),(1,2,-1),(0,0,1))):
+  for u in I:
+   v=[]
+   for i,y,s in r:f=F[i];v+=[s*f[j]for j in u[y]]
+   H.append(en(v))
+ return H
+@lru_cache(None)
+def had(n):
+ if n%4:return
+ m=n//4
+ if m%3<1 and m>3:
+  W=wil(m//3)
+  if W:return gs([[1,0,0],[0,1,0],[0,0,1],[0,0,0]],W)
+ if n%8<1:
+  k=n//2;h=had(k);M=(1<<k)-1
+  if h:return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+def solve(x):return had(x["n"])
+```
+
+=== IDEA
+MECHANISM: Derandomise the random sign sequence. For a random +-1 sequence, the off-peak autocorrelations fluctuate like sqrt(n). A Golay pair (a,b) cancels them exactly, and Turyn's product recursion (lengths 2^a*10^b, closed under multiplication) is an explicit deterministic rule that keeps the cancellation. The pair gives base sequences (a,1),(a,-1),b,b, hence T-sequences of odd length 2g+1, and T-sequences of length g+h from two pairs. Goethals-Seidel then gives a Hadamard matrix of order 4t directly (Williamson order 1), and of order 12t with the order-3 Williamson matrices (J, 2I-J, 2I-J, 2I-J). These are odd multiples of 4 that no Paley rule touches. Worked by hand: 260 = 4*65 with 65 = 2*32+1 (T1 = a, T2 = e_32, T3 = b shifted by 33, T4 = 0, so N_a + N_b + delta = 65*delta). 260 is on the i1 leftover list, and none of i1 to i4 reaches it (259 and 129 are not prime powers, 260 is 4 mod 8, and it is not a conference-times-Hadamard product). The length-10 Golay seed was checked by hand at all 9 shifts. The same rule also gives 404 = 4*(100+1).
+THEOREM: For every Golay number g = 2^a*10^b there are Hadamard matrices of orders 4(g+1), 4(2g+1), 12(g+1) and 12(2g+1), and more generally 4(g+h) and 4(2g+h) for Golay numbers g and h.
+WEAK POINT: Golay numbers are sparse, so only orders n/4 or n/12 in {g+h, 2g+h} are hit. Only the 2^a*10^b family is generated (no 26 seed), so the large unseen instances are reached only occasionally.
+```python
+from functools import lru_cache
+def hv(a,b):return[(u+v)//2 for u,v in zip(a,b)],[(u-v)//2 for u,v in zip(a,b)]
+def prod(X,Y):
+ a,b=X;P,Q=hv(*Y);m=len(a)
+ return[a[i]*p+b[i]*s for i in range(m)for p,s in zip(P,Q)],[b[m-1-i]*p-a[m-1-i]*s for i in range(m)for p,s in zip(P,Q)]
+def gol(L):
+ G={0:([],[]),1:([1],[1]),2:([1,1],[1,-1]),10:([44-ord(c)for c in"++-+-+--++"],[44-ord(c)for c in"++-+++++--"])}
+ f=1
+ while f:
+  f=0
+  for m in list(G):
+   for n in list(G):
+    if m>1<n and m*n<=L and m*n not in G:G[m*n]=prod(G[m],G[n]);f=1
+ return G
+def tseq(t,G):
+ for g in G:
+  for h in G:
+   (a,b),(P,Q),z,y=G[g],hv(*G[h]),[0]*g,[0]*h
+   if g and g+h==t:R,S=hv(a,b);return[R+y,S+y,z+P,z+Q]
+   if g and 2*g+h==t:return[a+z+y,z+P+z,z+Q+z,z+y+b]
+en=lambda v:int(''.join('1'if e<0 else'0'for e in v[::-1]),2)
+def gs(T,W):
+ t=len(T[0]);w=len(W[0]);R=range(t);S=range(w)
+ F=[[sum((k>=0 or-1)*T[j][x]*W[abs(k)][y]for j,k in enumerate(X))for x in R for y in S]for X in((0,1,2,3),(-1,0,-3,2),(-2,3,0,-1),(-3,-2,1,0))]
+ I=[([(a-x)%t*w+(b-y)%w for a in R for b in S],[(-x-a)%t*w+(-y-b)%w for a in R for b in S],[(x+a)%t*w+(y+b)%w for a in R for b in S])for x in R for y in S]
+ H=[]
+ for r in(((0,0,1),(1,1,1),(2,1,1),(3,1,1)),((1,1,-1),(0,0,1),(3,2,1),(2,2,-1)),((2,1,-1),(3,2,-1),(0,0,1),(1,2,1)),((3,1,-1),(2,2,1),(1,2,-1),(0,0,1))):
+  for u in I:
+   v=[]
+   for i,y,s in r:f=F[i];v+=[s*f[j]for j in u[y]]
+   H.append(en(v))
+ return H
+@lru_cache(None)
+def had(n):
+ if n%4:return
+ m=n//4;G=gol(m)
+ for w,W in((1,[[1]]*4),(3,[[1,1,1]]+[[1,-1,-1]]*3)):
+  T=m%w<1 and tseq(m//w,G)
+  if T:return gs(T,W)
+ if n%8<1:
+  k=n//2;h=had(k);M=(1<<k)-1
+  if h:return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+def solve(x):return had(x["n"])
+```
+
+=== IDEA
+MECHANISM: Paley II quietly fixes a free parameter: it is the Goethals-Seidel array fed by Turyn's Williamson matrices of order w = (q+1)/2 with T-matrices of order t = 1. Free t. Any T-sequences of length t (disjoint 0,+-1 supports, total autocorrelation t*delta) composed with the Williamson array give a Goethals-Seidel quadruple over Z_t x Z_w, hence order 4tw. T-lengths come from Golay pairs: t = g+h (halves of two pairs) or t = 2g+h. Worked by hand: 156 = 4*3*13 (t = 3 = 2+1, w = 13, q = 25), 260 = 4*5*13 (t = 5 = 4+1, w = 13), and 372 = 4*3*31 (q = 61). All three are odd multiples of 4. The cross terms vanish because the columns of the Williamson array are orthogonal for symmetric commuting blocks, so the T_j need no relation to each other.
+THEOREM: For every T-length t in {g+h, 2g+h : g,h Golay numbers or 0} and every prime power q = 1 mod 4, there is a Hadamard matrix of order 2t(q+1) (with t = 1 this is Paley II).
+WEAK POINT: n/4 must factor as t*w with t a Golay T-length and 2w-1 a prime power. Orders 4*p with p prime (116, 188, 236, 668) cannot factor this way and stay out of reach.
+```python
+from functools import lru_cache
+def pp(q):
+ if q<2:return 0
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ k=0
+ while q%p<1:q//=p;k+=1
+ return q==1 and(p,k)
+def fld(p,k):
+ q=p**k
+ if k<2:return(lambda a,b:(a+b)%p),(lambda a,b:a*b%p),(lambda a:a and 2*(pow(a,q//2,q)==1)-1)
+ for f in range(1,q):
+  g=[f//p**i%p for i in range(k)];E=[0]*q;L=[-1]*q;v=[1]+[0]*(k-1);o=g[0]>0
+  for i in range(q-1):
+   e=0
+   for d in v[::-1]:e=e*p+d
+   if L[e]>=0 or not o:o=0;break
+   L[e]=i;E[i]=e;t=v[-1];v=[0]+v[:-1];v=[(v[j]+t*g[j])%p for j in range(k)]
+  if o:break
+ def ad(a,b):
+  r=0;P=1
+  for _ in range(k):r+=(a//P+b//P)%p*P;P*=p
+  return r
+ return ad,(lambda a,b:a and b and E[(L[a]+L[b])%(q-1)]),(lambda a:a and 1-2*(L[a]%2))
+def wil(w):
+ if w<2:return[[1]]*4
+ q=2*w-1;z=pp(q)
+ if w%2<1 or not z:return
+ ad,mu,ch=fld(*z);g=1
+ while ch(g)>-1:g+=1
+ M=lambda x,y:(ad(mu(x[0],y[0]),mu(g,mu(x[1],y[1]))),ad(mu(x[0],y[1]),mu(x[1],y[0])))
+ def pw(x,e):
+  r=(1,0)
+  while e:
+   if e&1:r=M(r,x)
+   x=M(x,x);e>>=1
+  return r
+ c=0
+ while 1:
+  h=pw((c,1),2*q-2)
+  if all(pw(h,w//r)!=(1,0)for r in range(3,w+1,2)if w%r<1 and pp(r)==(r,1)):break
+  c+=1
+ A=[];B=[];x=(1,0)
+ for j in range(w):A+=[ch(x[1])];B+=[ch(x[0])];x=M(x,h)
+ return[[1]+A[1:],[-1]+A[1:],B,B]
+def hv(a,b):return[(u+v)//2 for u,v in zip(a,b)],[(u-v)//2 for u,v in zip(a,b)]
+def prod(X,Y):
+ a,b=X;P,Q=hv(*Y);m=len(a)
+ return[a[i]*p+b[i]*s for i in range(m)for p,s in zip(P,Q)],[b[m-1-i]*p-a[m-1-i]*s for i in range(m)for p,s in zip(P,Q)]
+def gol(L):
+ G={0:([],[]),1:([1],[1]),2:([1,1],[1,-1]),10:([44-ord(c)for c in"++-+-+--++"],[44-ord(c)for c in"++-+++++--"])}
+ f=1
+ while f:
+  f=0
+  for m in list(G):
+   for n in list(G):
+    if m>1<n and m*n<=L and m*n not in G:G[m*n]=prod(G[m],G[n]);f=1
+ return G
+def tseq(t,G):
+ for g in G:
+  for h in G:
+   (a,b),(P,Q),z,y=G[g],hv(*G[h]),[0]*g,[0]*h
+   if g and g+h==t:R,S=hv(a,b);return[R+y,S+y,z+P,z+Q]
+   if g and 2*g+h==t:return[a+z+y,z+P+z,z+Q+z,z+y+b]
+en=lambda v:int(''.join('1'if e<0 else'0'for e in v[::-1]),2)
+def gs(T,W):
+ t=len(T[0]);w=len(W[0]);R=range(t);S=range(w)
+ F=[[sum((k>=0 or-1)*T[j][x]*W[abs(k)][y]for j,k in enumerate(X))for x in R for y in S]for X in((0,1,2,3),(-1,0,-3,2),(-2,3,0,-1),(-3,-2,1,0))]
+ I=[([(a-x)%t*w+(b-y)%w for a in R for b in S],[(-x-a)%t*w+(-y-b)%w for a in R for b in S],[(x+a)%t*w+(y+b)%w for a in R for b in S])for x in R for y in S]
+ H=[]
+ for r in(((0,0,1),(1,1,1),(2,1,1),(3,1,1)),((1,1,-1),(0,0,1),(3,2,1),(2,2,-1)),((2,1,-1),(3,2,-1),(0,0,1),(1,2,1)),((3,1,-1),(2,2,1),(1,2,-1),(0,0,1))):
+  for u in I:
+   v=[]
+   for i,y,s in r:f=F[i];v+=[s*f[j]for j in u[y]]
+   H.append(en(v))
+ return H
+@lru_cache(None)
+def had(n):
+ if n%4:return
+ m=n//4;G=gol(m)
+ for t in range(1,m+1):
+  T=m%t<1 and tseq(t,G);W=T and wil(m//t)
+  if W:return gs(T,W)
+ if n%8<1:
+  k=n//2;h=had(k);M=(1<<k)-1
+  if h:return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+def solve(x):return had(x["n"])
+```
+
+=== IDEA
+MECHANISM: A descent on n with three moves, potential n: halve (Sylvester), divide by a conference order q+1 (i2's step M = (XH)(x)C + H(x)I with C over GF(q), q = 1 mod 4), or split n/4 = t*w into a Golay T-length and a Turyn Williamson order. The descent stops at the base cases 1 and 2 or at a T x W leaf. The new leaves (156, 260, 372, ...) feed back into the other two moves. Halving and conference division then reach composite orders 2^k*h and h*(q+1) built on top of 4*odd leaves that no Paley rule reaches. Worked by hand: n = 156 descends in one split step to t = 3, w = 13 (q = 25). n = 260 descends to t = 5, w = 13.
+THEOREM: Every n in the smallest set containing {1, 2} and the orders 2t(q+1) (t a Golay T-length, q = 1 mod 4 a prime power), and closed under n -> 2n and n -> n(q+1) for n even and q = 1 mod 4 a prime power, is a Hadamard order.
+WEAK POINT: The extra 8*odd orders it builds often have a half that Paley already reaches, so most of its gain is the T x W leaves. For very large n the O(n^2) assembly and the search over every divisor t may exceed 2 s.
+```python
+from functools import lru_cache
+def pp(q):
+ if q<2:return 0
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ k=0
+ while q%p<1:q//=p;k+=1
+ return q==1 and(p,k)
+def fld(p,k):
+ q=p**k
+ if k<2:return(lambda a,b:(a+b)%p),(lambda a,b:a*b%p),(lambda a:a and 2*(pow(a,q//2,q)==1)-1)
+ for f in range(1,q):
+  g=[f//p**i%p for i in range(k)];E=[0]*q;L=[-1]*q;v=[1]+[0]*(k-1);o=g[0]>0
+  for i in range(q-1):
+   e=0
+   for d in v[::-1]:e=e*p+d
+   if L[e]>=0 or not o:o=0;break
+   L[e]=i;E[i]=e;t=v[-1];v=[0]+v[:-1];v=[(v[j]+t*g[j])%p for j in range(k)]
+  if o:break
+ def ad(a,b):
+  r=0;P=1
+  for _ in range(k):r+=(a//P+b//P)%p*P;P*=p
+  return r
+ return ad,(lambda a,b:a and b and E[(L[a]+L[b])%(q-1)]),(lambda a:a and 1-2*(L[a]%2))
+def wil(w):
+ if w<2:return[[1]]*4
+ q=2*w-1;z=pp(q)
+ if w%2<1 or not z:return
+ ad,mu,ch=fld(*z);g=1
+ while ch(g)>-1:g+=1
+ M=lambda x,y:(ad(mu(x[0],y[0]),mu(g,mu(x[1],y[1]))),ad(mu(x[0],y[1]),mu(x[1],y[0])))
+ def pw(x,e):
+  r=(1,0)
+  while e:
+   if e&1:r=M(r,x)
+   x=M(x,x);e>>=1
+  return r
+ c=0
+ while 1:
+  h=pw((c,1),2*q-2)
+  if all(pw(h,w//r)!=(1,0)for r in range(3,w+1,2)if w%r<1 and pp(r)==(r,1)):break
+  c+=1
+ A=[];B=[];x=(1,0)
+ for j in range(w):A+=[ch(x[1])];B+=[ch(x[0])];x=M(x,h)
+ return[[1]+A[1:],[-1]+A[1:],B,B]
+def hv(a,b):return[(u+v)//2 for u,v in zip(a,b)],[(u-v)//2 for u,v in zip(a,b)]
+def prod(X,Y):
+ a,b=X;P,Q=hv(*Y);m=len(a)
+ return[a[i]*p+b[i]*s for i in range(m)for p,s in zip(P,Q)],[b[m-1-i]*p-a[m-1-i]*s for i in range(m)for p,s in zip(P,Q)]
+def gol(L):
+ G={0:([],[]),1:([1],[1]),2:([1,1],[1,-1]),10:([44-ord(c)for c in"++-+-+--++"],[44-ord(c)for c in"++-+++++--"])}
+ f=1
+ while f:
+  f=0
+  for m in list(G):
+   for n in list(G):
+    if m>1<n and m*n<=L and m*n not in G:G[m*n]=prod(G[m],G[n]);f=1
+ return G
+def tseq(t,G):
+ for g in G:
+  for h in G:
+   (a,b),(P,Q),z,y=G[g],hv(*G[h]),[0]*g,[0]*h
+   if g and g+h==t:R,S=hv(a,b);return[R+y,S+y,z+P,z+Q]
+   if g and 2*g+h==t:return[a+z+y,z+P+z,z+Q+z,z+y+b]
+en=lambda v:int(''.join('1'if e<0 else'0'for e in v[::-1]),2)
+def gs(T,W):
+ t=len(T[0]);w=len(W[0]);R=range(t);S=range(w)
+ F=[[sum((k>=0 or-1)*T[j][x]*W[abs(k)][y]for j,k in enumerate(X))for x in R for y in S]for X in((0,1,2,3),(-1,0,-3,2),(-2,3,0,-1),(-3,-2,1,0))]
+ I=[([(a-x)%t*w+(b-y)%w for a in R for b in S],[(-x-a)%t*w+(-y-b)%w for a in R for b in S],[(x+a)%t*w+(y+b)%w for a in R for b in S])for x in R for y in S]
+ H=[]
+ for r in(((0,0,1),(1,1,1),(2,1,1),(3,1,1)),((1,1,-1),(0,0,1),(3,2,1),(2,2,-1)),((2,1,-1),(3,2,-1),(0,0,1),(1,2,1)),((3,1,-1),(2,2,1),(1,2,-1),(0,0,1))):
+  for u in I:
+   v=[]
+   for i,y,s in r:f=F[i];v+=[s*f[j]for j in u[y]]
+   H.append(en(v))
+ return H
+def hc(H,h,q,z):
+ ad,mu,ch=fld(*z);C=[[0]+[1]*q]+[[1]+[ch(ad(y,mu(x,z[0]-1)))for y in range(q)]for x in range(q)]
+ H=[[1-2*(r>>j&1)for j in range(h)]for r in H];R=[]
+ for a in range(h):
+  X=H[a+1]if a%2<1 else[-v for v in H[a-1]]
+  for i in range(q+1):
+   s=[]
+   for b in range(h):u=[v*X[b]for v in C[i]];u[i]=H[a][b];s+=u
+   R.append(en(s))
+ return R
+@lru_cache(None)
+def had(n):
+ if n<3:return[[0],[0,2]][n-1]
+ if n%4:return
+ m=n//4;G=gol(m)
+ for t in range(1,m+1):
+  T=m%t<1 and tseq(t,G);W=T and wil(m//t)
+  if W:return gs(T,W)
+ if n%8<1:
+  k=n//2;h=had(k);M=(1<<k)-1
+  if h:return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+ for q in range(5,n//2,4):
+  z=pp(q);h=n//(q+1)
+  if z and n%(q+1)<1 and h%2<1:
+   H=had(h)
+   if H:return hc(H,h,q,z)
+def solve(x):return had(x["n"])
+```

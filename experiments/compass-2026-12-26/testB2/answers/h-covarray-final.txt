@@ -1,0 +1,8 @@
+g - i9: WARMER. Settles 34% of all, 3 that nothing before it settled (1% of what was left; small sizes 0%, large 0%); too slow on 1. 
+g - i10: not measured, not allowed in the sandbox: __import__. 
+g - i11: COLD. Settles 27% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). 
+g - i12: COLD. Settles 10% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). 
+parsed 4
+{"q": "h-covarray", "g": {"n": 12, "measured": 11, "best": "i4", "best_round": 1, "best_train_cov": 0.461, "best_held_gain": 0.092, "complete": 0, "pool_held_left": 0.627, "pool_train_left": 0.503, "max_held_gain_any": 0.118, "by_round": {"1": 0.092, "2": 0.111, "3": 0.118}}, "u": {"n": 12, "measured": 12, "best": "i9", "best_round": 3, "best_train_cov": 0.466, "best_held_gain": 0.074, "complete": 0, "pool_held_left": 0.649, "pool_train_left": 0.519, "max_held_gain_any": 0.092, "by_round": {"1": 0.092, "2": 0.048, "3": 0.077}}}
+
+[exited with code 0]

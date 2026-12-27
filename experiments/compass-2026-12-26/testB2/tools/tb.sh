@@ -1,0 +1,1 @@
+export PATH=$HOME/.local/bin:/usr/bin:/bin; mkdir -p ~/cptb; cd ~/cpfrozen3 && PYTHONDONTWRITEBYTECODE=1 flock ~/cptb/lock-$2 timeout 1800 python3 /mnt/c/Users/nkude/AppData/Local/Temp/claude/s/760684620075/scratchpad/tb.py "$@"

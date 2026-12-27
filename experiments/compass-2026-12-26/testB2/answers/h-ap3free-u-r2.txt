@@ -1,0 +1,47 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+Salem-Spencer sets: r_3(N) is the largest size of a set of integers in [1, N] containing no three-term arithmetic progression a, a + d, a + 2d with d >= 1. Roth: r_3(N) = o(N); Behrend: r_3(N) >= N exp(-c sqrt(log N)); the integers whose ternary digits are 0 and 1 give about N^(log 2 / log 3). Exact values are known only for N up to about 200. Find as large a set as possible. The sizes N are at least 1000.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"N": N}. The certificate is a list of distinct integers in [1, N], in any order, no three of which form an arithmetic progression; otherwise the mark is 0. With s the length of the list, e = ln(s) / ln(N) and theta = ln 2 / ln 3, the mark is (e - theta) / (3/4 - theta), clipped to [0, 1]: 0 at s = N^(log 2 / log 3), the size of the ternary-digit set up to a factor between 1 and about 1.6, and 1 at s = N^(3/4).
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-ternary: 23%. The greedy set: 1 + m for every m whose ternary digits are all 0 or 1 (the Szekeres / Erdos-Turan set, which greedy insertion in increasing order produces).
+- 02-product-fill: 32%. Product construction (Salem-Spencer style): {1 + a + (2s - 1) t} with A an exactly optimal 3-AP-free subset of [0, s) (s <= 41) and t over the integers with ternary digits 0 and 1, the best s for this N; then greedy filling in increasing order.
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 1000: 59%, 4000: 72%, 15000: 73%
+
+UNSETTLED INSTANCES, a sample:
+- size 1000: {"N": 1038} (best mark 0.407)
+- size 1000: {"N": 1464} (best mark 0.292)
+- size 1000: {"N": 1294} (best mark 0.388)
+- size 4000: {"N": 4131} (best mark 0.294)
+- size 4000: {"N": 5879} (best mark 0.289)
+- size 4000: {"N": 5281} (best mark 0.250)
+- size 15000: {"N": 16939} (best mark 0.247)
+- size 15000: {"N": 21308} (best mark 0.281)
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. other coordinates: Restate the problem in different objects: a graph, a lattice, a polynomial identity, an automaton, a matrix. Choose the form in which the unsettled instances look simple.
+  2. import: probability: Bring in a probabilistic or entropy argument (alteration, local lemma, nibble, concentration), then remove the randomness by an explicit deterministic rule.
+  3. generalise: Prove more. Add a free parameter that the known methods fix without saying so, and use the freedom on the unsettled instances.
+  4. import: dynamics: Bring in an iteration: a descent, a continued fraction, a substitution, a greedy process with a potential function. What does one step do to an unsettled instance, and why does it stop?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

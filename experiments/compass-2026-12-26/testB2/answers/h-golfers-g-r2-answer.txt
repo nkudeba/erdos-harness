@@ -1,0 +1,343 @@
+=== IDEA
+MECHANISM: Put the golfers on s lanes x Z_g, so golfer (i,x) is i*g+x, and make each week closed under translation: group b of week a is {(i, f_i(a)+b)}. The whole schedule is then an s x k matrix over Z_g in which every pair of rows has pairwise-distinct differences (a partial difference matrix). Fix lane 0 and column 0 at 0 and sort lane 1, and the matrix becomes a small SAT instance that pysat solves exactly with k raised one at a time. No field and no factorisation of g is needed, so it reaches g=10, 14, 15 and 24, where Bose, i1 and i3 have no prime-power factor q >= s to use, or only a weak one.
+THEOREM: If an s x k array over Z_g has injective differences between every two rows, the g*s golfers have k weeks with no repeated pair. Golfers (i,x) and (j,y) meet in week a only if f_i(a)-f_j(a)=x-y, and golfers in the same lane never meet. A first-moment count over such arrays, sum_{t<k}[(s-1)ln g + C(s,2)ln(1-t/g)] > 0, predicts arrays up to about k=9 for (10,7), k=11 for (14,8) and k>=13 for (15,6).
+Hand check, g=15, s=6: the expected number of 6 x 12 arrays is about e^66. The SAT instance has 5*11*15 = 825 one-hot variables and about 25k clauses, so it is small. Any k >= 9 gives (9-1)/16 = 0.5 > 0.438. For g=10, s=7, k=7 has about e^37 expected solutions and gives 0.6 > 0.4.
+WEAK POINT: The encoding has about C(s-1,2)*k*g^2 clauses, so it is used only for g up to about 25-30. Above that the program falls back to a random column greedy. Near the threshold k, the conflict budget can run out before the solver answers.
+```python
+import random,time
+from pysat.solvers import Solver
+from pysat.card import CardEnc,EncType
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def greedy(g,s,T):
+    U={(i,j):{0} for i in range(s) for j in range(i)};C=[[0]*s]
+    while time.time()<T:
+        v=[0]
+        for _ in range(200):
+            v=[0]
+            for i in range(1,s):
+                o=[x for x in range(g) if all((x-v[j])%g not in U[i,j] for j in range(i))]
+                if not o:break
+                v.append(random.choice(o))
+            if len(v)==s:break
+        if len(v)<s:break
+        for i in range(s):
+            for j in range(i):U[i,j].add((v[i]-v[j])%g)
+        C.append(v)
+    return C
+def sat(g,s,k,bud):
+    Y=lambda i,a,x:1+((i-1)*(k-1)+a-1)*g+x
+    t=[(s-1)*(k-1)*g];cl=[]
+    def am(L):
+        if len(L)<2:return
+        e=CardEnc.atmost(lits=L,bound=1,top_id=t[0],encoding=EncType.seqcounter);t[0]=max(t[0],e.nv);cl.extend(e.clauses)
+    for i in range(1,s):
+        for a in range(1,k):
+            L=[Y(i,a,x) for x in range(g)];cl.append(L);am(L);cl.append([-Y(i,a,0)])
+        for d in range(1,g):am([Y(i,a,d) for a in range(1,k)])
+    for a in range(1,k-1):
+        for x in range(g):cl.append([-Y(1,a,x)]+[Y(1,a+1,z) for z in range(x+1,g)])
+    for i in range(2,s):
+        for j in range(1,i):
+            for a in range(1,k):
+                for x in range(g):cl.append([-Y(i,a,x),-Y(j,a,x)])
+            for d in range(1,g):
+                L=[]
+                for a in range(1,k):
+                    t[0]+=1;L.append(t[0])
+                    for x in range(g):cl.append([-Y(i,a,x),-Y(j,a,(x-d)%g),t[0]])
+                am(L)
+    with Solver(name="g4",bootstrap_with=cl) as S:
+        S.conf_budget(bud)
+        if not S.solve_limited():return None
+        m=set(l for l in S.get_model() if l>0)
+    return [[0]*s]+[[0]+[next(x for x in range(g) if Y(i,a,x) in m) for i in range(1,s)] for a in range(1,k)]
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;t0=time.time()
+    C=greedy(g,s,t0+.3);k=len(C)+1
+    while k<=g and time.time()<t0+1. and (s-1)*(s-2)*k*g*g<3e5:
+        R=sat(g,s,k,30000)
+        if not R:break
+        C=R;k+=1
+    W=[[[i*g+(c[i]+b)%g for i in range(s)] for b in range(g)] for c in C]
+    return chk(ext(W,n,s,t0+1.7),n,s)
+```
+
+=== IDEA
+MECHANISM: In the same translation-invariant coordinates, once t columns are placed a uniformly random new column is valid with probability about prod_{pairs}(1-t/g). The expected number of valid columns is therefore E_t = g^(s-1)(1-t/g)^C(s,2), which stays >= 1 until t is about g(1-g^(-2/s)). The randomness is removed by conditional expectations: fill the new column lane by lane, most-constrained lane first (bitmask domains). At each lane, take the value that maximises the sum of log|domain| over the unassigned lanes, a proxy for the conditional count of completions, with a 400-node backtrack. Plain greedy (01) builds each week from scratch, with no symmetry and no lookahead, so it stalls far earlier.
+THEOREM (under the independence heuristic): for every g and s there is a translation-invariant schedule with k >= g(1 - c*g^(-2/s)) weeks, built deterministically one column at a time. The mark therefore tends to (1-g^(-2/s))(s-1)/s. Example: s=7, g=52 gives k about 52(1-0.323) = 35.
+Hand check, g=15, s=6: E_8 = 15^5*(7/15)^15 is about 8.1 > 1, so 9 columns are expected, giving 8/16 = 0.5 > 0.438. For g=52, s=7, E_30 = 52^6*(22/52)^21 is about 280, so at least 31 weeks, giving 30/59 = 0.51 > 0.441. For g=28, s=7, E_16 is about 9, so 17 weeks, giving 16/31 = 0.52 > 0.419.
+WEAK POINT: The C(s,2) constraints are dependent, and columns chosen greedily correlate the used-difference sets, so options may die before the product formula predicts. The log-domain score is only a proxy for the true conditional expectation.
+```python
+import random,time,math
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+pc=lambda m:bin(m).count("1")
+def build(g,s,T,e):
+    F=(1<<g)-1;rot=lambda M,x:((M<<x)|(M>>(g-x)))&F
+    P={(i,j):1 for i in range(s) for j in range(i)};N=dict(P);C=[[0]*s];cnt=[0]
+    def rec(v,D):
+        if not D:return v
+        cnt[0]+=1
+        if cnt[0]>400 or time.time()>T:return None
+        l=min(D,key=lambda m:pc(D[m]));R=[]
+        for x in range(g):
+            if D[l]>>x&1:
+                ND={};sc=random.random()*e
+                for m in D:
+                    if m==l:continue
+                    nd=D[m]&~(rot(P[m,l],x) if m>l else rot(N[l,m],x))
+                    if not nd:break
+                    ND[m]=nd;sc+=math.log(pc(nd))
+                else:R.append((sc,x,ND))
+        R.sort(key=lambda t:-t[0])
+        for _,x,ND in R:
+            w=dict(v);w[l]=x;q=rec(w,ND)
+            if q:return q
+    while time.time()<T:
+        cnt[0]=0;v=rec({0:0},{m:F&~P[m,0] for m in range(1,s)})
+        if not v:break
+        for i in range(s):
+            for j in range(i):d=(v[i]-v[j])%g;P[i,j]|=1<<d;N[i,j]|=1<<(-d%g)
+        C.append([v[i] for i in range(s)])
+    return C
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;t0=time.time();B=[];e=0
+    while time.time()<t0+1.2:
+        C=build(g,s,t0+1.2,e);e=1
+        if len(C)>len(B):B=C
+    W=[[[i*g+(c[i]+b)%g for i in range(s)] for b in range(g)] for c in B]
+    return chk(ext(W,n,s,t0+1.7),n,s)
+```
+
+=== IDEA
+MECHANISM: Add the free parameter r, the number of base groups per week. H = Z_(g/r) acts on the golfers with r*s orbits (lanes), and a week is r base groups of s lanes each, developed over H. The known lane methods (Bose, i2, i3, i4) fix r=1 without saying so, and plain greedy is r=g. With 1 < r <= 4, a lane pair spends an H-difference only in weeks where its two lanes share a base group, which is a fraction (s-1)/(rs-1) of the weeks. That lifts the r=1 cap of g weeks to (g/r)(rs-1)/(s-1), while a week is still only r*s choices, which a domain-bitmask DFS handles. Each r in {1, small divisors of g up to 4} is tried and the best kept.
+THEOREM: k weeks exist if there are k partitions of the r*s lanes into r blocks of size s, with labels f_a: lanes -> H, such that every lane pair placed in the same block in several weeks gets distinct label differences f_a(l)-f_a(m). In particular k <= (g/r)(rs-1)/(s-1), which tends to W as r grows. Golfers (l,x) and (m,y) meet in week a only if l and m share a block and y-x = f_a(m)-f_a(l).
+Hand check, g=15, s=6, r=3, H=Z_5, 18 lanes: there are 18!/(6!^3*3!)*5^18, about e^43.8, assignments per week. After t weeks a lane pair has shared a block about c = 5t/17 times, and a new week needs prod over its 45 co-blocked pairs of (1-c/5). At t=10 that leaves about e^3.9 = 50 valid weeks, so 10-11 weeks are expected, giving at least 9/16 = 0.56 > 0.438. With r=1 (Z_15) the expectation stops at about 9 weeks.
+WEAK POINT: When h = g/r is small, each lane pair has only h differences to spend. The DFS orders values at random, without the scoring of idea 2, and can stall below the first-moment prediction. Only r <= 4 is tried, to keep the per-week DFS fast.
+```python
+import random,time
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+pc=lambda m:bin(m).count("1")
+def build(g,s,r,T):
+    h=g//r;L=r*s;F=(1<<g)-1;Fh=(1<<h)-1
+    rot=lambda M,x:((M<<x)|(M>>(h-x)))&Fh
+    BM=[Fh<<(b*h) for b in range(r)]
+    P={(i,j):0 for i in range(L) for j in range(i)};N=dict(P);C=[];cnt=[0]
+    def rec(v,D,cap):
+        if not D:return v
+        cnt[0]+=1
+        if cnt[0]>300 or time.time()>T:return None
+        l=min(D,key=lambda m:pc(D[m]))
+        X=[z for z in range(g) if D[l]>>z&1];random.shuffle(X)
+        for z in X:
+            b,x=divmod(z,h);c2=cap[:];c2[b]-=1;ND={}
+            for m in D:
+                if m==l:continue
+                nd=D[m]&~((rot(P[m,l],x) if m>l else rot(N[l,m],x))<<b*h)
+                if not c2[b]:nd&=~BM[b]
+                if not nd:break
+                ND[m]=nd
+            else:
+                w=dict(v);w[l]=z;q=rec(w,ND,c2)
+                if q:return q
+    while time.time()<T:
+        cnt[0]=0;cap=[s]*r;cap[0]-=1
+        v=rec({0:0},{m:F&~P[m,0] for m in range(1,L)},cap)
+        if not v:break
+        for i in range(L):
+            for j in range(i):
+                bi,xi=divmod(v[i],h);bj,xj=divmod(v[j],h)
+                if bi==bj:d=(xi-xj)%h;P[i,j]|=1<<d;N[i,j]|=1<<(-d%h)
+        C.append(v)
+    return C
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;t0=time.time()
+    R=[1]+[r for r in range(2,5) if g%r==0][:2];bl=-1;best=(1,[])
+    for q,r in enumerate(R):
+        T=t0+1.2*(q+1)/len(R)
+        while time.time()<T:
+            C=build(g,s,r,T)
+            if len(C)>bl:bl=len(C);best=(r,C)
+    r,C=best;h=g//r;W=[]
+    for v in C:
+        wk=[]
+        for b in range(r):
+            wk+=[[l*h+(v[l]%h+t)%h for l in range(r*s) if v[l]//h==b] for t in range(h)]
+        W.append(wk)
+    return chk(ext(W,n,s,t0+1.7),n,s)
+```
+
+=== IDEA
+MECHANISM: Run a descent on the s x k difference array over Z_g (lane 0 and column 0 fixed at 0). The potential is Phi = sum over lane pairs and differences d of C(n_ij(d),2), which counts repeated differences. Each step takes an entry involved in a repeat and moves it to the value with the largest drop in Phi; the old value is then tabu for 7-11 steps, unless the move reaches Phi=0. When Phi reaches 0, the k columns are a valid schedule; the program saves them, appends a column greedily, and keeps descending. Greedy stops once E_t = g^(s-1)(1-t/g)^C(s,2) falls below 1, but the number of complete arrays, about prod_t E_t, stays above 1 much longer. The descent can repair earlier columns, which a greedy method (01, or idea 2) never revisits.
+THEOREM: Phi is a nonnegative integer, every applied move changes it by an exactly computed amount, and Phi=0 if and only if the array gives k valid weeks. The first-moment count of zero-Phi arrays, exp(sum_{t<k}[(s-1)ln g + C(s,2)ln(1-t/g)]), is positive up to k about 23 for (24,7) (W=27) and up to k near g-1 for (52,7). Wherever the descent reaches zero this beats greedy by a constant fraction of W.
+Hand check, g=24, s=7: the greedy start alone reaches 14 columns, since E_13 = 24^6*(11/24)^21 is about 15. That gives 13/26 = 0.5 > 0.423. The descent then continues toward the first-moment limit of about 22. For g=38, s=7, E_22 is about 36, so at least 23 weeks, giving 22/43 = 0.51 > 0.465.
+WEAK POINT: Near the threshold the search can stall on plateaus and local minima. Python manages only a few thousand moves per second, and the descent gets about 1.25 s. For even g there is no full g-column array (Z_g has no complete mapping), which only matters near k=g.
+```python
+import random,time
+def ext(W,n,s,T):
+    met=[set() for _ in range(n)]
+    def add(w):
+        for G in w:
+            for v in G:met[v].update(G)
+    for w in W:add(w)
+    while time.time()<T:
+        wk=None
+        for _ in range(30):
+            if time.time()>T:break
+            left=set(range(n));wk=[]
+            while left:
+                a=max(left,key=lambda v:len(met[v])+random.random());G=[a];left.remove(a)
+                c=list(left);random.shuffle(c)
+                for v in c:
+                    if len(G)==s:break
+                    if all(v not in met[u] for u in G):G.append(v)
+                if len(G)<s:wk=None;break
+                left-=set(G);wk.append(G)
+            if wk:break
+        if not wk:break
+        W.append(wk);add(wk)
+    return W
+def chk(W,n,s):
+    S=set();R=[]
+    for w in W:
+        if sorted(v for G in w for v in G)!=list(range(n)) or {len(G) for G in w}!={s}:break
+        P={(a,b) for G in w for a in G for b in G if a<b}
+        if len(P)<len(w)*s*(s-1)//2 or P&S:break
+        S|=P;R.append(w)
+    return R or [[list(range(i*s,i*s+s)) for i in range(n//s)]]
+def build(g,s,T):
+    A=[[0]*s];K=[(i,j) for i in range(1,s) for j in range(i)]
+    c={p:[0]*g for p in K}
+    for p in K:c[p][0]=1
+    best=[r[:] for r in A];phi=0;it=0;tb={}
+    def ds(a,i,x,do):
+        y=A[a][i];d=0
+        for j in range(s):
+            if j==i:continue
+            if i>j:L=c[i,j];o=(y-A[a][j])%g;w=(x-A[a][j])%g
+            else:L=c[j,i];o=(A[a][j]-y)%g;w=(A[a][j]-x)%g
+            if do:L[o]-=1;L[w]+=1
+            else:d+=L[w]-L[o]+1
+        if do:A[a][i]=x
+        return d
+    def cf(a,i):
+        return sum(c[max(i,j),min(i,j)][(A[a][max(i,j)]-A[a][min(i,j)])%g]>1 for j in range(s) if j!=i)
+    while time.time()<T:
+        if phi==0:
+            best=[r[:] for r in A]
+            if len(A)>=g:break
+            A.append([0]*s);a=len(A)-1
+            for p in K:phi+=c[p][0];c[p][0]+=1
+            for i in range(1,s):
+                x=min(range(1,g),key=lambda z:ds(a,i,z,0)+random.random())
+                phi+=ds(a,i,x,0);ds(a,i,x,1)
+            continue
+        it+=1;k=len(A)
+        for _ in range(60):
+            a=random.randrange(1,k);i=random.randrange(1,s)
+            if cf(a,i):break
+        y=A[a][i];bx=None;bd=1e9;bdd=0
+        for x in range(g):
+            if x==y:continue
+            d=ds(a,i,x,0)
+            if tb.get((a,i,x),0)>it and phi+d>0:continue
+            e=d+random.random()*.5
+            if e<bd:bd=e;bx=x;bdd=d
+        if bx is None:continue
+        phi+=bdd;ds(a,i,bx,1);tb[a,i,y]=it+7+random.randrange(5)
+    return best
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;t0=time.time()
+    C=build(g,s,t0+1.25)
+    W=[[[i*g+(c[i]+b)%g for i in range(s)] for b in range(g)] for c in C]
+    return chk(ext(W,n,s,t0+1.7),n,s)
+```

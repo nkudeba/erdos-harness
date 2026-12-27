@@ -1,0 +1,454 @@
+=== IDEA
+MECHANISM: i5 (all primitive integer vectors of max-norm <= h, i.e. the cube [-h,h]^3) and i7 (the affine box plus the rich points at infinity it adds by itself) are the same object: lattice points of a box [-h1,h1]x[-h2,h2]x[0,h3] in Z^3 reduced mod p. i5 is h1=h2=h3. i7's centred box with its directions is h3=1, because the z=0 slice holds exactly the small directions. Freeing h3 to 2 and 3 gives new seeds that neither covers: a box glued to its homothetic copies at scale 1/2 and 1/3, i.e. nested Farey grids that share every rich direction. Each seed then gets the exact alternation and a short Metropolis polish. For q=p^e the same rule gives the subfield subplane PG(2,p): for example PG(2,3) in PG(2,27), or the Baer PG(2,5) in PG(2,25).
+THEOREM: For q=p^e and every k < q^2/2: z(q^2+q+1-k;2,2) >= (q+1)(q^2+q+1-2k) + max over (h1,h2,h3) of I_k(B), where I_k(B) is the top-k completion by alternation of the reduced box B(h1,h2,h3). Conjecture: for prime q and q < k < 8q the maximum is reached with h3 >= 2.
+WEAK POINT: By hand I can only show that the family contains the i5 and i7 seeds (h3=1, and h1=h2=h3), so it never does worse than they do. I did not finish a hand count showing a strict gain on 152 (k=31, best I about 154) or 158. The first-order count of Szemeredi-Trotter type is k^{4/3} for every shape, so any gain is in the constant and in mod-p wrap-around. It gives nothing for p=2 (q=32, so not 1055, where 3 incidences is already the maximum for k=2).
+```python
+import itertools,time,random,math,heapq
+def ppw(q):
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ h=0;r=q
+ while r%p==0:r//=p;h+=1
+ return(p,h)if r==1 else None
+def field(q,p,h):
+ dig=lambda a:[a//p**i%p for i in range(h)]
+ num=lambda d:sum(v*p**i for i,v in enumerate(d))
+ A=[[num([(u+w)%p for u,w in zip(dig(a),dig(b))])for b in range(q)]for a in range(q)]
+ for c in itertools.product(range(p),repeat=h):
+  if c[0]==0:continue
+  def nx(a,c=c):
+   d=dig(a);t=d[-1];e=[0]+d[:-1]
+   return num([(e[i]-t*c[i])%p for i in range(h)])
+  a=nx(1);j=1
+  while a!=1 and j<q:a=nx(a);j+=1
+  if j==q-1:break
+ ex=[1]*(q-1)
+ for i in range(1,q-1):ex[i]=nx(ex[i-1])
+ lg=[0]*q
+ for i,v in enumerate(ex):lg[v]=i
+ M=[[0 if a*b==0 else ex[(lg[a]+lg[b])%(q-1)]for b in range(q)]for a in range(q)]
+ return A,M,ex,lg
+def tools(Ls,N):
+ PL=[[]for _ in range(N)]
+ for i,l in enumerate(Ls):
+  for v in l:PL[v].append(i)
+ R=range(N);top=lambda k,c:heapq.nlargest(k,R,key=c.__getitem__)
+ def climb(S,k):
+  d=[0]*N
+  for v in S:
+   for l in PL[v]:d[l]+=1
+  L=top(k,d);b=(-1,0,0)
+  for _ in range(40):
+   c=[0]*N
+   for l in L:
+    for v in Ls[l]:c[v]+=1
+   P=top(k,c);d=[0]*N
+   for v in P:
+    for l in PL[v]:d[l]+=1
+   L=top(k,d);J=sum(d[l]for l in L)
+   if J<=b[0]:break
+   b=(J,P,L)
+  return b
+ def anneal(b,te):
+  I,P,L=b;P=list(P);L=list(L);k=len(P);iP=[0]*N;iL=[0]*N;c=[0]*N;d=[0]*N
+  for v in P:
+   iP[v]=1
+   for l in PL[v]:d[l]+=1
+  for l in L:
+   iL[l]=1
+   for v in Ls[l]:c[v]+=1
+  B=(I,P[:],L[:]);t0=time.time();it=0;Tm=.7;rr=random.random;ri=random.randrange
+  while 1:
+   it+=1
+   if it&127==0:
+    f=(time.time()-t0)/max(te-t0,1e-9)
+    if f>=1:break
+    Tm=.7-.67*f
+   S,O,F,G,s,o,z=(P,L,Ls,PL,c,d,iP)if it&1 else(L,P,PL,Ls,d,c,iL)
+   w=random.choice(F[O[ri(k)]])
+   if z[w]:continue
+   i=ri(k);j=ri(k)
+   if s[S[j]]<s[S[i]]:i=j
+   u=S[i];D=s[w]-s[u]
+   if D>=0 or rr()<math.exp(D/Tm):
+    z[u]=0;z[w]=1;S[i]=w;I+=D
+    for y in G[u]:o[y]-=1
+    for y in G[w]:o[y]+=1
+    if I>B[0]:B=(I,P[:],L[:])
+  return climb(B[1],k)
+ def out(b):
+  sp=set(b[1]);sl=set(b[2]);ix={}
+  for v in R:
+   if v not in sp:ix[v]=len(ix)
+  return[[ix[v]for v in Ls[l]if v in ix]for l in R if l not in sl]
+ return climb,anneal,out
+def solve(x):
+ T=time.time();n=x["n"];q=2
+ while q*q+q+1<n or not ppw(q):q+=1
+ p,h=ppw(q);A,M,ex,lg=field(q,p,h);N=q*q+q+1;Q=q*q;k=N-n
+ Ls=[[Q+m for m in range(q+1)]]+[[c*q+y for y in range(q)]+[Q+q]for c in range(q)]
+ Ls+=[[t*q+A[M[m][t]][b]for t in range(q)]+[Q+m]for m in range(q)for b in range(q)]
+ climb,anneal,out=tools(Ls,N);iv=lambda a:ex[-lg[a]%(q-1)]
+ def pt(X,Y,Z):
+  X%=p;Y%=p;Z%=p
+  if Z:Z=iv(Z);return M[X][Z]*q+M[Y][Z]
+  if X:return Q+M[Y][iv(X)]
+  return Q+q if Y else-1
+ sd=[]
+ for g in(1,2,3):
+  for e in range(1,p//2+1):
+   for f in(e,e+1,e+2):
+    if k/2<=(2*e+1)*(2*f+1)*(g+.5)*.6<=3*k and 2*f<p:sd.append({pt(X,Y,Z)for Z in range(g+1)for X in range(-e,e+1)for Y in range(-f,f+1)if math.gcd(math.gcd(X,Y),Z)==1 and(Z or Y>0 or Y==0<X)}-{-1})
+ sd+=[[u*q+v for u in range(a)for v in range(b)]for a in range(2,q+1)for b in(a,a+1)if b<=q and k<=3*a*b and a*b<=2*k+q]
+ best=(-1,0,0)
+ for S in sd:
+  if time.time()-T>.8:break
+  r=climb(S,k)
+  if r[0]>best[0]:best=r
+ if best[0]<0:best=climb(range(q),k)
+ if time.time()<T+1.45:best=anneal(best,T+1.45)
+ return out(best)
+```
+
+=== IDEA
+MECHANISM: This imports Bohr sets from additive combinatorics. The code is the planar difference set D, a perfect Sidon set in Z_N whose translates are the lines, and the characters x -> e(tx/N) are its multipliers. i2's best truncation is a rank-1 Bohr set {x : tx mod N in [0,w)}, but i2 deletes the same window for the lines and never re-picks them. Here the point set is a Bohr set of rank 1 (window w in {k, 1.5k, 2k}) or rank 2 (two windows for the two top multiplier classes, which can carry more structure than one interval). The lines are re-chosen by the exact LP rule, and a Metropolis polish follows, all inside the Singer circulant. Multiplier classes are taken mod <p,-1>, so no class is scored twice.
+THEOREM: z(N-k;2,2) >= (q+1)(N-2k) + max over Bohr sets B of rank <= 2 in Z_N of sum over the k richest translates of D of |(D+i) ∩ B|. This is at least i2's sum_d max(0, k-|td-s|), since i2's lines are one admissible choice of k lines.
+WEAK POINT: By hand, n=1055 (k=2) reaches 3 incidences. That equals i2 and is the maximum, so there is no gain there. The scoring of the multiplier classes is one-dimensional, and the rank-2 windows are centred blindly. The spectrum of D is flat (|D^(t)| = sqrt(q)), so a second frequency may add no structure and the method then falls back to i2 plus the polish. I have no hand-verified strict gain.
+```python
+import itertools,time,random,math,heapq,bisect
+def ppw(q):
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ h=0;r=q
+ while r%p==0:r//=p;h+=1
+ return(p,h)if r==1 else None
+def field(q,p,h):
+ dig=lambda a:[a//p**i%p for i in range(h)]
+ num=lambda d:sum(v*p**i for i,v in enumerate(d))
+ A=[[num([(u+w)%p for u,w in zip(dig(a),dig(b))])for b in range(q)]for a in range(q)]
+ for c in itertools.product(range(p),repeat=h):
+  if c[0]==0:continue
+  def nx(a,c=c):
+   d=dig(a);t=d[-1];e=[0]+d[:-1]
+   return num([(e[i]-t*c[i])%p for i in range(h)])
+  a=nx(1);j=1
+  while a!=1 and j<q:a=nx(a);j+=1
+  if j==q-1:break
+ ex=[1]*(q-1)
+ for i in range(1,q-1):ex[i]=nx(ex[i-1])
+ lg=[0]*q
+ for i,v in enumerate(ex):lg[v]=i
+ M=[[0 if a*b==0 else ex[(lg[a]+lg[b])%(q-1)]for b in range(q)]for a in range(q)]
+ return A,M
+def singer(q,A,M):
+ N=q*q+q+1;R=range(q)
+ for a in R:
+  for b in R:
+   for c in range(1,q):
+    if any(M[M[t][t]][t]==A[A[M[a][M[t][t]]][M[b][t]]][c]for t in R):continue
+    v=(1,0,0);D=[0]
+    for i in range(1,N+1):
+     c0,c1,c2=v;v=(M[c2][c],A[c0][M[c2][b]],A[c1][M[c2][a]])
+     if v[1]==v[2]==0:break
+     if v[2]==0:D.append(i)
+    if i==N:return D
+def tools(Ls,N):
+ PL=[[]for _ in range(N)]
+ for i,l in enumerate(Ls):
+  for v in l:PL[v].append(i)
+ R=range(N);top=lambda k,c:heapq.nlargest(k,R,key=c.__getitem__)
+ def climb(S,k):
+  d=[0]*N
+  for v in S:
+   for l in PL[v]:d[l]+=1
+  L=top(k,d);b=(-1,0,0)
+  for _ in range(40):
+   c=[0]*N
+   for l in L:
+    for v in Ls[l]:c[v]+=1
+   P=top(k,c);d=[0]*N
+   for v in P:
+    for l in PL[v]:d[l]+=1
+   L=top(k,d);J=sum(d[l]for l in L)
+   if J<=b[0]:break
+   b=(J,P,L)
+  return b
+ def anneal(b,te):
+  I,P,L=b;P=list(P);L=list(L);k=len(P);iP=[0]*N;iL=[0]*N;c=[0]*N;d=[0]*N
+  for v in P:
+   iP[v]=1
+   for l in PL[v]:d[l]+=1
+  for l in L:
+   iL[l]=1
+   for v in Ls[l]:c[v]+=1
+  B=(I,P[:],L[:]);t0=time.time();it=0;Tm=.7;rr=random.random;ri=random.randrange
+  while 1:
+   it+=1
+   if it&127==0:
+    f=(time.time()-t0)/max(te-t0,1e-9)
+    if f>=1:break
+    Tm=.7-.67*f
+   S,O,F,G,s,o,z=(P,L,Ls,PL,c,d,iP)if it&1 else(L,P,PL,Ls,d,c,iL)
+   w=random.choice(F[O[ri(k)]])
+   if z[w]:continue
+   i=ri(k);j=ri(k)
+   if s[S[j]]<s[S[i]]:i=j
+   u=S[i];D=s[w]-s[u]
+   if D>=0 or rr()<math.exp(D/Tm):
+    z[u]=0;z[w]=1;S[i]=w;I+=D
+    for y in G[u]:o[y]-=1
+    for y in G[w]:o[y]+=1
+    if I>B[0]:B=(I,P[:],L[:])
+  return climb(B[1],k)
+ def out(b):
+  sp=set(b[1]);sl=set(b[2]);ix={}
+  for v in R:
+   if v not in sp:ix[v]=len(ix)
+  return[[ix[v]for v in Ls[l]if v in ix]for l in R if l not in sl]
+ return climb,anneal,out
+def solve(x):
+ T=time.time();n=x["n"];q=2
+ while q*q+q+1<n or not ppw(q):q+=1
+ p,h=ppw(q);A,M=field(q,p,h);D=singer(q,A,M);N=q*q+q+1;k=N-n
+ climb,anneal,out=tools([[(d+i)%N for d in D]for i in range(N)],N);sc=[];sn=set()
+ for t in range(1,N):
+  if time.time()-T>.4:break
+  if t in sn or math.gcd(t,N)>1:continue
+  z=t
+  while z not in sn:sn|={z,N-z};z=z*p%N
+  E=sorted(t*d%N for d in D);X=[e-N for e in E]+E+[e+N for e in E]
+  sc.append((max(sum(k-abs(e-s)for e in X[bisect.bisect_right(X,s-k):bisect.bisect_left(X,s+k)])for s in E),t))
+ sc.sort(reverse=True);F=[t for v,t in sc[:6]]
+ sd=[{j*pow(t,-1,N)%N for j in range(min(w,N))}for t in F for w in(k,3*k//2,2*k)]
+ for i,a in enumerate(F[:4]):
+  for b in F[i+1:4]:
+   for r in(1,2,3):
+    w=int((r*k*N)**.5)+1
+    sd.append({y for y in range(N)if(a*y+w//2)%N<w and(b*y+w//2)%N<w})
+ best=(-1,0,0)
+ for S in sd:
+  if time.time()-T>.85:break
+  if S:
+   r=climb(S,k)
+   if r[0]>best[0]:best=r
+ if best[0]<0:best=climb(range(k),k)
+ if time.time()<T+1.45:best=anneal(best,T+1.45)
+ return out(best)
+```
+
+=== IDEA
+MECHANISM: Three choices every method makes without argument: (a) it ends with a monotone block-coordinate ascent (the exact alternation), (b) it changes points and lines in separate steps, never together, and (c) it accepts no move that loses even one incidence. i4 to i8 all stop at the same wall, which may be a fixed point of the alternation rather than the true maximum. A fixed point is not stable under a joint swap: if c[u']=c[u], d[l']=d[l], u' is on l', u is on l, u is off l' and u' is off l, then swapping both gains +2, and the alternation cannot see this. Reversing (a) and (c): Metropolis single swaps along incidences (a point on a deleted line, a line through a deleted point), cooling from T=0.7, with one reheat. The polish starts from i7's best box, and its endpoint is put through the exact alternation once more, so the result is never below i7.
+THEOREM: Let I*(k,q) be the maximum number of incidences among k points and k lines of PG(2,q). Then z(N-k;2,2) >= (q+1)(N-2k) + I*(k,q). Conjecture: for k > q the fixed points of the alternation from boxes fall short of I*(k,q), and the polish closes part of that gap.
+WEAK POINT: Where the wall is the true optimum, nothing can be gained. n=171 (k=12) is very likely one such case: by my count the Hesse/torus structures give 42, which matches the best known mark. The gains have to come from the large-k instances (152, 158, 423, 465, 473, 1166). There Python manages about 10^5 moves a second and k*q is large, so the polish may be too short for n >= 1000. This is a search, but the moves are local, so its cost does not depend on n.
+```python
+import itertools,time,random,math,heapq
+def ppw(q):
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ h=0;r=q
+ while r%p==0:r//=p;h+=1
+ return(p,h)if r==1 else None
+def field(q,p,h):
+ dig=lambda a:[a//p**i%p for i in range(h)]
+ num=lambda d:sum(v*p**i for i,v in enumerate(d))
+ A=[[num([(u+w)%p for u,w in zip(dig(a),dig(b))])for b in range(q)]for a in range(q)]
+ for c in itertools.product(range(p),repeat=h):
+  if c[0]==0:continue
+  def nx(a,c=c):
+   d=dig(a);t=d[-1];e=[0]+d[:-1]
+   return num([(e[i]-t*c[i])%p for i in range(h)])
+  a=nx(1);j=1
+  while a!=1 and j<q:a=nx(a);j+=1
+  if j==q-1:break
+ ex=[1]*(q-1)
+ for i in range(1,q-1):ex[i]=nx(ex[i-1])
+ lg=[0]*q
+ for i,v in enumerate(ex):lg[v]=i
+ M=[[0 if a*b==0 else ex[(lg[a]+lg[b])%(q-1)]for b in range(q)]for a in range(q)]
+ return A,M,ex,lg
+def tools(Ls,N):
+ PL=[[]for _ in range(N)]
+ for i,l in enumerate(Ls):
+  for v in l:PL[v].append(i)
+ R=range(N);top=lambda k,c:heapq.nlargest(k,R,key=c.__getitem__)
+ def climb(S,k):
+  d=[0]*N
+  for v in S:
+   for l in PL[v]:d[l]+=1
+  L=top(k,d);b=(-1,0,0)
+  for _ in range(40):
+   c=[0]*N
+   for l in L:
+    for v in Ls[l]:c[v]+=1
+   P=top(k,c);d=[0]*N
+   for v in P:
+    for l in PL[v]:d[l]+=1
+   L=top(k,d);J=sum(d[l]for l in L)
+   if J<=b[0]:break
+   b=(J,P,L)
+  return b
+ def anneal(b,te):
+  I,P,L=b;P=list(P);L=list(L);k=len(P);iP=[0]*N;iL=[0]*N;c=[0]*N;d=[0]*N
+  for v in P:
+   iP[v]=1
+   for l in PL[v]:d[l]+=1
+  for l in L:
+   iL[l]=1
+   for v in Ls[l]:c[v]+=1
+  B=(I,P[:],L[:]);t0=time.time();it=0;Tm=.7;rr=random.random;ri=random.randrange
+  while 1:
+   it+=1
+   if it&127==0:
+    f=(time.time()-t0)/max(te-t0,1e-9)
+    if f>=1:break
+    Tm=.7-.67*f
+   S,O,F,G,s,o,z=(P,L,Ls,PL,c,d,iP)if it&1 else(L,P,PL,Ls,d,c,iL)
+   w=random.choice(F[O[ri(k)]])
+   if z[w]:continue
+   i=ri(k);j=ri(k)
+   if s[S[j]]<s[S[i]]:i=j
+   u=S[i];D=s[w]-s[u]
+   if D>=0 or rr()<math.exp(D/Tm):
+    z[u]=0;z[w]=1;S[i]=w;I+=D
+    for y in G[u]:o[y]-=1
+    for y in G[w]:o[y]+=1
+    if I>B[0]:B=(I,P[:],L[:])
+  return climb(B[1],k)
+ def out(b):
+  sp=set(b[1]);sl=set(b[2]);ix={}
+  for v in R:
+   if v not in sp:ix[v]=len(ix)
+  return[[ix[v]for v in Ls[l]if v in ix]for l in R if l not in sl]
+ return climb,anneal,out
+def solve(x):
+ T=time.time();n=x["n"];q=2
+ while q*q+q+1<n or not ppw(q):q+=1
+ p,h=ppw(q);A,M,ex,lg=field(q,p,h);N=q*q+q+1;Q=q*q;k=N-n
+ Ls=[[Q+m for m in range(q+1)]]+[[c*q+y for y in range(q)]+[Q+q]for c in range(q)]
+ Ls+=[[t*q+A[M[m][t]][b]for t in range(q)]+[Q+m]for m in range(q)for b in range(q)]
+ climb,anneal,out=tools(Ls,N);best=(-1,0,0)
+ for a in range(2,q+1):
+  for b in(a,a+1):
+   if b<=q and k<=3*a*b and a*b<=2*k+q and time.time()-T<.6:
+    r=climb([u*q+v for u in range(a)for v in range(b)],k)
+    if r[0]>best[0]:best=r
+ if best[0]<0:best=climb(range(q),k)
+ e=T+1.45;m=time.time();m+=(e-m)*.6
+ if m<e:best=anneal(anneal(best,m),e)
+ return out(best)
+```
+
+=== IDEA
+MECHANISM: Local to global. First settle a half-size piece: the best (k/2)x(k/2) configuration C from boxes plus alternation. Then glue two copies of it. Two independent copies would each pay for their own points at infinity and share no line: that is the obstruction. The free choice that removes it is a dilatation g: (x,y) -> (lam*x+s, lam*y+u), with lam in {1, -1, 2, 1/2, 3, 1/3} and small translations (s,u). Every dilatation fixes the line at infinity pointwise, so C and gC share all their deleted directions. g maps each parallel class to itself, so the rich lines of the two copies sit in the same pencils, and a suitable (lam,s,u) makes many of those lines coincide. The union seeds the alternation for the full k. The k-box baseline and a Metropolis polish are kept.
+THEOREM: Let C be a (k/2)x(k/2) configuration whose points at infinity are Delta. Then for some dilatation g the top-k completion of C ∪ gC has at least 2*I(C) - |Delta|*(lines lost) + (incidences of shared lines) incidences, and z(N-k;2,2) >= (q+1)(N-2k) + max over g of I_k(C ∪ gC).
+WEAK POINT: Homothetic copies about the box centre reproduce part of idea 1's nested grids, so the genuinely new members are the off-centre and negative-ratio gluings. By hand, for n=171 (k=12, half 6) the glued seeds reach at best the 42 of the Hesse-type structure, so there is no gain there. Any strict gain has to come from large k, where two half-boxes sharing about 6 directions save about 6 deletions. This is unverified, and the gluing loop may also run out of time for n >= 1000.
+```python
+import itertools,time,random,math,heapq
+def ppw(q):
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ h=0;r=q
+ while r%p==0:r//=p;h+=1
+ return(p,h)if r==1 else None
+def field(q,p,h):
+ dig=lambda a:[a//p**i%p for i in range(h)]
+ num=lambda d:sum(v*p**i for i,v in enumerate(d))
+ A=[[num([(u+w)%p for u,w in zip(dig(a),dig(b))])for b in range(q)]for a in range(q)]
+ for c in itertools.product(range(p),repeat=h):
+  if c[0]==0:continue
+  def nx(a,c=c):
+   d=dig(a);t=d[-1];e=[0]+d[:-1]
+   return num([(e[i]-t*c[i])%p for i in range(h)])
+  a=nx(1);j=1
+  while a!=1 and j<q:a=nx(a);j+=1
+  if j==q-1:break
+ ex=[1]*(q-1)
+ for i in range(1,q-1):ex[i]=nx(ex[i-1])
+ lg=[0]*q
+ for i,v in enumerate(ex):lg[v]=i
+ M=[[0 if a*b==0 else ex[(lg[a]+lg[b])%(q-1)]for b in range(q)]for a in range(q)]
+ return A,M,ex,lg
+def tools(Ls,N):
+ PL=[[]for _ in range(N)]
+ for i,l in enumerate(Ls):
+  for v in l:PL[v].append(i)
+ R=range(N);top=lambda k,c:heapq.nlargest(k,R,key=c.__getitem__)
+ def climb(S,k):
+  d=[0]*N
+  for v in S:
+   for l in PL[v]:d[l]+=1
+  L=top(k,d);b=(-1,0,0)
+  for _ in range(40):
+   c=[0]*N
+   for l in L:
+    for v in Ls[l]:c[v]+=1
+   P=top(k,c);d=[0]*N
+   for v in P:
+    for l in PL[v]:d[l]+=1
+   L=top(k,d);J=sum(d[l]for l in L)
+   if J<=b[0]:break
+   b=(J,P,L)
+  return b
+ def anneal(b,te):
+  I,P,L=b;P=list(P);L=list(L);k=len(P);iP=[0]*N;iL=[0]*N;c=[0]*N;d=[0]*N
+  for v in P:
+   iP[v]=1
+   for l in PL[v]:d[l]+=1
+  for l in L:
+   iL[l]=1
+   for v in Ls[l]:c[v]+=1
+  B=(I,P[:],L[:]);t0=time.time();it=0;Tm=.7;rr=random.random;ri=random.randrange
+  while 1:
+   it+=1
+   if it&127==0:
+    f=(time.time()-t0)/max(te-t0,1e-9)
+    if f>=1:break
+    Tm=.7-.67*f
+   S,O,F,G,s,o,z=(P,L,Ls,PL,c,d,iP)if it&1 else(L,P,PL,Ls,d,c,iL)
+   w=random.choice(F[O[ri(k)]])
+   if z[w]:continue
+   i=ri(k);j=ri(k)
+   if s[S[j]]<s[S[i]]:i=j
+   u=S[i];D=s[w]-s[u]
+   if D>=0 or rr()<math.exp(D/Tm):
+    z[u]=0;z[w]=1;S[i]=w;I+=D
+    for y in G[u]:o[y]-=1
+    for y in G[w]:o[y]+=1
+    if I>B[0]:B=(I,P[:],L[:])
+  return climb(B[1],k)
+ def out(b):
+  sp=set(b[1]);sl=set(b[2]);ix={}
+  for v in R:
+   if v not in sp:ix[v]=len(ix)
+  return[[ix[v]for v in Ls[l]if v in ix]for l in R if l not in sl]
+ return climb,anneal,out
+def solve(x):
+ T=time.time();n=x["n"];q=2
+ while q*q+q+1<n or not ppw(q):q+=1
+ p,h=ppw(q);A,M,ex,lg=field(q,p,h);N=q*q+q+1;Q=q*q;k=N-n
+ Ls=[[Q+m for m in range(q+1)]]+[[c*q+y for y in range(q)]+[Q+q]for c in range(q)]
+ Ls+=[[t*q+A[M[m][t]][b]for t in range(q)]+[Q+m]for m in range(q)for b in range(q)]
+ climb,anneal,out=tools(Ls,N);iv=lambda a:ex[-lg[a]%(q-1)]
+ def bx(kk,tl):
+  b=(-1,0,0)
+  for a in range(2,q+1):
+   for c in(a,a+1):
+    if c<=q and kk<=3*a*c and a*c<=2*kk+q and time.time()<tl:
+     r=climb([u*q+v for u in range(a)for v in range(c)],kk)
+     if r[0]>b[0]:b=r
+  return b if b[0]>=0 else climb(range(q),kk)
+ best=bx(k,T+.4);H=bx((k+1)//2,T+.6);Pa=[v for v in H[1]if v<Q]
+ Lm={1,[b for b in range(q)if A[1][b]==0][0]}|{f(r%p)for r in(2,3)if r%p for f in(int,iv)}
+ for l in Lm:
+  for s in range(4):
+   for u in range(4):
+    if time.time()<T+.9:
+     r=climb(set(H[1])|{A[M[l][v//q]][s]*q+A[M[l][v%q]][u]for v in Pa},k)
+     if r[0]>best[0]:best=r
+ if time.time()<T+1.45:best=anneal(best,T+1.45)
+ return out(best)
+```

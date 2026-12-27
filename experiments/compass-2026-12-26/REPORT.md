@@ -68,9 +68,116 @@ ideas complete. Nothing is left for feedback to improve, so the two arms cannot 
 
 **So Test B says nothing yet about problem 3.** It needs problems where a first round does not settle everything: planted problems written
 to resist a first idea, or real record problems (where the compass applies but the answer is unknown). The prediction stays on record.
+The second try, on seven real problems, is the next section.
 
 **A wording flaw it exposed.** An idea that settles everything after an earlier idea already did reads "SAME WALL ... same wall as i1".
 It should read "settles all, like i1". The code was frozen for the test and is left as it is until the results are in.
+
+### Test B, second try: real problems (`testB2/`; predictions in `PREDICTIONS-B2.md`, written before any pack existed)
+
+**Set-up.**
+- **Problems.** Seven problems where nobody knows a short complete answer, each with an exact checker and a graded mark: Hadamard
+  matrices, mutually orthogonal Latin squares, social golfers, covering arrays of strength 2, graceful labellings of random trees,
+  Zarankiewicz grids, and sets with no 3-term progression.
+- **Packs.** Agents built them to `testB2/tools/BUILD-SPEC.md` (`testB2/packs`), and every one passed the gate.
+- **Hidden notes.** The builders' notes on stronger methods in the literature (`testB2/key`) were never shown to a proposer.
+- **Rounds.** Round 1 (four ideas, lenses 0-3) was shared by both arms. Each arm then had rounds 2 and 3, four ideas each:
+  - the guided arm saw the board, the readings and the best programs;
+  - the unguided arm got the first brief again.
+- **Proposers.** One agent per brief, no tools, the same model in both arms.
+- **Count.** 28 shared first ideas and 112 later ones; 111 were measured.
+- **Measure.** Each arm's best program by training coverage, then its held-out gain as a share of what the known methods leave. A
+  difference under 0.02 is a tie.
+
+**The screen** admitted all 7. The mean training leftover after round 1 was 0.45 to 0.66, so unlike the first try no first idea came
+near settling a problem.
+
+**Result: guided 2 wins, 4 ties, 1 loss.** Held-out gain of each arm's best program (the round it came from in brackets):
+
+| problem | round 1's best | guided | unguided | result |
+|---|---|---|---|---|
+| no 3-term progression | 0.003 | 0.068 (2) | 0.015 (2) | guided |
+| Hadamard | 0.125 | 0.438 (3) | 0.125 (1) | guided |
+| social golfers | 0.023 | 0.308 (2) | 0.619 (3) | unguided |
+| graceful trees | 0.033 | 0.033 (1) | 0.033 (1) | tie |
+| Zarankiewicz | 0.188 | 0.186 (3) | 0.178 (2) | tie |
+| covering arrays | 0.092 | 0.092 (1) | 0.074 (3) | tie (0.018) |
+| Latin squares | 0.237 | 0.237 (1) | 0.238 (2) | tie |
+
+Sign test on the three untied problems: p = 0.5. **This is no evidence either way that the readings help.** Per-idea readings and gains
+are in `testB2/ideas-all.json`; the briefs, answers and finals are in `testB2/answers`.
+
+**What it says about problem 3 (new ideas).**
+- **The pre-registered pick.** On 3 of 7 problems a later round's best program beat the first round on held-out sizes by 0.02 or more:
+  guided on 3 (progression-free, Hadamard, golfers), unguided on 1 (golfers).
+- **Any later idea.** Counting every later idea, not only the one training coverage picked, the number is 5: graceful trees (guided 0.094,
+  unguided 0.058, against 0.033) and covering arrays (guided 0.118 against 0.092) join. So training coverage often picks the wrong idea.
+- **Large jumps.** On golfers both arms went far past round 1. The unguided arm's "displacement" idea closes 62% of the room: copies of
+  an affine plane, with the leftover players moved into its groups.
+- **No gain.** On Zarankiewicz and Latin squares nothing among 16 later ideas beat round 1 by 0.02 in either arm. Every later
+  Zarankiewicz idea in both arms reached the same wall as round 1.
+
+**How the guided wins happened** (read from the answers):
+- **No 3-term progression.** The guided proposer read that the round-1 program settled less than its plan said, and saw why: blocks
+  it planned on were not found in time, and it fell back silently to the ternary block. Its fix is the win: search the blocks first,
+  and plan only with what was found.
+- **Hadamard.** The guided arm extended its parent program, round after round:
+  - round 2 added Turyn's Williamson family and an order-12 array, for a gain of 0.25;
+  - round 3 added Golay's primitive pair of length 26, for 0.438.
+
+  The unguided arm proposed similar constructions from scratch. Each was narrow, and none beat round 1's coverage.
+- **The loss, golfers.** The guided arm refined its round-2 program in round 3 and stayed at 0.31, while the unguided arm's fresh idea
+  reached 0.62. Seeing the parents may pull a proposer toward them.
+- **A confound.** The arms differ in two things at once, the readings and the parent programs, so this test cannot say which one helped.
+
+**Is "warmer" a useful signal on real problems?**
+- **When it fires.** Of the 111 measured later ideas, 18 read WARMER, and 10 of those (56%) beat round 1 on held-out sizes. Of the
+  93 with another reading, 10 did (11%). So the reading carries information.
+- **What it misses.** It misses half the real advances. Most misses refine an idea that already read WARMER: the reading credits only
+  the first idea to settle an instance.
+- **Calibration faults.** Two misses were calibration faults, both on Hadamard, which has few orders per size. The best program of the
+  whole test (2 new orders, 25% of what was left) read COLD.
+
+**Defects found.**
+- **The COLD threshold.** It does not scale with the number of instances, so a program that settles 2 of 8 orders left reads COLD.
+- **No fallback.** The guided Latin-squares proposer chose SAT and exact searches in rounds 2 and 3. Seven of its eight programs scored
+  0-6%, because they ran out of time and returned nothing. Briefs should require the parent's answer as a fallback, or the harness
+  should supply one.
+- **Hand estimates are unreliable.** Proposers routinely claimed, by hand, to beat the best mark, and most did not when run. For
+  example, a Zarankiewicz claim of 0.67 scored 0. Only the run counts.
+- **The sandbox worked.** One program used `__import__` and was refused, as designed.
+
+**Deviations from the protocol.**
+- **Round 1 was measured once.** These are time-limited random searches, and the same program measured twice differed by up to 0.006
+  in held-out gain. From the second problem on, round 1 was measured in the guided arm and copied to the unguided one, so both arms
+  start identical. Graceful trees was measured in both arms and then copied.
+- **One brief was rerun.** The guided Latin-squares round-3 proposer hit the 128k output-token cap twice without writing anything. The
+  third try added one sentence: keep the reasoning short and write the file early. Its ideas scored 0-4%.
+
+**The predictions.**
+- *The screen admits 6 of 7.* Wrong: all 7.
+- *Guided wins 4, ties 1, loses 1.* Wrong: 2, 4 and 1 on seven problems.
+- *The guided arm's best program comes from round 2 or 3 on at least 4 problems.* Right, on 4.
+- *The unguided arm's does on at most 3.* Wrong: 5.
+  - That measure was a poor one. A later idea becomes "best" by a hair of training coverage while doing nothing on held-out sizes:
+    Zarankiewicz, covering arrays and Latin squares.
+- *No program beats a record in the literature.* Not contradicted, but only partly checked:
+  - no program settled every instance of any problem;
+  - Hadamard drew none of the orders with no known matrix (668, 716, 892, ...), so no record was possible there;
+  - progression-free sets, golfers, Zarankiewicz and graceful trees have no published tables at these sizes;
+  - covering arrays (Colbourn's tables) and Latin squares (the Handbook's table) were not compared instance by instance.
+
+**Cost.** 37 proposer runs, each about 140-210k tokens, so about 6-7 million tokens in all. Weekly usage went from 54% to 66%.
+
+**So.**
+- **The search sometimes finds better ideas.** On real problems, some later idea beat the first one on held-out sizes on 5 of 7
+  problems. On 3 of them the arm's pick did.
+- **Whether the readings help is not settled:** 2 wins, 1 loss, 4 ties.
+- **What a deciding test needs:**
+  - about 15 untied problems;
+  - more rounds per arm;
+  - the two factors split: readings without parents, and parents without readings;
+  - a pick that does not trust training coverage alone.
 
 ### Applicability: how many open Erdős problems can it measure? (`applicability.md`)
 
@@ -94,4 +201,5 @@ deductive loop, and rungs judged in the build track.
 - It fits problems whose progress can be stated as instances with checkable certificates. How many open problems that is: see
   "Applicability".
 - A recipe that settles everything measured is a conjecture with evidence, never a proof.
-- The test problems were written by an agent with planted solutions, so a solution exists and is short. Open problems need not have one.
+- Test A's problems and Test B's first try were written by an agent with planted solutions, so a solution exists and is short. Open
+  problems need not have one. Test B's second try used real problems, but only seven, and found no clear effect of the readings.

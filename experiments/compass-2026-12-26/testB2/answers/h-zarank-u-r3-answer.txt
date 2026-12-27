@@ -1,0 +1,266 @@
+=== IDEA
+MECHANISM: Greedy and plane-fill are both "core plus completion", with an empty core or PG(2,p). The construction that has both as special cases fills the leftover e by e corner with the same construction, recursively, instead of greedily. It lines the two strips up with a flag X on m: new rows take distinct lines through X other than m, and new columns take distinct points of m other than X. No such point lies on such a line, so the dense recursive corner never conflicts with the strips. Hand check for n=423: p=19, N=381, e=42. E(42) >= 31*6+5+5+E(11) and E(11) >= 7*3+2+2+4 = 29, so E(42) >= 225. Then E(423) >= 381*20+19+19+225 = 7883 against B=8903, a mark of at least 0.230, above the best 0.221, before any greedy completion.
+THEOREM: For every prime power q with N=q^2+q+1 <= n and e=n-N: z(n;2,2) >= N(q+1) + 2*min(e,q) + z(e;2,2). Applied recursively it gives a lower bound that is explicit for every n.
+WEAK POINT: It only beats plane-fill when e is large enough for the recursive corner to matter, and the strips cover at most p new rows and columns. When n is just below the next plane, shrinking that plane is far better (n=171, 1055).
+```python
+import random,time
+def isp(p):return p>1 and all(p%k for k in range(2,int(p**.5)+1))
+def singer(q):
+ N=q*q+q+1
+ while 1:
+  u,v,w=random.randrange(q),random.randrange(q),random.randrange(1,q)
+  a,b,c=1,0,0;D=[];ok=1
+  for i in range(N):
+   if c==0:D.append(i)
+   if i and b==0==c:ok=0;break
+   a,b,c=c*w%q,(a+c*v)%q,(b+c*u)%q
+  if ok and b==0==c and len(D)==q+1 and len({(x-y)%N for x in D for y in D})==N:return D
+def fill(R,n,T,cap=1<<30):
+ if time.time()>T:return R
+ R=[set(r) for r in R];C=[set() for _ in range(n)]
+ for i,r in enumerate(R):
+  for c in r:C[c].add(i)
+ for i in sorted(range(n),key=lambda i:len(R[i])):
+  if time.time()>T:break
+  nb=set()
+  for c in R[i]:nb|=C[c]
+  o=random.randrange(n)
+  for k in range(n):
+   c=(o+k)%n
+   if len(R[i])>=cap:break
+   if c not in R[i] and C[c].isdisjoint(nb):nb|=C[c];R[i].add(c);C[c].add(i)
+ return [sorted(r) for r in R]
+def tr(R,n):
+ C=[[] for _ in range(n)]
+ for i,r in enumerate(R):
+  for c in r:C[c].append(i)
+ return C
+def build(n):
+ P=[p for p in range(2,n) if p*p+p+1<=n and isp(p)]
+ if not P:return fill([[] for _ in range(n)],n,1e18,int((1+(4*n-3)**.5)/2)+1)
+ p=P[-1];N=p*p+p+1;e=n-N;D=singer(p)
+ R=[[(t-i)%N for t in D] for i in range(N)]
+ K=build(e) if e else []
+ for a in range(e):R.append([N+c for c in K[a]]+([D[1+a]] if a<p else []))
+ for b in range(min(e,p)):R[(D[1+b]-D[0])%N].append(N+b)
+ return R
+def solve(x):
+ n=x["n"];t=time.time();random.seed(n)
+ R=fill(build(n),n,t+.9)
+ return tr(fill(tr(R,n),n,t+1.6),n)
+```
+
+=== IDEA
+MECHANISM: The code is the Singer perfect difference set D in Z_N of PG(2,q), for the least prime power q with N=q^2+q+1 >= n. Prime powers such as 2^k are built from GF(q) log and add tables and a random cubic over GF(q). The Hankel matrix [(i+j) mod N in mD+s] cut to [0,n)^2 has exactly (q+1)(n-d) + sum over t in mD+s of tent(t) ones, where d=N-n and tent(u)=max(0, d-|u-(n-1)|). So choosing the dilate m (a unit) and the shift s is a one-dimensional correlation, solved exactly for every s at once by double prefix sums. Hand check for n=1055: q=32, N=1057, d=2. The difference 1 occurs in D, so some a and a+1 are both in D, and the shift putting them at n-1 and n gives a tent sum of 3. Then E >= 33*1053+3 = 34752 against B=34782, a mark of at least 0.670, above the best 0.238.
+THEOREM: z(n;2,2) >= (q+1)(n-d) + max over m and s of sum over t in D of max(0, d-|((mt-s) mod N)-(n-1)|), which is >= (q+1)(n-d)+2d-1, for q the least prime power with q^2+q+1 >= n and d=q^2+q+1-n.
+WEAK POINT: When n is just above a plane size, d is a large fraction of N, and the loss of about (q+1)d is more than extending the smaller plane costs (n=423 is not settled). The greedy completion adds almost nothing to a plane window.
+```python
+import math,random,time
+from itertools import accumulate as ac
+def ppow(q):
+ p=2
+ while q%p:p+=1
+ r=q;k=0
+ while r%p==0:r//=p;k+=1
+ return (p,k) if r==1 else 0
+def gf(p,k):
+ q=p**k;dg=lambda v:[v//p**i%p for i in range(k)];ud=lambda d:sum(x*p**i for i,x in enumerate(d))
+ for F in range(1,q):
+  f=dg(F);E=[1];v=[1]+[0]*(k-1)
+  if f[0]==0:continue
+  for _ in range(q-2):
+   h=v[-1];v=[0]+v[:-1];v=[(v[j]-h*f[j])%p for j in range(k)];E.append(ud(v))
+  if len(set(E))==q-1 and 0 not in E:break
+ L=[0]*q
+ for i,y in enumerate(E):L[y]=i
+ return E,L,[[ud([(a+b)%p for a,b in zip(dg(y),dg(z))]) for z in range(q)] for y in range(q)]
+def singer(q,p,k):
+ E,L,A=gf(p,k);N=q*q+q+1
+ mu=lambda a,b:a and b and E[(L[a]+L[b])%(q-1)]
+ while 1:
+  u,v,w=[random.randrange(q) for _ in 'uvw']
+  if w==0:continue
+  U,V,W=[[mu(c,z) for c in range(q)] for z in(u,v,w)]
+  a,b,c=1,0,0;D=[];ok=1
+  for i in range(N):
+   if c==0:D.append(i)
+   if i and b==0==c:ok=0;break
+   a,b,c=W[c],A[a][V[c]],A[b][U[c]]
+  if ok and b==0==c and len(D)==q+1 and len({(x-y)%N for x in D for y in D})==N:return N,D
+def fill(R,n,T):
+ if time.time()>T:return R
+ R=[set(r) for r in R];C=[set() for _ in range(n)]
+ for i,r in enumerate(R):
+  for c in r:C[c].add(i)
+ for i in sorted(range(n),key=lambda i:len(R[i])):
+  if time.time()>T:break
+  nb=set()
+  for c in R[i]:nb|=C[c]
+  o=random.randrange(n)
+  for k in range(n):
+   c=(o+k)%n
+   if c not in R[i] and C[c].isdisjoint(nb):nb|=C[c];R[i].add(c);C[c].add(i)
+ return [sorted(r) for r in R]
+def tr(R,n):
+ C=[[] for _ in range(n)]
+ for i,r in enumerate(R):
+  for c in r:C[c].append(i)
+ return C
+def window(D,N,n,d,T):
+ M=[m for m in range(2,N) if math.gcd(m,N)==1];random.shuffle(M);B=None
+ for m in [1]+M:
+  if B and time.time()>T:break
+  Z=[0]*(3*N+3)
+  for t in D:s=(m*t-n+1)%N+N;Z[s-d+1]+=1;Z[s+1]-=2;Z[s+d+1]+=1
+  Z=list(ac(ac(Z)));F=[Z[s]+Z[s+N]+Z[s+2*N] for s in range(N)];s=max(range(N),key=F.__getitem__)
+  if B is None or F[s]>B[0]:B=(F[s],m,s)
+ return [(B[1]*t-B[2])%N for t in D]
+def solve(x):
+ n=x["n"];t0=time.time();random.seed(n);q=2
+ while not(q*q+q+1>=n and ppow(q)):q+=1
+ N,D=singer(q,*ppow(q));d=N-n;H=window(D,N,n,d,t0+.8)
+ R=[[c for c in((t-i)%N for t in H) if c<n] for i in range(n)]
+ R=fill(R,n,t0+1.2)
+ return tr(fill(tr(R,n),n,t0+1.55),n)
+```
+
+=== IDEA
+MECHANISM: Every known method takes the largest plane that fits, a prime order, and grows outward. This idea reverses the size habit: take the smallest prime plane with N >= n and delete d=N-n points and d lines chosen as a flag-pencil. The deleted points are those on k concurrent lines through X, plus r more on line k+1; the deleted lines are those through k points of the first of those lines, plus r more through point k+1. Their mutual incidences are counted back, since a one lost to both a deleted row and a deleted column is lost only once. Hand check for n=171: q=13, N=183, d=12, so I=2d-1=23 and E=(183-24)*14+23 = 2249 against B=2316, a mark of 0.444, above the best 0.172. Also n=152 gives 1780 (0.310 > 0.241), n=158 gives 1922 (0.339 > 0.211) and n=465 gives 9405 (0.262 > 0.156).
+THEOREM: Let q be the least prime with N=q^2+q+1 >= n, and write d=N-n=1+kq+r with 0<=r<q and k>=1. Then z(n;2,2) >= (N-2d)(q+1) + k(q+1) + (q+1-k) + k(k-1)q + r(2k+1). For d <= q+1 the bound is (N-2d)(q+1)+2d-1.
+WEAK POINT: Primes only. Just after a prime-power plane (for example n=184..273 uses q=17), d is a large fraction of N, and the net loss 2d(q+1)-I is more than extending the smaller plane costs. n=423 and n=1055 are not settled.
+```python
+import random,time
+def isp(p):return p>1 and all(p%k for k in range(2,int(p**.5)+1))
+def singer(q):
+ N=q*q+q+1
+ while 1:
+  u,v,w=random.randrange(q),random.randrange(q),random.randrange(1,q)
+  a,b,c=1,0,0;D=[];ok=1
+  for i in range(N):
+   if c==0:D.append(i)
+   if i and b==0==c:ok=0;break
+   a,b,c=c*w%q,(a+c*v)%q,(b+c*u)%q
+  if ok and b==0==c and len(D)==q+1 and len({(x-y)%N for x in D for y in D})==N:return D
+def fill(R,n,T):
+ if time.time()>T:return R
+ R=[set(r) for r in R];C=[set() for _ in range(n)]
+ for i,r in enumerate(R):
+  for c in r:C[c].add(i)
+ for i in sorted(range(n),key=lambda i:len(R[i])):
+  if time.time()>T:break
+  nb=set()
+  for c in R[i]:nb|=C[c]
+  o=random.randrange(n)
+  for k in range(n):
+   c=(o+k)%n
+   if c not in R[i] and C[c].isdisjoint(nb):nb|=C[c];R[i].add(c);C[c].add(i)
+ return [sorted(r) for r in R]
+def tr(R,n):
+ C=[[] for _ in range(n)]
+ for i,r in enumerate(R):
+  for c in r:C[c].append(i)
+ return C
+def solve(x):
+ n=x["n"];t0=time.time();random.seed(n);q=2
+ while not(isp(q) and q*q+q+1>=n):q+=1
+ N=q*q+q+1;d=N-n;D=singer(q)
+ ln=lambda i:[(t-i)%N for t in D]
+ T=[];sT=set()
+ for P in D:
+  for j in ln(P):
+   if len(T)<d and j not in sT:T.append(j);sT.add(j)
+ S=set()
+ for l in D:
+  for i in sorted((i for i in ln(l) if i not in S),key=lambda i:-sum(j in sT for j in ln(i))):
+   if len(S)<d:S.add(i)
+ K=[j for j in range(N) if j not in sT];ix={j:c for c,j in enumerate(K)}
+ R=[[ix[j] for j in ln(i) if j in ix] for i in range(N) if i not in S]
+ R=fill(R,n,t0+1.)
+ return tr(fill(tr(R,n),n,t0+1.6),n)
+```
+
+=== IDEA
+MECHANISM: Exactly E = (q+1)(N-2d) + I(S,T), so the n by n instance reduces to a small piece: find d points S and d lines T of PG(2,q) with the most incidences, which is a d by d Zarankiewicz instance that has to live inside the plane. Gluing is taking the complement. The obstruction is embeddability: an abstract extremal d by d matrix rarely embeds in PG(2,q). The free choice that removes it is to grow the piece inside the plane by alternating best responses: S becomes the d points with the most T-lines, then T the d lines with the most S-points. This never decreases I. It is seeded from the best Singer window over prime powers and restarted with random swaps. Hand check for n=1055: q=32 and the seed already has I >= 3, so E >= 34752, a mark of at least 0.670, above the best 0.238. For n=171 the seed has I >= 23, a mark of at least 0.444, above the best 0.172.
+THEOREM: z(n;2,2) >= (q+1)(N-2d) + max over |S|=|T|=d of I(S,T), with q the least prime power with N=q^2+q+1 >= n. The search returns a configuration that is stable under both best responses and has at least the value of the best Singer window, so it is at least (q+1)(n-d)+2d-1.
+WEAK POINT: Each step costs N(q+1), so it gets few iterations for n well above 10^4. It stops at local optima. When d is large, any deletion loses to extending the smaller plane.
+```python
+import math,random,time
+from itertools import accumulate as ac
+def ppow(q):
+ p=2
+ while q%p:p+=1
+ r=q;k=0
+ while r%p==0:r//=p;k+=1
+ return (p,k) if r==1 else 0
+def gf(p,k):
+ q=p**k;dg=lambda v:[v//p**i%p for i in range(k)];ud=lambda d:sum(x*p**i for i,x in enumerate(d))
+ for F in range(1,q):
+  f=dg(F);E=[1];v=[1]+[0]*(k-1)
+  if f[0]==0:continue
+  for _ in range(q-2):
+   h=v[-1];v=[0]+v[:-1];v=[(v[j]-h*f[j])%p for j in range(k)];E.append(ud(v))
+  if len(set(E))==q-1 and 0 not in E:break
+ L=[0]*q
+ for i,y in enumerate(E):L[y]=i
+ return E,L,[[ud([(a+b)%p for a,b in zip(dg(y),dg(z))]) for z in range(q)] for y in range(q)]
+def singer(q,p,k):
+ E,L,A=gf(p,k);N=q*q+q+1
+ mu=lambda a,b:a and b and E[(L[a]+L[b])%(q-1)]
+ while 1:
+  u,v,w=[random.randrange(q) for _ in 'uvw']
+  if w==0:continue
+  U,V,W=[[mu(c,z) for c in range(q)] for z in(u,v,w)]
+  a,b,c=1,0,0;D=[];ok=1
+  for i in range(N):
+   if c==0:D.append(i)
+   if i and b==0==c:ok=0;break
+   a,b,c=W[c],A[a][V[c]],A[b][U[c]]
+  if ok and b==0==c and len(D)==q+1 and len({(x-y)%N for x in D for y in D})==N:return N,D
+def fill(R,n,T):
+ if time.time()>T:return R
+ R=[set(r) for r in R];C=[set() for _ in range(n)]
+ for i,r in enumerate(R):
+  for c in r:C[c].add(i)
+ for i in sorted(range(n),key=lambda i:len(R[i])):
+  if time.time()>T:break
+  nb=set()
+  for c in R[i]:nb|=C[c]
+  o=random.randrange(n)
+  for k in range(n):
+   c=(o+k)%n
+   if c not in R[i] and C[c].isdisjoint(nb):nb|=C[c];R[i].add(c);C[c].add(i)
+ return [sorted(r) for r in R]
+def tr(R,n):
+ C=[[] for _ in range(n)]
+ for i,r in enumerate(R):
+  for c in r:C[c].append(i)
+ return C
+def window(D,N,n,d,T):
+ M=[m for m in range(2,N) if math.gcd(m,N)==1];random.shuffle(M);B=None
+ for m in [1]+M:
+  if B and time.time()>T:break
+  Z=[0]*(3*N+3)
+  for t in D:s=(m*t-n+1)%N+N;Z[s-d+1]+=1;Z[s+1]-=2;Z[s+d+1]+=1
+  Z=list(ac(ac(Z)));F=[Z[s]+Z[s+N]+Z[s+2*N] for s in range(N)];s=max(range(N),key=F.__getitem__)
+  if B is None or F[s]>B[0]:B=(F[s],m,s)
+ return [(B[1]*t-B[2])%N for t in D]
+def solve(x):
+ n=x["n"];t0=time.time();random.seed(n);q=2
+ while not(q*q+q+1>=n and ppow(q)):q+=1
+ N,D=singer(q,*ppow(q));d=N-n;H=window(D,N,n,d,t0+.35)
+ rs=lambda X:[sum((t-i)%N in X for t in H) for i in range(N)]
+ top=lambda c,X:set(sorted(range(N),key=lambda i:(-c[i],i not in X))[:d])
+ S=set(range(n,N));T=set(S);c=rs(T);I=bI=sum(c[i] for i in S);bS,bT=S,T
+ while time.time()<t0+1:
+  c=rs(T);S=top(c,S);c=rs(S);T=top(c,T);v=sum(c[j] for j in T)
+  if v>I:I=v;continue
+  if I>bI:bI,bS,bT=I,S,T
+  S,T=set(bS),set(bT);r=max(1,d//8)
+  for X in(S,T):X-=set(random.sample(sorted(X),r));X|=set(random.sample([i for i in range(N) if i not in X],r))
+  c=rs(T);I=sum(c[i] for i in S)
+ if I>bI:bS,bT=S,T
+ K=[j for j in range(N) if j not in bT];ix={j:i for i,j in enumerate(K)}
+ R=[[ix[c] for c in((t-i)%N for t in H) if c in ix] for i in range(N) if i not in bS]
+ R=fill(R,n,t0+1.3)
+ return tr(fill(tr(R,n),n,t0+1.55),n)
+```

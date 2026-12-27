@@ -1,0 +1,364 @@
+=== IDEA
+MECHANISM: Use one construction with the affine plane and the "q < g" plane as special cases. Take m disjoint copies of the Bose plane over GF(q), with s <= q and s columns, which gives m*q groups. Absorb the t = g - m*q leftover groups by displacement: each extra group k gives up one parallel class c = k//m of copy k%m. In week a the transversal D = {(i, c*e_i + mu*a)} of that class becomes a group of its own, and extra player p_i takes the place of (i, c*e_i + mu*a) in its week-a block. This yields q - ceil(t/m) weeks, plus one "column" week when s | g. The affine method is the case m=1, t=0; disjoint copies are t=0; the plane on q<g is m=1. The copies reach g with no prime-power part >= s near g (18 = 2*9). Displacement reaches g just above a prime power (24 = 23+1, 52 = 49+3).
+THEOREM: Let q be a prime power and g = m*q + t with r = ceil(t/m) < q and s <= q. Suppose E is a subset of GF(q) with |E| = s, 0 not in E when r >= 2, and (if t > 0) E - E != GF(q). Then g*s golfers in groups of s can play q - r weeks, and q - r + 1 if s | g. Proof sketch: two TD players meet only in the TD week fixed by their difference, and pairs inside a D meet only in the given-up week c. p_i meets (j, a(e_j - e_i + mu) + c*e_i), which is injective in a because mu is not in E - E. Extras never share a block.
+By hand: 18,9: m=2, q=9, t=0 gives 9 weeks; the column week gives 10, mark 9/19 = 0.47 > 0.263. 24,7: q=23, E={1..7}, mu=7 gives 22 weeks, 0.81 > 0.423. 52,7: q=49, E={1..6, x}, mu = x, t=3 gives 46 weeks, 0.76 > 0.441. 15,6: q=13, t=2, mu=6 gives 11 weeks, 0.625 > 0.438.
+WEAK POINT: Fails when s is close to g (14,8 and 10,7). There every usable q < 2s, so E - E = GF(q) (Cauchy-Davenport) and no copy count fits. It also fails when g lies far above every prime power that is >= s.
+```python
+import random,time
+def pp(q):
+ p=next(d for d in range(2,q+1) if q%d<1)
+ while q%p<1:q//=p
+ return q<2
+def gf(q):
+ p=next(d for d in range(2,q+1) if q%d<1);k=0;m=q
+ while m%p<1:m//=p;k+=1
+ def va(x,y,c=1):
+  r=0;b=1
+  for _ in range(k):r+=(x%p+c*(y%p))%p*b;x//=p;y//=p;b*=p
+  return r
+ A=[[va(x,y) for y in range(q)] for x in range(q)];N=[va(0,x,p-1) for x in range(q)];h=q//p
+ for c in range(1,q):
+  E=[1];v=1
+  while 1:
+   v=va(v%h*p,c,v//h)
+   if v in E:break
+   E.append(v)
+  if len(E)==q-1 and v==1:break
+ L=[0]*q
+ for i,e in enumerate(E):L[e]=i
+ return A,N,[[x and y and E[(L[x]+L[y])%(q-1)] for y in range(q)] for x in range(q)]
+def ext(W,n,s,T,C=()):
+ M=bytearray(n*n);R=[]
+ def ad(w):
+  R.append(w)
+  for G in w:
+   for u in G:
+    for v in G:M[u*n+v]=1
+ for w in list(W)+list(C):
+  if not any(M[u*n+v] for G in w for u in G for v in G if u!=v):ad(w)
+ while 1:
+  for _ in range(40):
+   f=list(range(n));random.shuffle(f);w=[]
+   while f:
+    if time.time()>T:return R
+    G=[f.pop()];i=len(f)-1
+    while i>=0 and len(G)<s:
+     if not any(M[u*n+f[i]] for u in G):G.append(f.pop(i))
+     i-=1
+    if len(G)<s:break
+    w.append(G)
+   if len(w)*s==n:ad(w);break
+  else:return R
+def bd(F,q,m,t,s,mu,T):
+ A,N,X=F;Q=m*q;n=(Q+t)*s
+ ad=lambda u,v:(u//q+v//q)%m*q+A[u%q][v%q]
+ sb=lambda u,v:(u//q-v//q)%m*q+A[u%q][N[v%q]]
+ d=[[X[a][j] for a in range(q)] for j in (range(1,s+1) if s<q else range(s))]
+ M=bytearray(n*n);W=[]
+ for a in range(-(-t//m),q):
+  if time.time()>T:break
+  B=[[i*Q+ad(d[i][a],z) for i in range(s)] for z in range(Q)];Y=[];o=1
+  for k in range(t):
+   y=[i*Q+ad(d[i][k//m],k%m*q+X[mu][a]) for i in range(s)];Y+=[y]
+   for i in range(s):
+    p=sb(y[i]-i*Q,d[i][a])
+    if B[p][i]!=y[i]:o=0
+    B[p][i]=Q*s+k*s+i
+  w=B+Y
+  if o and len({u for G in w for u in G})==n and not any(M[u*n+v] for G in w for u in G for v in G if u!=v):
+   W+=[w]
+   for G in w:
+    for u in G:
+     for v in G:M[u*n+v]=1
+ return W
+def solve(x):
+ T=time.time();g,s=x["g"],x["s"];n=g*s;C=[];H={};b=[];c=0
+ for q in range(s,g+1):
+  if pp(q):
+   for m in range(1,g//q+1):
+    r=-(-(g-m*q)//m)
+    if q-r>1:C+=[(q-r,q,m)]
+ for w,q,m in sorted(C)[::-1]:
+  if w<=len(b) or time.time()-T>1:break
+  F=H.get(q) or gf(q);H[q]=F;t=g-m*q;J=range(1,s+1) if s<q else range(s)
+  D={F[0][i][F[1][j]] for i in J for j in J};u=next((u for u in range(1,q) if u not in D),0)
+  if t and not u:continue
+  W=bd(F,q,m,t,s,u or 1,T+1.2)
+  if len(W)>len(b):b=W;c=q*m
+ V=[]
+ if b and g%s<1:
+  for i in range(s):R=[i*c+y for y in range(c)]+[c*s+k*s+i for k in range(g-c)];V+=[R[j:j+s] for j in range(0,g,s)]
+ return ext(b,n,s,T+1.5,[V]*(V>[]))
+```
+
+=== IDEA
+MECHANISM: Treat the schedule as a difference matrix over G = Z_m x GF(q) with g = m*q, where each row is a Reed-Solomon codeword. Rows j in GF(q) are the degree-1 words a -> a*j. One more row carries the degree-2 word a -> a^2. Linear minus quadratic is 2-to-1: a^2 - aj = a'^2 - a'j exactly when a + a' = j, or a' = a + j in characteristic 2. So the only collisions form a perfect matching. A Z_m "parity tag" on the linear rows (0 on one end of each matched pair, 1 on the other) separates them. This gives q+1 columns, one more than a plane of order q allows. It reaches instances with s = q+1 and g = m*q, such as 14 = 2*7 with s = 8, where neither field method nor greedy goes far.
+THEOREM: If q is a prime power, m >= 2 and s <= q+1, then (m*q, s) has a schedule with q weeks (q+1 weeks if s | m*q). Proof: players (row r, z), with z in Z_m x GF(q). Week a has groups {(r, d_r(a) + z)} where d_j(a) = (tau_j(a), a*j) and d_inf(a) = (0, a^2). Players (r,u) and (r',u') meet in week a exactly when u - u' = d_r(a) - d_r'(a). For two linear rows these differences are already distinct in the GF(q) part. For the quadratic row against a linear row they collide only on matched pairs, and those differ in the tag. Rows never meet themselves, so when s | g the rows split into an extra week.
+By hand: 14,8 with q=7, m=2, rows GF(7) plus inf gives 7 weeks, mark 6/14 = 0.43 > 0.286. 18,9 with q=9, m=2 gives 9 weeks plus the row week, 9/19 = 0.47 > 0.263.
+WEAK POINT: Only q <= g/2 weeks, so the mark is capped near (s-1)/(2s) for m=2. It wins only where s is close to g and greedy is weak. It needs a prime power q >= s-1 that divides g, which rules out 10,7.
+```python
+import random,time
+def pp(q):
+ p=next(d for d in range(2,q+1) if q%d<1)
+ while q%p<1:q//=p
+ return q<2
+def gf(q):
+ p=next(d for d in range(2,q+1) if q%d<1);k=0;m=q
+ while m%p<1:m//=p;k+=1
+ def va(x,y,c=1):
+  r=0;b=1
+  for _ in range(k):r+=(x%p+c*(y%p))%p*b;x//=p;y//=p;b*=p
+  return r
+ A=[[va(x,y) for y in range(q)] for x in range(q)];N=[va(0,x,p-1) for x in range(q)];h=q//p
+ for c in range(1,q):
+  E=[1];v=1
+  while 1:
+   v=va(v%h*p,c,v//h)
+   if v in E:break
+   E.append(v)
+  if len(E)==q-1 and v==1:break
+ L=[0]*q
+ for i,e in enumerate(E):L[e]=i
+ return A,N,[[x and y and E[(L[x]+L[y])%(q-1)] for y in range(q)] for x in range(q)]
+def ext(W,n,s,T,C=()):
+ M=bytearray(n*n);R=[]
+ def ad(w):
+  R.append(w)
+  for G in w:
+   for u in G:
+    for v in G:M[u*n+v]=1
+ for w in list(W)+list(C):
+  if not any(M[u*n+v] for G in w for u in G for v in G if u!=v):ad(w)
+ while 1:
+  for _ in range(40):
+   f=list(range(n));random.shuffle(f);w=[]
+   while f:
+    if time.time()>T:return R
+    G=[f.pop()];i=len(f)-1
+    while i>=0 and len(G)<s:
+     if not any(M[u*n+f[i]] for u in G):G.append(f.pop(i))
+     i-=1
+    if len(G)<s:break
+    w.append(G)
+   if len(w)*s==n:ad(w);break
+  else:return R
+def bd(F,q,m,s,f):
+ A,N,X=F;Q=m*q
+ ad=lambda u,v:(u//q+v//q)%m*q+A[u%q][v%q]
+ l=s-f;d=[[X[a][j] for a in range(q)] for j in (range(1,l+1) if l<q else range(l))]
+ if f:
+  P=[X[a][a] for a in range(q)]
+  for D in d:
+   c={}
+   for a in range(q):v=A[P[a]][N[D[a]]];c[v]=c.get(v,-1)+1;D[a]+=c[v]%m*q
+  d+=[P]
+ return [[[i*Q+ad(d[i][a],z) for i in range(s)] for z in range(Q)] for a in range(q)]
+def solve(x):
+ T=time.time();g,s=x["g"],x["s"];n=g*s;b=[]
+ C=sorted((q,-f) for q in range(max(2,s-1),g+1) if g%q<1 and pp(q) for f in (0,1) if f and g>q or not f and q>=s)[::-1]
+ if C:q,f=C[0];b=bd(gf(q),q,g//q,s,-f)
+ V=[]
+ if b and g%s<1:
+  for i in range(s):V+=[[i*g+y for y in range(j,j+s)] for j in range(0,g,s)]
+ return ext(b,n,s,T+1.5,[V]*(V>[]))
+```
+
+=== IDEA
+MECHANISM: Three habits go unargued: (1) the field size equals the number of groups; (2) every parallel class of the plane is played; (3) every player keeps one coordinate (column) in every week. I reverse (3), on top of a plane over the largest workable q < g whose t = g-q leftover groups enter by displacement through t given-up classes. Each week, the extra players are assigned to columns by a bipartite matching, with an edge only where the extra has not yet met any member of that column's block. With fixed columns a repeat is forced as soon as E - E = GF(q). Moving the extras between columns removes that forcing, so the construction can go where the fixed rule must stop (14,8 with q=13, 10,7 with q=9, 18,9 with q=17). Wherever fixed columns already work, the matching finds them first.
+THEOREM: For q a prime power with s <= q < g <= 2q-2, there is a (g,s) schedule with 2q - g weeks whenever some s-set E in GF(q)* has E - E != GF(q). Fixed columns give this exactly: q >= 2s for prime q, and for q = p^k it suffices that s < p^j < q for some j (take E inside a subspace). Conjecture: with moving columns the same holds for every s <= q.
+By hand (fixed columns, the matching's first choice): 24,7: q=23, E={1..7}, mu=7 gives weeks a = 1..22, so 22 weeks, 21/26 = 0.81 > 0.423. 38,7: q=37 gives 36 weeks, 0.81 > 0.442. 28,7: q=27, E in span{1,x}, mu=x^2 gives 26 weeks, plus the column week because 7 | 28, so 27 weeks, 0.84 > 0.419. 15,6: q=13, t=2 gives 11 weeks, 0.625 > 0.438.
+WEAK POINT: The moving-column cases are not checked by hand. When E - E = GF(q), the greedy week-by-week matching may get stuck after a few weeks and leave only greedy-level marks. The constraint check ignores the fact that an extra does not actually meet the player it displaces, which may reject valid placements.
+```python
+import random,time
+def pp(q):
+ p=next(d for d in range(2,q+1) if q%d<1)
+ while q%p<1:q//=p
+ return q<2
+def gf(q):
+ p=next(d for d in range(2,q+1) if q%d<1);k=0;m=q
+ while m%p<1:m//=p;k+=1
+ def va(x,y,c=1):
+  r=0;b=1
+  for _ in range(k):r+=(x%p+c*(y%p))%p*b;x//=p;y//=p;b*=p
+  return r
+ A=[[va(x,y) for y in range(q)] for x in range(q)];N=[va(0,x,p-1) for x in range(q)];h=q//p
+ for c in range(1,q):
+  E=[1];v=1
+  while 1:
+   v=va(v%h*p,c,v//h)
+   if v in E:break
+   E.append(v)
+  if len(E)==q-1 and v==1:break
+ L=[0]*q
+ for i,e in enumerate(E):L[e]=i
+ return A,N,[[x and y and E[(L[x]+L[y])%(q-1)] for y in range(q)] for x in range(q)]
+def ext(W,n,s,T,C=()):
+ M=bytearray(n*n);R=[]
+ def ad(w):
+  R.append(w)
+  for G in w:
+   for u in G:
+    for v in G:M[u*n+v]=1
+ for w in list(W)+list(C):
+  if not any(M[u*n+v] for G in w for u in G for v in G if u!=v):ad(w)
+ while 1:
+  for _ in range(40):
+   f=list(range(n));random.shuffle(f);w=[]
+   while f:
+    if time.time()>T:return R
+    G=[f.pop()];i=len(f)-1
+    while i>=0 and len(G)<s:
+     if not any(M[u*n+f[i]] for u in G):G.append(f.pop(i))
+     i-=1
+    if len(G)<s:break
+    w.append(G)
+   if len(w)*s==n:ad(w);break
+  else:return R
+def bd(F,q,t,s,mu,T):
+ A,N,X=F;Q=q;n=(Q+t)*s
+ d=[[X[a][j] for a in range(q)] for j in (range(1,s+1) if s<q else range(s))]
+ M=bytearray(n*n);W=[]
+ for a in range(t,q):
+  if time.time()>T:break
+  B=[[i*Q+A[d[i][a]][z] for i in range(s)] for z in range(Q)];Y=[];o=1
+  for k in range(t):
+   y=[i*Q+A[d[i][k]][X[mu][a]] for i in range(s)];Y+=[y]
+   p=[A[y[i]-i*Q][N[d[i][a]]] for i in range(s)];e=[Q*s+k*s+i for i in range(s)]
+   if any(B[p[i]][i]!=y[i] for i in range(s)):o=0;break
+   g=[[i for i in [j]+list(range(s)) if not any(M[e[j]*n+u] for u in B[p[i]])] for j in range(s)]
+   h=[-1]*s
+   def au(j,v):
+    for i in g[j]:
+     if not v[i]:
+      v[i]=1
+      if h[i]<0 or au(h[i],v):h[i]=j;return 1
+    return 0
+   if not all(au(j,[0]*s) for j in range(s)):o=0;break
+   for i in range(s):B[p[i]][i]=e[h[i]]
+  w=B+Y
+  if o and len({u for G in w for u in G})==n and not any(M[u*n+v] for G in w for u in G for v in G if u!=v):
+   W+=[w]
+   for G in w:
+    for u in G:
+     for v in G:M[u*n+v]=1
+ return W
+def solve(x):
+ T=time.time();g,s=x["g"],x["s"];n=g*s;b=[];c=0
+ for q in [q for q in range(s,g+1) if pp(q) and 2*q-g>1][::-1]:
+  if 2*q-g<=len(b) or time.time()-T>1:break
+  F=gf(q);J=range(1,s+1) if s<q else range(s)
+  D={F[0][i][F[1][j]] for i in J for j in J}
+  W=bd(F,q,g-q,s,next((u for u in range(1,q) if u not in D),1),T+1.2)
+  if len(W)>len(b):b=W;c=q
+ V=[]
+ if b and g%s<1:
+  for i in range(s):R=[i*c+y for y in range(c)]+[c*s+k*s+i for k in range(g-c)];V+=[R[j:j+s] for j in range(0,g,s)]
+ return ext(b,n,s,T+1.5,[V]*(V>[]))
+```
+
+=== IDEA
+MECHANISM: Write g = m*q + t and solve three pieces separately, then glue them. Mod q: Reed-Solomon rows of degree <= 2 over GF(q), which collide only in matched pairs. Mod m: a 0/1 tag on each matched pair; a matching is bipartite, so the tags always exist. The leftover piece: t groups of extras, swapped in along transversals from given-up columns of the difference matrix. Two things block gluing: (a) quadratic/linear collisions, removed by the tag, and (b) an extra meeting the same player twice. A free choice in each week removes (b): the slope mu not in E - E plus a per-week matching of extras to rows. Every assembled week is checked for exact validity before it is kept. One parameter search covers 14,8 (m=2, q=7, t=0, quadratic row) and 52,7 (m=1, q=49, t=3) in the same code.
+THEOREM: For every factorisation g = m*q + t with q a prime power, s <= q+1 (s <= q when t > 0 or m = 1), and r = ceil(t/m) < q, the instance (g,s) has a schedule of q - r weeks. The proven cases are t = 0 (tagged RS rows) and the linear-row case with E - E != GF(q). The tagged rows with t > 0 are conjectured.
+By hand: 14,8 with m=2, q=7, rows GF(7) plus the a^2 row: 7 valid weeks (pairs differ in GF(7), or in the tag on matched a + a' = j), mark 0.43 > 0.286. 52,7 with q=49, E = {1..6, x}: E - E has 19 elements, so mu = x works, giving weeks a = 3..48, 46 weeks, 0.76 > 0.441. 24,7 with q=23 gives 22 weeks, 0.81.
+WEAK POINT: The tagged quadratic row combined with displacement (t > 0, m >= 2) has no proof, so those weeks may be rejected by the check. On large instances the O(g*s^2) check per week, multiplied over many factorisations, may run out of the 2 seconds before the best one is reached.
+```python
+import random,time
+def pp(q):
+ p=next(d for d in range(2,q+1) if q%d<1)
+ while q%p<1:q//=p
+ return q<2
+def gf(q):
+ p=next(d for d in range(2,q+1) if q%d<1);k=0;m=q
+ while m%p<1:m//=p;k+=1
+ def va(x,y,c=1):
+  r=0;b=1
+  for _ in range(k):r+=(x%p+c*(y%p))%p*b;x//=p;y//=p;b*=p
+  return r
+ A=[[va(x,y) for y in range(q)] for x in range(q)];N=[va(0,x,p-1) for x in range(q)];h=q//p
+ for c in range(1,q):
+  E=[1];v=1
+  while 1:
+   v=va(v%h*p,c,v//h)
+   if v in E:break
+   E.append(v)
+  if len(E)==q-1 and v==1:break
+ L=[0]*q
+ for i,e in enumerate(E):L[e]=i
+ return A,N,[[x and y and E[(L[x]+L[y])%(q-1)] for y in range(q)] for x in range(q)]
+def ext(W,n,s,T,C=()):
+ M=bytearray(n*n);R=[]
+ def ad(w):
+  R.append(w)
+  for G in w:
+   for u in G:
+    for v in G:M[u*n+v]=1
+ for w in list(W)+list(C):
+  if not any(M[u*n+v] for G in w for u in G for v in G if u!=v):ad(w)
+ while 1:
+  for _ in range(40):
+   f=list(range(n));random.shuffle(f);w=[]
+   while f:
+    if time.time()>T:return R
+    G=[f.pop()];i=len(f)-1
+    while i>=0 and len(G)<s:
+     if not any(M[u*n+f[i]] for u in G):G.append(f.pop(i))
+     i-=1
+    if len(G)<s:break
+    w.append(G)
+   if len(w)*s==n:ad(w);break
+  else:return R
+def bd(F,q,m,t,s,f,mu,T):
+ A,N,X=F;Q=m*q;n=(Q+t)*s
+ ad=lambda u,v:(u//q+v//q)%m*q+A[u%q][v%q]
+ sb=lambda u,v:(u//q-v//q)%m*q+A[u%q][N[v%q]]
+ l=s-f;d=[[X[a][j] for a in range(q)] for j in (range(1,l+1) if l<q else range(l))]
+ if f:
+  P=[X[a][a] for a in range(q)]
+  for D in d:
+   c={}
+   for a in range(q):v=A[P[a]][N[D[a]]];c[v]=c.get(v,-1)+1;D[a]+=c[v]%m*q
+  d+=[P]
+ M=bytearray(n*n);W=[]
+ for a in range(-(-t//m),q):
+  if time.time()>T:break
+  B=[[i*Q+ad(d[i][a],z) for i in range(s)] for z in range(Q)];Y=[];o=1
+  for k in range(t):
+   y=[i*Q+ad(d[i][k//m],k%m*q+X[mu][a]) for i in range(s)];Y+=[y]
+   p=[sb(y[i]-i*Q,d[i][a]) for i in range(s)];e=[Q*s+k*s+i for i in range(s)]
+   if any(B[p[i]][i]!=y[i] for i in range(s)):o=0;break
+   g=[[i for i in [j]+list(range(s)) if not any(M[e[j]*n+u] for u in B[p[i]])] for j in range(s)]
+   h=[-1]*s
+   def au(j,v):
+    for i in g[j]:
+     if not v[i]:
+      v[i]=1
+      if h[i]<0 or au(h[i],v):h[i]=j;return 1
+    return 0
+   if not all(au(j,[0]*s) for j in range(s)):o=0;break
+   for i in range(s):B[p[i]][i]=e[h[i]]
+  w=B+Y
+  if o and len({u for G in w for u in G})==n and not any(M[u*n+v] for G in w for u in G for v in G if u!=v):
+   W+=[w]
+   for G in w:
+    for u in G:
+     for v in G:M[u*n+v]=1
+ return W
+def solve(x):
+ T=time.time();g,s=x["g"],x["s"];n=g*s;C=[];H={};b=[];c=0
+ for q in range(max(2,s-1),g+1):
+  if pp(q):
+   for m in range(1,g//q+1):
+    r=-(-(g-m*q)//m)
+    for f in (0,1):
+     if (f and m>1 or not f and q>=s) and q-r>1:C+=[(q-r,-f,q,m)]
+ for w,f,q,m in sorted(C)[::-1]:
+  if w<=len(b) or time.time()-T>1:break
+  F=H.get(q) or gf(q);H[q]=F;l=s+f;J=range(1,l+1) if l<q else range(l)
+  D={F[0][i][F[1][j]] for i in J for j in J}
+  W=bd(F,q,m,g-m*q,s,-f,next((u for u in range(1,q) if u not in D),1),T+1.2)
+  if len(W)>len(b):b=W;c=q*m
+ V=[]
+ if b and g%s<1:
+  for i in range(s):R=[i*c+y for y in range(c)]+[c*s+k*s+i for k in range(g-c)];V+=[R[j:j+s] for j in range(0,g,s)]
+ return ext(b,n,s,T+1.5,[V]*(V>[]))
+```

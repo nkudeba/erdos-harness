@@ -1,0 +1,8 @@
+g - i9: COLD. Settles 4% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). 
+g - i10: COLD. Settles 0% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). 
+g - i11: COLD. Settles 0% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). 
+g - i12: COLD. Settles 0% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). 
+parsed 4
+{"q": "h-mols", "g": {"n": 12, "measured": 12, "best": "i3", "best_round": 1, "best_train_cov": 0.331, "best_held_gain": 0.237, "complete": 0, "pool_held_left": 0.628, "pool_train_left": 0.663, "max_held_gain_any": 0.237, "by_round": {"1": 0.237, "2": 0.0, "3": 0.008}}, "u": {"n": 12, "measured": 12, "best": "i5", "best_round": 2, "best_train_cov": 0.343, "best_held_gain": 0.238, "complete": 0, "pool_held_left": 0.628, "pool_train_left": 0.659, "max_held_gain_any": 0.238, "by_round": {"1": 0.237, "2": 0.238, "3": 0.214}}}
+
+[exited with code 0]

@@ -1,0 +1,8 @@
+g - i9: SAME WALL. Settles 36% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i8. 
+g - i10: SAME WALL. Settles 35% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i9; too slow on 1. 
+g - i11: SAME WALL. Settles 35% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i9; too slow on 1. 
+g - i12: SAME WALL. Settles 35% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i9; too slow on 1. 
+parsed 4
+{"q": "h-zarank", "g": {"n": 12, "measured": 12, "best": "i9", "best_round": 3, "best_train_cov": 0.361, "best_held_gain": 0.186, "complete": 0, "pool_held_left": 0.665, "pool_train_left": 0.636, "max_held_gain_any": 0.191, "by_round": {"1": 0.188, "2": 0.191, "3": 0.191}}, "u": {"n": 12, "measured": 12, "best": "i8", "best_round": 2, "best_train_cov": 0.361, "best_held_gain": 0.178, "complete": 0, "pool_held_left": 0.665, "pool_train_left": 0.623, "max_held_gain_any": 0.19, "by_round": {"1": 0.188, "2": 0.19, "3": 0.188}}}
+
+[exited with code 0]

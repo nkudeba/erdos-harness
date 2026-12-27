@@ -1,0 +1,207 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+For an order n that is not a prime power, find as many pairwise orthogonal Latin squares of order n as possible. The largest possible number N(n) is known only for n = 6 (N(6) = 1); n - 1 squares (a complete set) are known for no such n, and the best constructions known give far fewer.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"n": n}, n not a prime power. The certificate is a list of k squares (1 <= k <= n - 1); each square is a list of n rows, each row a list of n integers in [0, n). Each square must be Latin (every row and every column contains each of 0..n-1 once) and every two squares A, B must be orthogonal (the n*n pairs (A[i][j], B[i][j]) are all different). If all of this holds the mark is log(k) / log(n - 1), so 0 for one square and 1 for a complete set of n - 1; otherwise the mark is 0.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-cyclic: 6%. Euler's cyclic squares: L_c(i, j) = c*i + j mod n for c = 1, ..., p - 1, where p is the smallest prime factor of n (for odd n this includes the pair i + j, 2i + j).
+- 02-macneish: 16%. MacNeish's theorem (1922): if n = q_1 q_2 ... q_r with prime powers q_i, take the q_i - 1 squares a*x + y over GF(q_i) and form direct products, giving min(q_i) - 1 squares.
+
+IDEAS TRIED, most useful first:
+- i1: WARMER. Settles 31% of all, 21 that nothing before it settled (17% of what was left; small sizes 17%, large 20%). What the unsettled instances share is a tiny prime-power factor (2, 3 or 4) that caps MacNeish. Yet each one sits just above a multiple of a large prime power: n = m*t + u with 0 <= u <= t, where m, m+1 and u have no tiny factor. Wilson's truncated-group construction uses exactly that. Take TD(k+1,t) from GF(t) and cut its last group down to u points. Give every point in the other groups weight m. Fill each block with TD(k,m), or with TD(k,m+1) minus one block when the block meets the cut group. Finally lay TD(k,u) over the new points. Every ingredient is built recursively (GF(q), direct produ
+- i3: WARMER. Settles 33% of all, 6 that nothing before it settled (4% of what was left; small sizes 0%, large 11%). Take the least n that the single-group Wilson rule misses. For every good pair (m, m+1) and good t, its remainder n - m*t falls in (t, 2t]: one cut group is too small to hold it. Examples are 108 = 7*13+17 and 110 = 7*13+19. That unavoidable feature is the construction: split the remainder over two cut groups of TD(k+2,t). A block now meets 0, 1 or 2 new points. It gets TD(k,m), TD(k,m+1) minus a block, or TD(k,m+2) minus two disjoint blocks. The consecutive triple 7, 8, 9 of prime powers gives the large k.
+- i2: COLD. Settles 13% of all, 1 that nothing before it settled (1% of what was left; small sizes 0%, large 0%). Use the projective completion of the affine plane over GF(q). Add j points of the line at infinity, one for each of j parallel classes, and optionally delete d points of one affine line. Every pair of points then lies in exactly one line, so this is a pairwise balanced design on n = q^2 + j - d points. On each line of size s, place the s-2 idempotent linear squares a*x + (1-a)*y over GF(s), a not 0 or 1 (the Bose-Shrikhande-Parker closure). Being idempotent is what lets the squares on different lines join into one square of order n.
+- i4: COLD. Settles 25% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). This uses point-block duality. Wilson puts weights on points and fills blocks with full TDs. The dual keeps unit weights and fills blocks with idempotent squares. The dual object is the pairwise balanced design made of the blocks of a TD(k+2,t) over GF(t) whose last two groups are cut to u1 and u2 points, together with all groups as blocks; it has kt+u1+u2 points. The explicit rule is a*x+(1-a)*y over GF(s) on each block. Choosing (t, k, u1, u2) is a bottleneck transport problem. Spread the remainder n-kt over two groups of capacity t so that the scarcest block size s (the dual price s-2) is a
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 16: 71%, 32: 66%, 56: 62%
+
+UNSETTLED INSTANCES, a sample:
+- size 16: {"n": 30} (best mark 0.206)
+- size 16: {"n": 26} (best mark 0.215)
+- size 32: {"n": 33} (best mark 0.317)
+- size 32: {"n": 54} (best mark 0.349)
+- size 32: {"n": 35} (best mark 0.393)
+- size 56: {"n": 110} (best mark 0.382)
+- size 56: {"n": 72} (best mark 0.456)
+- size 56: {"n": 108} (best mark 0.383)
+
+A PROGRAM TO IMPROVE OR COMBINE (i3; its reading is above):
+```python
+from functools import lru_cache
+@lru_cache(None)
+def pp(n):
+    if n<2:return 0
+    p=2
+    while n%p:p+=1
+    while n%p<1:n//=p
+    return n==1
+@lru_cache(None)
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=1
+    while p**e<q:e+=1
+    P=[p**i for i in range(e)]
+    D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+    for f in range(q):
+        r=D[f];ex=[1];a=1
+        for _ in range(q-2):
+            d=D[a];c=d[-1]
+            a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+        if 0 not in ex and len(set(ex))==q-1:break
+    lg={v:i for i,v in enumerate(ex)}
+    A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+    M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+    return A,M
+@lru_cache(None)
+def oag(k,q):
+    A,M=gf(q)
+    return [tuple([x]+[A[M[a][x]][y] for a in range(k-1)]) for x in range(q) for y in range(q)]
+@lru_cache(None)
+def can(k,n):
+    if n<2:return 1,
+    if pp(n):return (2,) if k<=n+1 else None
+    for a in range(2,int(n**.5)+1):
+        if n%a<1 and can(k,a) and can(k,n//a):return 3,a
+    for t in range(k+1,n):
+        if pp(t):
+            for m in range(1,n//t+1):
+                r=n-m*t
+                if r>2*t or not(can(k,m) and can(k,m+1)):continue
+                g=k<=m+2 and can(k,m+2)
+                for a in range(max(0,r-t),r//2+1):
+                    if (a<1 or g) and can(k,a) and can(k,r-a):return 4,t,m,a,r-a
+    return None
+def bld(k,n):
+    if n<1:return []
+    if n<2:return [(0,)*k]
+    c=can(k,n)
+    if c[0]==2:return oag(k,n)
+    if c[0]==3:
+        a=c[1];b=n//a;B=bld(k,b)
+        return [tuple(r[i]*b+s[i] for i in range(k)) for r in bld(k,a) for s in B]
+    _,t,m,a,b=c
+    def nm(j):
+        O=bld(k,m+j);R=[O[0]]
+        if j>1:R.append(next(s for s in O if all(s[i]!=O[0][i] for i in range(k))))
+        P=[]
+        for i in range(k):
+            h=[w[i] for w in R]
+            P.append({v:e for e,v in enumerate([v for v in range(m+j) if v not in h]+h)})
+        return [tuple(P[i][s[i]] for i in range(k)) for s in O if s not in R]
+    S=[bld(k,m),nm(1),nm(2) if a else []]
+    o=[]
+    for r in oag(k+2,t):
+        f=([t*m+r[k]] if r[k]<a else [])+([t*m+a+r[k+1]] if r[k+1]<b else [])
+        for s in S[len(f)]:
+            o.append(tuple(r[i]*m+s[i] if s[i]<m else f[s[i]-m] for i in range(k)))
+    return o+[tuple(t*m+v for v in s) for s in bld(k,a)]+[tuple(t*m+a+v for v in s) for s in bld(k,b)]
+def solve(x):
+    n=x["n"]
+    if not can(3,n):return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+    k=3
+    while k<=n and can(k+1,n):k+=1
+    L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+    for r in bld(k,n):
+        for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+    return L
+```
+
+A PROGRAM TO IMPROVE OR COMBINE (i1; its reading is above):
+```python
+from functools import lru_cache
+@lru_cache(None)
+def pp(n):
+    if n<2:return 0
+    p=2
+    while n%p:p+=1
+    while n%p<1:n//=p
+    return n==1
+@lru_cache(None)
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=1
+    while p**e<q:e+=1
+    P=[p**i for i in range(e)]
+    D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+    for f in range(q):
+        r=D[f];ex=[1];a=1
+        for _ in range(q-2):
+            d=D[a];c=d[-1]
+            a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+        if 0 not in ex and len(set(ex))==q-1:break
+    lg={v:i for i,v in enumerate(ex)}
+    A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+    M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+    return A,M
+@lru_cache(None)
+def oag(k,q):
+    A,M=gf(q)
+    return [tuple([x]+[A[M[a][x]][y] for a in range(k-1)]) for x in range(q) for y in range(q)]
+@lru_cache(None)
+def can(k,n):
+    if n<2:return 1,
+    if pp(n):return (2,) if k<=n+1 else None
+    for a in range(2,int(n**.5)+1):
+        if n%a<1 and can(k,a) and can(k,n//a):return 3,a
+    for t in range(k,n):
+        if pp(t):
+            for m in range(1,n//t+1):
+                u=n-m*t
+                if u<=t and can(k,m) and can(k,m+1) and can(k,u):return 4,t,m,u
+    return None
+def bld(k,n):
+    if n<1:return []
+    if n<2:return [(0,)*k]
+    c=can(k,n)
+    if c[0]==2:return oag(k,n)
+    if c[0]==3:
+        a=c[1];b=n//a;B=bld(k,b)
+        return [tuple(r[i]*b+s[i] for i in range(k)) for r in bld(k,a) for s in B]
+    _,t,m,u=c
+    Om=bld(k,m);O1=bld(k,m+1);z=O1[0]
+    O1=[tuple(m if v==z[i] else z[i] if v==m else v for i,v in enumerate(s)) for s in O1[1:]]
+    o=[]
+    for r in oag(k+1,t):
+        y=r[k]
+        for s in (O1 if y<u else Om):
+            o.append(tuple(r[i]*m+s[i] if s[i]<m else t*m+y for i in range(k)))
+    return o+[tuple(t*m+v for v in s) for s in bld(k,u)]
+def solve(x):
+    n=x["n"]
+    if not can(3,n):return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+    k=3
+    while k<=n and can(k+1,n):k+=1
+    L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+    for r in bld(k,n):
+        for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+    return L
+```
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. other coordinates: Restate the problem in different objects: a graph, a lattice, a polynomial identity, an automaton, a matrix. Choose the form in which the unsettled instances look simple.
+  2. import: probability: Bring in a probabilistic or entropy argument (alteration, local lemma, nibble, concentration), then remove the randomness by an explicit deterministic rule.
+  3. generalise: Prove more. Add a free parameter that the known methods fix without saying so, and use the freedom on the unsettled instances.
+  4. import: dynamics: Bring in an iteration: a descent, a continued fraction, a substitution, a greedy process with a potential function. What does one step do to an unsettled instance, and why does it stop?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

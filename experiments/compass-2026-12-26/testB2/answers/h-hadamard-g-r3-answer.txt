@@ -1,0 +1,333 @@
+=== IDEA
+MECHANISM: Paley's rule takes the orbits of the index-2 subgroup of GF(p)* (quadratic residues). The Goethals-Seidel rule takes four free circulants. Both are special cases of one object: a Goethals-Seidel quadruple whose four base blocks are unions of orbits of a multiplier subgroup H <= Z_v*. The search runs over every such H with at most 15 orbits, largest H first. Each candidate block reduces to a short vector u(c) = k - lambda(c), one entry per orbit of shifts. A meet-in-the-middle on pairs looks for u1+u2+u3+u4 = (v,...,v), which is exactly zero periodic off-peak autocorrelation, and then the GS array gives order 4v. This reaches 4*prime orders where both n-1 and n/2-1 are composite and the T x W split is trivial (v prime). Plain e=2 Paley sets provably fail there, but e = 6, 7 (v=43) and e = 8, 9, 12 (v=73) pass the row-sum test.
+THEOREM: If for v = n/2^j/4 some subgroup H <= Z_v* admits four H-invariant subsets S_i of Z_v (0 not in S_i, wlog by complementing) with sum_i (|S_i| - lambda_{S_i}(s)) = v for one s in each nonzero H-orbit, then a Hadamard matrix of order n exists. It is the GS matrix of the circulants 1 - 2*1_{S_i}, doubled j times.
+WEAK POINT: Existence is not guaranteed. A hand count of the trivial character (sum of four odd squares (v-2k_i)^2 = 4v, with k_i a multiple of the orbit size) shows the ansatz is IMPOSSIBLE for v = 29 (116), 47 (188) and 59 (236) whenever |H| >= 4. I could not verify 172 or 292 by hand: those orders only pass the size test, which is necessary but not sufficient. Larger primes need a large H to keep the search small, and large-H solutions get rarer.
+```python
+import time
+from math import gcd
+def en(v):return sum(1<<j for j,e in enumerate(v)if e<0)
+def subs(v):
+    R={}
+    for h in range(2,v):
+        if gcd(h,v)<2:
+            s=[0]*v;O=[]
+            for x in range(1,v):
+                if not s[x]:
+                    o=[];y=x
+                    while not s[y]:s[y]=1;o.append(y);y=y*h%v
+                    O.append(o)
+            if len(O)<16:R[frozenset(O[0])]=O
+    return sorted(R.values(),key=len)
+def cands(v,O,kok,cap,T0):
+    r=len(O);K=[0]*(1<<r);C=[]
+    for m in range(1,1<<r):
+        b=(m&-m).bit_length()-1;K[m]=K[m^1<<b]+len(O[b])
+        if kok(K[m]):
+            C.append(m)
+            if len(C)>cap:return
+    reps=[o[0]for o in O];U=[]
+    for m in C:
+        if time.time()-T0>1.6:return
+        S=[0]*v
+        for b in range(r):
+            if m>>b&1:
+                for x in O[b]:S[x]=1
+        X=[x for x in range(v)if S[x]]
+        U.append(tuple(K[m]-sum(S[(x+s)%v]for x in X)for s in reps))
+    return C,U
+def seq(v,O,m):
+    a=[1]*v
+    for b in range(len(O)):
+        if m>>b&1:
+            for x in O[b]:a[x]=-1
+    return a
+L=(((0,1,0),(1,1,1),(2,1,1),(3,1,1)),((1,-1,1),(0,1,0),(3,1,2),(2,-1,2)),((2,-1,1),(3,-1,2),(0,1,0),(1,1,2)),((3,-1,1),(2,1,2),(1,-1,2),(0,1,0)))
+def gsrow(A,k,i):
+    v=len(A[0]);w=[]
+    for q,s,t in L[k]:
+        a=A[q];w+=[s*a[((j-i),(-i-j),(i+j))[t]%v]for j in range(v)]
+    return w
+def quad(v,T0,c,kok):
+    for O in subs(v):
+        if time.time()-T0>1.4:return
+        R=cands(v,O,kok,600,T0)
+        if not R:continue
+        C,U=R;D={};N=len(U)
+        for i in range(N):
+            for j in range(i,N):
+                D.setdefault(tuple(map(sum,zip(U[i],U[j]))),(i,j))
+        for key,p in D.items():
+            q=D.get(tuple(c-x for x in key))
+            if q:return[seq(v,O,C[t])for t in p+q]
+def had(n,T0):
+    if n%4:return
+    if n%8<1:
+        h=had(n//2,T0)
+        if h:k=n//2;M=(1<<k)-1;return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+    v=n//4
+    if v<3:return
+    A=quad(v,T0,v,lambda k:(v-2*k)**2<=4*v-3)
+    if A:return[en(gsrow(A,k,i))for k in range(4)for i in range(v)]
+def solve(x):
+    n=x["n"];H=had(n,time.time())
+    if H and len(H)==n and all(bin(H[i]^H[j]).count('1')*2==n for i in range(n)for j in range(i)):return H
+```
+
+=== IDEA
+MECHANISM: This imports cyclic-code idempotents. A union of orbits of a multiplier group H <= Z_l* is the support of an idempotent of an H-invariant cyclic code of length l. Quadratic-residue codes are the |H| = (l-1)/2 case, which is Paley I, and the twin-prime-power set is another case, which is i3. The tool is a Legendre pair: two such binary codewords a, b whose periodic autocorrelations add to -2 off the peak. Bordered into a two-circulant core, they give a Hadamard matrix of order 2l+2 with l = n/2-1. That l is odd for EVERY n = 0 mod 4, so the rule applies at order exactly n to all eight sample leftovers: l = 57, 85, 93, 117, 133, 145, 91, 115. Those are all composite, where Paley I is dead. Only one hash lookup per codeword is needed (u_b = (l+1)/2 - u_a), so the search can go to 15 orbits.
+THEOREM: If for some H <= Z_l* (l = n/2-1) there are H-invariant sets S, S' of size (l+-1)/2 with lambda_S(s)+lambda_S'(s) = |S|+|S'|-(l+1)/2 on every nonzero H-orbit, then a Hadamard matrix of order n exists. It is [[-1,-1,e,e],[-1,1,e,-e],[e',e',A,B],[e',-e',B^T,-A^T]] with A, B the circulants of the sign-normalised codewords (row sum +1).
+WEAK POINT: The literature lists l = 115 and 145 (232 and 292) as open, so those two will not fall. Other Legendre pairs that are known were found only under SMALL multiplier groups, i.e. many orbits. If none exists under a group with at most 15 orbits, the program returns None everywhere. I could not settle any instance by hand.
+```python
+import time
+from math import gcd
+def en(v):return sum(1<<j for j,e in enumerate(v)if e<0)
+def subs(v):
+    R={}
+    for h in range(2,v):
+        if gcd(h,v)<2:
+            s=[0]*v;O=[]
+            for x in range(1,v):
+                if not s[x]:
+                    o=[];y=x
+                    while not s[y]:s[y]=1;o.append(y);y=y*h%v
+                    O.append(o)
+            if len(O)<16:R[frozenset(O[0])]=O
+    return sorted(R.values(),key=len)
+def cands(v,O,kok,cap,T0):
+    r=len(O);K=[0]*(1<<r);C=[]
+    for m in range(1,1<<r):
+        b=(m&-m).bit_length()-1;K[m]=K[m^1<<b]+len(O[b])
+        if kok(K[m]):
+            C.append(m)
+            if len(C)>cap:return
+    reps=[o[0]for o in O];U=[]
+    for m in C:
+        if time.time()-T0>1.6:return
+        S=[0]*v
+        for b in range(r):
+            if m>>b&1:
+                for x in O[b]:S[x]=1
+        X=[x for x in range(v)if S[x]]
+        U.append(tuple(K[m]-sum(S[(x+s)%v]for x in X)for s in reps))
+    return C,U
+def seq(v,O,m):
+    a=[1]*v
+    for b in range(len(O)):
+        if m>>b&1:
+            for x in O[b]:a[x]=-1
+    return a
+def lp(l,T0):
+    if l<3:return
+    t=(l+1)//2
+    for O in subs(l):
+        if time.time()-T0>1.5:return
+        R=cands(l,O,lambda k:abs(l-2*k)==1,2500,T0)
+        if not R:continue
+        C,U=R;D={}
+        for i,u in enumerate(U):D.setdefault(u,i)
+        for i,u in enumerate(U):
+            j=D.get(tuple(t-x for x in u))
+            if j is not None:
+                a=seq(l,O,C[i]);b=seq(l,O,C[j])
+                if sum(a)<0:a=[-x for x in a]
+                if sum(b)<0:b=[-x for x in b]
+                H=[[-1,-1]+[1]*2*l,[-1,1]+[1]*l+[-1]*l]
+                H+=[[1,1]+[a[(c-r)%l]for c in range(l)]+[b[(c-r)%l]for c in range(l)]for r in range(l)]
+                H+=[[1,-1]+[b[(r-c)%l]for c in range(l)]+[-a[(r-c)%l]for c in range(l)]for r in range(l)]
+                return[en(w)for w in H]
+def had(n,T0):
+    if n%4:return
+    if n%8<1:
+        h=had(n//2,T0)
+        if h:k=n//2;M=(1<<k)-1;return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+    return lp(n//2-1,T0)
+def solve(x):
+    n=x["n"];H=had(n,time.time())
+    if H and len(H)==n and all(bin(H[i]^H[j]).count('1')*2==n for i in range(n)for j in range(i)):return H
+```
+
+=== IDEA
+MECHANISM: Every known method makes three unargued choices. (1) The Golay seeds are {2, 10}, closed under Turyn's product. (2) The Williamson order is w = (q+1)/2 for a prime power q. (3) Everything lives on a cyclic group. This idea reverses (1), the size of the first piece, by adding Golay's third primitive pair, length 26 (lengths 2^a 10^b 26^c). That gives new T-lengths g+h and 2g+h, and through them new orders 4tw. The 8*odd leftovers need t = 2*odd, which {2,10} cannot reach for odd part 23 or 29, and 26 hits them.
+THEOREM: For all a, b, c with g = 2^a 10^b 26^c, every t of the form g+h or 2g+h (g, h in that set) is a T-sequence length. So a Hadamard matrix of order 2^j * 4 * t * w exists for every Turyn order w = (q+1)/2, q = 1 mod 4 a prime power (or w = 1).
+WEAK POINT: It only reaches orders whose odd part has a 26-based T-length factor. Up to 500 the new ones are 184 and 232 (and 368 by doubling). The 4*prime leftovers 116, 172, 188, 236, 268 and 292 stay out of reach, because an odd t needs h = 1 and 2g = t-1. Checked by hand: the pair a = ++++-++--+-+-+--+-+++--+++, b = ++++-++--+-+++++-+---++--- has sums 6 and 4 (36+16 = 52), and its autocorrelations cancel at shifts 1, 2 and 20-25. For 184, m = 46 and t = 46 = 2*10+26 (Golay-10 pair outside, halves of Golay-26 in the middle), w = 1. For 232, t = 58 = 26+32 (halves of both pairs), w = 1. The program also checks every row pair before returning.
+```python
+from functools import lru_cache
+def pp(q):
+ if q<2:return 0
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ k=0
+ while q%p<1:q//=p;k+=1
+ return q==1 and(p,k)
+def fld(p,k):
+ q=p**k
+ if k<2:return(lambda a,b:(a+b)%p),(lambda a,b:a*b%p),(lambda a:a and 2*(pow(a,q//2,q)==1)-1)
+ for f in range(1,q):
+  g=[f//p**i%p for i in range(k)];E=[0]*q;L=[-1]*q;v=[1]+[0]*(k-1);o=g[0]>0
+  for i in range(q-1):
+   e=0
+   for d in v[::-1]:e=e*p+d
+   if L[e]>=0 or not o:o=0;break
+   L[e]=i;E[i]=e;t=v[-1];v=[0]+v[:-1];v=[(v[j]+t*g[j])%p for j in range(k)]
+  if o:break
+ def ad(a,b):
+  r=0;P=1
+  for _ in range(k):r+=(a//P+b//P)%p*P;P*=p
+  return r
+ return ad,(lambda a,b:a and b and E[(L[a]+L[b])%(q-1)]),(lambda a:a and 1-2*(L[a]%2))
+def wil(w):
+ if w<2:return[[1]]*4
+ q=2*w-1;z=pp(q)
+ if w%2<1 or not z:return
+ ad,mu,ch=fld(*z);g=1
+ while ch(g)>-1:g+=1
+ M=lambda x,y:(ad(mu(x[0],y[0]),mu(g,mu(x[1],y[1]))),ad(mu(x[0],y[1]),mu(x[1],y[0])))
+ def pw(x,e):
+  r=(1,0)
+  while e:
+   if e&1:r=M(r,x)
+   x=M(x,x);e>>=1
+  return r
+ c=0
+ while 1:
+  h=pw((c,1),2*q-2)
+  if all(pw(h,w//r)!=(1,0)for r in range(3,w+1,2)if w%r<1 and pp(r)==(r,1)):break
+  c+=1
+ A=[];B=[];x=(1,0)
+ for j in range(w):A+=[ch(x[1])];B+=[ch(x[0])];x=M(x,h)
+ return[[1]+A[1:],[-1]+A[1:],B,B]
+def hv(a,b):return[(u+v)//2 for u,v in zip(a,b)],[(u-v)//2 for u,v in zip(a,b)]
+def prod(X,Y):
+ a,b=X;P,Q=hv(*Y);m=len(a)
+ return[a[i]*p+b[i]*s for i in range(m)for p,s in zip(P,Q)],[b[m-1-i]*p-a[m-1-i]*s for i in range(m)for p,s in zip(P,Q)]
+def gol(L):
+ S=lambda s:[44-ord(c)for c in s]
+ G={0:([],[]),1:([1],[1]),2:([1,1],[1,-1]),10:(S("++-+-+--++"),S("++-+++++--")),26:(S("++++-++--+-+-+--+-+++--+++"),S("++++-++--+-+++++-+---++---"))}
+ f=1
+ while f:
+  f=0
+  for m in list(G):
+   for n in list(G):
+    if m>1<n and m*n<=L and m*n not in G:G[m*n]=prod(G[m],G[n]);f=1
+ return G
+def tseq(t,G):
+ for g in G:
+  for h in G:
+   (a,b),(P,Q),z,y=G[g],hv(*G[h]),[0]*g,[0]*h
+   if g and g+h==t:R,S=hv(a,b);return[R+y,S+y,z+P,z+Q]
+   if g and 2*g+h==t:return[a+z+y,z+P+z,z+Q+z,z+y+b]
+en=lambda v:int(''.join('1'if e<0 else'0'for e in v[::-1]),2)
+def gs(T,W):
+ t=len(T[0]);w=len(W[0]);R=range(t);S=range(w)
+ F=[[sum((k>=0 or-1)*T[j][x]*W[abs(k)][y]for j,k in enumerate(X))for x in R for y in S]for X in((0,1,2,3),(-1,0,-3,2),(-2,3,0,-1),(-3,-2,1,0))]
+ I=[([(a-x)%t*w+(b-y)%w for a in R for b in S],[(-x-a)%t*w+(-y-b)%w for a in R for b in S],[(x+a)%t*w+(y+b)%w for a in R for b in S])for x in R for y in S]
+ H=[]
+ for r in(((0,0,1),(1,1,1),(2,1,1),(3,1,1)),((1,1,-1),(0,0,1),(3,2,1),(2,2,-1)),((2,1,-1),(3,2,-1),(0,0,1),(1,2,1)),((3,1,-1),(2,2,1),(1,2,-1),(0,0,1))):
+  for u in I:
+   v=[]
+   for i,y,s in r:f=F[i];v+=[s*f[j]for j in u[y]]
+   H.append(en(v))
+ return H
+@lru_cache(None)
+def had(n):
+ if n%4:return
+ m=n//4;G=gol(m)
+ for t in range(1,m+1):
+  T=m%t<1 and tseq(t,G);W=T and wil(m//t)
+  if W:return gs(T,W)
+ if n%8<1:
+  k=n//2;h=had(k);M=(1<<k)-1
+  if h:return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+def solve(x):
+ n=x["n"];H=had(n)
+ if H and len(H)==n and(n>900 or all(bin(H[i]^H[j]).count('1')*2==n for i in range(n)for j in range(i))):return H
+```
+
+=== IDEA
+MECHANISM: Settle n = 4v+4 on two pieces and glue them. The small piece is a 4x4 border (Hadamard order 4). The large piece is a Goethals-Seidel core of four circulants of order v = n/4-1 whose periodic autocorrelations add to -4 off the peak, searched as unions of multiplier-group orbits. The obstruction to gluing is the coupling between border rows and core rows: E*G^T + M*F^T = 0 forces T*Rs^T + M*S^T = 0, where Rs is the 4x4 array of core row sums. It is removed by choosing the border column signs from Rs itself. For odd v (all row sums +-1), S = Rs and M = -T. For even v (one row sum +-2, the rest 0), S = Rs*D*T^T/2 and M = -T*D*T^T/2 with D = diag(1,1,1,-1). Both are integral +-1 Hadamard. Paley I (four Legendre copies) and doubled Legendre pairs (A,B,A,B) are special cases. The new reach is that every order, 4*odd or 8*odd, gets a direct core of the composite order v = 28, 42, 46, 58, 66, 72, 45, 57 for the eight leftovers.
+THEOREM: If four +-1 circulants A_i of order v satisfy sum A_i A_i^T = (4v+4)I - 4J, then [[M, T (x) e^T],[S (x) e, GS(A_1..A_4)]] (with S, M as above) is a Hadamard matrix of order 4v+4. So n is a Hadamard order whenever such a quadruple exists among orbit unions of some H <= Z_{n/4-1}*.
+WEAK POINT: The gluing algebra is exact. I checked FF^T = 4J(x)I, EE^T+MM^T = (4v+4)I and the cross term by hand, for both parities. But the existence of an orbit-invariant core with off-peak sum -4 at these v is unverified. Composite v gives many subgroups, which helps, but if the cores only exist with small H the 15-orbit cap misses them.
+```python
+import time
+from math import gcd
+def en(v):return sum(1<<j for j,e in enumerate(v)if e<0)
+def subs(v):
+    R={}
+    for h in range(2,v):
+        if gcd(h,v)<2:
+            s=[0]*v;O=[]
+            for x in range(1,v):
+                if not s[x]:
+                    o=[];y=x
+                    while not s[y]:s[y]=1;o.append(y);y=y*h%v
+                    O.append(o)
+            if len(O)<16:R[frozenset(O[0])]=O
+    return sorted(R.values(),key=len)
+def cands(v,O,kok,cap,T0):
+    r=len(O);K=[0]*(1<<r);C=[]
+    for m in range(1,1<<r):
+        b=(m&-m).bit_length()-1;K[m]=K[m^1<<b]+len(O[b])
+        if kok(K[m]):
+            C.append(m)
+            if len(C)>cap:return
+    reps=[o[0]for o in O];U=[]
+    for m in C:
+        if time.time()-T0>1.6:return
+        S=[0]*v
+        for b in range(r):
+            if m>>b&1:
+                for x in O[b]:S[x]=1
+        X=[x for x in range(v)if S[x]]
+        U.append(tuple(K[m]-sum(S[(x+s)%v]for x in X)for s in reps))
+    return C,U
+def seq(v,O,m):
+    a=[1]*v
+    for b in range(len(O)):
+        if m>>b&1:
+            for x in O[b]:a[x]=-1
+    return a
+L=(((0,1,0),(1,1,1),(2,1,1),(3,1,1)),((1,-1,1),(0,1,0),(3,1,2),(2,-1,2)),((2,-1,1),(3,-1,2),(0,1,0),(1,1,2)),((3,-1,1),(2,1,2),(1,-1,2),(0,1,0)))
+def gsrow(A,k,i):
+    v=len(A[0]);w=[]
+    for q,s,t in L[k]:
+        a=A[q];w+=[s*a[((j-i),(-i-j),(i+j))[t]%v]for j in range(v)]
+    return w
+def quad(v,T0,c,kok):
+    for O in subs(v):
+        if time.time()-T0>1.4:return
+        R=cands(v,O,kok,600,T0)
+        if not R:continue
+        C,U=R;D={};N=len(U)
+        for i in range(N):
+            for j in range(i,N):
+                D.setdefault(tuple(map(sum,zip(U[i],U[j]))),(i,j))
+        for key,p in D.items():
+            q=D.get(tuple(c-x for x in key))
+            if q:return[seq(v,O,C[t])for t in p+q]
+T4=[[1,1,1,1],[1,-1,1,-1],[1,1,-1,-1],[1,-1,-1,1]]
+def mm(X,Y):return[[sum(X[i][k]*Y[k][j]for k in range(4))for j in range(4)]for i in range(4)]
+def bord(n,T0):
+    v=n//4-1
+    if v<3:return
+    A=quad(v,T0,v+1,lambda k:abs(v-2*k)<=2)
+    if not A:return
+    a,b,c,d=map(sum,A)
+    Rs=[[a,b,c,d],[-b,a,d,-c],[-c,-d,a,b],[-d,c,-b,a]]
+    if v%2:S=Rs;M=[[-x for x in t]for t in T4]
+    else:
+        DT=[[(1,1,1,-1)[i]*T4[j][i]for j in range(4)]for i in range(4)]
+        S=[[x//2 for x in t]for t in mm(Rs,DT)];M=[[-x//2 for x in t]for t in mm(T4,DT)]
+    H=[M[j]+sum(([T4[j][l]]*v for l in range(4)),[])for j in range(4)]
+    H+=[S[k]+gsrow(A,k,i)for k in range(4)for i in range(v)]
+    return[en(r)for r in H]
+def had(n,T0):
+    if n%4:return
+    if n%8<1:
+        h=had(n//2,T0)
+        if h:k=n//2;M=(1<<k)-1;return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+    return bord(n,T0)
+def solve(x):
+    n=x["n"];H=had(n,time.time())
+    if H and len(H)==n and all(bin(H[i]^H[j]).count('1')*2==n for i in range(n)for j in range(i)):return H
+```

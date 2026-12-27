@@ -1,0 +1,430 @@
+=== IDEA
+MECHANISM: i3's top-down growth (put an unlabelled vertex on the free partner a+-d of a hole d) and i1's leaf ejection (move a labelled leaf onto parent+-hole and displace the leaf that holds it) are the same cuckoo-insertion rule. Work on a partial labelling that has a pool of homeless leaves and the same number of free labels. Insert a homeless leaf at parent+-hole. If that label is free the leaf lands there; if another leaf holds it, that leaf is evicted into the pool. i3 is the case pool = everything with no eviction; i1 is the case pool size 1, where the chain must close into a cycle. Here the pool holds about 2m+10 freed leaves whose differences are duplicated. A chain can then end on any of those free labels instead of having to close back on its start, which is the step where i1 stalls. Every step either fills a hole or trades one hole for one, so a phase never raises m and can be run every 600 moves.
+THEOREM: Suppose the open eviction walk on duplicated-difference leaves always strictly lowers m while m>0. Then every tree whose near-graceful labellings keep at least 2m+10 such leaves is graceful. That would cover almost every uniformly random tree, reached by monotone pool phases from the BFS labelling.
+WEAK POINT: For a large hole d the partner parent+-d exists only for parents near the ends of the label range, so those holes rarely find a candidate. Duplicates on internal edges are never freed. Not run: the hand check only confirms that a phase cannot increase m (each placement fills a sampled hole, lands on a free label, or evicts and trades one hole for one). It does not show that any listed instance gets settled.
+```python
+import random,time
+def solve(x):
+ T=time.time()+1.8;n=x["n"];R=random.random;C=random.choice;rr=random.randrange
+ E=x["edges"];A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ def B(s):
+  d=[-1]*n;d[s]=0;o=[s];p=[-1]*n
+  for u in o:
+   for w in A[u]:
+    if d[w]<0:d[w]=d[u]+1;p[w]=u;o.append(w)
+  return d,o,p
+ d,o,p=B(0);d,o,p=B(o[-1]);c=o[-1]
+ for _ in range(d[c]//2):c=p[c]
+ d,o,p=B(c);L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ P=[0]*n
+ for v in range(n):P[L[v]]=v
+ K=[0]*n
+ for u,v in E:K[abs(L[u]-L[v])]+=1
+ M=[k for k in range(1,n) if K[k]==0]
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for w in A[a]:
+   if w!=b:
+    o=abs(X-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  for w in A[b]:
+   if w!=a:
+    o=abs(Y-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for w in A[a]:
+   if w!=b:
+    o=abs(Y-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  for w in A[b]:
+   if w!=a:
+    o=abs(X-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=H()
+  if not k:return 0
+  i=rr(n-k)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  l=L[u];W=[w for w in A[u] if K[abs(l-L[w])]>1]
+  w=C(W or A[u]);v=P[t];g=mv(w,v)
+  if g<0:mv(w,v);g=0
+  return g
+ lf=[len(a)==1 for a in A];F=[v for v in range(n) if lf[v]];Q=[a[0] for a in A];fl=[0]*n
+ def pl(v,t):L[v]=t;P[t]=v;fl[t]=0;K[abs(t-L[Q[v]])]+=1
+ def ck():
+  S=[v for v in F if K[abs(L[v]-L[Q[v]])]>1];random.shuffle(S);hl=[];FL=[]
+  for v in S[:2*len(M)+10]:
+   e=abs(L[v]-L[Q[v]])
+   if K[e]>1:K[e]-=1;t=L[v];fl[t]=1;FL.append(t);P[t]=-1;L[v]=-1;hl.append(v)
+  st=40*len(hl);la=-1
+  while hl:
+   x=hl.pop();q=L[Q[x]];bs=0;bt=-1;st-=1
+   if st>0:
+    for _ in range(24):
+     k=H()
+     if not k:break
+     for t in(q+k,q-k):
+      if 0<=t<n:
+       if fl[t]:s=4
+       else:
+        y=P[t]
+        if not lf[y] or y==la:continue
+        s=2+(K[abs(t-L[Q[y]])]>1)
+       s+=R()
+       if s>bs:bs=s;bt=t
+     if bs>=4:break
+   if bt<0:
+    G=[t for t in FL if fl[t]];bt=C(G)
+    for t in G:
+     if K[abs(t-q)]==0:bt=t;break
+   elif not fl[bt]:
+    y=P[bt];e=abs(bt-L[Q[y]]);K[e]-=1
+    if K[e]==0:M.append(e)
+    L[y]=-1;hl.append(y);la=x
+   pl(x,bt)
+ D=n-1-len(M);it=0;nx=2000
+ while D<n-1:
+  it+=1
+  if it&63==0:
+   if time.time()>T:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n) if K[k]==0]
+  if it>nx and F:
+   nx=it+600;ck();M[:]=[k for k in range(1,n) if K[k]==0];D=n-1-len(M)
+  else:D+=tm()
+ return L
+```
+
+=== IDEA
+MECHANISM: Coding theory, Gallager-B bit-flipping decoding of an LDPC code. The code is the set of graceful labellings, written as a Tanner graph: variable nodes are vertices (their labels), check nodes are differences, and check d is unsatisfied when c_d is not 1. A vertex is "flipped" when more than half of its checks are unsatisfied, i.e. more than half its edges carry duplicated differences. Every flipped vertex is freed at once, internal vertices included, which i7's independent sets forbid. The batch is then re-decoded greedily, most-constrained vertex first, over the pool of freed labels with hole-partner candidates, and rolled back only if m rises. Swap search flips 2 symbols at a time and i7 erases an independent set. Bit-flipping erases the dense clusters where duplicates on adjacent edges share a vertex, which is where a single swap always breaks a unique difference.
+THEOREM: Suppose threshold bit-flipping (free every vertex with more than deg/2 duplicated edges, re-insert greedily) never cycles at m>0. Then every tree is graceful, and decoding from the BFS labelling reaches a graceful labelling in O(log n) rounds of batch re-decoding.
+WEAK POINT: Greedy re-decoding of a large batch can be worse than the state it replaced; that batch is then rolled back and the time is lost. The flip set is capped at 3m+20 to limit this. The flip threshold puts every leaf on a duplicated difference into the batch, so for large m the batch is mostly leaves and behaves like i7 without the exact solver. Not run, and not checked by hand to settle any listed instance.
+```python
+import random,time
+def solve(x):
+ T=time.time()+1.8;n=x["n"];R=random.random;C=random.choice;rr=random.randrange
+ E=x["edges"];A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ def B(s):
+  d=[-1]*n;d[s]=0;o=[s];p=[-1]*n
+  for u in o:
+   for w in A[u]:
+    if d[w]<0:d[w]=d[u]+1;p[w]=u;o.append(w)
+  return d,o,p
+ d,o,p=B(0);d,o,p=B(o[-1]);c=o[-1]
+ for _ in range(d[c]//2):c=p[c]
+ d,o,p=B(c);L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ P=[0]*n
+ for v in range(n):P[L[v]]=v
+ K=[0]*n
+ for u,v in E:K[abs(L[u]-L[v])]+=1
+ M=[k for k in range(1,n) if K[k]==0]
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for w in A[a]:
+   if w!=b:
+    o=abs(X-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  for w in A[b]:
+   if w!=a:
+    o=abs(Y-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for w in A[a]:
+   if w!=b:
+    o=abs(Y-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  for w in A[b]:
+   if w!=a:
+    o=abs(X-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=H()
+  if not k:return 0
+  i=rr(n-k)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  l=L[u];W=[w for w in A[u] if K[abs(l-L[w])]>1]
+  w=C(W or A[u]);v=P[t];g=mv(w,v)
+  if g<0:mv(w,v);g=0
+  return g
+ def bf():
+  h0=sum(1 for k in range(1,n) if K[k]==0)
+  U=[v for v in range(n) if 2*sum(K[abs(L[v]-L[w])]>1 for w in A[v])>len(A[v])]
+  if not U:return
+  random.shuffle(U);U=U[:3*h0+20];old=L[:];fr=[0]*n;ff=[0]*n;FL=[]
+  for v in U:fr[v]=1
+  for v in U:
+   for w in A[v]:
+    if not fr[w] or w<v:K[abs(L[v]-L[w])]-=1
+  for v in U:FL.append(L[v]);ff[L[v]]=1;L[v]=-1
+  HL=[k for k in range(1,n) if K[k]==0]
+  U.sort(key=lambda v:-sum(L[w]>=0 for w in A[v]))
+  for v in U:
+   nb=[L[w] for w in A[v] if L[w]>=0]
+   G=random.sample(FL,min(len(FL),24))
+   if nb and HL:
+    for _ in range(16):
+     t=C(nb)+C(HL)*(1 if R()<.5 else -1)
+     if 0<=t<n and ff[t]:G.append(t)
+   bs=-99;bt=G[0]
+   for t in G:
+    s=0;se=set()
+    for l in nb:
+     e=abs(t-l);s+=1 if K[e]==0 and e not in se else -1;se.add(e)
+    if s>bs:bs=s;bt=t
+   L[v]=bt;ff[bt]=0;FL.remove(bt)
+   for l in nb:K[abs(bt-l)]+=1
+  if sum(1 for k in range(1,n) if K[k]==0)>h0:
+   L[:]=old
+   for k in range(n):K[k]=0
+   for u,v in E:K[abs(L[u]-L[v])]+=1
+  for v in range(n):P[L[v]]=v
+  M[:]=[k for k in range(1,n) if K[k]==0]
+ D=n-1-len(M);it=0;nx=2500
+ while D<n-1:
+  it+=1
+  if it&63==0:
+   if time.time()>T:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n) if K[k]==0]
+  if it>nx:nx=it+700;bf();D=n-1-len(M)
+  else:D+=tm()
+ return L
+```
+
+=== IDEA
+MECHANISM: Three choices every method makes without argument: (1) all n vertices are labelled at once and then repaired; (2) differences are realised largest first (i3) or in random order (swap search); (3) labels are absolute values 0..n-1. This idea reverses (1) and (2): grow the tree one vertex at a time, keeping the grown subtree S exactly graceful and realising differences in increasing order 1, 2, 3, .... Store labels as raw positions on a line; complementing is then free, since differences do not change. The labels of S form an interval [lo, hi]. A new vertex hung on the end vertex at lo is placed at hi+1, and one hung on the vertex at hi is placed at lo-1. Either way its difference is |S|, the one new difference needed, so this growth step is free and m stays 0. The free-step choice avoids leaving behind an end vertex that still has unlabelled neighbours. Only when both end vertices are exhausted is a vertex added with one hole, which a swap repair on the small S then fixes. Before S is large it is graceful at every step, so the hard many-hole end game never forms.
+THEOREM: Every tree has a growth order in which each prefix is graceful. Consecutive prefixes differ either by a free two-ended extension (new vertex beyond the opposite end) or by one-hole repairs whose total cost is polynomial. This is a constructive, increasing-difference form of the graceful tree conjecture, in which caterpillars are exactly the trees with no repairs.
+WEAK POINT: A random tree stalls about once per branch, so there are Theta(n) repairs. Repairs on S of a few hundred vertices are the same one-hole end game that already stalls, so for n=1500 growth will likely time out at 1.2 s and fall back to global swap search with the leftovers added. Not run. Hand check, for a path with legs (a caterpillar): every step is free and the result is graceful. It is not checked to settle any listed instance.
+```python
+import random,time
+def solve(x):
+ T=time.time();n=x["n"];R=random.random;C=random.choice;rr=random.randrange
+ E=x["edges"];A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ L=[-1]*n;P=[-1]*(3*n);K=[0]*(n+1);S=[0]*n;fc=[len(a) for a in A];M=[];FR=[]
+ def add(c,t):
+  L[c]=t;P[t]=c;S[c]=1
+  for w in A[c]:
+   fc[w]-=1
+   if S[w]:K[abs(t-L[w])]+=1
+   else:FR.append(w)
+ d=[-1]*n;d[0]=0;o=[0]
+ for u in o:
+  for w in A[u]:
+   if d[w]<0:d[w]=d[u]+1;o.append(w)
+ add(o[-1],n);lo=hi=n
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for w in A[a]:
+   if w!=b and S[w]:
+    o=abs(X-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  for w in A[b]:
+   if w!=a and S[w]:
+    o=abs(Y-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for w in A[a]:
+   if w!=b and S[w]:
+    o=abs(Y-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  for w in A[b]:
+   if w!=a and S[w]:
+    o=abs(X-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=H()
+  if not k:return 0
+  i=lo+rr(hi-lo-k+1)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  l=L[u];W=[w for w in A[u] if S[w]]
+  W2=[w for w in W if K[abs(l-L[w])]>1]
+  w=C(W2 or W);v=P[t]
+  if v==w:return 0
+  g=mv(w,v)
+  if g<0:mv(w,v);g=0
+  return g
+ h=0
+ while FR and time.time()<T+1.2:
+  x0=P[lo];y0=P[hi];bs=-1e9;b=None
+  for a,t,z in((x0,hi+1,y0),(y0,lo-1,x0)):
+   if fc[a]:
+    for c in A[a]:
+     if not S[c]:
+      s=fc[c]-(5*fc[z] if z!=a else 0)+R()
+      if s>bs:bs=s;b=(c,t)
+  if b:
+   c,t=b;add(c,t)
+   if t>hi:hi=t
+   else:lo=t
+   continue
+  bc=None;bs=-1
+  for _ in range(12):
+   if not FR:break
+   j=rr(len(FR));c=FR[j]
+   if S[c]:FR[j]=FR[-1];FR.pop()
+   elif fc[c]>bs:bs=fc[c];bc=c
+  if bc is None:continue
+  t=hi+1 if R()<.5 else lo-1;add(bc,t)
+  if t>hi:hi=t
+  else:lo=t
+  if K[hi-lo]==0:M.append(hi-lo);h+=1
+  for it in range(min(3000,30*(hi-lo))):
+   if h<=0:break
+   if it&255==0 and time.time()>T+1.2:break
+   h-=tm()
+ while FR:
+  c=FR.pop()
+  if S[c]:continue
+  l=[L[w] for w in A[c] if S[w]][0];d1=hi+1-l;d2=l-lo+1
+  t=hi+1 if K[d1]==0 else lo-1 if K[d2]==0 else hi+1 if R()<.5 else lo-1
+  add(c,t)
+  if t>hi:hi=t
+  else:lo=t
+ M[:]=[k for k in range(1,n) if K[k]==0];D=n-1-len(M);it=0
+ while D<n-1:
+  it+=1
+  if it&63==0:
+   if time.time()>T+1.85:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n) if K[k]==0]
+  D+=tm()
+ return [L[v]-lo for v in range(n)]
+```
+
+=== IDEA
+MECHANISM: Settle the instance mod 2 and mod 3, glue the two into one exact mod-6 certificate, then search only inside it. Every graceful labelling has an exact residue profile: the number of vertices with label = r (mod 6) equals #{l in 0..n-1 : l = r}. The number of edges whose difference lies in each sign class {0}, {+-1}, {+-2}, {3} mod 6 equals the count of such d in 1..n-1. Phase 1 makes a residue assignment r(v) match this profile exactly, by residue swaps starting from BFS-labels mod 6. Phase 2 assigns real labels in BFS order within each class, then runs swap search with only same-residue swaps, which keep the profile exact forever. A hole k can then always be fixed by a surplus edge of the same mod-6 class. The targeted move picks an edge (u,w) whose class already matches k and moves w to L(u)+-k, which holds a vertex of w's own residue. Unrestricted swap search spends most moves in states where m>0 is forced by a wrong residue profile; those states cannot occur here.
+THEOREM: For every tree, every residue map V -> Z_6 with the exact vertex and +-edge class counts of {0..n-1} and {1..n-1} lifts to a graceful labelling with L = r (mod 6). The local mod-6 certificate is then the only obstruction to gracefulness.
+WEAK POINT: The obstruction to gluing is that the mod-2 and mod-3 solutions fix the marginal class counts but not the joint mod-6 edge counts. Phase 1 removes it by choosing which vertices of each parity carry which mod-3 residue, but it commits to one residue map. If no graceful labelling lifts that map, the restricted search can never reach m=0, and it also has 6 times fewer moves for escaping plateaus. Not run. Hand check: the class counts for n=300 (tg = 49,100,100,50 for classes 0,1,2,3) can be met by swaps from the BFS residues. It is not checked to settle any listed instance.
+```python
+import random,time
+def solve(x):
+ T=time.time();n=x["n"];R=random.random;C=random.choice;rr=random.randrange
+ E=x["edges"];A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ def B(s):
+  d=[-1]*n;d[s]=0;o=[s];p=[-1]*n
+  for u in o:
+   for w in A[u]:
+    if d[w]<0:d[w]=d[u]+1;p[w]=u;o.append(w)
+  return d,o,p
+ d,o,p=B(0);d,o,p=B(o[-1]);c=o[-1]
+ for _ in range(d[c]//2):c=p[c]
+ d,o,p=B(c);L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ q=6;h=q//2
+ def cl(a,b):e=(a-b)%q;return min(e,q-e)
+ tg=[0]*(h+1)
+ for k in range(1,n):tg[min(k%q,q-k%q)]+=1
+ r=[l%q for l in L];cn=[0]*(h+1)
+ for u,v in E:cn[cl(r[u],r[v])]+=1
+ def ch(a,b,s):
+  for w in A[a]:
+   if w!=b:cn[cl(r[a],r[w])]+=s
+  for w in A[b]:
+   if w!=a:cn[cl(r[b],r[w])]+=s
+ f=sum(abs(cn[i]-tg[i]) for i in range(h+1))
+ while f and time.time()<T+.4:
+  a=rr(n);b=rr(n)
+  if r[a]==r[b]:continue
+  ch(a,b,-1);r[a],r[b]=r[b],r[a];ch(a,b,1)
+  g=sum(abs(cn[i]-tg[i]) for i in range(h+1))
+  if g>f:ch(a,b,-1);r[a],r[b]=r[b],r[a];ch(a,b,1)
+  else:f=g
+ nx=list(range(q))
+ for v in sorted(range(n),key=lambda v:L[v]):L[v]=nx[r[v]];nx[r[v]]+=q
+ P=[0]*n
+ for v in range(n):P[L[v]]=v
+ K=[0]*n
+ for u,v in E:K[abs(L[u]-L[v])]+=1
+ M=[k for k in range(1,n) if K[k]==0]
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for w in A[a]:
+   if w!=b:
+    o=abs(X-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  for w in A[b]:
+   if w!=a:
+    o=abs(Y-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for w in A[a]:
+   if w!=b:
+    o=abs(Y-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  for w in A[b]:
+   if w!=a:
+    o=abs(X-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=H()
+  if not k:return 0
+  for _ in range(6):
+   i=rr(n-k)
+   if R()<.5:u=P[i];t=i+k
+   else:u=P[i+k];t=i
+   W=[w for w in A[u] if (L[w]-t)%q==0]
+   if W:break
+  else:return 0
+  l=L[u];W2=[w for w in W if K[abs(l-L[w])]>1]
+  w=C(W2 or W);v=P[t]
+  if v==w:return 0
+  g=mv(w,v)
+  if g<0:mv(w,v);g=0
+  return g
+ D=n-1-len(M);it=0
+ while D<n-1:
+  it+=1
+  if it&255==0:
+   if time.time()>T+1.85:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n) if K[k]==0]
+  D+=tm()
+ return L
+```

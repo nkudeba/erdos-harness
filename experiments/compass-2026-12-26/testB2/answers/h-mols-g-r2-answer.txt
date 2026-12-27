@@ -1,0 +1,229 @@
+=== IDEA
+MECHANISM: Almost every unsettled sample has the form n = q+1: 26=25+1, 30=29+1, 33=32+1, 54, 72, 108, 110. Recast the problem as a k x (q+2) matrix over the cyclic group Z_q plus one fixed point. This is a (q,k;1,1;1) quasi-difference matrix with k "infinity columns", each holding the fixed point in a different row, and q+2-k regular columns. For every pair of rows, the differences over the columns where both entries are finite must hit each element of Z_q exactly once. Developing the columns over Z_q and adding the all-infinity row gives an OA(k,q+1). The cyclic symmetry cuts the unknowns by a factor of n, and the condition is a plain CNF, so pysat solves it. Wilson and product recursion never produce this object, because it needs no prime-power factor at all. Hand check for n=30, q=29, k=5: there are 31 columns, 26 of them regular, and each pair of rows sees 26+3=29 finite columns. The design has 31*29+1=900=30^2 rows. Three squares give mark 0.326; the best so far is 0.206. The same encoding at q=9, k=4 is the classical QDM behind N(10)>=2.
+THEOREM: If a (q,k;1,1;1)-QDM over Z_q exists, then N(q+1) >= k-2. The rule finds one by SAT whenever q^3 k^2 is small enough to encode.
+WEAK POINT: The CNF has about k^2 q^3/2 clauses, so the rule stops at n of about 35. Solver luck within the conflict budget decides whether the k=6 case (four squares, which 33 needs) is found in 2 s.
+```python
+from pysat.solvers import Solver
+from pysat.card import CardEnc
+import time
+def qdm(q,k,u,bud):
+    r=q-(k-2)*u
+    if r<0:return None
+    C=[l for l in range(k) for a in range(u)]+[-1]*r
+    N=len(C);top=k*N*q;cl=[]
+    X=lambda j,c:1+(j*N+c)*q
+    def amo(L):
+        nonlocal top
+        e=CardEnc.atmost(lits=L,bound=1,top_id=top);cl.extend(e.clauses);top=max(top,e.nv)
+    for j in range(1,k):
+        for c in range(N):
+            if C[c]!=j:
+                L=list(range(X(j,c),X(j,c)+q));cl.append(L);amo(L)
+    if r:cl.append([X(1,N-1)])
+    for i in range(k):
+        for j in range(i+1,k):
+            S=[c for c in range(N) if C[c]!=i and C[c]!=j]
+            if i<1:
+                for d in range(q):cl.append([X(j,c)+d for c in S])
+                continue
+            Y={}
+            for c in S:
+                y=Y[c]=top+1;top+=q;a=X(i,c);b=X(j,c)
+                cl.extend([-a-v,-b-w,y+(w-v)%q] for v in range(q) for w in range(q))
+            for d in range(q):amo([Y[c]+d for c in S])
+    s=Solver(name='g3',bootstrap_with=cl);s.conf_budget(bud)
+    if not s.solve_limited():return None
+    M=set(l for l in s.get_model() if l>0)
+    return [[q+c%u if C[c]==j else 0 if j<1 else next(v for v in range(q) if X(j,c)+v in M) for j in range(k)] for c in range(N)]
+def sq(B,q,k,u,H):
+    n=q+u;L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+    for r in [[v if v>=q else (v+g)%q for v in b] for b in B for g in range(q)]+H:
+        for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+    return L
+def solve(x):
+    n=x["n"];q=n-1;t=time.time()
+    for k in (6,5):
+        if q**3*k*k<2e6 and time.time()-t<.8:
+            B=qdm(q,k,1,15000)
+            if B:return sq(B,q,k,1,[[q]*k])
+    return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+```
+=== IDEA
+MECHANISM: For odd n, a set of k-1 pairwise orthogonal squares θ(x)+y is the same thing as a (Z_n,k;1) difference matrix. When 3 divides n, the cyclic and MacNeish constructions stop at 2 squares. A heuristic count says a random set of permutations satisfies all C(k,2) difference conditions with probability about (n!/n^n)^{C(k,2)}. That is far too small for blind search, but the expected number of solutions is still large. The randomness is removed by a rule: ask only for maps that commute with multiplication by a unit μ of large order, θ(μx)=μθ(x). The map is then fixed by its values on the few μ-orbits. Every difference check is done once per orbit, and a randomised depth-first search with restarts walks this small space. The rows are added greedily, each one orthogonal to all earlier rows. Hand check for n=33, μ=2 (order 10): the orbits are {0}, {11,22}, the ten nonzero multiples of 3 (the elements ≡0 mod 3), and two classes of ten units. So θ(0)=0, θ(11) is 11 or 22, and three values are free, at most 2*33^3 candidates per row. Rows 0, id, θ2, θ3, θ4 would give 4 squares, mark 0.400; the best so far is 0.317. The case 35 is similar (orbit sizes 12, 12, 6, 4, 1), where 5 squares beat 4.
+THEOREM: If Z_n has m permutations, all commuting with ×μ, whose pairwise differences and the permutations themselves are all permutations, then N(n) >= m. For n=3p this goes past the MacNeish bound of 2.
+WEAK POINT: Equivariance under a large-order μ may forbid every solution. The rule then falls back to smaller μ with more orbits, where depth-first search under a node limit may time out. It does nothing for n ≡ 2 mod 4, which has no orthomorphisms.
+```python
+import random,time
+from math import gcd
+def ext(n,rows,orb,pw,R,lim,D):
+    m=len(rows)+1;U=[set() for _ in range(m)];th=[0]*n;c=[0]
+    def go(t):
+        if t==len(orb):return 1
+        c[0]+=1
+        if c[0]>lim or time.time()>D:return 0
+        o=orb[t];s=len(o);v=o[0]
+        W=[w for w in range(n) if w*pw[s]%n==w];R.shuffle(W)
+        for w in W:
+            Ts=[]
+            for r in range(m):
+                b=w-(rows[r-1][v] if r else 0)
+                S={b*pw[i]%n for i in range(s)}
+                if len(S)<s or S&U[r]:break
+                Ts.append(S)
+            else:
+                for r in range(m):U[r]|=Ts[r]
+                if go(t+1):
+                    for i in range(s):th[o[i]]=w*pw[i]%n
+                    return 1
+                for r in range(m):U[r]-=Ts[r]
+        return 0
+    return th if go(0) else None
+def solve(x):
+    n=x["n"];T=time.time();R=random.Random(7);best=[list(range(n))]
+    if n%2 and n<5000:
+        def od(a):
+            e,b=1,a
+            while b!=1:b=b*a%n;e+=1
+            return e
+        U=sorted((a for a in range(2,min(n,300)) if gcd(a,n)<2),key=lambda a:-od(a))+[n-1]
+        seen=set()
+        for mu in U:
+            if time.time()-T>1.5:break
+            pw=[1]
+            for _ in range(n):pw.append(pw[-1]*mu%n)
+            g=frozenset(pw[:n])
+            if g in seen:continue
+            seen.add(g);dn=[0]*n;orb=[]
+            for v in range(n):
+                if not dn[v]:
+                    o=[v];w=v*mu%n
+                    while w!=v:o.append(w);w=w*mu%n
+                    for z in o:dn[z]=1
+                    orb.append(o)
+            if len(orb)>700:continue
+            orb.sort(key=len,reverse=True)
+            for _ in range(3):
+                rows=[list(range(n))]
+                while 1:
+                    th=ext(n,rows,orb,pw,R,4000,T+1.8)
+                    if not th:break
+                    rows.append(th)
+                if len(rows)>len(best):best=rows
+    return [[[(t[i]+j)%n for j in range(n)] for i in range(n)] for t in best]
+```
+=== IDEA
+MECHANISM: The one-point construction, like i1's single cut point, silently fixes the size u of the hole. Make u free: n = q+u, with u fixed symbols and k*u infinity columns, each holding one symbol in one row. A (q,k;1,1;u)-QDM over Z_q then gives an ITD(k,q+u;u), and the hole is filled by TD(k,u) over GF(u). The count of regular columns is q-(k-2)u. Choosing u as large as the bound q >= (k-2)u allows makes the matrix almost all infinity columns and the value range small, so the CNF is far more rigid than at u=1. Hand check for n=26=21+5, k=6: there is 1 regular column out of 31, and the bound 26 >= (k-1)u = 25 is tight. TD(6,5) exists. Each pair of rows sees 1+4*5=21 columns, and 31*21+25 = 676 = 26^2. This is the shape of the QDM behind the known bound N(26)>=4, which gives mark 0.431 against the best so far of 0.215. If only k=5 is found (q=21, u=5, 6 regular columns), 3 squares still give 0.341. The same rule applies to 30=25+5 and 33=28+5 at k=6.
+THEOREM: If a (q,k;1,1;u)-QDM over Z_q exists with q >= (k-2)u, and a TD(k,u) exists, then N(q+u) >= k-2.
+WEAK POINT: The tight case may be unsatisfiable over a cyclic group, or too hard for the solver within budget, and the rule only reaches small n. The hole is filled only for prime u, so u in {4, 8, 9} is lost.
+```python
+from pysat.solvers import Solver
+from pysat.card import CardEnc
+import time
+def qdm(q,k,u,bud):
+    r=q-(k-2)*u
+    if r<0:return None
+    C=[l for l in range(k) for a in range(u)]+[-1]*r
+    N=len(C);top=k*N*q;cl=[]
+    X=lambda j,c:1+(j*N+c)*q
+    def amo(L):
+        nonlocal top
+        e=CardEnc.atmost(lits=L,bound=1,top_id=top);cl.extend(e.clauses);top=max(top,e.nv)
+    for j in range(1,k):
+        for c in range(N):
+            if C[c]!=j:
+                L=list(range(X(j,c),X(j,c)+q));cl.append(L);amo(L)
+    if r:cl.append([X(1,N-1)])
+    for i in range(k):
+        for j in range(i+1,k):
+            S=[c for c in range(N) if C[c]!=i and C[c]!=j]
+            if i<1:
+                for d in range(q):cl.append([X(j,c)+d for c in S])
+                continue
+            Y={}
+            for c in S:
+                y=Y[c]=top+1;top+=q;a=X(i,c);b=X(j,c)
+                cl.extend([-a-v,-b-w,y+(w-v)%q] for v in range(q) for w in range(q))
+            for d in range(q):amo([Y[c]+d for c in S])
+    s=Solver(name='g3',bootstrap_with=cl);s.conf_budget(bud)
+    if not s.solve_limited():return None
+    M=set(l for l in s.get_model() if l>0)
+    return [[q+c%u if C[c]==j else 0 if j<1 else next(v for v in range(q) if X(j,c)+v in M) for j in range(k)] for c in range(N)]
+def sq(B,q,k,u,H):
+    n=q+u;L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+    for r in [[v if v>=q else (v+g)%q for v in b] for b in B for g in range(q)]+H:
+        for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+    return L
+def pr(u):return u>1 and all(u%p for p in range(2,int(u**.5)+1))
+def solve(x):
+    n=x["n"];t=time.time()
+    for k in range(8,4,-1):
+        U=[u for u in range(k-1,n//(k-1)+1) if pr(u) and n-u>=(k-2)*u]
+        if U and time.time()-t<.9:
+            u=U[-1];q=n-u
+            if q**3*k*k<2e6:
+                B=qdm(q,k,u,15000)
+                if B:return sq(B,q,k,u,[[q+v for v in [a,b]+[(c*a+b)%u for c in range(1,k-1)]] for a in range(u) for b in range(u)])
+    return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+```
+=== IDEA
+MECHANISM: Reach the same cyclic one-point object for n=q+1 by a descent instead of a solver. Each row j keeps its q core cells as a permutation of Z_q at all times, so orthogonality with row 0 is never broken, and holds one free cell under the fixed point of row 0. The potential Φ is the total number of repeated differences over all pairs of rows. One step finds a cell involved in a collision, tries a few swaps inside that row's permutation, and keeps the best one if it does not raise Φ. A small noise rate lets it climb out of local minima, and the free cell is also resampled now and then. Each step costs O(k) because the difference counters are updated in place, so memory grows only as k^2 q, not as the q^3 clauses of the CNF. The descent stops exactly when Φ=0, which is a valid QDM. Hand check of the target for n=26: q=25, k=5 gives 4 free rows of 26 cells and 6 row pairs of 25 differences. Φ=0 means 3 squares, mark 0.341 against the best so far of 0.215. For n=33, k=6 means 4 squares, mark 0.400 against 0.317.
+THEOREM: Every zero of Φ is a (q,k;1,1;1)-QDM, so N(q+1) >= k-2 whenever the descent reaches Φ=0.
+WEAK POINT: Pure-Python local search makes about 10^4 moves in 2 s. That may stall on a plateau before Φ=0, even for k=5 at q=25, and it has no hope at q of 50 or more.
+```python
+import random,time
+def ls(q,k,R,D):
+    N=q+2;A=[None]+[[0]*N for _ in range(k-1)];f=[0]
+    K=[None]+[[c for c in range(1,N) if c!=j] for j in range(1,k)]
+    for j in range(1,k):
+        p=list(range(q));R.shuffle(p)
+        for c,v in zip(K[j],p):A[j][c]=v
+        A[j][0]=R.randrange(q)
+    Z=[[[0]*q for j in range(k)] for i in range(k)]
+    def ch(i,j,c,s):
+        z=Z[i][j];d=(A[j][c]-A[i][c])%q
+        if s>0:f[0]+=z[d]>0;z[d]+=1
+        else:z[d]-=1;f[0]-=z[d]>0
+    def put(j,c,v):
+        for s in(-1,1):
+            if s>0:A[j][c]=v
+            for i in range(1,k):
+                if i!=j and i!=c:ch(min(i,j),max(i,j),c,s)
+    for i in range(1,k):
+        for j in range(i+1,k):
+            for c in range(N):
+                if c!=i and c!=j:ch(i,j,c,1)
+    def bad(j,c):
+        return any(Z[min(i,j)][max(i,j)][(A[max(i,j)][c]-A[min(i,j)][c])%q]>1 for i in range(1,k) if i!=j and i!=c)
+    while f[0] and time.time()<D:
+        j=R.randrange(1,k)
+        if R.random()<.1:
+            o=f[0];v=A[j][0];put(j,0,R.randrange(q))
+            if f[0]>o and R.random()>.05:put(j,0,v)
+            continue
+        for _ in range(9):
+            a=R.choice(K[j])
+            if bad(j,a):break
+        o=f[0];bb=None
+        for b in R.sample(K[j],6):
+            if b==a:continue
+            va,vb=A[j][a],A[j][b];put(j,a,vb);put(j,b,va);e=f[0]
+            put(j,a,va);put(j,b,vb)
+            if bb is None or e<be:bb,be=b,e
+        if bb is not None and (be<=o or R.random()<.03):
+            va,vb=A[j][a],A[j][bb];put(j,a,vb);put(j,bb,va)
+    return None if f[0] else A
+def sq(B,q,k,u,H):
+    n=q+u;L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+    for r in [[v if v>=q else (v+g)%q for v in b] for b in B for g in range(q)]+H:
+        for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+    return L
+def solve(x):
+    n=x["n"];q=n-1;T=time.time();R=random.Random(5)
+    if q<=60:
+        for k,t in((6,.9),(5,1.75)):
+            A=ls(q,k,R,T+t)
+            if A:
+                B=[[q if c==0 else 0]+[q if c==j else A[j][c] for j in range(1,k)] for c in range(q+2)]
+                return sq(B,q,k,1,[[q]*k])
+    return [[[(i+j)%n for j in range(n)] for i in range(n)]]
+```

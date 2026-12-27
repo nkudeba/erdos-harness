@@ -1,0 +1,375 @@
+=== IDEA
+MECHANISM: Combine i2 (exact branch-and-bound blocks, but it plans with the optimistic table R) and i5 (plans only with certified sizes, but certifies with a 0.03 s plateau). Both are special cases of one object, a window-modulus block: A inside [0,w) with no nontrivial a+c=2b mod M. An interval block is (w=s, M=2s-1), a cyclic block is (w=M, M), and the undoubled top is M=infinity. One exact DFS certifies all three kinds (0 forced by translation, L-1 forced at jump lengths, suffix bound R[L-x]), and the DP plans only with witnesses it holds. The diagnosis: at N=1038, i2 ties 8*R[39]=128 against 11*R[24]=121, picks the 39-top, cannot certify it, and falls back to the ternary 14 (8*14+fill=116, exactly the best mark). Planning only with certified blocks picks the (22,43) x top-24 chain instead.
+THEOREM: If A is in [0,w), w<=M, A has no nontrivial a+c=2b (mod M), and T in [0,q) is AP-free, then A+M*T is AP-free and lies in [0,w+M(q-1)). So r(n) >= max over chains of certified window-modulus blocks of prod|A_i| * r(top). Hand check, N=1038: the witness A of R[22]=11 in base 43, times an 11-set of [0,24) (R[24]=R[22], so the same witness serves), gives 121 elements. The largest is 21+43*23=1010<1038. e=ln121/ln1038=.6905, mark .50 > .450. Also N=1294: (22,43) with q=(1293-21)//43+1=30 gives 11*13=143, mark .52 > .406.
+WEAK POINT: Everything rests on the exact DFS certifying the 11-set of [0,22), and the 12- and 13-sets of [0,26) and [0,28), within 0.25 s each in Python. Cyclic blocks rarely beat the interval exponent (.646 at s=37), so the cyclic part may add nothing.
+```python
+import time
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+W={};CY=[];DN=[0]
+def ub(n):return R[n] if n<42 else 16+ub(n-41)
+def t01(m):
+    while m and m%3<2:m//=3
+    return m==0
+def dfs(L,tg,dl,M=0):
+    h=(M+1)//2;S=[0];o=[0];c=[0]
+    def rec(i,f):
+        if len(S)>=tg:o[0]=S[:];return 1
+        c[0]+=1
+        if c[0]%256==0 and time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+ub(L-x)<tg:return 0
+            if f>>x&1:continue
+            g=f
+            for y in S:
+                if M:g|=1<<(2*x-y)%M|1<<(2*y-x)%M|1<<(x+y)*h%M
+                else:g|=1<<2*x-y
+            if not M and x<L-1 and g>>L-1&1:continue
+            S.append(x)
+            if rec(x+1,g):return 1
+            S.pop()
+        return 0
+    rec(1,0)
+    return o[0] or None
+def cert(dl):
+    for L in range(1,42):
+        if L in W:continue
+        b=W.get(L-1,[]);t=[m for m in range(L) if t01(m)]
+        if len(t)>len(b):b=t
+        if len(b)<R[L]>R[L-1] and time.time()<dl:b=dfs(L,R[L],min(dl,time.time()+.25)) or b
+        W[L]=b
+def cyc(dl):
+    if DN[0]:return
+    DN[0]=1
+    for M in range(7,52,2):
+        tg=R[(M+1)//2]+1;bs=None
+        while time.time()<dl:
+            A=dfs(M,tg,min(dl,time.time()+.03),M)
+            if not A:break
+            bs=A;tg+=1
+        if bs:CY.append((bs,M))
+def fill(S,N,dl):
+    if len(S)>1000:return S
+    I=bytearray(N);bd=bytearray(N);T=[]
+    def mk(x):
+        for y in T:
+            z=2*x-y
+            if 0<=z<N:bd[z]=1
+            z=2*y-x
+            if 0<=z<N:bd[z]=1
+            if (x+y)%2==0:bd[(x+y)//2]=1
+        T.append(x);I[x]=1
+    for x in S:
+        mk(x)
+        if time.time()>dl:return S
+    for z in range(N):
+        if not I[z] and not bd[z]:
+            mk(z)
+            if time.time()>dl:break
+    return T
+def solve(x):
+    N=x["N"];t0=time.time();cert(t0+.85);cyc(t0+1.1)
+    BL=[(W[L],2*W[L][-1]+1) for L in range(2,42) if len(W[L])>len(W[L-1])]+CY
+    @lru_cache(None)
+    def F(n):
+        b=(len(W[n]) if n<42 else 0,-1)
+        for i,(A,M) in enumerate(BL):
+            q=(n-1-A[-1])//M+1
+            if q>1 and len(A)*F(q)[0]>b[0]:b=(len(A)*F(q)[0],i)
+        return b
+    def B(n):
+        i=F(n)[1]
+        if i<0:return W[n] if n<42 else []
+        A,M=BL[i];Y=B((n-1-A[-1])//M+1)
+        return [a+M*y for y in Y for a in A]
+    return [y+1 for y in fill(sorted(B(N)),N,t0+1.7)]
+```
+
+=== IDEA
+MECHANISM: Import from coding theory: find good codes by imposing an automorphism, as cyclic and QR codes are found. The AP hypergraph on [0,L) has the reflection x -> L-1-x as an automorphism. Searching only reflection-invariant independent sets S = H u (L-1-H) means a DFS over H inside [0,L/2) with bound 2*r(L/2-x). That is roughly a square-root of the search. It reaches exactly the even-size blocks every earlier method timed out on: 16 in [0,37) (H is 8 points of [1,18), at most C(17,7) candidates), 14 in [0,32), 12 in [0,26), and 10 in [0,20). It also targets undoubled tops of length 42-99 at the even size just above the levels value: for example 20 in [0,54) for the 1464 plan with 8 in base 27 times a top of 54. Odd sizes still go through the plain exact DFS core.
+THEOREM: If H is in [0,L/2) and H u (L-1-H) is AP-free, then r(L) >= 2|H|, and r(n) >= |A|*r(q) for every certified chain. If symmetric 16-sets of [0,37) exist: N=1294 gets 16*r(18)=144 (> 130), N=5879 gets 16*2*12=384 (> 322) via 37 | base 3 | top 27, and N=21308 gets 16*56=896. Settled by hand without that assumption, through the exact core: N=1038 = 11*11 = 121 > 116 via (22,43) and top 24, and N=5281 = 11*2*16 = 352 > 320 via (22,43), then {0,1} base 3 with q=(122-1)//3+1=41, which the ternary top 16 fills. Mark .446 > .353.
+WEAK POINT: Extremal sets need not be reflection-symmetric (a symmetric set always has even size). If no symmetric 16-subset of [0,37) exists, the 37 block is still lost. The searches for long tops (q of 54-99) may time out.
+```python
+import time
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+W={};EX={}
+def ub(n):return R[n] if n<42 else 16+ub(n-41)
+def t01(m):
+    while m and m%3<2:m//=3
+    return m==0
+def dfs(L,tg,dl):
+    S=[0];o=[0];c=[0]
+    def rec(i,f):
+        if len(S)>=tg:o[0]=S[:];return 1
+        c[0]+=1
+        if c[0]%256==0 and time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+ub(L-x)<tg:return 0
+            if f>>x&1:continue
+            g=f
+            for y in S:g|=1<<2*x-y
+            if x<L-1 and g>>L-1&1:continue
+            S.append(x)
+            if rec(x+1,g):return 1
+            S.pop()
+        return 0
+    rec(1,0)
+    return o[0] or None
+def sym(L,tg,dl):
+    S=[];o=[0];k=[0];hm=L//2
+    def ad(f,u):
+        for y in S:
+            for z in(2*u-y,2*y-u):
+                if 0<=z<L:f|=1<<z
+            if (u+y)%2==0:f|=1<<(u+y)//2
+        S.append(u);return f
+    def rec(i,f):
+        if len(S)>=tg:o[0]=sorted(S);return 1
+        k[0]+=1
+        if k[0]%256==0 and time.time()>dl:return 1
+        for x in range(i,hm):
+            if len(S)+2*ub(hm-x)<tg:return 0
+            if f>>x&1:continue
+            g=ad(f,x)
+            if not g>>L-1-x&1:
+                if rec(x+1,ad(g,L-1-x)):return 1
+                S.pop()
+            S.pop()
+        return 0
+    rec(1,ad(ad(0,0),L-1))
+    return o[0] or None
+def cert(dl):
+    for L in range(1,42):
+        if L in W:continue
+        b=W.get(L-1,[]);t=[m for m in range(L) if t01(m)]
+        if len(t)>len(b):b=t
+        if len(b)<R[L]>R[L-1] and R[L]%2 and time.time()<dl:b=dfs(L,R[L],min(dl,time.time()+.2)) or b
+        W[L]=b
+def fill(S,N,dl):
+    if len(S)>1000:return S
+    I=bytearray(N);bd=bytearray(N);T=[]
+    def mk(x):
+        for y in T:
+            z=2*x-y
+            if 0<=z<N:bd[z]=1
+            z=2*y-x
+            if 0<=z<N:bd[z]=1
+            if (x+y)%2==0:bd[(x+y)//2]=1
+        T.append(x);I[x]=1
+    for x in S:
+        mk(x)
+        if time.time()>dl:return S
+    for z in range(N):
+        if not I[z] and not bd[z]:
+            mk(z)
+            if time.time()>dl:break
+    return T
+def build(N,BL,top):
+    @lru_cache(None)
+    def F(n):
+        b=(len(top(n)),-1)
+        for i,(A,M) in enumerate(BL):
+            q=(n-1-A[-1])//M+1
+            if q>1 and len(A)*F(q)[0]>b[0]:b=(len(A)*F(q)[0],i)
+        return b
+    def B(n):
+        i=F(n)[1]
+        if i<0:return top(n)
+        A,M=BL[i];Y=B((n-1-A[-1])//M+1)
+        return [a+M*y for y in Y for a in A]
+    return B(N),F
+def solve(x):
+    N=x["N"];t0=time.time();cert(t0+.5)
+    for L in (9,13,20,26,32,37,18,22,28,11):
+        if len(W[L])<R[L] and time.time()<t0+.95:
+            A=(sym if R[L]%2==0 else dfs)(L,R[L],min(t0+.95,time.time()+.15))
+            if A:
+                for j in range(L,42):
+                    if len(W[j])<len(A):W[j]=A
+    BL=[(W[L],2*W[L][-1]+1) for L in range(2,42) if len(W[L])>len(W[L-1])]
+    top=lambda n:W[n] if n<42 else EX.get(n,[])
+    S,F=build(N,BL,top)
+    for A,M in BL:
+        q=(N-1-A[-1])//M+1
+        if 41<q<100 and time.time()<t0+1.25:
+            tg=F(q)[0]//2*2+2
+            if tg<=ub(q) and tg>len(EX.get(q,[])):
+                E=sym(q,tg,min(t0+1.25,time.time()+.08))
+                if E:EX[q]=E
+    S,F=build(N,BL,top)
+    return [y+1 for y in fill(sorted(S),N,t0+1.7)]
+```
+
+=== IDEA
+MECHANISM: Break a habit. Every known method (1) builds blocks from 0 upward, (2) puts the undoubled exact block only at the top, and (3) gives every lower level base exactly 2s-1, so no carry can ever occur. Reverse (3): allow carries, and only require that no carry ever closes an AP. Then A in [0,s) works in base M (s <= M < 2s-1) if and only if A is AP-free mod M. In base 2s-3 this is the simple test "A AP-free, and neither {0,1,s-1} nor {0,s-2,s-1} is inside A". The program first tests each certified witness, then runs the same exact DFS in Z_M (window s) for M = 2s-3, 2s-5, ... while it keeps succeeding. A shrunken base raises the per-level exponent: 11 in base 41 gives .6457 against .6375 in base 43, 13 in base 53 gives .646 against .640, and 16 in base 71 gives .650. Each saved unit of base also tends to buy an extra top row.
+THEOREM: If A in [0,s) is AP-free mod an odd M with s <= M, then |a+c-2b| <= 2s-2 < 2M forces a+c-2b to be 0, so A+M*T is AP-free for every AP-free T. Hence r(n) >= |A|*r((n-1-maxA)//M+1). Hand check through the certified core, which this program also runs: N=1464 gets (28,55), q=(1463-27)//55+1=27, so 13*12=156 > 144, mark .52 > .427. N=4131 gets (28,55), q=75=2*(top 25), so 13*22=286 > 281. N=21308 gets 13*64=832 > 802 via (28,55), q=387, then {0,1,3,4} base 9, q=43, giving 4*16. Mark .368 > .334.
+WEAK POINT: For s=9 and s=13 I checked by hand that no maximum block survives base 2s-3: the forced 0 and s-1 together with the AP constraints kill every candidate. Large s may behave the same way, so the shrunken menu may stay empty. Then the program is only the certified core.
+```python
+import time
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+W={};SH=[];DN=[0]
+def ub(n):return R[n] if n<42 else 16+ub(n-41)
+def t01(m):
+    while m and m%3<2:m//=3
+    return m==0
+def dfs(L,tg,dl,M=0):
+    h=(M+1)//2;S=[0];o=[0];c=[0]
+    def rec(i,f):
+        if len(S)>=tg:o[0]=S[:];return 1
+        c[0]+=1
+        if c[0]%256==0 and time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+ub(L-x)<tg:return 0
+            if f>>x&1:continue
+            g=f
+            for y in S:
+                if M:g|=1<<(2*x-y)%M|1<<(2*y-x)%M|1<<(x+y)*h%M
+                else:g|=1<<2*x-y
+            if not M and x<L-1 and g>>L-1&1:continue
+            S.append(x)
+            if rec(x+1,g):return 1
+            S.pop()
+        return 0
+    rec(1,0)
+    return o[0] or None
+def cert(dl):
+    for L in range(1,42):
+        if L in W:continue
+        b=W.get(L-1,[]);t=[m for m in range(L) if t01(m)]
+        if len(t)>len(b):b=t
+        if len(b)<R[L]>R[L-1] and time.time()<dl:b=dfs(L,R[L],min(dl,time.time()+.25)) or b
+        W[L]=b
+def apm(A,M):
+    h=(M+1)//2;s=set(A)
+    return all((a+c)*h%M not in s for i,a in enumerate(A) for c in A[i+1:])
+def shrink(dl):
+    if DN[0]:return
+    DN[0]=1
+    for L in (37,28,22,32,26,20,36,18,13,11,9):
+        A=W[L]
+        if len(A)<R[L]:continue
+        for M in range(2*L-3,L-1,-2):
+            if time.time()>dl:return
+            B=A if apm(A,M) else dfs(L,R[L],min(dl,time.time()+.04),M)
+            if not B:break
+            SH.append((B,M));A=B
+def fill(S,N,dl):
+    if len(S)>1000:return S
+    I=bytearray(N);bd=bytearray(N);T=[]
+    def mk(x):
+        for y in T:
+            z=2*x-y
+            if 0<=z<N:bd[z]=1
+            z=2*y-x
+            if 0<=z<N:bd[z]=1
+            if (x+y)%2==0:bd[(x+y)//2]=1
+        T.append(x);I[x]=1
+    for x in S:
+        mk(x)
+        if time.time()>dl:return S
+    for z in range(N):
+        if not I[z] and not bd[z]:
+            mk(z)
+            if time.time()>dl:break
+    return T
+def solve(x):
+    N=x["N"];t0=time.time();cert(t0+.85);shrink(t0+1.15)
+    BL=[(W[L],2*W[L][-1]+1) for L in range(2,42) if len(W[L])>len(W[L-1])]+SH
+    @lru_cache(None)
+    def F(n):
+        b=(len(W[n]) if n<42 else 0,-1)
+        for i,(A,M) in enumerate(BL):
+            q=(n-1-A[-1])//M+1
+            if q>1 and len(A)*F(q)[0]>b[0]:b=(len(A)*F(q)[0],i)
+        return b
+    def B(n):
+        i=F(n)[1]
+        if i<0:return W[n] if n<42 else []
+        A,M=BL[i];Y=B((n-1-A[-1])//M+1)
+        return [a+M*y for y in Y for a in A]
+    return [y+1 for y in fill(sorted(B(N)),N,t0+1.7)]
+```
+
+=== IDEA
+MECHANISM: Local to global. Settle each residue class of the lowest base separately and glue them by the digit map. The obstruction to gluing is a mixed-class AP: x, y, z in different columns a, b, c of base M. Choosing the column set A to be AP-free mod M removes it: a+c=2b (mod M) forces a=b=c, so the columns never interact. Each column can then be its own instance of length q_a=(n-1-a)//M+1, solved recursively by the same rule. Every known product forces all columns to share one top set of length q_min. Here the low digits get one more row exactly when r(q+1) > r(q). The DP is F(n) = max over blocks of k*F(q+1) + (|A|-k)*F(q), where k = #{a : q_a = q+1}. Mirrored witnesses are added, because a block with its mass on small digits wins more columns.
+THEOREM: If A in [0,M) is AP-free mod M (an interval block in base 2s-1, or a cyclic block), then r(n) >= sum over a in A of r((n-1-a)//M+1). Applied at every level, this is never below the plain product. Hand check, N=1294 with the 12-block of [0,26) in base 51: q=(1293-25)//51+1=25, and the columns a<=18 get q=26 with r(26)=12 > r(25)=11, so the size is 132+#{a<=18} instead of 132. The plan the DP actually takes is (22,43) with q=30: 11*13=143 > 130 (mark .52 > .406). N=1038: 11*11=121 > 116.
+WEAK POINT: The gain is only +k per jump of r at the boundary row, so most instances end up with the plain product. The whole bet still rests on the exact DFS certifying the 11-, 12- and 13-blocks in time.
+```python
+import time
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+W={}
+def ub(n):return R[n] if n<42 else 16+ub(n-41)
+def t01(m):
+    while m and m%3<2:m//=3
+    return m==0
+def dfs(L,tg,dl):
+    S=[0];o=[0];c=[0]
+    def rec(i,f):
+        if len(S)>=tg:o[0]=S[:];return 1
+        c[0]+=1
+        if c[0]%256==0 and time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+ub(L-x)<tg:return 0
+            if f>>x&1:continue
+            g=f
+            for y in S:g|=1<<2*x-y
+            if x<L-1 and g>>L-1&1:continue
+            S.append(x)
+            if rec(x+1,g):return 1
+            S.pop()
+        return 0
+    rec(1,0)
+    return o[0] or None
+def cert(dl):
+    for L in range(1,42):
+        if L in W:continue
+        b=W.get(L-1,[]);t=[m for m in range(L) if t01(m)]
+        if len(t)>len(b):b=t
+        if len(b)<R[L]>R[L-1] and time.time()<dl:b=dfs(L,R[L],min(dl,time.time()+.3)) or b
+        W[L]=b
+def fill(S,N,dl):
+    if len(S)>1000:return S
+    I=bytearray(N);bd=bytearray(N);T=[]
+    def mk(x):
+        for y in T:
+            z=2*x-y
+            if 0<=z<N:bd[z]=1
+            z=2*y-x
+            if 0<=z<N:bd[z]=1
+            if (x+y)%2==0:bd[(x+y)//2]=1
+        T.append(x);I[x]=1
+    for x in S:
+        mk(x)
+        if time.time()>dl:return S
+    for z in range(N):
+        if not I[z] and not bd[z]:
+            mk(z)
+            if time.time()>dl:break
+    return T
+def solve(x):
+    N=x["N"];t0=time.time();cert(t0+1.0);BL=[]
+    for L in range(2,42):
+        A=W[L]
+        if len(A)>len(W[L-1]):
+            M=2*A[-1]+1;BL+=[(A,M),(sorted(A[-1]-a for a in A),M)]
+    @lru_cache(None)
+    def F(n):
+        b=(len(W[n]) if n<42 else 0,-1)
+        for i,(A,M) in enumerate(BL):
+            q=(n-1-A[-1])//M+1
+            if q>1:
+                k=sum((n-1-a)//M+1>q for a in A)
+                v=k*F(q+1)[0]+(len(A)-k)*F(q)[0]
+                if v>b[0]:b=(v,i)
+        return b
+    @lru_cache(None)
+    def B(n):
+        i=F(n)[1]
+        if i<0:return tuple(W[n]) if n<42 else ()
+        A,M=BL[i]
+        return tuple(a+M*y for a in A for y in B((n-1-a)//M+1))
+    return [y+1 for y in fill(sorted(B(N)),N,t0+1.7)]
+```

@@ -1,0 +1,216 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+For every order n = 4m in the given range there is an n x n matrix H with entries +1 and -1 whose rows are pairwise orthogonal, that is H H^T = n I (the Hadamard conjecture, open since 1893; Paley's constructions and Sylvester doubling do not reach every order).
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"n": n} with n divisible by 4. The certificate is a list of exactly n integers, row i of H encoded as the integer sum of 2^j over the columns j (0 <= j < n) where H[i][j] = -1; so each integer is in [0, 2^n). The mark is 1 if every two different rows are orthogonal (as bit strings, every two rows differ in exactly n/2 positions), and 0 otherwise.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-sylvester: 8%. Sylvester's construction (1867): for n a power of 2, double H -> [[H, H], [H, -H]] starting from the 1x1 matrix [1].
+- 02-paley: 39%. Paley's constructions (1933) over a prime field: order q+1 for a prime q = 3 mod 4 (type I) and 2(q+1) for a prime q = 1 mod 4 (type II), then Sylvester doubling.
+
+IDEAS TRIED, most useful first:
+- i5: WARMER. Settles 17% of all, 4 that nothing before it settled (25% of what was left; small sizes 20%, large 40%). Work on the projective line PG(1,q) instead of GF(q). For a prime power q = 2w-1 (q = 1 mod 4), the norm-1 elements of GF(q^2) of order w split the q+1 points into two cyclic orbits {theta^a} and {theta^a mu}, where mu^q = -mu. In these coordinates the Paley conference matrix chi(det(u,v)) becomes [[A,B],[B,-A]] with A and B symmetric circulants of order w, and A^2+B^2 = qI. So (A+I, A-I, B, B) are Williamson matrices (Turyn), and the Baumert-Hall array of order 12 (T-matrices I, P, P^2, 0 composed with the Williamson array, then Goethals-Seidel) gives order 12w. This is 4*odd at order exactly
+- i1: WARMER. Settles 53% of all, 5 that nothing before it settled (23% of what was left; small sizes 17%, large 25%). The leftovers are almost all n = 4*odd (116,156,188,244,260,268,292), so doubling can never reach them; they must be hit by a direct rule at order exactly n, and the known Paley rule is only run on PRIME q, while some leftovers have n-1 or n/2-1 a prime POWER (244: 243 = 3^5 = 3 mod 4, also 122 = 121+1 with 121 = 11^2 = 1 mod 4). Build GF(p^k) from a polynomial f for which x has multiplicative order p^k-1 (checked by walking the powers of x), read the quadratic character off the parity of the discrete log, and run Paley I/II plus doubling over that field.
+- i7: COLD. Settles 61% of all, 1 that nothing before it settled (9% of what was left; small sizes 0%, large 33%). Paley II quietly fixes a free parameter: it is the Goethals-Seidel array fed by Turyn's Williamson matrices of order w = (q+1)/2 with T-matrices of order t = 1. Free t. Any T-sequences of length t (disjoint 0,+-1 supports, total autocorrelation t*delta) composed with the Williamson array give a Goethals-Seidel quadruple over Z_t x Z_w, hence order 4tw. T-lengths come from Golay pairs: t = g+h (halves of two pairs) or t = 2g+h. Worked by hand: 156 = 4*3*13 (t = 3 = 2+1, w = 13, q = 25), 260 = 4*5*13 (t = 5 = 4+1, w = 13), and 372 = 4*3*31 (q = 61). All three are odd multiples of 4. The cross te
+- i6: COLD. Settles 28% of all, 1 that nothing before it settled (8% of what was left; small sizes 0%, large 0%). Derandomise the random sign sequence. For a random +-1 sequence, the off-peak autocorrelations fluctuate like sqrt(n). A Golay pair (a,b) cancels them exactly, and Turyn's product recursion (lengths 2^a*10^b, closed under multiplication) is an explicit deterministic rule that keeps the cancellation. The pair gives base sequences (a,1),(a,-1),b,b, hence T-sequences of odd length 2g+1, and T-sequences of length g+h from two pairs. Goethals-Seidel then gives a Hadamard matrix of order 4t directly (Williamson order 1), and of order 12t with the order-3 Williamson matrices (J, 2I-J, 2I-J, 2I-J). Th
+- i2: SAME WALL. Settles 56% of all, 1 that nothing before it settled (6% of what was left; small sizes 0%, large 17%); same wall as i1. Representation theory of Z4: a skew signed permutation X = I_(h/2) (x) [[0,1],[-1,0]] is a complex structure (X^2 = -I, X^T = -X). Tensor it against a symmetric conference matrix C of order c = q+1 (q = 1 mod 4 prime power, C^2 = (c-1)I, zero diagonal): M = (XH) (x) C + H (x) I. C and I have complementary supports so M is +-1, and M M^T = h(c-1)I + hI + h(X+X^T)(x)C = hcI because X is skew. This multiplies any Hadamard order h by any conference order c, reaching 8*odd orders whose half is not an order (doubling dead) and whose n-1, n/2-1 are not prime powers (Paley dead).
+- i3: SAME WALL. Settles 53% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i1. Suppose n0 is the least order with no Hadamard matrix. Then n0 = 4 mod 8 (else n0/2 is a smaller multiple of 4, hence an order, and doubling settles n0); n0 is no Kronecker product of smaller orders; n0-1 and n0/2-1 are not prime powers; and n0 carries no regular Hadamard difference set. Each item becomes a rule: Paley over GF(p^k), Kronecker closure, and the one regular-difference-set family with an explicit rule, the Stanton-Sprott twin prime power set D = {(x,y): chi(x)chi'(y)=1} u {(x,0)} in GF(q) x GF(q+2), bordered to order (q+1)^2. The program is the closure of all of these, so a counte
+- i4: SAME WALL. Settles 56% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i2. Complementary slackness as a construction (Agayan). Split H1 (order h1) into column halves [A|B] and set E = (A+B)/2, F = (A-B)/2: a primal/dual pair with exactly complementary supports (at each entry exactly one is nonzero), EE^T+FF^T = (h1/2)I. Split H2 (order h2) into row halves C, D: CC^T = DD^T = h2 I and CD^T = 0 (orthogonal pair, zero duality gap). Then K = E(x)C + F(x)D is +-1 and KK^T = (h1/2)h2 I. Explicit rule: orders 4a, 4b give 8ab, which reaches 8*odd orders whose half is not an order, where doubling is dead.
+- i8: SAME WALL. Settles 61% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i7. A descent on n with three moves, potential n: halve (Sylvester), divide by a conference order q+1 (i2's step M = (XH)(x)C + H(x)I with C over GF(q), q = 1 mod 4), or split n/4 = t*w into a Golay T-length and a Turyn Williamson order. The descent stops at the base cases 1 and 2 or at a T x W leaf. The new leaves (156, 260, 372, ...) feed back into the other two moves. Halving and conference division then reach composite orders 2^k*h and h*(q+1) built on top of 4*odd leaves that no Paley rule reaches. Worked by hand: n = 156 descends in one split step to t = 3, w = 13 (q = 25). n = 260 descends 
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 100: 33%, 200: 33%, 400: 17%
+
+UNSETTLED INSTANCES, a sample:
+- size 100: {"n": 188}
+- size 100: {"n": 184}
+- size 100: {"n": 172}
+- size 100: {"n": 116}
+- size 200: {"n": 268}
+- size 200: {"n": 236}
+- size 200: {"n": 292}
+- size 200: {"n": 232}
+
+A PROGRAM TO IMPROVE OR COMBINE (i7; its reading is above):
+```python
+from functools import lru_cache
+def pp(q):
+ if q<2:return 0
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ k=0
+ while q%p<1:q//=p;k+=1
+ return q==1 and(p,k)
+def fld(p,k):
+ q=p**k
+ if k<2:return(lambda a,b:(a+b)%p),(lambda a,b:a*b%p),(lambda a:a and 2*(pow(a,q//2,q)==1)-1)
+ for f in range(1,q):
+  g=[f//p**i%p for i in range(k)];E=[0]*q;L=[-1]*q;v=[1]+[0]*(k-1);o=g[0]>0
+  for i in range(q-1):
+   e=0
+   for d in v[::-1]:e=e*p+d
+   if L[e]>=0 or not o:o=0;break
+   L[e]=i;E[i]=e;t=v[-1];v=[0]+v[:-1];v=[(v[j]+t*g[j])%p for j in range(k)]
+  if o:break
+ def ad(a,b):
+  r=0;P=1
+  for _ in range(k):r+=(a//P+b//P)%p*P;P*=p
+  return r
+ return ad,(lambda a,b:a and b and E[(L[a]+L[b])%(q-1)]),(lambda a:a and 1-2*(L[a]%2))
+def wil(w):
+ if w<2:return[[1]]*4
+ q=2*w-1;z=pp(q)
+ if w%2<1 or not z:return
+ ad,mu,ch=fld(*z);g=1
+ while ch(g)>-1:g+=1
+ M=lambda x,y:(ad(mu(x[0],y[0]),mu(g,mu(x[1],y[1]))),ad(mu(x[0],y[1]),mu(x[1],y[0])))
+ def pw(x,e):
+  r=(1,0)
+  while e:
+   if e&1:r=M(r,x)
+   x=M(x,x);e>>=1
+  return r
+ c=0
+ while 1:
+  h=pw((c,1),2*q-2)
+  if all(pw(h,w//r)!=(1,0)for r in range(3,w+1,2)if w%r<1 and pp(r)==(r,1)):break
+  c+=1
+ A=[];B=[];x=(1,0)
+ for j in range(w):A+=[ch(x[1])];B+=[ch(x[0])];x=M(x,h)
+ return[[1]+A[1:],[-1]+A[1:],B,B]
+def hv(a,b):return[(u+v)//2 for u,v in zip(a,b)],[(u-v)//2 for u,v in zip(a,b)]
+def prod(X,Y):
+ a,b=X;P,Q=hv(*Y);m=len(a)
+ return[a[i]*p+b[i]*s for i in range(m)for p,s in zip(P,Q)],[b[m-1-i]*p-a[m-1-i]*s for i in range(m)for p,s in zip(P,Q)]
+def gol(L):
+ G={0:([],[]),1:([1],[1]),2:([1,1],[1,-1]),10:([44-ord(c)for c in"++-+-+--++"],[44-ord(c)for c in"++-+++++--"])}
+ f=1
+ while f:
+  f=0
+  for m in list(G):
+   for n in list(G):
+    if m>1<n and m*n<=L and m*n not in G:G[m*n]=prod(G[m],G[n]);f=1
+ return G
+def tseq(t,G):
+ for g in G:
+  for h in G:
+   (a,b),(P,Q),z,y=G[g],hv(*G[h]),[0]*g,[0]*h
+   if g and g+h==t:R,S=hv(a,b);return[R+y,S+y,z+P,z+Q]
+   if g and 2*g+h==t:return[a+z+y,z+P+z,z+Q+z,z+y+b]
+en=lambda v:int(''.join('1'if e<0 else'0'for e in v[::-1]),2)
+def gs(T,W):
+ t=len(T[0]);w=len(W[0]);R=range(t);S=range(w)
+ F=[[sum((k>=0 or-1)*T[j][x]*W[abs(k)][y]for j,k in enumerate(X))for x in R for y in S]for X in((0,1,2,3),(-1,0,-3,2),(-2,3,0,-1),(-3,-2,1,0))]
+ I=[([(a-x)%t*w+(b-y)%w for a in R for b in S],[(-x-a)%t*w+(-y-b)%w for a in R for b in S],[(x+a)%t*w+(y+b)%w for a in R for b in S])for x in R for y in S]
+ H=[]
+ for r in(((0,0,1),(1,1,1),(2,1,1),(3,1,1)),((1,1,-1),(0,0,1),(3,2,1),(2,2,-1)),((2,1,-1),(3,2,-1),(0,0,1),(1,2,1)),((3,1,-1),(2,2,1),(1,2,-1),(0,0,1))):
+  for u in I:
+   v=[]
+   for i,y,s in r:f=F[i];v+=[s*f[j]for j in u[y]]
+   H.append(en(v))
+ return H
+@lru_cache(None)
+def had(n):
+ if n%4:return
+ m=n//4;G=gol(m)
+ for t in range(1,m+1):
+  T=m%t<1 and tseq(t,G);W=T and wil(m//t)
+  if W:return gs(T,W)
+ if n%8<1:
+  k=n//2;h=had(k);M=(1<<k)-1
+  if h:return[r|r<<k for r in h]+[r|(r^M)<<k for r in h]
+def solve(x):return had(x["n"])
+```
+
+A PROGRAM TO IMPROVE OR COMBINE (i1; its reading is above):
+```python
+def pp(q):
+    if q<3:return 0
+    p=2
+    while p*p<=q and q%p:p+=1
+    if q%p:p=q
+    k=0
+    while q%p==0:q//=p;k+=1
+    return q==1 and (p,k)
+
+def jac(p,k):
+    q=p**k;c=[-1]*q;c[0]=0
+    if k==1:
+        for x in range(1,q):c[x*x%q]=1
+    else:
+        for f in range(1,q):
+            g=[f//p**i%p for i in range(k)]
+            if g[0]==0:continue
+            c=[0]*q;v=[1]+[0]*(k-1);s=1;ok=1
+            for i in range(q-1):
+                e=sum(v[j]*p**j for j in range(k))
+                if c[e]:ok=0;break
+                c[e]=s;s=-s;t=v[-1];v=[0]+v[:-1]
+                v=[(v[j]-t*g[j])%p for j in range(k)]
+            if ok:break
+    R=[]
+    for a in range(q):
+        L=[0]
+        for d in range(k):
+            P=p**d;b=a//P%p
+            L=[y+(t-b)%p*P for t in range(p) for y in L]
+        R.append([c[e] for e in L])
+    return R
+
+def base(m):
+    if m<3:return [[1]] if m==1 else [[1,1],[1,-1]]
+    q=m-1;z=pp(q)
+    if z and q%4==3:
+        Q=jac(*z);H=[[1]*m]
+        for i in range(q):
+            r=[-1]+Q[i];r[i+1]=1;H.append(r)
+        return H
+    q=m//2-1;z=pp(q)
+    if m%4==0 and z and q%4==1:
+        Q=jac(*z);c=q+1;C=[[0]+[1]*q]+[[1]+r for r in Q];H=[];G=[]
+        for i in range(c):
+            a=C[i][:];a[i]=1;b=C[i][:];b[i]=-1;H.append(a+b)
+            a=C[i][:];a[i]=-1;b=[-v for v in C[i]];b[i]=-1;G.append(a+b)
+        return H+G
+    return None
+
+def toi(H):return [int(''.join('1' if v<0 else '0' for v in r)[::-1],2) for r in H]
+
+def solve(x):
+    n=x["n"];m=n;t=0
+    while 1:
+        H=base(m)
+        if H:break
+        if m%2:return None
+        m//=2;t+=1
+    R=toi(H)
+    for _ in range(t):
+        M=(1<<m)-1;R=[r|r<<m for r in R]+[r|(~r&M)<<m for r in R];m*=2
+    return R
+```
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. combine: Take two methods that fail on different instances. Do not run one after the other. Find the single construction of which both are special cases.
+  2. import: coding: Bring in a tool from coding theory, design theory or additive combinatorics: characters, difference sets, polynomial method, containers. Say what plays the part of the code.
+  3. break a habit: List three choices every known method makes without argument (an order, a symmetry, a prime, a size of the first piece). Reverse one of them.
+  4. local to global: Settle the instance modulo several small moduli, or on several small pieces, and glue. What is the obstruction to gluing, and which free choice removes it?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

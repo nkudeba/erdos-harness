@@ -1,0 +1,263 @@
+=== IDEA
+MECHANISM: Sylvester doubling and Paley are both cases of one product: split H(4a) into column halves P,Q and H(4b) into row halves R,S, and set K = ((P+Q)/2)(x)R + ((P-Q)/2)(x)S. Because (P+Q)/2 and (P-Q)/2 have disjoint supports and RS^T=0, K is a +-1 matrix with KK^T = 8ab I. Taking a=1 gives Sylvester doubling, and Paley over any prime power supplies the base cases. The product halves the order a Kronecker product would give, so it reaches orders divisible by 8 whose two factors are not both powers of 2. Checked by hand: 520 = 20*52/2, with H(20) from Paley I (q=19) and H(52) from Paley II over GF(25).
+THEOREM: Let S be the set of orders 2^k, q+1 (q = 3 mod 4 a prime power) and 2(q+1) (q = 1 mod 4 a prime power). Every order in the closure of S under (4a,4b) -> 8ab has a Hadamard matrix.
+WEAK POINT: Most unsettled orders are n = 4*odd. There 2n = a*b with a and b both divisible by 4 is impossible, so the product adds nothing. Its gains are confined to n divisible by 8 whose factors are already constructible.
+```python
+from itertools import product
+def pp(q):
+    if q<3:return None
+    p=2
+    while q%p:p+=1
+    k=0
+    while q%p==0:q//=p;k+=1
+    return(p,k)if q==1 else None
+def fld(p,k):
+    q=p**k
+    for f in product(range(p),repeat=k):
+        if f[0]==0:continue
+        v=[1]+[0]*(k-1);pw=[];lg={}
+        for i in range(q-1):
+            t=tuple(v)
+            if t in lg:break
+            lg[t]=i;pw.append(t);c=v[-1];v=[0]+v[:-1]
+            v=[(v[l]-c*f[l])%p for l in range(k)]
+        else:return pw,lg
+def paley(q,ty):
+    p,k=pp(q);pw,lg=fld(p,k);N=q-1;M=(1<<N)-1;E=0
+    for d in range(1,N):
+        v=pw[d]
+        if lg[tuple(((l==0)-v[l])%p for l in range(k))]%2:E|=1<<d
+    od=sum(1<<j for j in range(1,N,2));R=[]
+    for i in range(N):
+        b=((E<<i)|(E>>(N-i)))&M
+        if i%2:b^=M^(1<<i)
+        R.append((i%2,b))
+    if ty==1:return[0,1|((M^od)<<2)]+[1|(o<<1)|(b<<2)for o,b in R]
+    C=[0,od<<2]+[(o<<1)|(b<<2)for o,b in R];L=q+1;H=[]
+    for x,c in enumerate(C):
+        s=format(c,'0%db'%L)
+        H+=[int(s.translate({48:'00',49:'11'}),2)|(1<<(2*x+1)),int(s.translate({48:'10',49:'01'}),2)|(1<<(2*x))]
+    return H
+def dbl(H):
+    N=len(H);M=(1<<N)-1
+    return[r|(r<<N)for r in H]+[r|((r^M)<<N)for r in H]
+def base(n):
+    if n&(n-1)==0:
+        H=[0]
+        while len(H)<n:H=dbl(H)
+        return H
+    if n%4:return None
+    if pp(n-1):return paley(n-1,1)
+    q=n//2-1
+    if q%4==1 and pp(q):return paley(q,2)
+    return None
+def prod(A,B):
+    a=len(A);b=len(B);h=a//2;m=b//2;Mb=(1<<b)-1;O=[]
+    for r in A:
+        P=r&((1<<h)-1);Q=r>>h
+        for k in range(m):
+            v=0
+            for j in range(h):
+                p=P>>j&1;w=B[k]if p==(Q>>j&1)else B[m+k]
+                v|=(w^Mb if p else w)<<(b*j)
+            O.append(v)
+    return O
+MEM={}
+def mk(n):
+    if n in MEM:return MEM[n]
+    H=base(n)
+    if H is None:
+        for a in range(4,n,4):
+            b,r=divmod(2*n,a)
+            if b<a:break
+            if r or b%4:continue
+            A=mk(a)
+            if A is None:continue
+            B=mk(b)
+            if B is not None:H=prod(A,B);break
+    MEM[n]=H;return H
+def solve(x):
+    return mk(x["n"])
+```
+=== IDEA
+MECHANISM: The code is a Golay complementary pair, two +-1 sequences whose aperiodic autocorrelations cancel. Put the halves (A+B)/2, (A-B)/2 of a pair of length g and the halves of a pair of length h side by side in Z_t, with t = g+h. This gives four disjoint circulants T1..T4 whose periodic autocorrelations cancel and whose weights add to t. Signed sums of them give four +-1 circulants with sum of XX^T = 4t I, and the Goethals-Seidel array turns these into H(4t). The orders reached are additive in the Golay lengths (2^a and 10*2^a), not tied to primes. Checked by hand: 260 = 4*(1+64) and 520 = 4*(2+128). Neither is q+1 or 2(q+1) for a prime q, and 260 is not 2x a smaller constructible order.
+THEOREM: For every t = g+h with g in {2^a, 10*2^a} and h in {0, 2^a, 10*2^a}, and every e >= 0, there is a Hadamard matrix of order 4t*2^e.
+WEAK POINT: The set G+G of Golay sums is sparse. Without the length-26 pair and Turyn's product of pairs, most n/4 values are not g+h; 29, 39, 47, 61, 67 and 73 all fail.
+```python
+A10=[1,1,-1,1,-1,1,-1,-1,1,1];B10=[1,1,-1,1,1,1,1,1,-1,-1]
+def gp(g):
+    if g==1:return[1],[1]
+    if g==10:return A10,B10
+    if g%2 or g<2:return None
+    p=gp(g//2)
+    if p:
+        a,b=p;return a+b,a+[-x for x in b]
+def tseq(t):
+    for g in range(t,0,-1):
+        h=t-g;p=gp(g);q=gp(h)if h else([],[])
+        if p and q:
+            return[(0 if x==y else 1,x)for x,y in zip(*p)]+[(2 if x==y else 3,x)for x,y in zip(*q)]
+W=[[(1,0),(1,1),(1,2),(1,3)],[(-1,1),(1,0),(-1,3),(1,2)],[(-1,2),(1,3),(1,0),(-1,1)],[(-1,3),(-1,2),(1,1),(1,0)]]
+L=[[(1,0,0),(1,1,1),(1,1,2),(1,1,3)],[(-1,1,1),(1,0,0),(1,2,3),(-1,2,2)],[(-1,1,2),(-1,2,3),(1,0,0),(1,2,1)],[(-1,1,3),(1,2,2),(-1,2,1),(1,0,0)]]
+def gs(Y):
+    N=len(Y[0]);M=(1<<N)-1
+    rl=lambda x,s:((x<<(s%N))|(x>>(N-s%N)))&M
+    F=[sum(1<<j for j in range(N)if f[j]<0)for f in Y]
+    G=[sum(1<<j for j in range(N)if f[N-1-j]<0)for f in Y]
+    O=[]
+    for bl in L:
+        for i in range(N):
+            r=0
+            for c,(s,ty,k)in enumerate(bl):
+                v=rl(F[k],i)if ty==0 else rl(G[k],-i)if ty==1 else rl(F[k],-i-1)
+                r|=(v^M if s<0 else v)<<(c*N)
+            O.append(r)
+    return O
+def dbl(H):
+    N=len(H);M=(1<<N)-1
+    return[r|(r<<N)for r in H]+[r|((r^M)<<N)for r in H]
+def solve(x):
+    n=x["n"];e=0
+    while n%(4<<e)==0:
+        t=n//(4<<e);T=tseq(t)
+        if T:
+            H=gs([[s*W[k][i][0]for i,s in T]for k in range(4)])
+            for _ in range(e):H=dbl(H)
+            return H
+        e+=1
+    return None
+```
+=== IDEA
+MECHANISM: Three habits: (a) the field has prime order, (b) the first piece has size q+1 or 2(q+1), (c) only doubling is applied afterwards. This idea reverses (a). The quadratic character exists in every GF(p^k), and Paley's proofs use only chi and the field axioms. To keep it fast, index GF(q)* by powers of a primitive element w, so Q[w^i][w^j] = (-1)^i chi(1 - w^(j-i)) is a signed circulant; only the q values of chi(1 - w^d) are computed, via a log table. Checked by hand: 244 = 243+1 with 243 = 3^5 = 3 mod 4, so Paley I over GF(3^5) gives it. Also 244 = 2(121+1) with 121 = 11^2.
+THEOREM: For every prime power q = 3 mod 4 there is H(q+1); for every prime power q = 1 mod 4 there is H(2(q+1)); and the same holds for all their 2^e multiples.
+WEAK POINT: Proper prime powers are very sparse (about sqrt(N) of them below N). So it settles only a thin set, mainly orders like 3^odd + 1 and 2(p^2+1).
+```python
+from itertools import product
+def pp(q):
+    if q<3:return None
+    p=2
+    while q%p:p+=1
+    k=0
+    while q%p==0:q//=p;k+=1
+    return(p,k)if q==1 else None
+def fld(p,k):
+    q=p**k
+    for f in product(range(p),repeat=k):
+        if f[0]==0:continue
+        v=[1]+[0]*(k-1);pw=[];lg={}
+        for i in range(q-1):
+            t=tuple(v)
+            if t in lg:break
+            lg[t]=i;pw.append(t);c=v[-1];v=[0]+v[:-1]
+            v=[(v[l]-c*f[l])%p for l in range(k)]
+        else:return pw,lg
+def paley(q,ty):
+    p,k=pp(q);pw,lg=fld(p,k);N=q-1;M=(1<<N)-1;E=0
+    for d in range(1,N):
+        v=pw[d]
+        if lg[tuple(((l==0)-v[l])%p for l in range(k))]%2:E|=1<<d
+    od=sum(1<<j for j in range(1,N,2));R=[]
+    for i in range(N):
+        b=((E<<i)|(E>>(N-i)))&M
+        if i%2:b^=M^(1<<i)
+        R.append((i%2,b))
+    if ty==1:return[0,1|((M^od)<<2)]+[1|(o<<1)|(b<<2)for o,b in R]
+    C=[0,od<<2]+[(o<<1)|(b<<2)for o,b in R];L=q+1;H=[]
+    for x,c in enumerate(C):
+        s=format(c,'0%db'%L)
+        H+=[int(s.translate({48:'00',49:'11'}),2)|(1<<(2*x+1)),int(s.translate({48:'10',49:'01'}),2)|(1<<(2*x))]
+    return H
+def dbl(H):
+    N=len(H);M=(1<<N)-1
+    return[r|(r<<N)for r in H]+[r|((r^M)<<N)for r in H]
+def solve(x):
+    n=x["n"];e=0
+    while n%(1<<e)==0:
+        m=n>>e;H=None
+        if m==1:H=[0]
+        elif m==2:H=[0,2]
+        elif m%4==0 and pp(m-1):H=paley(m-1,1)
+        elif m%4==0 and (m//2-1)%4==1 and pp(m//2-1):H=paley(m//2-1,2)
+        if H:
+            for _ in range(e):H=dbl(H)
+            return H
+        e+=1
+    return None
+```
+=== IDEA
+MECHANISM: Solve two small pieces and glue them by the CRT. Piece one is a T-sequence of order t from Golay pairs (lens 2). Piece two is a Williamson quadruple of small odd order m <= 19, found by meet-in-the-middle on the periodic autocorrelation vectors of symmetric circulants (at most 2^9 per matrix). The glue is Y_k = sum_i T_i (x) W[k][i] over Z_t x Z_m, which is Z_tm when gcd(t,m)=1, followed by the Goethals-Seidel array. The obstruction is the cross terms T_iT_j^T (x) (XY^T - YX^T), which do not cancel for general circulant quadruples. The free choice that removes it is symmetric (Williamson) pieces: then the Williamson array satisfies W^TW = 4mI and every cross term vanishes, giving sum of YY^T = 4tm I. Checked by hand: 156 = 4*3*13, with t=3 (= 2+1: T = delta0, delta1, delta2, 0), Williamson matrices of order 13 (they exist, e.g. Turyn's for q=25), and gcd(3,13)=1. Paley misses 156 (155 and 77 are not prime) and so does lens 2 (39 and 13 are not Golay sums).
+THEOREM: If t = g+h is a Golay sum (as in lens 2), m is an odd order with Williamson matrices, and gcd(t,m)=1, then there is a Hadamard matrix of order 4tm*2^e.
+WEAK POINT: The search caps m at 19, Williamson matrices fail to exist for some m (35, 47, 53, 59), and t must still be a Golay sum coprime to m. So 116, 188, 268 and 292 (4*prime with a large prime) stay out of reach.
+```python
+from math import gcd
+A10=[1,1,-1,1,-1,1,-1,-1,1,1];B10=[1,1,-1,1,1,1,1,1,-1,-1]
+def gp(g):
+    if g==1:return[1],[1]
+    if g==10:return A10,B10
+    if g%2 or g<2:return None
+    p=gp(g//2)
+    if p:
+        a,b=p;return a+b,a+[-x for x in b]
+def tseq(t):
+    for g in range(t,0,-1):
+        h=t-g;p=gp(g);q=gp(h)if h else([],[])
+        if p and q:
+            return[(0 if x==y else 1,x)for x,y in zip(*p)]+[(2 if x==y else 3,x)for x,y in zip(*q)]
+W=[[(1,0),(1,1),(1,2),(1,3)],[(-1,1),(1,0),(-1,3),(1,2)],[(-1,2),(1,3),(1,0),(-1,1)],[(-1,3),(-1,2),(1,1),(1,0)]]
+L=[[(1,0,0),(1,1,1),(1,1,2),(1,1,3)],[(-1,1,1),(1,0,0),(1,2,3),(-1,2,2)],[(-1,1,2),(-1,2,3),(1,0,0),(1,2,1)],[(-1,1,3),(1,2,2),(-1,2,1),(1,0,0)]]
+def gs(Y):
+    N=len(Y[0]);M=(1<<N)-1
+    rl=lambda x,s:((x<<(s%N))|(x>>(N-s%N)))&M
+    F=[sum(1<<j for j in range(N)if f[j]<0)for f in Y]
+    G=[sum(1<<j for j in range(N)if f[N-1-j]<0)for f in Y]
+    O=[]
+    for bl in L:
+        for i in range(N):
+            r=0
+            for c,(s,ty,k)in enumerate(bl):
+                v=rl(F[k],i)if ty==0 else rl(G[k],-i)if ty==1 else rl(F[k],-i-1)
+                r|=(v^M if s<0 else v)<<(c*N)
+            O.append(r)
+    return O
+def dbl(H):
+    N=len(H);M=(1<<N)-1
+    return[r|(r<<N)for r in H]+[r|((r^M)<<N)for r in H]
+def wil(m):
+    if m==1:return[[1]]*4
+    h=m//2;C=[]
+    for z in range(1<<h):
+        f=[1]*m
+        for d in range(1,h+1):
+            if z>>(d-1)&1:f[d]=f[m-d]=-1
+        C.append((f,tuple(sum(f[j]*f[(j+s)%m]for j in range(m))for s in range(1,h+1))))
+    D={};n=len(C)
+    for i in range(n):
+        for j in range(i,n):D.setdefault(tuple(a+b for a,b in zip(C[i][1],C[j][1])),(i,j))
+    for i in range(n):
+        for j in range(i,n):
+            k=tuple(-a-b for a,b in zip(C[i][1],C[j][1]))
+            if k in D:
+                a,b=D[k];return[C[a][0],C[b][0],C[i][0],C[j][0]]
+    return None
+def solve(x):
+    n=x["n"];e=0
+    while n%(4<<e)==0:
+        r=n//(4<<e)
+        for m in range(1,20,2):
+            if r%m or gcd(r//m,m)>1:continue
+            t=r//m;T=tseq(t)
+            if not T:continue
+            w=wil(m)
+            if not w:continue
+            Y=[]
+            for k in range(4):
+                y=[]
+                for z in range(t*m):
+                    i,s=T[z%t];sg,p=W[k][i];y.append(s*sg*w[p][z%m])
+                Y.append(y)
+            H=gs(Y)
+            for _ in range(e):H=dbl(H)
+            return H
+        e+=1
+    return None
+```

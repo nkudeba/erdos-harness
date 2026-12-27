@@ -1,0 +1,47 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+Zarankiewicz problem for 2 by 2: z(n; 2, 2) is the largest number of ones in an n by n 0-1 matrix that has no 2 by 2 all-ones submatrix (no two rows have ones in two common columns). Reiman's bound says z(n; 2, 2) <= n (1 + sqrt(4n - 3)) / 2, with equality when n = q^2 + q + 1 for a prime power q (projective planes); for other n the true value is unknown and the bound is believed not to be reached. Make the matrix as full as possible. The sizes n are at least 150 and never of the form q^2 + q + 1 with q a prime power.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"n": n}. The certificate is a list of exactly n rows; row r is a list of distinct integers in 0..n-1, the columns where row r has a one. Any two rows may share at most one column, otherwise the mark is 0. Let E be the total number of ones, B = floor(n (1 + sqrt(4n - 3)) / 2) the Reiman bound and L = 2n - 1 (a full row plus a full column). The mark is 0 if E <= L, otherwise 1 - ln(1 + B - E) / ln(1 + B - L): it counts how much of the gap to the Reiman bound is closed, on a logarithmic scale, and is 1 only at E = B.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-greedy: 11%. Greedy insertion: row by row, add every one that keeps the matrix free of 2 by 2 all-ones submatrices, scanning the columns cyclically from a random start, up to the row degree (1 + sqrt(4n - 3)) / 2 of the Reiman bound.
+- 02-plane-fill: 21%. The incidence matrix of the projective plane PG(2, p) for the largest prime p with p^2 + p + 1 <= n (Reiman; Brown, Erdos-Renyi-Sos), then the remaining rows and columns filled greedily (row by row, then column by column).
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 150: 80%, 400: 81%, 1000: 76%
+
+UNSETTLED INSTANCES, a sample:
+- size 150: {"n": 152} (best mark 0.241)
+- size 150: {"n": 171} (best mark 0.172)
+- size 150: {"n": 158} (best mark 0.211)
+- size 400: {"n": 473} (best mark 0.150)
+- size 400: {"n": 423} (best mark 0.221)
+- size 400: {"n": 465} (best mark 0.156)
+- size 1000: {"n": 1166} (best mark 0.151)
+- size 1000: {"n": 1055} (best mark 0.238)
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. combine: Take two methods that fail on different instances. Do not run one after the other. Find the single construction of which both are special cases.
+  2. import: coding: Bring in a tool from coding theory, design theory or additive combinatorics: characters, difference sets, polynomial method, containers. Say what plays the part of the code.
+  3. break a habit: List three choices every known method makes without argument (an order, a symmetry, a prime, a size of the first piece). Reverse one of them.
+  4. local to global: Settle the instance modulo several small moduli, or on several small pieces, and glue. What is the obstruction to gluing, and which free choice removes it?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

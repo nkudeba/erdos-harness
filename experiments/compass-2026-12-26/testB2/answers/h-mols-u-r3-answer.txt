@@ -1,0 +1,300 @@
+=== IDEA
+MECHANISM: MacNeish is the direct product of complete OAs, and the points-at-infinity design (Parker's Z_7 + {inf1,inf2,inf3} pair of order 10) is one incomplete OA. The single construction that contains both is the direct product of a complete OA(4,g) with an incomplete OA(4,3t+1;t), where the incomplete OA is developed from the Parker vector (0,1,1+nu) over GF(2t+1); the product has a hole of size g*t, which is then filled. t=0 gives MacNeish, g=1 gives Parker, and the mixed case reaches n = 2 mod 4, where every pure group or product method gives 1 square (Hall-Paige: no group of order 2 mod 4 has an orthomorphism). By hand: n=30=3*10 (q=7, a=(0,1,6), OA(4,3) x IOA(4,10;3), hole 9 filled from GF(9)) and n=110=11*10 (hole 33 filled by MacNeish 3*11) each get 2 squares.
+THEOREM: If q=2t+1 is a prime power = 3 (mod 4), t>=3, N(g)>=2 and N(gt)>=2, then N(g(3t+1))>=2. In particular every n = 10*(odd) has 2 MOLS, and so do 34*odd, 46*odd, 70*odd, ...
+WEAK POINT: It only ever gives 2 squares, and only for n = g(3t+1) with 2t+1 a prime power = 3 mod 4. So 26, 54 and every n not = 2 mod 4 fall back to MacNeish. Also, at most one factor of the product may have a hole.
+```python
+import math
+G={}
+def gf(q):
+    if q in G:return G[q]
+    p=2
+    while q%p:p+=1
+    e=round(math.log(q,p))
+    for f in range(1,q):
+        E=[1];v=1
+        for _ in range(q-2):
+            d=[v//p**i%p for i in range(e)];h=d[-1];d=[0]+d[:-1]
+            v=sum((d[i]-h*(f//p**i%p))%p*p**i for i in range(e));E.append(v)
+        if 0 not in E and len(set(E))==q-1:break
+    L={v:i for i,v in enumerate(E)}
+    A=[[sum((a//p**i+b//p**i)%p*p**i for i in range(e)) for b in range(q)] for a in range(q)]
+    M=[[a and b and E[(L[a]+L[b])%(q-1)] for b in range(q)] for a in range(q)]
+    G[q]=A,M,E,L;return G[q]
+def fac(n):
+    r=[];p=2
+    while n>1:
+        if n%p==0:
+            q=1
+            while n%p==0:n//=p;q*=p
+            r.append(q)
+        p+=1
+    return r
+def nm(k):return min(fac(k))-1
+def mac(n,r):
+    R=[(0,)*(r+2)]
+    for q in fac(n):
+        A,M,E,L=gf(q)
+        O=[[x,y]+[A[M[E[c]][x]][y] for c in range(r)] for x in range(q) for y in range(q)]
+        R=[tuple(a*q+b for a,b in zip(X,Y)) for X in R for Y in O]
+    return R
+def sq(R,n,r):
+    S=[[[0]*n for _ in range(n)] for _ in range(r)]
+    for a in R:
+        for c in range(r):S[c][a[0]][a[1]]=a[c+2]
+    return S
+def ioa(t):
+    q=2*t+1;A,M,E,L=gf(q);a=[0,1,A[1][E[1]],None];R=[]
+    C=[[0]*4]+[[q+j if a[(p-s)%4] is None else M[E[2*j]][a[(p-s)%4]] for p in range(4)] for s in range(4) for j in range(t)]
+    for c in C:
+        for g in range(q):R.append(tuple(v if v>=q else A[v][g] for v in c))
+    return R
+def solve(x):
+    n=x["n"];r=nm(n)
+    if r<2:
+        for g in range(1,n+1):
+            w=n//g;t=(w-1)//3;q=2*t+1
+            if n%g or (w-1)%3 or t<3 or q%4!=3 or len(fac(q))>1:continue
+            if g>1 and nm(g)<2 or nm(g*t)<2:continue
+            I=ioa(t);R=[tuple(X[i]*w+Y[i] for i in range(4)) for X in mac(g,2) for Y in I]
+            R+=[tuple(h//t*w+q+h%t for h in Z) for Z in mac(g*t,2)]
+            return sq(R,n,2)
+    return sq(mac(n,r),n,r)
+```
+
+=== IDEA
+MECHANISM: Use the multiplicative character of order m on GF(q), q=mt+1, as the parity check. A V(m,t) vector (a_0..a_m) is one whose cyclic differences at every lag hit each of the m cyclotomic classes exactly once. Multiply it by the order-t subgroup and shift it cyclically with one blank, and you get a quasi-difference matrix QDM(q,m+2;1,1;t). This QDM plays the part of the code: the differences between any two of its rows cover GF(q) exactly once. It develops into m incomplete MOLS of order q+t, and the hole is filled by MacNeish. A small backtracking search over the class constraints (with a_0=0, a_1=1) finds the vector. This reaches n=(m+1)t+1 whatever the factorisation of n is. By hand: in GF(25)=GF(5)[x]/(x^2-2), the class of a+bx is fixed by a/b (0->0; 1,2->1; 3,4->2; elements of GF(5)* are in class 0). Then a=(0,1,2+x,1+2x) is a V(3,8): the lag-1 differences 1, 1+x, 4+x lie in classes 0,1,2, and the lag-2 differences 2+x, 2x, 4+3x lie in classes 1,0,2 (lags 3 and 4 are negations, and -1 is in the subgroup). This gives 3 MOLS of order 33, mark 0.317 > 0.200.
+THEOREM: If q=mt+1 is a prime power and a V(m,t) exists, then N((m+1)t+1) >= min(m, N(t)). For m=2 such a vector exists whenever q = 3 (mod 4), giving N(10), N(34), N(46), N(70), ... >= 2.
+WEAK POINT: It only helps n where n-1=(m+1)t and q=n-t is a prime power. When n-1 is prime (30, 54, 72, 108, 110) it can do nothing. V(m,t) need not exist for large m (it never exists when m and t are both even), and the search can run out of time when m is large.
+```python
+import math,time
+G={}
+def gf(q):
+    if q in G:return G[q]
+    p=2
+    while q%p:p+=1
+    e=round(math.log(q,p))
+    for f in range(1,q):
+        E=[1];v=1
+        for _ in range(q-2):
+            d=[v//p**i%p for i in range(e)];h=d[-1];d=[0]+d[:-1]
+            v=sum((d[i]-h*(f//p**i%p))%p*p**i for i in range(e));E.append(v)
+        if 0 not in E and len(set(E))==q-1:break
+    L={v:i for i,v in enumerate(E)}
+    A=[[sum((a//p**i+b//p**i)%p*p**i for i in range(e)) for b in range(q)] for a in range(q)]
+    M=[[a and b and E[(L[a]+L[b])%(q-1)] for b in range(q)] for a in range(q)]
+    G[q]=A,M,E,L;return G[q]
+def fac(n):
+    r=[];p=2
+    while n>1:
+        if n%p==0:
+            q=1
+            while n%p==0:n//=p;q*=p
+            r.append(q)
+        p+=1
+    return r
+def nm(k):return min(fac(k))-1
+def mac(n,r):
+    R=[(0,)*(r+2)]
+    for q in fac(n):
+        A,M,E,L=gf(q)
+        O=[[x,y]+[A[M[E[c]][x]][y] for c in range(r)] for x in range(q) for y in range(q)]
+        R=[tuple(a*q+b for a,b in zip(X,Y)) for X in R for Y in O]
+    return R
+def sq(R,n,r):
+    S=[[[0]*n for _ in range(n)] for _ in range(r)]
+    for a in R:
+        for c in range(r):S[c][a[0]][a[1]]=a[c+2]
+    return S
+def vec(m,t,T):
+    q=m*t+1;A,M,E,L=gf(q);P=m+2;ng=[A[v].index(0) for v in range(q)]
+    a=[0]*(m+1);U=[set() for _ in range(P)]
+    def rec(J):
+        if J>m:return True
+        for v in ([1] if J==1 else range(q)):
+            if time.time()>T:return False
+            ad=[];ok=1
+            for i in range(J):
+                d=A[v][ng[a[i]]]
+                if d==0:ok=0;break
+                for k,z in ((J-i,d),(P-J+i,ng[d])):
+                    c=L[z]%m
+                    if c in U[k]:ok=0;break
+                    U[k].add(c);ad.append((k,c))
+                if not ok:break
+            if ok:
+                a[J]=v
+                if rec(J+1):return True
+            for k,c in ad:U[k].discard(c)
+        return False
+    return rec(1) and (a,q,A,M,E)
+def solve(x):
+    n=x["n"];T=time.time()+1.2;r0=nm(n);C=[]
+    for t in range(3,n):
+        m=(n-1)//t-1;q=m*t+1
+        if (n-1)%t or m<2 or m%2==0 and t%2==0 or len(fac(q))>1:continue
+        r=min(m,nm(t))
+        if r>r0:C.append((-r,m,t))
+    for _,m,t in sorted(C):
+        V=vec(m,t,T)
+        if V:
+            a,q,A,M,E=V;r=min(m,nm(t));K=r+2;P=m+2;R=[]
+            for c in [[0]*K]+[[q+j if (p-s)%P==m+1 else M[E[m*j]][a[(p-s)%P]] for p in range(K)] for s in range(P) for j in range(t)]:
+                for g in range(q):R.append(tuple(v if v>=q else A[v][g] for v in c))
+            R+=[tuple(q+h for h in Z) for Z in mac(t,r)]
+            return sq(R,n,r)
+    return sq(mac(n,r0),n,r0)
+```
+
+=== IDEA
+MECHANISM: Three habits: (i) n is written exactly as a product of the piece orders, (ii) every symbol lies in one group orbit, with no special points, (iii) every group of the master design is used whole. Reverse (i) and (iii) together. Write n=m*t+u and take a TD(k+1,t) (from N(t)>=k-1). Truncate its last group to u points and blow up every other point by m. Fill each block with a TD(k,m), or with a TD(k,m+1) minus one block where the block meets a kept point, and fill the u leftover points with a TD(k,u). This is Wilson's construction, applied recursively with prime-power and product leaves. By hand: 30=3*9+3 gives min(N3,N4,N9-1,N3)=2; 26=3*7+5 gives 2; 110=3*31+17 gives 2; 33=4*8+1 gives min(3,4,6,inf)=3 (beats 0.200); 54=7*7+5 gives min(6,7,5,4)=4.
+THEOREM: N(mt+u) >= min{N(m), N(m+1), N(t)-1, N(u)} for 0<=u<=t (with N(1)=inf), iterated together with N(q)=q-1 for prime powers and N(ab) >= min(N(a),N(b)).
+WEAK POINT: Because of the N(t)-1 loss and the need for N(m+1), orders whose MacNeish value is already high (72=8*9, 35, 108) are not improved. The recursion is O(n^2) and the output is O(k n^2), so very large n may be slow.
+```python
+import math
+G={}
+def gf(q):
+    if q in G:return G[q]
+    p=2
+    while q%p:p+=1
+    e=round(math.log(q,p))
+    for f in range(1,q):
+        E=[1];v=1
+        for _ in range(q-2):
+            d=[v//p**i%p for i in range(e)];h=d[-1];d=[0]+d[:-1]
+            v=sum((d[i]-h*(f//p**i%p))%p*p**i for i in range(e));E.append(v)
+        if 0 not in E and len(set(E))==q-1:break
+    L={v:i for i,v in enumerate(E)}
+    A=[[sum((a//p**i+b//p**i)%p*p**i for i in range(e)) for b in range(q)] for a in range(q)]
+    M=[[a and b and E[(L[a]+L[b])%(q-1)] for b in range(q)] for a in range(q)]
+    G[q]=A,M,E,L;return G[q]
+def fac(n):
+    r=[];p=2
+    while n>1:
+        if n%p==0:
+            q=1
+            while n%p==0:n//=p;q*=p
+            r.append(q)
+        p+=1
+    return r
+def nm(k):return min(fac(k))-1
+def mac(n,r):
+    R=[(0,)*(r+2)]
+    for q in fac(n):
+        A,M,E,L=gf(q)
+        O=[[x,y]+[A[M[E[c]][x]][y] for c in range(r)] for x in range(q) for y in range(q)]
+        R=[tuple(a*q+b for a,b in zip(X,Y)) for X in R for Y in O]
+    return R
+def sq(R,n,r):
+    S=[[[0]*n for _ in range(n)] for _ in range(r)]
+    for a in R:
+        for c in range(r):S[c][a[0]][a[1]]=a[c+2]
+    return S
+H={1:(10**6,None)}
+def N(n):
+    if n in H:return H[n][0]
+    b=(nm(n),None)
+    if len(fac(n))>1:
+        for t in range(2,n//2+1):
+            for m in(n//t-1,n//t):
+                u=n-m*t
+                if m<2 or u<0 or u>t:continue
+                v=min(N(m),N(t)) if u==0 else min(N(m),N(m+1),N(t)-1,N(u))
+                if v>b[0]:b=(v,(m,t,u))
+    H[n]=b;return b[0]
+def B(n,r):
+    K=r+2
+    if n==1:return[(0,)*K]
+    N(n);d=H[n][1]
+    if d is None:return mac(n,r)
+    m,t,u=d;R=[];O=B(m,r)
+    if u:
+        P=B(m+1,r);w=P[0]
+        P=[[m if s==w[c] else w[c] if s==m else s for c,s in enumerate(X)] for X in P[1:]]
+    for a in B(t,r+(u>0)):
+        if u and a[K]<u:
+            z=t*m+a[K];R+=[tuple(z if s==m else a[c]*m+s for c,s in enumerate(X)) for X in P]
+        else:R+=[tuple(a[c]*m+s for c,s in enumerate(X)) for X in O]
+    if u:R+=[tuple(t*m+s for s in Y) for Y in B(u,r)]
+    return R
+def solve(x):
+    n=x["n"];r=N(n);return sq(B(n,r),n,r)
+```
+
+=== IDEA
+MECHANISM: Cut the instance into small pieces: the lines of PG(2,q) after deleting d=q^2+q+1-n points (collinear points on one or two lines, or points of a conic or hyperoval). Settle each piece of size k with an OA(K+1,k) and glue the pieces along the resulting pairwise balanced design. The obstruction is that each point lies on many pieces, so the pair (p,p) would be covered once per piece. The free choice that removes it is the symbol relabelling of each piece: choose it so that the parallel class given by the extra column becomes the diagonal (idempotent pieces), then add the diagonal once globally. This costs one square. By hand: n=54 is PG(2,7) minus 3 collinear points, whose lines have sizes 5, 7 and 8, so N(54) >= min(4,6,7)-1 = 3 (mark 0.277; MacNeish gives 1). PG(2,7) minus 7 collinear points gives N(50)>=5.
+THEOREM: If a PBD(v,K) exists then N(v) >= min_{k in K} N(k) - 1. Hence N(q^2+q+1-x) >= min(N(q+1), N(q), N(q+1-x)) - 1 for 0<=x<=q+1, the same holds with two partially deleted lines, and PG(2,8) minus part of a hyperoval gives N(v) >= 5 for 63<=v<=73.
+WEAK POINT: Only n within about q of q^2, for a prime power q, can be reached. Every remaining line size must have many MOLS (so q+1 or q-1 must behave like a prime power), and the idempotent gluing loses one square. So 26, 30, 33, 72 and 110 fall back to MacNeish.
+```python
+import math
+G={}
+def gf(q):
+    if q in G:return G[q]
+    p=2
+    while q%p:p+=1
+    e=round(math.log(q,p))
+    for f in range(1,q):
+        E=[1];v=1
+        for _ in range(q-2):
+            d=[v//p**i%p for i in range(e)];h=d[-1];d=[0]+d[:-1]
+            v=sum((d[i]-h*(f//p**i%p))%p*p**i for i in range(e));E.append(v)
+        if 0 not in E and len(set(E))==q-1:break
+    L={v:i for i,v in enumerate(E)}
+    A=[[sum((a//p**i+b//p**i)%p*p**i for i in range(e)) for b in range(q)] for a in range(q)]
+    M=[[a and b and E[(L[a]+L[b])%(q-1)] for b in range(q)] for a in range(q)]
+    G[q]=A,M,E,L;return G[q]
+def fac(n):
+    r=[];p=2
+    while n>1:
+        if n%p==0:
+            q=1
+            while n%p==0:n//=p;q*=p
+            r.append(q)
+        p+=1
+    return r
+def nm(k):return min(fac(k))-1
+def mac(n,r):
+    R=[(0,)*(r+2)]
+    for q in fac(n):
+        A,M,E,L=gf(q)
+        O=[[x,y]+[A[M[E[c]][x]][y] for c in range(r)] for x in range(q) for y in range(q)]
+        R=[tuple(a*q+b for a,b in zip(X,Y)) for X in R for Y in O]
+    return R
+def sq(R,n,r):
+    S=[[[0]*n for _ in range(n)] for _ in range(r)]
+    for a in R:
+        for c in range(r):S[c][a[0]][a[1]]=a[c+2]
+    return S
+def lines(q):
+    A,M,E,L=gf(q);Q=q*q
+    S=[[x*q+A[M[m][x]][b] for x in range(q)]+[Q+m] for m in range(q) for b in range(q)]
+    S+=[[c*q+y for y in range(q)]+[Q+q] for c in range(q)]+[[Q+m for m in range(q+1)]]
+    return S,[Q+q]+[s*q+M[s][s] for s in range(q)]+[Q]*(q%2==0)
+def solve(x):
+    n=x["n"];bs=(nm(n),)
+    for q in range(2,int(n**.5)+3):
+        Q=q*q;d=Q+q+1-n
+        if len(fac(q))>1 or d<0 or d>2*q+1:continue
+        S,arc=lines(q)
+        C=[[Q+m for m in range(a)]+list(range(d-a)) for a in range(min(d,q+1)+1) if d-a<=q]
+        if d<=len(arc):C.append(arc[:d])
+        for D in C:
+            D=set(D);r=10**9
+            for l in S:
+                k=sum(p not in D for p in l)
+                if k>1:r=min(r,nm(k)-1)
+            if r>bs[0]:bs=(r,S,D,q)
+    r=bs[0]
+    if len(bs)<2:return sq(mac(n,r),n,r)
+    _,S,D,q=bs;K=r+2
+    ix={p:i for i,p in enumerate(p for p in range(q*q+q+1) if p not in D)}
+    R=[(i,)*K for i in range(n)];W={}
+    for l in S:
+        B=[ix[p] for p in l if p not in D];k=len(B)
+        if k<2:continue
+        if k not in W:
+            O=mac(k,r+1);Z=[X for X in O if X[K]==0]
+            f=[{X[c]:i for i,X in enumerate(Z)} for c in range(K)]
+            W[k]=[[f[c][X[c]] for c in range(K)] for X in O if X[K]]
+        R+=[tuple(B[s] for s in X) for X in W[k]]
+    return sq(R,n,r)
+```

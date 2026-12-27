@@ -1,0 +1,4 @@
+{"title": "The social golfer problem with groups of 6 to 10",
+ "statement": "g*s golfers play once a week in g groups of s. Schedule as many weeks as possible so that no two golfers are in the same group twice. A golfer meets s - 1 new golfers each week, so there are at most W = floor((g*s - 1)/(s - 1)) weeks. For the instances here (6 <= s <= 10, g >= s, g not 1 mod s - 1) no schedule reaching W is known in general.",
+ "output": "An instance is {\"g\": g, \"s\": s}; the golfers are the integers 0..g*s-1. The certificate is a list of w weeks (1 <= w <= W); each week is a list of g groups, each group a list of s golfers, every golfer in exactly one group of the week; no two golfers may share a group in two different weeks. If all of this holds the mark is (w - 1)/(W - 1) with W = floor((g*s - 1)/(s - 1)), so 0 for one week and 1 for W weeks; otherwise the mark is 0.",
+ "train": [60, 120, 240], "held": [350, 450], "k": 12, "seconds": 2.0, "max_chars": 4000}

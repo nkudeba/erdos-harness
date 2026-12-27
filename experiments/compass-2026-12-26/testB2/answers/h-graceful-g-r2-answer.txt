@@ -1,0 +1,497 @@
+=== IDEA
+MECHANISM: Restate the leaf completion as a graph on the free labels. Remove all leaves (n/e of them in a random tree), then use weighted swap search to label the internal tree. Its edges must get distinct differences and cover the top tau differences, which is a slack problem because 0.37n differences are spare. Give each leaf l a missing difference d_l by a bijection leaves->D. Leaf l is then the edge {L(p)-d_l, L(p)+d_l} on the free labels; an end that is not free is dropped, which turns the edge into a loop. The completion is graceful exactly when every component is unicyclic (#edges = #vertices), and union-find tests that in O(#leaves). So the search runs over bijections with an exact excess-edge cost, which tells apart the moves that swap search sees as a plateau. A matching on the 2-choice graph then sets the signs. Count check for n=306 (best m~6): about 110 leaves; each leaf edge's two possible labels are both free with probability ~(110/306)^2, so components are small and repairable by targeted swaps toward deficit components.
+THEOREM: A tree T is graceful iff some labelling of T minus its leaves with distinct differences, plus some bijection leaves -> missing differences, makes every component of the leaf label graph on the free labels unicyclic (out-of-range ends counted as loops).
+WEAK POINT: Each evaluation costs O(#leaves), so only ~10^3 moves fit at n=1500. The core is frozen once it is distinct, so a badly placed free-label set has no good bijection, and nothing detects that.
+```python
+import random,time
+def solve(x):
+ T=time.time();n=x["n"];E=x["edges"];R=random.random;rr=random.randrange;C=random.choice
+ A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ dg=[len(a) for a in A];lv=[v for v in range(n) if dg[v]==1]
+ d=[-1]*n;r0=max(range(n),key=dg.__getitem__);d[r0]=0;o=[r0]
+ for u in o:
+  for w in A[u]:
+   if d[w]<0:d[w]=d[u]+1;o.append(w)
+ L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ ex=[0]*n;W=[1]*n;tau=min(40,n//8)
+ for k in range(n-tau,n):W[k]=3
+ for v in lv:ex[v]=1
+ P=[0]*n;K=[0]*n;M=[]
+ def rb():
+  for v in range(n):P[L[v]]=v
+  K[:]=[0]*n
+  for u,v in E:
+   if not(ex[u]or ex[v]):K[abs(L[u]-L[v])]+=1
+  M[:]=[k for k in range(1,n)if K[k]==0]
+ rb()
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for s,t in((a,b),(b,a)):
+   for w in A[s]:
+    if w!=t and not(ex[s]or ex[w]):
+     q=abs(L[s]-L[w]);K[q]-=1
+     if K[q]==0:g-=W[q];M.append(q)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for s,t in((a,b),(b,a)):
+   for w in A[s]:
+    if w!=t and not(ex[s]or ex[w]):
+     q=abs(L[s]-L[w])
+     if K[q]==0:g+=W[q]
+     K[q]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=n-1-rr(tau)
+  if K[k]or R()<.5:k=H()
+  i=rr(n-k)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  V=[w for w in A[u]if not ex[w]and K[abs(L[u]-L[w])]>1];w=C(V or A[u]);v=P[t]
+  if mv(w,v)<0:mv(w,v)
+ def run(t):
+  i=0
+  while H():
+   i+=1
+   if i&255==0:
+    if time.time()>t:return
+    if len(M)>4*n:M[:]=[k for k in range(1,n)if K[k]==0]
+   tm()
+ ok=lambda:sum(K)==sum(1 for k in K if k)and all(K[n-tau:])
+ i=0
+ while 1:
+  i+=1
+  if i&127==0:
+   if ok()or time.time()>T+.7:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n)if K[k]==0]
+  tm()
+ if sum(K)==sum(1 for k in K if k):
+  nl=len(lv);F=[L[v]for v in lv];fi={t:i for i,t in enumerate(F)};Lp=[L[A[v][0]]for v in lv]
+  dd=[k for k in range(1,n)if K[k]==0];random.shuffle(dd);ow={e:j for j,e in enumerate(dd)}
+  def f(pa,i):
+   while pa[i]!=i:pa[i]=pa[pa[i]];i=pa[i]
+   return i
+  def ev():
+   pa=list(range(nl));ec=[0]*nl;vc=[1]*nl;rt=[]
+   for j in range(nl):
+    a=fi.get(Lp[j]-dd[j]);b=fi.get(Lp[j]+dd[j])
+    if a is None:a=b
+    if b is None:b=a
+    if a is None:rt.append(-1);continue
+    a=f(pa,a);b=f(pa,b)
+    if a!=b:pa[a]=b;ec[b]+=ec[a];vc[b]+=vc[a]
+    ec[b]+=1;rt.append(b)
+   c=rt.count(-1)+sum(max(0,ec[i]-vc[i])for i in range(nl)if pa[i]==i)
+   return c,[j for j in range(nl)if rt[j]<0 or ec[f(pa,rt[j])]>vc[f(pa,rt[j])]],[i for i in range(nl)if ec[f(pa,i)]<vc[f(pa,i)]]
+  c,bd,df=ev()
+  while c and time.time()<T+1.5:
+   j=C(bd);j2=rr(nl)
+   if df and R()<.8:j2=ow.get(abs(F[C(df)]-Lp[j]),j2)
+   dd[j],dd[j2]=dd[j2],dd[j];c2,b2,d2=ev()
+   if c2<=c:c,bd,df=c2,b2,d2;ow[dd[j]]=j;ow[dd[j2]]=j2
+   else:dd[j],dd[j2]=dd[j2],dd[j]
+  if c==0:
+   en=[[i for i in{fi.get(Lp[j]-dd[j]),fi.get(Lp[j]+dd[j])}if i is not None]for j in range(nl)]
+   ml=[-1]*nl;ma=[-1]*nl
+   for j in range(nl):
+    pr={};fr=[j];fd=-1
+    for y in fr:
+     for i in en[y]:
+      if i not in pr:
+       pr[i]=y
+       if ml[i]<0:fd=i;break
+       fr.append(ml[i])
+     if fd>=0:break
+    if fd<0:break
+    i=fd
+    while 1:
+     y=pr[i];z=ma[y];ml[i]=y;ma[y]=i
+     if y==j:break
+     i=z
+   if min(ma)>=0:
+    for j in range(nl):L[lv[j]]=F[ma[j]]
+ ex[:]=[0]*n;W[:]=[1]*n;rb();run(T+1.85)
+ return L
+```
+
+=== IDEA
+MECHANISM: Use the absorbing method instead of hoping the end-game works out. A fixed reserve R of 0.18n leaves is held back: one leaf per parent, leaf-richest parents first, which is the deterministic stand-in for a random reserve. Weighted swap search (weight 3 on the top 60 differences) runs only on T-R. That needs only distinct core differences plus the top band, a slack problem that converges in a fraction of a second. Then one exact cover gives every reserved leaf its label at once: Minicard SAT, leaves grouped by parent, and up to 3 degree-2 vertices freed to unlock the parity invariant sum(D) = sum(F) + sum L(parent) (mod 2), which otherwise makes the cover impossible half the time. The concentration count is that a missing difference d < n-60 has about 2(n-d)(r/n)^2 >= 4 candidate (parent, free label) pairs. With ~0.18n elements per side the cover has far more candidate triples than the ~ln(r) per element needed. The swap search never builds this situation: it fills holes one at a time, and every hole-filling swap breaks a unique difference.
+THEOREM: Every tree with at least 0.3n leaves has an absorber: a set R of about 0.18n leaves (one per leaf-rich parent) such that every labelling of T-R with distinct differences that realises all differences above n-60 and has the right parity extends to a graceful labelling of T.
+WEAK POINT: A perfect exact cover is close to a threshold phenomenon, and the conflict budget can run out. Mid-high differences just below the band have few candidates. The core is retried only through small perturbations.
+```python
+import random,time
+def solve(x):
+ T=time.time();n=x["n"];E=x["edges"];R=random.random;rr=random.randrange;C=random.choice
+ A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ dg=[len(a) for a in A];lv=[v for v in range(n) if dg[v]==1]
+ d=[-1]*n;r0=max(range(n),key=dg.__getitem__);d[r0]=0;o=[r0]
+ for u in o:
+  for w in A[u]:
+   if d[w]<0:d[w]=d[u]+1;o.append(w)
+ L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ ex=[0]*n;W=[1]*n;tau=min(60,n//5)
+ for k in range(n-tau,n):W[k]=3
+ by={}
+ for v in lv:by.setdefault(A[v][0],[]).append(v)
+ gs=sorted(by.values(),key=len,reverse=True);Rs=[];j=0;r=int(min(.18*n,.6*len(lv)))
+ while len(Rs)<r:
+  for g in gs:
+   if j<len(g)and len(Rs)<r:Rs.append(g[j]);ex[g[j]]=1
+  j+=1
+ P=[0]*n;K=[0]*n;M=[]
+ def rb():
+  for v in range(n):P[L[v]]=v
+  K[:]=[0]*n
+  for u,v in E:
+   if not(ex[u]or ex[v]):K[abs(L[u]-L[v])]+=1
+  M[:]=[k for k in range(1,n)if K[k]==0]
+ rb()
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for s,t in((a,b),(b,a)):
+   for w in A[s]:
+    if w!=t and not(ex[s]or ex[w]):
+     q=abs(L[s]-L[w]);K[q]-=1
+     if K[q]==0:g-=W[q];M.append(q)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for s,t in((a,b),(b,a)):
+   for w in A[s]:
+    if w!=t and not(ex[s]or ex[w]):
+     q=abs(L[s]-L[w])
+     if K[q]==0:g+=W[q]
+     K[q]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=n-1-rr(tau)
+  if K[k]or R()<.5:k=H()
+  i=rr(n-k)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  V=[w for w in A[u]if not ex[w]and K[abs(L[u]-L[w])]>1];w=C(V or A[u]);v=P[t]
+  if mv(w,v)<0:mv(w,v)
+ def run(t):
+  i=0
+  while H():
+   i+=1
+   if i&255==0:
+    if time.time()>t:return
+    if len(M)>4*n:M[:]=[k for k in range(1,n)if K[k]==0]
+   tm()
+ ok=lambda:sum(K)==sum(1 for k in K if k)and all(K[n-tau:])
+ i=0
+ while 1:
+  i+=1
+  if i&127==0:
+   if ok()or time.time()>T+.6:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n)if K[k]==0]
+  tm()
+ try:from pysat.solvers import Solver
+ except Exception:Solver=None
+ def comp(bud):
+  S=[];nb=[0]*n;iS=[0]*n
+  def ad(v):
+   if iS[v]or nb[v]:return 0
+   iS[v]=1;S.append(v)
+   for w in A[v]:nb[w]+=1
+   return 1
+  for v in Rs:ad(v)
+  cl={}
+  for u,v in E:
+   if not(iS[u]or iS[v]):cl.setdefault(abs(L[u]-L[v]),[]).append((u,v))
+  for es in cl.values():
+   for u,v in es[1:]:
+    if iS[u]or iS[v]:continue
+    if dg[u]>dg[v]:u,v=v,u
+    if not(ad(u)or ad(v)):return 0
+  q=0
+  for _ in range(99):
+   v=rr(n)
+   if dg[v]==2 and all(abs(L[v]-L[w])<n-tau for w in A[v])and ad(v):
+    q+=1
+    if q>2:break
+  Kr=[0]*n
+  for u,v in E:
+   if not(iS[u]or iS[v]):
+    k=abs(L[u]-L[v])
+    if Kr[k]:return 0
+    Kr[k]=1
+  D=[k for k in range(1,n)if not Kr[k]];F=[L[v]for v in S];Ds=set(D)
+  if all(dg[v]%2 for v in S)and(sum(D)-sum(F)-sum(L[w]for v in S for w in A[v]))%2:return 0
+  G={}
+  for v in S:G.setdefault(A[v][0]if dg[v]==1 else n+v,[]).append(v)
+  cd=[];Vt={t:[]for t in F};Vd={k:[]for k in D};sv=Solver(name='mc')
+  for g,m in G.items():
+   N=A[m[0]];gl=[]
+   for t in F:
+    ds=[abs(t-L[w])for w in N]
+    if all(e in Ds for e in ds)and len(set(ds))==len(ds):
+     cd.append((g,t));gl.append(len(cd));Vt[t].append(len(cd))
+     for e in ds:Vd[e].append(len(cd))
+   if len(gl)<len(m):sv.delete();return 0
+   sv.add_atmost(gl,len(m));sv.add_atmost([-i for i in gl],len(gl)-len(m))
+  for l in list(Vt.values())+list(Vd.values()):
+   if not l:sv.delete();return 0
+   sv.add_clause(l);sv.add_atmost(l,1)
+  sv.conf_budget(bud);r=sv.solve_limited()
+  if r:
+   for i in sv.get_model():
+    if 0<i<=len(cd):g,t=cd[i-1];L[G[g].pop()]=t
+   ex[:]=[0]*n;W[:]=[1]*n;rb()
+  sv.delete();return r
+ while Solver and time.time()<T+1.4:
+  try:
+   if comp(3000):break
+  except Exception:break
+  e=time.time()+.03
+  while time.time()<e:
+   for _ in range(64):tm()
+ ex[:]=[0]*n;W[:]=[1]*n;rb();run(T+1.85)
+ return L
+```
+
+=== IDEA
+MECHANISM: Swap search silently fixes the size of the set it re-solves at 2, and the ejection chain at about 13; make that size a free parameter s ~ (3m+30)(1..3), capped at 300. When swap search stalls with m holes, free an independent set S made of three parts. (i) One endpoint of every surplus duplicate edge, leaf preferred. (ii) For every hole k, two seeds (a leaf child of w, the holder of L(w)+-k), so even the largest holes have candidates. (iii) Random leaves up to size s. Then re-solve S exactly as an exact cover over labels x differences with Minicard (leaves grouped by parent; parity pre-check). Count check for n=306 (best mark 0.596, so m~6): s ~ 60-100 and each leaf group has ~2s^2/n ~ 25-60 candidate labels. The cover is over-supplied with candidates, so a solution should exist and the solver finds it in milliseconds. Local search cannot reach that solution, because every single hole-filling move breaks a unique difference.
+THEOREM: Every labelling of a tree with m missing differences is within re-labelling distance O(m + log n), along an independent set consisting mostly of leaves, of a graceful labelling.
+WEAK POINT: Duplicates on internal-internal edges force freeing degree-2 or degree-3 vertices, which have few candidates. At n=1500 (m~50) the cover has ~30k variables and may exceed the conflict budget. Holes at the extreme differences need the seeded pairs to exist.
+```python
+import random,time
+def solve(x):
+ T=time.time();n=x["n"];E=x["edges"];R=random.random;rr=random.randrange;C=random.choice
+ A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ dg=[len(a) for a in A];lv=[v for v in range(n) if dg[v]==1]
+ d=[-1]*n;r0=max(range(n),key=dg.__getitem__);d[r0]=0;o=[r0]
+ for u in o:
+  for w in A[u]:
+   if d[w]<0:d[w]=d[u]+1;o.append(w)
+ L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ P=[0]*n;K=[0]*n;M=[]
+ def rb():
+  for v in range(n):P[L[v]]=v
+  K[:]=[0]*n
+  for u,v in E:K[abs(L[u]-L[v])]+=1
+  M[:]=[k for k in range(1,n)if K[k]==0]
+ rb()
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for s,t in((a,b),(b,a)):
+   for w in A[s]:
+    if w!=t:
+     q=abs(L[s]-L[w]);K[q]-=1
+     if K[q]==0:g-=1;M.append(q)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for s,t in((a,b),(b,a)):
+   for w in A[s]:
+    if w!=t:
+     q=abs(L[s]-L[w])
+     if K[q]==0:g+=1
+     K[q]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=H();i=rr(n-k)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  V=[w for w in A[u]if K[abs(L[u]-L[w])]>1];w=C(V or A[u]);v=P[t]
+  if mv(w,v)<0:mv(w,v)
+ def run(t):
+  i=0
+  while H():
+   i+=1
+   if i&255==0:
+    if time.time()>t:return
+    if len(M)>4*n:M[:]=[k for k in range(1,n)if K[k]==0]
+   tm()
+ try:from pysat.solvers import Solver
+ except Exception:Solver=None
+ def lns(s,bud):
+  S=[];nb=[0]*n;iS=[0]*n
+  def ad(v):
+   if iS[v]or nb[v]:return 0
+   iS[v]=1;S.append(v)
+   for w in A[v]:nb[w]+=1
+   return 1
+  cl={}
+  for u,v in E:cl.setdefault(abs(L[u]-L[v]),[]).append((u,v))
+  for es in cl.values():
+   random.shuffle(es)
+   for u,v in es[1:]:
+    if iS[u]or iS[v]:continue
+    if dg[u]>dg[v]:u,v=v,u
+    if not(ad(u)or ad(v)):return 0
+  for k in range(1,n):
+   if K[k]==0:
+    for _ in range(2):
+     a=rr(n-k);y,z=(a,a+k)if R()<.5 else(a+k,a);w=P[y];h=P[z];c=[q for q in A[w]if dg[q]==1 and q!=h]
+     if c and not iS[w]and dg[h]<3 and(iS[h]or ad(h)):ad(C(c))
+  random.shuffle(lv)
+  for v in lv:
+   if len(S)>=s:break
+   ad(v)
+  q=0
+  for _ in range(99):
+   v=rr(n)
+   if dg[v]==2 and ad(v):
+    q+=1
+    if q>2:break
+  Kr=[0]*n
+  for u,v in E:
+   if not(iS[u]or iS[v]):
+    k=abs(L[u]-L[v])
+    if Kr[k]:return 0
+    Kr[k]=1
+  D=[k for k in range(1,n)if not Kr[k]];F=[L[v]for v in S];Ds=set(D)
+  if all(dg[v]%2 for v in S)and(sum(D)-sum(F)-sum(L[w]for v in S for w in A[v]))%2:return 0
+  G={}
+  for v in S:G.setdefault(A[v][0]if dg[v]==1 else n+v,[]).append(v)
+  cd=[];Vt={t:[]for t in F};Vd={k:[]for k in D};sv=Solver(name='mc')
+  for g,m in G.items():
+   N=A[m[0]];gl=[]
+   for t in F:
+    ds=[abs(t-L[w])for w in N]
+    if all(e in Ds for e in ds)and len(set(ds))==len(ds):
+     cd.append((g,t));gl.append(len(cd));Vt[t].append(len(cd))
+     for e in ds:Vd[e].append(len(cd))
+   if len(gl)<len(m):sv.delete();return 0
+   sv.add_atmost(gl,len(m));sv.add_atmost([-i for i in gl],len(gl)-len(m))
+  for l in list(Vt.values())+list(Vd.values()):
+   if not l:sv.delete();return 0
+   sv.add_clause(l);sv.add_atmost(l,1)
+  sv.conf_budget(bud);r=sv.solve_limited()
+  if r:
+   for i in sv.get_model():
+    if 0<i<=len(cd):g,t=cd[i-1];L[G[g].pop()]=t
+   rb()
+  sv.delete();return r
+ run(T+min(.8,.3+n/3000))
+ while Solver and H()and time.time()<T+1.4:
+  m=sum(1 for k in range(1,n)if K[k]==0)
+  try:
+   if lns(int(min(.8*len(lv),(3*m+30)*(1+2*R()),300)),2000):break
+  except Exception:break
+  run(time.time()+.02)
+ run(T+1.85)
+ return L
+```
+
+=== IDEA
+MECHANISM: Descent on the lexicographic potential Phi = (#holes, sum of hole values), using exact shortest leaf ejection cycles found by breadth-first search. From a leaf x0 whose difference is duplicated, the BFS considers every current hole h, where i1 samples 10. It lets leaf y move onto label L(parent y)+-h held by another leaf. The cycle closes when the last leaf takes x0's old label and its new difference is a hole, its own released value, or its own old difference was duplicated. Moves are applied as a chain of swaps and rolled back unless Phi drops. Under that rule the dynamics either fill a hole or push a hole to a smaller difference d, where n-d label pairs can realise it instead of a handful, so holes drift into the region where leaves absorb them. Instead of i1's random depth-first chain of 12, this explores up to 300 nodes, and with m~6-14 holes about 2m(0.37)~5-10 leaf arcs per node it reaches all leaves within ~3 levels. It stops because Phi is a strictly decreasing pair of integers; at a stop no leaf cycle within the radius lowers Phi.
+THEOREM: For trees with at least n/4 leaves, every non-graceful labelling admits a leaf ejection cycle that strictly decreases (#holes, sum of holes). So the descent can only stop at a graceful labelling.
+WEAK POINT: Holes that only internal vertices can realise are invisible to leaf cycles. The BFS radius is capped for time. Holes can get stuck at mid-range differences, where neither leaves nor the extremes reach them.
+```python
+import random,time
+def solve(x):
+ T=time.time();n=x["n"];E=x["edges"];R=random.random;rr=random.randrange;C=random.choice
+ A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ dg=[len(a) for a in A];lv=[v for v in range(n) if dg[v]==1]
+ d=[-1]*n;r0=max(range(n),key=dg.__getitem__);d[r0]=0;o=[r0]
+ for u in o:
+  for w in A[u]:
+   if d[w]<0:d[w]=d[u]+1;o.append(w)
+ L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ P=[0]*n;K=[0]*n;M=[]
+ def rb():
+  for v in range(n):P[L[v]]=v
+  K[:]=[0]*n
+  for u,v in E:K[abs(L[u]-L[v])]+=1
+  M[:]=[k for k in range(1,n)if K[k]==0]
+ rb()
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for s,t in((a,b),(b,a)):
+   for w in A[s]:
+    if w!=t:
+     q=abs(L[s]-L[w]);K[q]-=1
+     if K[q]==0:g-=1;M.append(q)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for s,t in((a,b),(b,a)):
+   for w in A[s]:
+    if w!=t:
+     q=abs(L[s]-L[w])
+     if K[q]==0:g+=1
+     K[q]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=H();i=rr(n-k)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  V=[w for w in A[u]if K[abs(L[u]-L[w])]>1];w=C(V or A[u]);v=P[t]
+  if mv(w,v)<0:mv(w,v)
+ def run(t):
+  i=0
+  while H():
+   i+=1
+   if i&255==0:
+    if time.time()>t:return
+    if len(M)>4*n:M[:]=[k for k in range(1,n)if K[k]==0]
+   tm()
+ Q=[a[0] for a in A];lf=[k==1 for k in dg]
+ def hs():return sum(set(k for k in M if K[k]==0))
+ def ej():
+  for _ in range(30):
+   x0=C(lv)
+   if K[abs(L[x0]-L[Q[x0]])]>1:break
+  else:return 0
+  L0=L[x0];pr={x0:x0};fr=[x0];hl=list(set(k for k in M if K[k]==0));s0=sum(hl);tr=0
+  for y in fr:
+   q=L[Q[y]];u=abs(L[y]-q);c=abs(L0-q)
+   if y!=x0 and(K[c]==0 or K[u]>1 or c==u):
+    p=[y]
+    while p[-1]!=x0:p.append(pr[p[-1]])
+    p.reverse();g=0
+    for i in range(len(p)-1):g+=mv(p[i],p[i+1])
+    if g>0 or g==0 and hs()<s0:return g
+    for i in range(len(p)-2,-1,-1):mv(p[i],p[i+1])
+    tr+=1
+    if tr>8:return 0
+   if len(fr)>300:continue
+   for k in hl:
+    for t in(q+k,q-k):
+     if 0<=t<n:
+      z=P[t]
+      if lf[z]and z not in pr:pr[z]=y;fr.append(z)
+  return 0
+ run(T+.9);f=0
+ while H()and time.time()<T+1.85:
+  if ej()>0:f=0
+  else:
+   f+=1
+   if f>20:run(time.time()+.01);f=0
+ return L
+```

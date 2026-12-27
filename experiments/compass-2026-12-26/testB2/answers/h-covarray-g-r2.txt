@@ -1,0 +1,206 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+A covering array CA(N; 2, k, v) is an N x k array over the symbols 0..v-1 in which every two columns contain each of the v*v ordered pairs of symbols in at least one row. For k >= v + 2 columns find one with as few rows N as possible. The least N (the covering array number) is unknown for almost every such k and v; no orthogonal array has more than v + 1 columns, so N >= v*v + 1.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"k": k, "v": v}. The certificate is a list of N rows, each a list of k integers in [0, v), such that for every two columns i < j and every pair of symbols (a, b) some row has a in column i and b in column j. Let L = v*v + 1 and T = ceil(ln(v*v*k*(k-1)/2) / ln(v*v/(v*v - 1))), the number of rows at which a uniformly random array is expected to miss fewer than one pair. If the array is valid and N < T the mark is (1/N - 1/T) / (1/L - 1/T), so 1 at N = L and 0 at N = T; otherwise the mark is 0.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-greedy: 38%. AETG greedy (Cohen, Dalal, Fredman, Patton 1997), rerun with new seeds while time allows: add one row at a time, the best of up to 50 candidates; a candidate starts from a column-symbol in the most uncovered pairs, then takes the other columns in random order, each given the symbol covering the most
+- 02-oa-product: 42%. Bush/Bose orthogonal arrays OA(q^2, q+1, q, 2) over GF(q), then the standard recursive product CA(N1+N2; 2, k1*k2, v) sharing constant rows (q: least prime power >= v, extra symbols fused); the AETG greedy instead when smaller.
+
+IDEAS TRIED, most useful first:
+- i1: WARMER. Settles 45% of all, 20 that nothing before it settled (5% of what was left; small sizes 10%, large 3%). The unsettled k sit just past a threshold (q+1)^m of the OA-only product (19>16, 39>16, 96>64, 23 needs 5x5 but pays for no constant-row saving), so the recursion wastes a whole OA factor. Fix: run a DP over products of *mixed* factors (OA(q^2,q+1,q) with 1 constant row, OA(q^2,q,q) whose parallel class gives q constant rows, an infinity-circulant CA((v-1)n+1;2,n,v), a GF(v-1) "diagonal" CA((v-1)(v-2+n)+1;2,n,v)), and drop the constant rows of every non-first factor. With g = N - c this cost is additive, so f(k) = min N_1 + g(ceil(k/k_1)). Then delete any redundant rows greedily. Hand check: k
+- i4: WARMER. Settles 46% of all, 16 that nothing before it settled (4% of what was left; small sizes 3%, large 2%); too slow on 1. Lagrangian duality for the covering IP. The dual object is a weighting y_p >= 0 of the (column pair, symbol pair) constraints. Here it is maintained explicitly as multipliers W that are raised (subgradient step) on every pair still uncovered when no single-cell move has positive weighted gain. This turns row removal into a primal-dual repair. Start from the strongest explicit seed: the constant-row-cancelling OA product DP (OA(q^2,q+1,q) and OA(q^2,q,q) only). Repeatedly delete the row carrying the fewest uniquely covered pairs, then repair by moving to the cell change of best W-weighted gain 
+- i3: COLD. Settles 17% of all, 2 that nothing before it settled (1% of what was left; small sizes 3%, large 0%); too slow on 25. Suppose no N-row array exists, and take the least counterexample. Averaging a CA over the symbol group Z_{v-1} (fixing one symbol inf) costs nothing in the counting bound, because every orbit of ordered pairs, {(x,x+d)}, {(x,inf)}, {(inf,y)}, {(inf,inf)}, needs only one representative. So the least counterexample must already fail in the invariant class: N = (v-1)b+1 with a b x k starter in which every column pair has all g differences on rows where both entries are finite, plus one row each with (finite, inf) and (inf, finite). That is a SAT instance smaller by a factor v-1. Each obstruction 
+- i2: COLD. Settles 37% of all, 1 that nothing before it settled (0% of what was left; small sizes 1%, large 0%). Cyclotomy. Use symbols GF-index classes Z_g plus a fixed point inf, with g=v-1, and a prime power Q = 1 mod g. The starter is the Q x Q circulant over (GF(Q),+): entry(r,c) = inf if c=r, else ind(c-r) mod g, where ind is the discrete log. Develop it by adding s in Z_g and add one all-inf row. For columns i,j the differences ind(j-r)-ind(i-r) = ind(1+w) over w in GF(Q)* minus {-1} run through ind of GF(Q) minus {0,1}, i.e. {1..Q-2} mod g, which is all of Z_g. So CAN(2,Q,v) <= (v-1)Q+1, linear in k, with no search. This fills the gap q+1 < k <= ~2q where products pay about 2q^2, which is exactly
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 40: 42%, 80: 53%, 160: 62%
+
+UNSETTLED INSTANCES, a sample:
+- size 40: {"k": 10, "v": 6} (best mark 0.681)
+- size 40: {"k": 19, "v": 3} (best mark 0.511)
+- size 40: {"k": 11, "v": 4} (best mark 0.619)
+- size 80: {"k": 26, "v": 6} (best mark 0.416)
+- size 80: {"k": 39, "v": 3} (best mark 0.396)
+- size 80: {"k": 23, "v": 4} (best mark 0.548)
+- size 160: {"k": 96, "v": 3} (best mark 0.326)
+- size 160: {"k": 28, "v": 7} (best mark 0.497)
+
+A PROGRAM TO IMPROVE OR COMBINE (i4; its reading is above):
+```python
+import math,random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ n=round(math.log(q,p))
+ D=lambda a:[a//p**i%p for i in range(n)]
+ E=lambda d:sum(c*p**i for i,c in enumerate(d))
+ A=[[E([(x+y)%p for x,y in zip(D(a),D(b))])for b in range(q)]for a in range(q)]
+ for f in range(q):
+  F=D(f)
+  def m(a,b):
+   r=[0]*2*n
+   for i,x in enumerate(D(a)):
+    for j,y in enumerate(D(b)):r[i+j]+=x*y
+   for i in range(2*n-1,n-1,-1):
+    c=r[i];r[i]=0
+    for j in range(n):r[i-n+j]-=c*F[j]
+   return E([x%p for x in r[:n]])
+  M=[[m(a,b)for b in range(q)]for a in range(q)]
+  if all(1 in M[a]for a in range(1,q)):return A,M
+def solve(x):
+ k,v=x["k"],x["v"];t=time.time();F={}
+ for q in[q for q in range(v,2*v+3)if pp(q)][:2]:
+  A,M=gf(q);R=[[A[a][M[m][b]]%v for m in range(q)]+[b%v]for a in range(q)for b in range(q)]
+  F['o',q]=R;F['z',q]=[r[:q]for r in R]
+ F['t']=[[a,b]for a in range(v)for b in range(v)]
+ K=list(F);lib=[(len(F[y][0]),len(F[y]),sum(len(set(r))<2 for r in F[y]))for y in K]
+ @lru_cache(None)
+ def G(n,f=0):return min(((N if f else N-c)+(0 if kc>=n else G(-(-n//kc))[0]),i)for i,(kc,N,c)in enumerate(lib))
+ def B(n,f=0):
+  i=G(n,f)[1];kc=lib[i][0];R=F[K[i]]
+  if kc>=n:return R
+  S=[b for b in B(-(-n//kc))if len(set(b))>1];m=len(S[0])
+  return[[a[i]for i in range(kc)for j in range(m)]for a in R]+[[b[j]for i in range(kc)for j in range(m)]for b in S]
+ C=[list(r)for r in dict.fromkeys(tuple(r[:k])for r in B(k,1))]
+ vv=v*v;Z=k*k*vv
+ if Z>3e6:return C
+ ix=lambda c,d,a,b:(c*k+d)*vv+a*v+b if c<d else(d*k+c)*vv+b*v+a
+ ct=[0]*Z;W=[1]*Z;rg=random.Random(5);U=set()
+ for r in C:
+  for i in range(k):
+   for j in range(i+1,k):ct[ix(i,j,r[i],r[j])]+=1
+ def cell(r,c,y):
+  w=C[r];x=w[c]
+  for d in range(k):
+   if d!=c:
+    o=ix(c,d,x,w[d]);ct[o]-=1
+    if ct[o]<1:U.add(o)
+    o=ix(c,d,y,w[d]);ct[o]+=1;U.discard(o)
+  w[c]=y
+ def gain(r,c,y):
+  w=C[r];x=w[c];s=0
+  for d in range(k):
+   if d!=c:
+    o=ix(c,d,y,w[d]);s+=W[o]*(ct[o]<1);o=ix(c,d,x,w[d]);s-=W[o]*(ct[o]==1)
+  return s
+ best=[r[:]for r in C]
+ while time.time()-t<1.8 and len(C)>vv+1:
+  z=min(range(len(C)),key=lambda e:sum(ct[ix(i,j,C[e][i],C[e][j])]<2 for i in range(k)for j in range(i+1,k)))
+  r=C.pop(z)
+  for i in range(k):
+   for j in range(i+1,k):
+    o=ix(i,j,r[i],r[j]);ct[o]-=1
+    if ct[o]<1:U.add(o)
+  while U and time.time()-t<1.8:
+   o=rg.choice(list(U));p,e=divmod(o,vv);i,j=divmod(p,k);a,b=divmod(e,v)
+   mv=[(gain(e,i,a),rg.random(),e,i,a)for e in range(len(C))if C[e][j]==b]+[(gain(e,j,b),rg.random(),e,j,b)for e in range(len(C))if C[e][i]==a]
+   if mv:s,_,e,c,y=max(mv)
+   else:e=rg.randrange(len(C));cell(e,i,a);s,c,y=0,j,b
+   if s<1:
+    for u in U:W[u]+=1
+   cell(e,c,y)
+  if U:break
+  best=[r[:]for r in C]
+ return best
+```
+
+A PROGRAM TO IMPROVE OR COMBINE (i1; its reading is above):
+```python
+import math,random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ n=round(math.log(q,p))
+ D=lambda a:[a//p**i%p for i in range(n)]
+ E=lambda d:sum(c*p**i for i,c in enumerate(d))
+ A=[[E([(x+y)%p for x,y in zip(D(a),D(b))])for b in range(q)]for a in range(q)]
+ for f in range(q):
+  F=D(f)
+  def m(a,b):
+   r=[0]*2*n
+   for i,x in enumerate(D(a)):
+    for j,y in enumerate(D(b)):r[i+j]+=x*y
+   for i in range(2*n-1,n-1,-1):
+    c=r[i];r[i]=0
+    for j in range(n):r[i-n+j]-=c*F[j]
+   return E([x%p for x in r[:n]])
+  M=[[m(a,b)for b in range(q)]for a in range(q)]
+  if all(1 in M[a]for a in range(1,q)):return A,M
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;t=time.time();F={}
+ for q in[q for q in range(v,2*v+3)if pp(q)][:2]:
+  A,M=gf(q);R=[[A[a][M[m][b]]%v for m in range(q)]+[b%v]for a in range(q)for b in range(q)]
+  F['o',q]=R;F['z',q]=[r[:q]for r in R]
+ F['t']=[[a,b]for a in range(v)for b in range(v)]
+ rg=random.Random(7)
+ for n in range(g+2,3*v+4):
+  for _ in range(1 if g==2 else 3000):
+   if time.time()-t>.7:break
+   h=[0]+[int(u==1)if g==2 else rg.randrange(g)for u in range(1,n)]
+   if all(len({(h[(u+d)%n]-h[u])%g for u in range(1,n)if(u+d)%n})==g for d in range(1,n)):
+    F['c',n]=[[g if c==r else(h[(c-r)%n]+s)%g for c in range(n)]for r in range(n)for s in range(g)]+[[g]*n];break
+ if g>2 and pp(g):
+  A,M=gf(g)
+  for n in range(3,g+1):F['d',n]=[[A[M[c][e]][s]for c in range(n)]for e in range(1,g)for s in range(g)]+[[g if c==r else s for c in range(n)]for r in range(n)for s in range(g)]+[[g]*n]
+ K=list(F);lib=[(len(F[y][0]),len(F[y]),sum(len(set(r))<2 for r in F[y]))for y in K]
+ @lru_cache(None)
+ def G(n,f=0):return min(((N if f else N-c)+(0 if kc>=n else G(-(-n//kc))[0]),i)for i,(kc,N,c)in enumerate(lib))
+ def B(n,f=0):
+  i=G(n,f)[1];kc=lib[i][0];R=F[K[i]]
+  if kc>=n:return R
+  S=[b for b in B(-(-n//kc))if len(set(b))>1];m=len(S[0])
+  return[[a[i]for i in range(kc)for j in range(m)]for a in R]+[[b[j]for i in range(kc)for j in range(m)]for b in S]
+ C=[list(r)for r in dict.fromkeys(tuple(r[:k])for r in B(k,1))]
+ vv=v*v
+ if len(C)*k*k<3e6 and k*k*vv<4e6:
+  P=[(i,j,(i*k+j)*vv)for i in range(k)for j in range(i+1,k)]
+  I=[[o+r[i]*v+r[j]for i,j,o in P]for r in C];ct=[0]*(k*k*vv)
+  for s in I:
+   for o in s:ct[o]+=1
+  O=[]
+  for r,s in sorted(zip(C,I),key=lambda z:sum(ct[o]<2 for o in z[1])):
+   if all(ct[o]>1 for o in s):
+    for o in s:ct[o]-=1
+   else:O.append(r)
+  C=O
+ return C
+```
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. other coordinates: Restate the problem in different objects: a graph, a lattice, a polynomial identity, an automaton, a matrix. Choose the form in which the unsettled instances look simple.
+  2. import: probability: Bring in a probabilistic or entropy argument (alteration, local lemma, nibble, concentration), then remove the randomness by an explicit deterministic rule.
+  3. generalise: Prove more. Add a free parameter that the known methods fix without saying so, and use the freedom on the unsettled instances.
+  4. import: dynamics: Bring in an iteration: a descent, a continued fraction, a substitution, a greedy process with a potential function. What does one step do to an unsettled instance, and why does it stop?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

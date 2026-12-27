@@ -1,0 +1,232 @@
+=== IDEA
+MECHANISM: Restate the array as the orbit of one short "starter" vector s of length k-1 over Z_{v-1} plus a fixed symbol inf, under the group Z_{k-1} (cyclic shift of columns) x Z_{v-1} (adding g to every finite symbol), plus one fixed column and v constant rows. Covering all pairs then becomes a difference condition on s: for every shift d, the differences s[i+d]-s[i] over finite entries cover Z_{v-1}\{0}, and inf sits both before and after a finite entry at distance d. That takes k-1 unknowns instead of N*k, gives N=(k-1)(v-1)+v, and wins when k is a little above v+1 for v>=5, where the products and AETG are weakest.
+THEOREM: If s in (Z_{v-1} u {inf})^{k-1} contains every element of Z_{v-1}, and for each d=1..floor((k-1)/2) (i) {s[i+d]-s[i]: both finite} covers Z_{v-1}\{0} and (ii) some i has s[i]=inf with s[i+d] finite and some i has s[i] finite with s[i+d]=inf, then CAN(2,k,v) <= (k-1)(v-1)+v. Proof: rows (t,g) cover (y1,y2) with y1!=y2 through the difference s[i+d]-s[i]=y2-y1 with g=y1-s[i]. The constant rows cover (y,y), (inf,inf) and (inf, anything) in the fixed column, and s holding every symbol covers the fixed column against the cyclic ones. Distance k-1-d gives the negated differences with (ii) swapped, so d<=(k-1)/2 is enough.
+Worked by hand: {"k":10,"v":6} has n=9 and Z_5. Put s[0]=inf and leave the other 8 entries finite, so (ii) holds automatically. Each d then has 7 finite differences that must hit {1,2,3,4}, which a random s satisfies with probability about 0.33 per d. Over 5^8 sequences that is roughly 2800 expected starters, so local search finds one in milliseconds. N = 9*5+6 = 51 < 59 (the best known gives 59), mark (1/51-1/263)/(1/37-1/263) = 0.68 against the previous 0.566.
+WEAK POINT: N grows like k*v, so this only beats the others for k up to about 2v. It loses on {"k":11,"v":4} (34 rows) and on everything with v=3 or large k. The existence of a starter is heuristic, not proved, though for these small n the search space is large.
+```python
+import random,time
+def prune(A,k,v):
+    V=v*v;P=[(i,j) for i in range(k) for j in range(i+1,k)]
+    if len(A)*len(P)>3000000:return A
+    cnt=[[0]*V for _ in P]
+    for r in A:
+        for t,(i,j) in enumerate(P):cnt[t][r[i]*v+r[j]]+=1
+    if any(0 in c for c in cnt):return None
+    keep=[]
+    for r in A:
+        if all(cnt[t][r[i]*v+r[j]]>1 for t,(i,j) in enumerate(P)):
+            for t,(i,j) in enumerate(P):cnt[t][r[i]*v+r[j]]-=1
+        else:keep.append(r)
+    return keep
+def solve(x):
+    k,v=x["k"],x["v"]
+    if v<3 or k<4:return None
+    m=v-1;n=k-1;R=random.Random(5);t0=time.time()
+    def cost(s):
+        c=max(0,m-len({y for y in s if y<m}))
+        for d in range(1,n//2+1):
+            D=set();a=b=1
+            for i in range(n):
+                p=s[i];q=s[(i+d)%n]
+                if p<m:
+                    if q<m:D.add((q-p)%m)
+                    else:b=0
+                elif q<m:a=0
+            D.discard(0);c+=m-1-len(D)+a+b
+        return c
+    best=None
+    while best is None and time.time()-t0<1.2:
+        s=[m]+[R.randrange(m) for _ in range(n-1)];f=cost(s)
+        for _ in range(3000):
+            if f==0 or time.time()-t0>1.2:break
+            i=R.randrange(1,n);o=s[i];s[i]=R.randrange(v);g=cost(s)
+            if g<=f:f=g
+            else:s[i]=o
+        if f==0:best=s
+    if best is None:return None
+    s=best;A=[]
+    for t in range(n):
+        for g in range(m):
+            A.append([(s[(c-t)%n]+g)%m if s[(c-t)%n]<m else m for c in range(n)]+[g])
+    for y in range(v):A.append([y]*n+[m])
+    return prune(A,k,v)
+```
+
+=== IDEA
+MECHANISM: Grow the array one column at a time with N fixed, and draw each new column from the balanced vectors (every symbol about N/v times), not from uniform ones. Against a balanced existing column, a pair (a,b) is missed with hypergeometric probability C(N-N/v,N/v)/C(N,N/v) ~ (1-1/v)^(N/v), which beats (1-1/v^2)^N. And a new column only has to be compatible with k-1 columns, not with all C(k,2) pairs. So the conditional-expectation (alteration) argument needs about ln(k v^2) in place of ln(k^2 v^2). The randomness is removed by a swap local search that keeps the column balanced and drives its missing count against the existing columns to 0, with a binary search on N.
+THEOREM: Let h(N,v)=C(N-floor(N/v),floor(N/v))/C(N,floor(N/v)). If (k-1)*v^2*h(N,v) < 1 then CAN(2,k,v) <= N: at each step the expected number of misses of a random balanced column against the earlier columns is below 1, so a compatible column exists and the rule's search can find it deterministically.
+Worked by hand: {"k":19,"v":3}. At N=18 (6 of each symbol), h = C(12,6)/C(18,6) = 924/18564 = 0.05, so a random balanced column is compatible with one fixed column with probability about e^{-9*0.05} = 0.64. Against 18 columns that is 0.64^18 = 3e-4, out of 18!/(6!)^3 = 1.7e7 balanced columns, so about 5000 compatible ones remain even for the 19th column (heuristic independence). N=18 < 21 gives mark (1/18-1/63)/(1/10-1/63) = 0.47 against 0.377. The same count gives N of about 26-27 for {"k":39,"v":3} (the best known gives 26), so that one is marginal.
+WEAK POINT: The rigorous bound alone only gives about N=30 for k=19. The win depends on the local search beating the union bound, which is a heuristic. For large v (6, 7) the balanced advantage shrinks, and each move costs O(k), so k in the hundreds may run out of time before the binary search goes deep.
+```python
+import random,time,math
+def solve(x):
+    k,v=x["k"],x["v"];V=v*v;R=random.Random(3);t0=time.time();END=t0+1.85
+    def build(N,lim):
+        cols=[];base=[i%v for i in range(N)]
+        for j in range(k):
+            ok=0
+            for att in range(5):
+                c=base[:];R.shuffle(c);cnt=[]
+                for e in cols:
+                    ce=[0]*V
+                    for r in range(N):ce[e[r]*v+c[r]]+=1
+                    cnt.append(ce)
+                miss=sum(ce.count(0) for ce in cnt);it=0
+                while miss and it<300+60*N:
+                    it+=1
+                    if it&127==0 and time.time()>lim:return None
+                    r1=R.randrange(N);r2=R.randrange(N);a=c[r1];b=c[r2]
+                    if a==b:continue
+                    d=0
+                    for e,ce in zip(cols,cnt):
+                        p=e[r1]*v;q=e[r2]*v
+                        ce[p+a]-=1
+                        if ce[p+a]==0:d+=1
+                        ce[q+b]-=1
+                        if ce[q+b]==0:d+=1
+                        if ce[p+b]==0:d-=1
+                        ce[p+b]+=1
+                        if ce[q+a]==0:d-=1
+                        ce[q+a]+=1
+                    if d<=0 or R.random()<.03:c[r1]=b;c[r2]=a;miss+=d
+                    else:
+                        for e,ce in zip(cols,cnt):
+                            p=e[r1]*v;q=e[r2]*v
+                            ce[p+b]-=1;ce[q+a]-=1;ce[p+a]+=1;ce[q+b]+=1
+                if miss==0:ok=1;break
+                if time.time()>lim:return None
+            if not ok:return None
+            cols.append(c)
+        return [[cols[j][r] for j in range(k)] for r in range(N)]
+    T=math.ceil(math.log(V*k*(k-1)/2)/math.log(V/(V-1)))
+    best=None;N=T
+    while best is None and time.time()<END:
+        best=build(N,END);N+=max(1,N//5)
+    if best is None:return None
+    lo=V;hi=len(best)
+    while hi-lo>1 and time.time()<END-.02:
+        mid=(lo+hi)//2;rem=END-time.time()
+        A=build(mid,time.time()+max(.15,rem/3))
+        if A:best=A;hi=mid
+        else:lo=mid
+    return best
+```
+
+=== IDEA
+MECHANISM: The known product CA(N1+N2;2,k1*k2,v) fixes the ingredients to be Bush OAs with q+1 columns. Those cannot share rows, because any two rows of OA(q^2,q+1,q) agree in exactly one column. Free parameter: the ingredients are arbitrary small arrays found by search that carry the v constant rows. Then the product keeps the constant rows and saves v rows at every level, N(k1*k2) <= N_c(k1)+N_c(k2)-v, and a DP over factorisations picks the best tree. On v=3 the right ingredients are 3- and 7-column ones, not the 4-column OA.
+THEOREM: If CA(N1;2,k1,v) and CA(N2;2,k2,v) both contain the v constant rows, then a CA(N1+N2-v;2,k1*k2,v) containing the v constant rows exists. Hence CAN_c(2,k,v) <= min over a<=J of CAN_c(2,a,v)+CAN_c(2,ceil(k/a),v)-v, recursively, with small CAN_c computed by search.
+Worked by hand: {"k":19,"v":3}. N_c(3)=9: the Latin-square OA(9,3,3) has the 3 disjoint rows (0,0,0),(1,1,2),(2,2,1), which relabel to constant rows. For N_c(7): a 7-column row over 3 symbols covers at most 16 off-diagonal pairs and 21*6=126 are needed, so N_c(7) >= 3+8 = 11. Thirteen rows leave 160 capacity for 126, an easy target for the search (and CAN(2,7,3)=12). The 3x7 product gives 9+13-3 = 19 < 21, mark (1/19-1/63)/(1/10-1/63) = 0.44 against 0.377. The same counting shows N_c(4) >= 11, so sharing with OA(9,4,3) fails, which is why the known method misses this. {"k":96,"v":3} = 7 x 14 = 7 x (7 x 2) gives about 2*N_c(7)+9-6 <= 29 < 30.
+WEAK POINT: Ingredient search climbs j=3,4,... and loses up to 0.15 s on each N that is infeasible or too hard. For v>=6 the ingredients stall near v^2 rows, so the products may not beat 2q^2-q-type known values. Forcing constant rows can cost an ingredient a row.
+```python
+import random,time
+def solve(x):
+    k,v=x["k"],x["v"];V=v*v;R=random.Random(11);t0=time.time()
+    def search(j,N,lim):
+        if N<V:return None
+        A=[[y]*j for y in range(v)]+[[R.randrange(v) for _ in range(j)] for _ in range(N-v)]
+        C={};U=set()
+        for a in range(j):
+            for b in range(a+1,j):
+                L=[0]*V
+                for r in A:L[r[a]*v+r[b]]+=1
+                C[a,b]=L;U|={(a,b,z) for z in range(V) if L[z]==0}
+        def chg(r,c,s):
+            o=A[r][c];d=0
+            if o==s:return 0
+            for c2 in range(j):
+                if c2==c:continue
+                t=A[r][c2]
+                if c<c2:a,b,X,Y=c,c2,o*v+t,s*v+t
+                else:a,b,X,Y=c2,c,t*v+o,t*v+s
+                L=C[a,b];L[X]-=1
+                if L[X]==0:d+=1;U.add((a,b,X))
+                if L[Y]==0:d-=1;U.discard((a,b,Y))
+                L[Y]+=1
+            A[r][c]=s;return d
+        rows=range(v,N);n=0
+        while U:
+            n+=1
+            if n&63==0 and time.time()>lim:return None
+            a,b,z=R.choice(tuple(U));za,zb=divmod(z,v);bd=None
+            for r in R.sample(rows,min(N-v,8)):
+                oa,ob=A[r][a],A[r][b]
+                d=chg(r,a,za)+chg(r,b,zb);chg(r,b,ob);chg(r,a,oa)
+                if bd is None or d<bd[0]:bd=(d,r)
+            d,r=bd
+            if d<=0 or R.random()<.1:chg(r,a,za);chg(r,b,zb)
+        return A
+    I={2:[[y,y] for y in range(v)]+[[a,b] for a in range(v) for b in range(v) if a!=b]}
+    j=3;N=V;stop=t0+(1.6 if k<=40 else 1.3)
+    while j<=k and time.time()<stop:
+        A=search(j,N,min(stop,time.time()+.15))
+        if A:I[j]=A;j+=1
+        else:N+=1
+    J=max(I);S={}
+    def size(m):
+        if m<=J:return len(I[m]),0
+        if m not in S:
+            S[m]=min((len(I[a])+size(-(-m//a))[0]-v,a) for a in range(2,J+1) if -(-m//a)<m)
+        return S[m]
+    def build(m):
+        if m<=J:return I[m]
+        a=size(m)[1];b=-(-m//a);A=I[a];B=build(b)
+        return [[r[i] for i in range(a) for _ in range(b)] for r in A]+[[r[t] for _ in range(a) for t in range(b)] for r in B[v:]]
+    return [r[:k] for r in build(k)]
+```
+
+=== IDEA
+MECHANISM: Descent on N with a potential function. The state is an N x k array and the potential is U, the number of uncovered (column pair, symbol pair) cells. One step takes a random uncovered cell (i,j,a,b), tries writing (a,b) into columns i,j of 8 sampled rows, and keeps the change with the smallest exact change in U (uphill with probability 0.1). When U=0 the array is saved and the sampled row covering the fewest cells alone is deleted. It stops when the time is spent in an unrepairable state. Unlike AETG it revisits rows already placed, which is what removes AETG's last 20-30% of rows.
+THEOREM: If the walk's drift on U is negative whenever U <= u0, it reaches CAN(2,k,v) <= N for the N at which an N-row random array misses about u0 cells, N ~ ln(v^2 C(k,2)/u0)/ln(v^2/(v^2-1)). Each row deletion is a strict decrease of N, so the process terminates.
+Worked by hand: {"k":11,"v":4} needs N <= 27 to beat 28. Start from 0.7*T = 74 random rows, where 880*(15/16)^74, about 7 cells, are uncovered: an instant repair. Rows down to about 40 delete with almost no repair. At N=27 a deleted row leaves only the cells it covered alone, about 880*P(count=1) ~ 55*16*27/16*(15/16)^26, about 30 cells spread over the array. Each repair step fixes about 1 cell at cost O(8*4k), about 2000 steps/s here, so each deletion takes well under 0.1 s. I expect it to reach 24-26 < 28. This is an estimate, not a proof.
+WEAK POINT: Python speed. On instances like k=96 the deletion phase and the O(k) move cost leave about 1 s for the hard part near the optimum, and for k in the hundreds the C(k,2)*v^2 count tables may not fit the 2 s budget, in which case it returns None.
+```python
+import random,time,math
+def solve(x):
+    k,v=x["k"],x["v"];V=v*v;R=random.Random(2);t0=time.time();END=t0+1.8
+    T=math.ceil(math.log(V*k*(k-1)/2)/math.log(V/(V-1)))
+    A=[[R.randrange(v) for _ in range(k)] for _ in range(max(V+1,int(.7*T)))]
+    C={};U=set()
+    for a in range(k):
+        for b in range(a+1,k):
+            L=[0]*V
+            for r in A:L[r[a]*v+r[b]]+=1
+            C[a,b]=L;U|={(a,b,z) for z in range(V) if L[z]==0}
+        if time.time()>END:return None
+    def chg(r,c,s):
+        o=A[r][c];d=0
+        if o==s:return 0
+        w=A[r]
+        for c2 in range(k):
+            if c2==c:continue
+            t=w[c2]
+            if c<c2:a,b,X,Y=c,c2,o*v+t,s*v+t
+            else:a,b,X,Y=c2,c,t*v+o,t*v+s
+            L=C[a,b];L[X]-=1
+            if L[X]==0:d+=1;U.add((a,b,X))
+            if L[Y]==0:d-=1;U.discard((a,b,Y))
+            L[Y]+=1
+        w[c]=s;return d
+    def drop(r):
+        w=A[r]
+        for a in range(k):
+            for b in range(a+1,k):
+                L=C[a,b];z=w[a]*v+w[b];L[z]-=1
+                if L[z]==0:U.add((a,b,z))
+        A[r]=A[-1];A.pop()
+    def uq(r):
+        w=A[r];return sum(C[a,b][w[a]*v+w[b]]==1 for a in range(k) for b in range(a+1,k))
+    best=None
+    while time.time()<END:
+        if not U:
+            best=[w[:] for w in A]
+            if len(A)<=V+1:break
+            drop(min(R.sample(range(len(A)),min(len(A),6)),key=uq));continue
+        a,b,z=R.choice(tuple(U));za,zb=divmod(z,v);bd=None
+        for r in R.sample(range(len(A)),min(len(A),8)):
+            oa,ob=A[r][a],A[r][b]
+            d=chg(r,a,za)+chg(r,b,zb);chg(r,b,ob);chg(r,a,oa)
+            if bd is None or d<bd[0]:bd=(d,r)
+        d,r=bd
+        if d<=0 or R.random()<.1:chg(r,a,za);chg(r,b,zb)
+    return best
+```

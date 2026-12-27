@@ -1,0 +1,286 @@
+=== IDEA
+MECHANISM: Restate the plane as a circulant over Z_N: a Singer difference set D of PG(2,q), with q the smallest prime power where N=q^2+q+1>n. Keep rows and columns 0..n-1 of the circulant row r = r+D'. The k=N-n deleted rows and columns then form one cyclic interval, so E = (q+1)(n-k) + s, where s = sum over d in D' of max(0, k-|d|) is a windowed autocorrelation. Search the multiplier m and the shift t of D' = mD+t to make s as large as possible. The known methods only build a plane from below, using a prime order, and then fill. This builds from the plane above, and q may be a prime power (n=1055 uses q=32).
+THEOREM: For every n, with q the smallest prime power where N=q^2+q+1>n and k=N-n, z(n;2,2) >= (q+1)(n-k) + max over m coprime to N and over t of sum_{d in mD+t} max(0, k-|d|_N). The max is always at least k.
+WEAK POINT: When n is just above a plane size, k is about 2q times the gap to the next prime power, and deleting k rows and k columns costs more than filling from below. Those instances, like 423, stay with the known methods. Also, the multiplier search is cut by the time limit for very large N.
+```python
+import time,random,math
+def pp(q):
+    p=2
+    while q%p:p+=1
+    while q%p==0:q//=p
+    return q==1
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=0;t=1
+    while t<q:t*=p;e+=1
+    W=[p**i for i in range(e)]
+    dg=lambda a:[a//w%p for w in W]
+    ud=lambda v:sum(c*w for c,w in zip(v,W))
+    for f in map(dg,range(1,q)):
+        if f[0]==0:continue
+        v=[1]+[0]*(e-1);ex=[]
+        for i in range(q-1):
+            u=ud(v)
+            if i and u==1:break
+            ex.append(u);c=v[-1];v=[0]+v[:-1];v=[(v[j]-c*f[j])%p for j in range(e)]
+        if len(ex)==q-1 and ud(v)==1:break
+    lg=[0]*q
+    for i,u in enumerate(ex):lg[u]=i
+    A=[[ud([(y+z)%p for y,z in zip(dg(a),dg(b))]) for b in range(q)] for a in range(q)]
+    M=[[0]*q]+[[0]+[ex[(lg[a]+lg[b])%(q-1)] for b in range(1,q)] for a in range(1,q)]
+    return A,M
+def solve(x):
+    n=x["n"];t0=time.time();q=2
+    while not(pp(q) and q*q+q+1>n):q+=1
+    N=q*q+q+1;k=N-n;A,M=gf(q);R=random.Random(n)
+    while True:
+        a0=R.randrange(1,q);a1=R.randrange(q);a2=R.randrange(q)
+        c0,c1,c2=1,0,0;D=[];ok=1
+        for i in range(N):
+            if c2==0:
+                if i and c1==0:ok=0;break
+                D.append(i)
+            c0,c1,c2=M[a0][c2],A[c0][M[a1][c2]],A[c1][M[a2][c2]]
+        if ok and c1==0 and c2==0:break
+    ms=[m for m in range(2,N) if math.gcd(m,N)==1];R.shuffle(ms);ms=[1]+ms
+    best=(-1,1,0)
+    for m in ms:
+        if time.time()-t0>1.3:break
+        S=sorted(m*d%N for d in D);h=len(S)
+        E=[s-N for s in S]+S+[s+N for s in S]
+        for i in range(h,2*h):
+            a=E[i];v=k;j=i+1
+            while E[j]-a<k:v+=k-(E[j]-a);j+=1
+            j=i-1
+            while a-E[j]<k:v+=k-(a-E[j]);j-=1
+            if v>best[0]:best=(v,m,a)
+    v,m,a=best
+    Dp=[(m*d-a)%N for d in D]
+    return [[c for c in ((r+d)%N for d in Dp) if c<n] for r in range(n)]
+```
+
+=== IDEA
+MECHANISM: Alteration from above, with the randomness removed by conditional expectations. Take PG(2,q) for the smallest prime power q with N>n, and delete k=N-n points and k lines. Choosing which to delete by expected loss reduces to peeling: alternately delete the point, then the line, with the fewest surviving incidences. Each deletion lowers its neighbours' degrees, so the deleted points and lines bunch together and their shared incidences I grow faster than 2k-1. Then repair: a surviving line j can only gain a point p if (lines through p that survive) <= (points of j that were deleted). Try only those pairs, and check each one exactly. For n=171 (q=13, k=12), E >= 183*14 - 24*14 + 23 = 2249, mark >= 0.44 (the best so far is 0.172). For n=1055 (q=32, k=2), E = 34752, mark 0.667.
+THEOREM: z(n;2,2) >= (q+1)(N-2k) + I_k(q), where I_k(q) is the most incidences between k points and k lines of PG(2,q), and greedy peeling reaches I >= 2k-1. The refill adds every pair (line, point) that satisfies the deficit condition and stays conflict-free.
+WEAK POINT: Greedy peeling can settle on a sparse cluster, a pencil with I about 2k, instead of the dense one. The refill condition rarely holds unless k is close to q^2. Like idea 1, it loses to filling from below when n is just above a plane size.
+```python
+import time,random,math,heapq
+def pp(q):
+    p=2
+    while q%p:p+=1
+    while q%p==0:q//=p
+    return q==1
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=0;t=1
+    while t<q:t*=p;e+=1
+    W=[p**i for i in range(e)]
+    dg=lambda a:[a//w%p for w in W]
+    ud=lambda v:sum(c*w for c,w in zip(v,W))
+    for f in map(dg,range(1,q)):
+        if f[0]==0:continue
+        v=[1]+[0]*(e-1);ex=[]
+        for i in range(q-1):
+            u=ud(v)
+            if i and u==1:break
+            ex.append(u);c=v[-1];v=[0]+v[:-1];v=[(v[j]-c*f[j])%p for j in range(e)]
+        if len(ex)==q-1 and ud(v)==1:break
+    lg=[0]*q
+    for i,u in enumerate(ex):lg[u]=i
+    A=[[ud([(y+z)%p for y,z in zip(dg(a),dg(b))]) for b in range(q)] for a in range(q)]
+    M=[[0]*q]+[[0]+[ex[(lg[a]+lg[b])%(q-1)] for b in range(1,q)] for a in range(1,q)]
+    return A,M
+def plane(q):
+    A,M=gf(q);Q=q*q;L=[]
+    for m in range(q):
+        for b in range(q):L.append([x*q+A[M[m][x]][b] for x in range(q)]+[Q+m])
+    for c in range(q):L.append([c*q+y for y in range(q)]+[Q+q])
+    L.append(list(range(Q,Q+q+1)))
+    return L
+def solve(x):
+    n=x["n"];t0=time.time();q=2
+    while not(pp(q) and q*q+q+1>n):q+=1
+    N=q*q+q+1;k=N-n;L=plane(q);PL=[[] for _ in range(N)]
+    for j,l in enumerate(L):
+        for p in l:PL[p].append(j)
+    R=random.Random(n);d=[[q+1]*N,[q+1]*N];dead=[set(),set()];inc=[PL,L]
+    H=[[(q+1,R.random(),i) for i in range(N)] for _ in (0,1)]
+    for h in H:heapq.heapify(h)
+    for s in range(2*k):
+        a=s%2;h=H[a]
+        while True:
+            v,_,i=heapq.heappop(h)
+            if i not in dead[a] and v==d[a][i]:break
+        dead[a].add(i)
+        for o in inc[a][i]:
+            d[1-a][o]-=1
+            if o not in dead[1-a]:heapq.heappush(H[1-a],(d[1-a][o],R.random(),o))
+    DS,DT=dead
+    Ls={j:set(L[j])-DS for j in range(N) if j not in DT}
+    Pl={p:[j for j in PL[p] if j not in DT] for p in range(N) if p not in DS}
+    c0={p:len(Pl[p]) for p in Pl};fp=sorted(Pl,key=c0.get)
+    for j in sorted(Ls,key=lambda j:len(Ls[j])):
+        if time.time()-t0>1.6:break
+        s=Ls[j];g=q+1-len(s)
+        if c0[fp[0]]>g:break
+        for p in fp:
+            if c0[p]>g:break
+            if p not in s and all(Ls[i].isdisjoint(s) for i in Pl[p]):s.add(p);Pl[p].append(j)
+    cm={p:i for i,p in enumerate(sorted(Pl))}
+    return [[cm[p] for p in Ls[j]] for j in sorted(Ls)]
+```
+
+=== IDEA
+MECHANISM: Plane-fill quietly fixes two parameters: the order of the plane is prime, and it comes from below. Free both. Let q range over prime powers, built with GF(p^e) log tables, and try two candidates. The first is the plane from below plus greedy fill (this alone helps n=1166, where q=32 gives 1057 rows against 993 from q=31). The second is the plane from above with k points and k lines deleted in an explicit grid order: line at infinity, then vertical lines; points at infinity, then affine columns. That way the deleted points and lines share I >= 2k-1 incidences. Return whichever has more ones. By hand, n=152 from above (q=13, k=31): I=85, E=2562-868+85=1779, mark 0.309 against the best of 0.241. n=158 gives mark about 0.33 against 0.211.
+THEOREM: z(n;2,2) >= max( (q+1)(q^2+q+1) + F(n), (q'+1)(n-k) + G_k ), where q is the largest prime power with q^2+q+1<=n, F(n) is the greedy-fill gain, q' is the smallest prime power with N'>n, k=N'-n, and G_k is the grid incidence count, which is at least 2k-1.
+WEAK POINT: The grid order is fixed rather than optimised, so for mid-range k it leaves incidences unused, and ideas 1 and 4 should beat it. When n sits just above a prime-order plane (423), both candidates come out no better than plane-fill.
+```python
+import time,random,math
+def pp(q):
+    p=2
+    while q%p:p+=1
+    while q%p==0:q//=p
+    return q==1
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=0;t=1
+    while t<q:t*=p;e+=1
+    W=[p**i for i in range(e)]
+    dg=lambda a:[a//w%p for w in W]
+    ud=lambda v:sum(c*w for c,w in zip(v,W))
+    for f in map(dg,range(1,q)):
+        if f[0]==0:continue
+        v=[1]+[0]*(e-1);ex=[]
+        for i in range(q-1):
+            u=ud(v)
+            if i and u==1:break
+            ex.append(u);c=v[-1];v=[0]+v[:-1];v=[(v[j]-c*f[j])%p for j in range(e)]
+        if len(ex)==q-1 and ud(v)==1:break
+    lg=[0]*q
+    for i,u in enumerate(ex):lg[u]=i
+    A=[[ud([(y+z)%p for y,z in zip(dg(a),dg(b))]) for b in range(q)] for a in range(q)]
+    M=[[0]*q]+[[0]+[ex[(lg[a]+lg[b])%(q-1)] for b in range(1,q)] for a in range(1,q)]
+    return A,M
+def plane(q):
+    A,M=gf(q);Q=q*q;L=[]
+    for m in range(q):
+        for b in range(q):L.append([x*q+A[M[m][x]][b] for x in range(q)]+[Q+m])
+    for c in range(q):L.append([c*q+y for y in range(q)]+[Q+q])
+    L.append(list(range(Q,Q+q+1)))
+    return L
+def cut(L,N,DT,DS):
+    cm={}
+    for p in range(N):
+        if p not in DS:cm[p]=len(cm)
+    return [[cm[p] for p in L[j] if p in cm] for j in range(N) if j not in DT]
+def solve(x):
+    n=x["n"];t0=time.time();q=2
+    while not(pp(q) and q*q+q+1>n):q+=1
+    N=q*q+q+1;k=N-n;Q=q*q
+    O=[Q+q]+list(range(Q,Q+q))+list(range(Q))
+    Ra=cut(plane(q),N,set(O[:k]),set(O[:k]))
+    b=q-1
+    while not(pp(b) and b*b+b+1<=n):b-=1
+    L=plane(b);M0=b*b+b+1
+    R=[set(l) for l in L]+[set() for _ in range(n-M0)]
+    C=[[] for _ in range(n)]
+    for j,l in enumerate(L):
+        for p in l:C[p].append(j)
+    D=int((1+(4*n-3)**.5)/2)
+    for r in range(M0,n):
+        s=R[r];bl=set();st=r*7919%n
+        for i in range(n):
+            c=(st+i)%n
+            if c in bl or c in s:continue
+            s.add(c);C[c].append(r)
+            for r2 in C[c]:bl|=R[r2]
+            if len(s)>=D:break
+    for r in range(M0):
+        if time.time()-t0>1.6:break
+        s=R[r]
+        for c in range(M0,n):
+            if all(R[r2].isdisjoint(s) for r2 in C[c]):s.add(c);C[c].append(r)
+    Rb=[list(s) for s in R]
+    return max(Ra,Rb,key=lambda X:sum(map(len,X)))
+```
+
+=== IDEA
+MECHANISM: Treat choosing what to delete from the plane above (PG(2,q), q the smallest prime power with N>n, k=N-n) as finding a dense k-by-k subgraph of the point-line incidence graph, and solve it by alternating best response. Given the points S, let T be the k lines with the most points in S. Given T, let S be the k points on the most lines of T. The potential I(S,T) never decreases, so the iteration must stop at a fixed point. Start from the grid order, then restart from random perturbations of the best fixed point until the time runs out. Rows that remain hold E = (q+1)(N-2k) + I. For n=171: the start already has I >= 2k-1 = 23, so E >= 2249 and mark >= 0.44, against 0.172. For n=465 (q=23, k=88): E >= 9048 + 175, mark about 0.25, against 0.156.
+THEOREM: z(n;2,2) >= (q+1)(N-2k) + I*, where I* is the value of a 2-opt fixed point of the alternating best response for the k-point, k-line incidence problem in PG(2,q). The bound is never below 2k-1.
+WEAK POINT: Best response finds the dense structures that a coordinate grid can reach. It may miss sporadic dense ones, such as Baer subplanes when q is a square. Restarts at large N are limited by the time budget, and when n is just above a plane size it still loses to filling from below.
+```python
+import time,random,math
+def pp(q):
+    p=2
+    while q%p:p+=1
+    while q%p==0:q//=p
+    return q==1
+def gf(q):
+    p=2
+    while q%p:p+=1
+    e=0;t=1
+    while t<q:t*=p;e+=1
+    W=[p**i for i in range(e)]
+    dg=lambda a:[a//w%p for w in W]
+    ud=lambda v:sum(c*w for c,w in zip(v,W))
+    for f in map(dg,range(1,q)):
+        if f[0]==0:continue
+        v=[1]+[0]*(e-1);ex=[]
+        for i in range(q-1):
+            u=ud(v)
+            if i and u==1:break
+            ex.append(u);c=v[-1];v=[0]+v[:-1];v=[(v[j]-c*f[j])%p for j in range(e)]
+        if len(ex)==q-1 and ud(v)==1:break
+    lg=[0]*q
+    for i,u in enumerate(ex):lg[u]=i
+    A=[[ud([(y+z)%p for y,z in zip(dg(a),dg(b))]) for b in range(q)] for a in range(q)]
+    M=[[0]*q]+[[0]+[ex[(lg[a]+lg[b])%(q-1)] for b in range(1,q)] for a in range(1,q)]
+    return A,M
+def plane(q):
+    A,M=gf(q);Q=q*q;L=[]
+    for m in range(q):
+        for b in range(q):L.append([x*q+A[M[m][x]][b] for x in range(q)]+[Q+m])
+    for c in range(q):L.append([c*q+y for y in range(q)]+[Q+q])
+    L.append(list(range(Q,Q+q+1)))
+    return L
+def cut(L,N,DT,DS):
+    cm={}
+    for p in range(N):
+        if p not in DS:cm[p]=len(cm)
+    return [[cm[p] for p in L[j] if p in cm] for j in range(N) if j not in DT]
+def solve(x):
+    n=x["n"];t0=time.time();q=2
+    while not(pp(q) and q*q+q+1>n):q+=1
+    N=q*q+q+1;k=N-n;Q=q*q;L=plane(q);PL=[[] for _ in range(N)]
+    for j,l in enumerate(L):
+        for p in l:PL[p].append(j)
+    R=random.Random(n)
+    def br(S,inc):
+        c=[0]*N
+        for i in S:
+            for o in inc[i]:c[o]+=1
+        T=sorted(range(N),key=lambda o:(-c[o],R.random()))[:k]
+        return T,sum(c[o] for o in T)
+    O=[Q+q]+list(range(Q,Q+q))+list(range(Q))
+    best=(-1,O[:k],O[:k]);it=0
+    while time.time()-t0<1.2:
+        if it==0:S=O[:k]
+        else:
+            S=set(best[1])
+            for z in R.sample(sorted(S),max(1,k//5)):S.discard(z)
+            while len(S)<k:S.add(R.randrange(N))
+            S=list(S)
+        I=-1
+        while True:
+            T,_=br(S,PL)
+            S2,J=br(T,L)
+            if J<=I:break
+            I=J;S=S2
+            if time.time()-t0>1.5:break
+        if I>best[0]:best=(I,S,T)
+        it+=1
+    return cut(L,N,set(best[2]),set(best[1]))
+```

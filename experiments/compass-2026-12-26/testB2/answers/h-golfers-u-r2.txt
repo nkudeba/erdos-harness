@@ -1,0 +1,47 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+g*s golfers play once a week in g groups of s. Schedule as many weeks as possible so that no two golfers are in the same group twice. A golfer meets s - 1 new golfers each week, so there are at most W = floor((g*s - 1)/(s - 1)) weeks. For the instances here (6 <= s <= 10, g >= s, g not 1 mod s - 1) no schedule reaching W is known in general.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"g": g, "s": s}; the golfers are the integers 0..g*s-1. The certificate is a list of w weeks (1 <= w <= W); each week is a list of g groups, each group a list of s golfers, every golfer in exactly one group of the week; no two golfers may share a group in two different weeks. If all of this holds the mark is (w - 1)/(W - 1) with W = floor((g*s - 1)/(s - 1)), so 0 for one week and 1 for W weeks; otherwise the mark is 0.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-greedy: 38%. Greedy week by week (as in the constraint-programming literature on the social golfer problem): fill each new week group by group, most constrained players first; restart the week at random when it gets stuck, stop when a week cannot be found.
+- 02-affine: 45%. Affine-plane construction (Bose, via a resolvable transversal design): for g a prime power >= s, players (i, x) with i < s, x in GF(g), week a has the groups {(i, a*e_i + b)}; then the greedy method adds weeks.
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 60: 57%, 120: 54%, 240: 53%
+
+UNSETTLED INSTANCES, a sample:
+- size 60: {"g": 14, "s": 8} (best mark 0.286)
+- size 60: {"g": 15, "s": 6} (best mark 0.438)
+- size 60: {"g": 10, "s": 7} (best mark 0.300)
+- size 120: {"g": 18, "s": 9} (best mark 0.263)
+- size 120: {"g": 24, "s": 7} (best mark 0.423)
+- size 120: {"g": 28, "s": 7} (best mark 0.419)
+- size 240: {"g": 52, "s": 7} (best mark 0.441)
+- size 240: {"g": 38, "s": 7} (best mark 0.442)
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. other coordinates: Restate the problem in different objects: a graph, a lattice, a polynomial identity, an automaton, a matrix. Choose the form in which the unsettled instances look simple.
+  2. import: probability: Bring in a probabilistic or entropy argument (alteration, local lemma, nibble, concentration), then remove the randomness by an explicit deterministic rule.
+  3. generalise: Prove more. Add a free parameter that the known methods fix without saying so, and use the freedom on the unsettled instances.
+  4. import: dynamics: Bring in an iteration: a descent, a continued fraction, a substitution, a greedy process with a potential function. What does one step do to an unsettled instance, and why does it stop?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

@@ -1,0 +1,8 @@
+g - i9: COLD. Settles 42% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); too slow on 2. 
+g - i10: WARMER. Settles 54% of all, 11 that nothing before it settled (11% of what was left; small sizes 0%, large 21%). 
+g - i11: WARMER. Settles 54% of all, 3 that nothing before it settled (1% of what was left; small sizes 0%, large 0%). 
+g - i12: COLD. Settles 16% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); too slow on 1. 
+parsed 4
+{"q": "h-golfers", "g": {"n": 12, "measured": 12, "best": "i7", "best_round": 2, "best_train_cov": 0.562, "best_held_gain": 0.308, "complete": 0, "pool_held_left": 0.287, "pool_train_left": 0.338, "max_held_gain_any": 0.308, "by_round": {"1": 0.023, "2": 0.308, "3": 0.213}}, "u": {"n": 12, "measured": 12, "best": "i12", "best_round": 3, "best_train_cov": 0.613, "best_held_gain": 0.619, "complete": 0, "pool_held_left": 0.187, "pool_train_left": 0.325, "max_held_gain_any": 0.619, "by_round": {"1": 0.023, "2": 0.241, "3": 0.619}}}
+
+[exited with code 0]

@@ -1,0 +1,363 @@
+=== IDEA
+MECHANISM: Treat each digit level as an independent set in the 3-uniform Cayley hypergraph of Z_M (edges a+c=2b mod M); the interval block [0,s) in base 2s-1 is only the special case "independent set inside half of Z_{2s-1}". So a plateau local search runs on the whole cycle for every odd M in 7..61, seeded with the half-interval block so it can never do worse, and the DP mixes the moduli where it wins with interval levels, planning only with sizes it has actually certified. The earlier DPs planned with the table R[s], timed out on the 16-sets of [0,37) and [0,38), and silently fell back to the 0/1-ternary block. N=1038 planned 128 but got 14*8+fill = 116; N=1464 got 13*10+fill = 133. Hand check, N=1464: level [0,14) (8, certified at once) in base 27, top q=(1464-14)//27+1=54 made from a 9-set of [0,18) in base 35 times {0,1} (max element 17+35=52), gives 8*18=144 > 133. N=1038: [0,22) (11) in base 43 times an 11-set of [0,24) (max element 21+43*23=1010) gives 121 > 116.
+THEOREM: Suppose each A_i in Z_{M_i} has no nontrivial a+c=2b (mod M_i) and T in [0,q) is AP-free. Then {sum a_i*prod_{j<i}M_j + t*prod M_i} is AP-free: reduce x1+x3-2x2=0 mod M_1, then M_1M_2, and so on, and the digits are forced equal one level at a time. So r_3(N) >= prod|A_i|*|T| whenever the largest element is below N. A level then counts log|A|/log M toward the exponent instead of log r_3(s)/log(2s-1).
+WEAK POINT: Z_M seldom beats the half-interval by more than one element (Z_19: 6 vs 5). A cyclic level whose exponent is below that of the base-73 block (0.646) rarely enters the optimal plan. Most of the gain on the listed instances comes from certified planning, which the other three ideas also use.
+```python
+import time,random
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BK={};CY=[]
+def t01(m):
+    while m and m%3<2:m//=3
+    return m==0
+def apf(L,dl,cy=0,S0=None):
+    rd=random.Random(L);h=(L+1)//2;c=[0]*L;I=[0]*L;S=[]
+    def th(x,y):
+        if cy:return((2*x-y)%L,(2*y-x)%L,(x+y)*h%L)
+        r=[2*x-y,2*y-x]
+        if (x+y)%2==0:r.append((x+y)//2)
+        return [z for z in r if 0<=z<L]
+    def up(x,d):
+        for y in S:
+            for z in th(x,y):c[z]+=d
+    def ad(x):up(x,1);S.append(x);I[x]=1
+    def gr(o):
+        for z in o:
+            if not I[z] and c[z]==0:ad(z)
+    o=list(range(L));rd.shuffle(o)
+    gr([m for m in range(L) if t01(m)] if S0 is None else S0);gr(o);B=S[:]
+    tg=R[L] if L<42 and not cy else L
+    while len(B)<tg and time.time()<dl:
+        z=rd.randrange(L)
+        if I[z]:continue
+        cm=None
+        for y in S:
+            for w in th(z,y):
+                if I[w]:cm={y,w} if cm is None else cm&{y,w}
+        if not cm:continue
+        x=rd.choice(sorted(cm));S.remove(x);I[x]=0;up(x,-1);ad(z);rd.shuffle(o);gr(o)
+        if len(S)>len(B):B=S[:]
+    return sorted(B)
+def fill(S,N,dl):
+    if len(S)>1500:return S
+    I=bytearray(N);bd=bytearray(N);T=[]
+    def mk(x):
+        for y in T:
+            for z in(2*x-y,2*y-x):
+                if 0<=z<N:bd[z]=1
+            if (x+y)%2==0:bd[(x+y)//2]=1
+        T.append(x);I[x]=1
+    for x in S:
+        mk(x)
+        if time.time()>dl:return S
+    for z in range(N):
+        if not I[z] and not bd[z]:
+            mk(z)
+            if time.time()>dl:break
+    return T
+def E(n):return len(BK[n]) if n in BK else R[n] if n<42 else 0
+def plan(N):
+    @lru_cache(None)
+    def F(n):
+        b=(E(n),(('T',n),)) if n<42 else (0,())
+        for s in LOW:
+            M=2*s-1;q=(n-s)//M+1
+            if q<2:break
+            v=E(s)*F(q)[0]
+            if v>b[0]:b=(v,(('I',s,M),)+F(q)[1])
+        for M,A in CY:
+            q=(n-1-A[-1])//M+1
+            if q>1 and len(A)*F(q)[0]>b[0]:b=(len(A)*F(q)[0],(('C',M,A),)+F(q)[1])
+        return b
+    return F(N)[1]
+def solve(x):
+    N=x["N"];t0=time.time()
+    for L in range(1,42):
+        if L not in BK:BK[L]=apf(L,time.time()+.03)
+    if 0 not in BK:
+        BK[0]=[]
+        for M in range(7,62,2):
+            A=apf(M,time.time()+.008,1,BK[(M+1)//2])
+            if len(A)>len(BK[(M+1)//2]):CY.append((M,A))
+    X=[0];m=1
+    for p in plan(N):
+        B=p[2] if p[0]=='C' else BK[p[1]]
+        X=[a+m*b for b in B for a in X]
+        if p[0]=='I':m*=p[2]
+        elif p[0]=='C':m*=p[1]
+    return [y+1 for y in fill(X,N,t0+1.85)]
+```
+
+=== IDEA
+MECHANISM: In a product of interval levels, the lower part is a set X in [0,w) under a modulus m=2w-1. So the copy placed under each higher digit t can be chosen independently: X or its mirror w-1-X. The whole product can also sit at any translate inside [0,N). Draw these choices at random, run the greedy alteration (fill), and keep the best; derandomise with "the max over explicit seeds is at least the expectation". Seed 0 is the plain product, so this never loses. With certified block sizes (as in idea 1) it already settles N=1464 (8*18=144 before fill, vs 133) and N=1038 (11*11=121, vs 116). The random mirrors and translates then open holes the fixed product never has, mostly in the slack strip [span,N) and at the junctions between mirrored copies.
+THEOREM: For interval-level products, any choice t -> X_t of AP-free subsets of [0,w) gives an AP-free set {x+m*t : t in T, x in X_t}. The reason: |x1+x3-2x2| <= 2w-2 < m forces t1+t3=2t2, hence t1=t2=t3, hence all three x come from one X_t. So the valid products form a product space, and some explicit seed attains or beats the expected size after greedy fill over random mirrors and translates.
+WEAK POINT: Products of extremal blocks are often already maximal, so the fill gain may be only 0 to 2 elements. At N >= 15000 the fill costs O(|S|^2) and only one or two seeds fit in the time.
+```python
+import time,random
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BK={}
+def t01(m):
+    while m and m%3<2:m//=3
+    return m==0
+def apf(L,dl,cy=0,S0=None):
+    rd=random.Random(L);h=(L+1)//2;c=[0]*L;I=[0]*L;S=[]
+    def th(x,y):
+        if cy:return((2*x-y)%L,(2*y-x)%L,(x+y)*h%L)
+        r=[2*x-y,2*y-x]
+        if (x+y)%2==0:r.append((x+y)//2)
+        return [z for z in r if 0<=z<L]
+    def up(x,d):
+        for y in S:
+            for z in th(x,y):c[z]+=d
+    def ad(x):up(x,1);S.append(x);I[x]=1
+    def gr(o):
+        for z in o:
+            if not I[z] and c[z]==0:ad(z)
+    o=list(range(L));rd.shuffle(o)
+    gr([m for m in range(L) if t01(m)] if S0 is None else S0);gr(o);B=S[:]
+    tg=R[L] if L<42 and not cy else L
+    while len(B)<tg and time.time()<dl:
+        z=rd.randrange(L)
+        if I[z]:continue
+        cm=None
+        for y in S:
+            for w in th(z,y):
+                if I[w]:cm={y,w} if cm is None else cm&{y,w}
+        if not cm:continue
+        x=rd.choice(sorted(cm));S.remove(x);I[x]=0;up(x,-1);ad(z);rd.shuffle(o);gr(o)
+        if len(S)>len(B):B=S[:]
+    return sorted(B)
+def fill(S,N,dl):
+    if len(S)>1500:return S
+    I=bytearray(N);bd=bytearray(N);T=[]
+    def mk(x):
+        for y in T:
+            for z in(2*x-y,2*y-x):
+                if 0<=z<N:bd[z]=1
+            if (x+y)%2==0:bd[(x+y)//2]=1
+        T.append(x);I[x]=1
+    for x in S:
+        mk(x)
+        if time.time()>dl:return S
+    for z in range(N):
+        if not I[z] and not bd[z]:
+            mk(z)
+            if time.time()>dl:break
+    return T
+def E(n):return len(BK[n]) if n in BK else R[n] if n<42 else 0
+def plan(N):
+    @lru_cache(None)
+    def F(n):
+        b=(E(n),(('T',n),)) if n<42 else (0,())
+        for s in LOW:
+            M=2*s-1;q=(n-s)//M+1
+            if q<2:break
+            v=E(s)*F(q)[0]
+            if v>b[0]:b=(v,(('I',s,M),)+F(q)[1])
+        return b
+    return F(N)[1]
+def build(P,rd):
+    X=[0];m=1;w=1
+    for p in P:
+        Xr=[w-1-a for a in X]
+        X=[a+m*b for b in BK[p[1]] for a in(Xr if rd and rd.random()<.5 else X)]
+        if p[0]=='I':w+=m*(p[1]-1);m*=p[2]
+    return X
+def solve(x):
+    N=x["N"];t0=time.time()
+    for L in range(1,42):
+        if L not in BK:BK[L]=apf(L,time.time()+.03)
+    P=plan(N);best=[];k=0
+    while k<1 or time.time()<t0+1.5:
+        rd=random.Random(k) if k else None
+        X=build(P,rd)
+        if rd:c=rd.randrange(N-max(X));X=[a+c for a in X]
+        Y=fill(X,N,t0+1.85)
+        if len(Y)>len(best):best=Y
+        k+=1
+        if len(X)>1500:break
+    return [y+1 for y in best]
+```
+
+=== IDEA
+MECHANISM: The known methods silently fix K=41: the undoubled top digit is an optimal set only up to length 41, and every longer top is forced into doubled levels. For example, 54 becomes a 9-set of [0,18) times {0,1} = 18, although r_3(54)=20. Make K a free parameter (150). The DP prices a long top at its certified size, or optimistically at "best levels-only value + 2" until certified, and then replans. Certification is a plateau search on [0,q) seeded with the best levels-only product, so it never returns less than the recursion. N=1464: 8 (the block of [0,14) in base 27) times a top of length 54 that the seed certifies at >= 18 gives >= 144 > 133, and each extra element found in [0,54) adds 8 more. N=1038: >= 121 through the same 22x24 plan as idea 1.
+THEOREM: r_3(N) >= max over plans of prod r_3(s_i) * g(q), where g(q) is the size of the best AP-free set found in [0,q), for every q and not just q <= 41. The known plans are the special case where g(q) for q > 41 is limited to doubled recursions.
+WEAK POINT: In 0.3 s, local search on [0,q) for q around 100-150 may not beat the seeded product by even one element. The +2 optimism can also spend certification time on tops that do not improve.
+```python
+import time,random
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BK={};TP={};KT=150
+def t01(m):
+    while m and m%3<2:m//=3
+    return m==0
+def apf(L,dl,cy=0,S0=None):
+    rd=random.Random(L);h=(L+1)//2;c=[0]*L;I=[0]*L;S=[]
+    def th(x,y):
+        if cy:return((2*x-y)%L,(2*y-x)%L,(x+y)*h%L)
+        r=[2*x-y,2*y-x]
+        if (x+y)%2==0:r.append((x+y)//2)
+        return [z for z in r if 0<=z<L]
+    def up(x,d):
+        for y in S:
+            for z in th(x,y):c[z]+=d
+    def ad(x):up(x,1);S.append(x);I[x]=1
+    def gr(o):
+        for z in o:
+            if not I[z] and c[z]==0:ad(z)
+    o=list(range(L));rd.shuffle(o)
+    gr([m for m in range(L) if t01(m)] if S0 is None else S0);gr(o);B=S[:]
+    tg=R[L] if L<42 and not cy else L
+    while len(B)<tg and time.time()<dl:
+        z=rd.randrange(L)
+        if I[z]:continue
+        cm=None
+        for y in S:
+            for w in th(z,y):
+                if I[w]:cm={y,w} if cm is None else cm&{y,w}
+        if not cm:continue
+        x=rd.choice(sorted(cm));S.remove(x);I[x]=0;up(x,-1);ad(z);rd.shuffle(o);gr(o)
+        if len(S)>len(B):B=S[:]
+    return sorted(B)
+def fill(S,N,dl):
+    if len(S)>1500:return S
+    I=bytearray(N);bd=bytearray(N);T=[]
+    def mk(x):
+        for y in T:
+            for z in(2*x-y,2*y-x):
+                if 0<=z<N:bd[z]=1
+            if (x+y)%2==0:bd[(x+y)//2]=1
+        T.append(x);I[x]=1
+    for x in S:
+        mk(x)
+        if time.time()>dl:return S
+    for z in range(N):
+        if not I[z] and not bd[z]:
+            mk(z)
+            if time.time()>dl:break
+    return T
+def E(n):return len(BK[n]) if n in BK else R[n] if n<42 else 0
+def plan():
+    @lru_cache(None)
+    def F(n,o):
+        b=(E(n),(('T',n),)) if n<42 else (0,())
+        for s in LOW:
+            M=2*s-1;q=(n-s)//M+1
+            if q<2:break
+            v=E(s)*F(q,o)[0]
+            if v>b[0]:b=(v,(('I',s,M),)+F(q,o)[1])
+        if 41<n<=KT:
+            v=len(TP[n]) if n in TP else b[0]+2 if o else 0
+            if v>b[0]:b=(v,(('T',n),))
+        return b
+    return F
+def build(P):
+    X=[0];m=1
+    for p in P:
+        B=TP[p[1]] if p[1]>41 else BK[p[1]]
+        X=[a+m*b for b in B for a in X]
+        if p[0]=='I':m*=p[2]
+    return X
+def solve(x):
+    N=x["N"];t0=time.time()
+    for L in range(1,42):
+        if L not in BK:BK[L]=apf(L,time.time()+.03)
+    while 1:
+        F=plan();P=F(N,1)[1];n=P[-1][1]
+        if n<42 or n in TP:break
+        TP[n]=apf(n,min(time.time()+.3,t0+1.3),0,build(F(n,0)[1]))
+    return [y+1 for y in fill(build(P),N,t0+1.85)]
+```
+
+=== IDEA
+MECHANISM: Iterate plan -> certify -> replan. Run the DP with optimistic sizes R[s] for uncertified lengths, spend up to 0.3 s of plateau search only on the blocks the current plan uses, write back the certified sizes, and repeat. Each round certifies at least one new length, so the potential "number of uncertified lengths" drops every step and the loop stops within 41 rounds, with a plan that is optimal for the certified sizes. Time goes exactly to the blocks that decide the instance (the 16-sets of [0,37) and [0,38)) instead of being spread evenly. A min-kill greedy then replaces increasing-order fill: at each step add the free element that blocks the fewest other free elements. Hand check, N=1038: the first plan is 14x38 (128). If the 16-set of [0,38) is not found it replans to 37x14 (128); if that also fails, the next certified plan is at worst 22x24 = 11*11 = 121 > 116 (blocks of length <= 24 certify in milliseconds; max element 21+43*23 = 1010 < 1038).
+THEOREM: The iteration terminates and returns the max over plans of prod (certified sizes). An uncertified length enters only through its upper bound R and is certified before it is used. So the output is at least as large as any plan built from blocks it certified, and its loss against the R-optimal plan is exactly the certification gap of the blocks that plan uses.
+WEAK POINT: If 0.3 s of search misses both 16-sets (of [0,37) and [0,38)), the result is about 121, well below the 128 that is possible. Min-kill fill is slow when many elements stay free (large N with slack).
+```python
+import time,random
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BK={}
+def t01(m):
+    while m and m%3<2:m//=3
+    return m==0
+def apf(L,dl,cy=0,S0=None):
+    rd=random.Random(L);h=(L+1)//2;c=[0]*L;I=[0]*L;S=[]
+    def th(x,y):
+        if cy:return((2*x-y)%L,(2*y-x)%L,(x+y)*h%L)
+        r=[2*x-y,2*y-x]
+        if (x+y)%2==0:r.append((x+y)//2)
+        return [z for z in r if 0<=z<L]
+    def up(x,d):
+        for y in S:
+            for z in th(x,y):c[z]+=d
+    def ad(x):up(x,1);S.append(x);I[x]=1
+    def gr(o):
+        for z in o:
+            if not I[z] and c[z]==0:ad(z)
+    o=list(range(L));rd.shuffle(o)
+    gr([m for m in range(L) if t01(m)] if S0 is None else S0);gr(o);B=S[:]
+    tg=R[L] if L<42 and not cy else L
+    while len(B)<tg and time.time()<dl:
+        z=rd.randrange(L)
+        if I[z]:continue
+        cm=None
+        for y in S:
+            for w in th(z,y):
+                if I[w]:cm={y,w} if cm is None else cm&{y,w}
+        if not cm:continue
+        x=rd.choice(sorted(cm));S.remove(x);I[x]=0;up(x,-1);ad(z);rd.shuffle(o);gr(o)
+        if len(S)>len(B):B=S[:]
+    return sorted(B)
+def fill(S,N,dl):
+    if len(S)>1500:return S
+    I=bytearray(N);bd=bytearray(N);T=[]
+    def cp(x):
+        r=[]
+        for y in T:
+            r+=[z for z in(2*x-y,2*y-x) if 0<=z<N]
+            if (x+y)%2==0:r.append((x+y)//2)
+        return r
+    def mk(x):
+        for z in cp(x):bd[z]=1
+        T.append(x);I[x]=1
+    for x in S:
+        mk(x)
+        if time.time()>dl:return S
+    Fr=[z for z in range(N) if not I[z] and not bd[z]]
+    while Fr and time.time()<dl:
+        fs=set(Fr)
+        z=min(Fr[:60],key=lambda z:sum(w in fs for w in cp(z)))
+        mk(z);Fr=[w for w in Fr if not bd[w] and not I[w]]
+    return T
+def E(n):return len(BK[n]) if n in BK else R[n] if n<42 else 0
+def plan(N):
+    @lru_cache(None)
+    def F(n):
+        b=(E(n),(('T',n),)) if n<42 else (0,())
+        for s in LOW:
+            M=2*s-1;q=(n-s)//M+1
+            if q<2:break
+            v=E(s)*F(q)[0]
+            if v>b[0]:b=(v,(('I',s,M),)+F(q)[1])
+        return b
+    return F(N)[1]
+def build(P):
+    X=[0];m=1
+    for p in P:
+        X=[a+m*b for b in BK[p[1]] for a in X]
+        if p[0]=='I':m*=p[2]
+    return X
+def solve(x):
+    N=x["N"];t0=time.time()
+    while 1:
+        P=plan(N);U=[p[1] for p in P if p[1] not in BK]
+        if not U:break
+        for L in U:BK[L]=apf(L,min(time.time()+.3,t0+1.2))
+    return [y+1 for y in fill(build(P),N,t0+1.85)]
+```

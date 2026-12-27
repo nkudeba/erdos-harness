@@ -1,0 +1,47 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+For an order n that is not a prime power, find as many pairwise orthogonal Latin squares of order n as possible. The largest possible number N(n) is known only for n = 6 (N(6) = 1); n - 1 squares (a complete set) are known for no such n, and the best constructions known give far fewer.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"n": n}, n not a prime power. The certificate is a list of k squares (1 <= k <= n - 1); each square is a list of n rows, each row a list of n integers in [0, n). Each square must be Latin (every row and every column contains each of 0..n-1 once) and every two squares A, B must be orthogonal (the n*n pairs (A[i][j], B[i][j]) are all different). If all of this holds the mark is log(k) / log(n - 1), so 0 for one square and 1 for a complete set of n - 1; otherwise the mark is 0.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-cyclic: 6%. Euler's cyclic squares: L_c(i, j) = c*i + j mod n for c = 1, ..., p - 1, where p is the smallest prime factor of n (for odd n this includes the pair i + j, 2i + j).
+- 02-macneish: 16%. MacNeish's theorem (1922): if n = q_1 q_2 ... q_r with prime powers q_i, take the q_i - 1 squares a*x + y over GF(q_i) and form direct products, giving min(q_i) - 1 squares.
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 16: 86%, 32: 80%, 56: 87%
+
+UNSETTLED INSTANCES, a sample:
+- size 16: {"n": 30}
+- size 16: {"n": 26}
+- size 32: {"n": 33} (best mark 0.200)
+- size 32: {"n": 54}
+- size 32: {"n": 35} (best mark 0.393)
+- size 56: {"n": 110}
+- size 56: {"n": 72} (best mark 0.456)
+- size 56: {"n": 108} (best mark 0.235)
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. other coordinates: Restate the problem in different objects: a graph, a lattice, a polynomial identity, an automaton, a matrix. Choose the form in which the unsettled instances look simple.
+  2. import: probability: Bring in a probabilistic or entropy argument (alteration, local lemma, nibble, concentration), then remove the randomness by an explicit deterministic rule.
+  3. generalise: Prove more. Add a free parameter that the known methods fix without saying so, and use the freedom on the unsettled instances.
+  4. import: dynamics: Bring in an iteration: a descent, a continued fraction, a substitution, a greedy process with a potential function. What does one step do to an unsettled instance, and why does it stop?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

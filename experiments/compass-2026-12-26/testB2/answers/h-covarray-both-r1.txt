@@ -1,0 +1,47 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+A covering array CA(N; 2, k, v) is an N x k array over the symbols 0..v-1 in which every two columns contain each of the v*v ordered pairs of symbols in at least one row. For k >= v + 2 columns find one with as few rows N as possible. The least N (the covering array number) is unknown for almost every such k and v; no orthogonal array has more than v + 1 columns, so N >= v*v + 1.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"k": k, "v": v}. The certificate is a list of N rows, each a list of k integers in [0, v), such that for every two columns i < j and every pair of symbols (a, b) some row has a in column i and b in column j. Let L = v*v + 1 and T = ceil(ln(v*v*k*(k-1)/2) / ln(v*v/(v*v - 1))), the number of rows at which a uniformly random array is expected to miss fewer than one pair. If the array is valid and N < T the mark is (1/N - 1/T) / (1/L - 1/T), so 1 at N = L and 0 at N = T; otherwise the mark is 0.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-greedy: 38%. AETG greedy (Cohen, Dalal, Fredman, Patton 1997), rerun with new seeds while time allows: add one row at a time, the best of up to 50 candidates; a candidate starts from a column-symbol in the most uncovered pairs, then takes the other columns in random order, each given the symbol covering the most
+- 02-oa-product: 42%. Bush/Bose orthogonal arrays OA(q^2, q+1, q, 2) over GF(q), then the standard recursive product CA(N1+N2; 2, k1*k2, v) sharing constant rows (q: least prime power >= v, extra symbols fused); the AETG greedy instead when smaller.
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 40: 50%, 80: 58%, 160: 65%
+
+UNSETTLED INSTANCES, a sample:
+- size 40: {"k": 10, "v": 6} (best mark 0.566)
+- size 40: {"k": 19, "v": 3} (best mark 0.377)
+- size 40: {"k": 11, "v": 4} (best mark 0.532)
+- size 80: {"k": 26, "v": 6} (best mark 0.365)
+- size 80: {"k": 39, "v": 3} (best mark 0.290)
+- size 80: {"k": 23, "v": 4} (best mark 0.460)
+- size 160: {"k": 96, "v": 3} (best mark 0.251)
+- size 160: {"k": 28, "v": 7} (best mark 0.497)
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. leftovers: Look only at the unsettled instances. What do they have in common that the settled ones lack? Name that property, then find the construction that uses it as an advantage.
+  2. import: algebra: Bring in a theorem from algebra or algebraic geometry that nobody uses on this problem: finite fields, norm forms, class groups, resultants, group actions, representation theory. Say which object plays which part.
+  3. opposite: Suppose the statement is false. Describe the least counterexample as sharply as you can: what must it satisfy? Turn each thing it cannot avoid into a construction that settles it.
+  4. import: optimisation: Bring in duality: linear, integer or semidefinite programming, flows, matchings, transport. What is the dual object, and is there an explicit rule for it?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

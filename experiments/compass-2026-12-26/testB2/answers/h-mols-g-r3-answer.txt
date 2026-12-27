@@ -1,0 +1,375 @@
+=== IDEA
+MECHANISM: Wilson's truncated group (i1) and the one-point QDM (i5) are both quasi-difference matrices over GF(q) whose column set is invariant under a multiplicative subgroup H: i5 is H=1, u=1. Wilson-type V(m,t) objects are the case u=|H|=t with t | q-1. In that case H permutes the t infinite points regularly. Every infinite column then lies in one of k orbits, and every pair of rows only needs its k-2 infinite-orbit differences plus (q-1)/t-k+2 regular-orbit differences to fall in distinct cosets of H. That search is tiny (24 unknowns for n=36). It reaches n = q+t with t | n-1, where products and truncations stop early.
+THEOREM: If q=n-t and t are prime powers, t | q-1, k <= min((q-1)/t+2, t+1), and the coset-pattern system over GF(q)*/H has a solution, then an ITD(k,n;t) exists, the hole is filled by TD(k,t), and N(n) >= k-2.
+WEAK POINT: It needs t | n-1, and every shown sample has n-1 prime or 32, so it settles none of them (33 gives k=5, the same as now). Hand check on n=36=29+7, k=6: columns = 1 zero + 6 orbits*7 = 43 = q+2t. Each pair needs 4 differences in distinct classes mod <w^4>, with probability 24/256 per pair over 15 pairs, against 29^24 choices. That predicts about 1e20 solutions, so 4 MOLS of order 36 where i3 gets 3. The gain comes only on hidden n = q+t of this shape.
+```python
+import random,time
+def pp(n):
+ if n<2:return 0
+ p=2
+ while n%p:p+=1
+ while n%p<1:n//=p
+ return n==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ e=1
+ while p**e<q:e+=1
+ P=[p**i for i in range(e)];D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+ for f in range(q):
+  r=D[f];ex=[1];a=1
+  for _ in range(q-2):
+   d=D[a];c=d[-1];a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+  if 0 not in ex and len(set(ex))==q-1:break
+ lg={v:i for i,v in enumerate(ex)}
+ A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+ M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+ N=[A[b].index(0) for b in range(q)];S=[[A[a][N[b]] for b in range(q)] for a in range(q)]
+ return A,M,S,ex,lg,p,e
+def srch(q,S,C,P,nv,T):
+ af=[[] for _ in range(nv)]
+ for c,o in enumerate(C):
+  for i,(r,s) in enumerate(P):
+   if o[r] and o[s]:
+    for v in {o[r][0],o[s][0]}-{-1}:af[v].append((c,i))
+ def df(c,i):
+  r,s=P[i];a=C[c][r];b=C[c][s]
+  return S[b[1][V[b[0]]] if b[0]>=0 else 0][a[1][V[a[0]]] if a[0]>=0 else 0]
+ while time.time()<T:
+  V=[random.randrange(q) for _ in range(nv)];K=[[0]*q for _ in P];z=0
+  for c,o in enumerate(C):
+   for i,(r,s) in enumerate(P):
+    if o[r] and o[s]:d=df(c,i);z+=K[i][d]>0;K[i][d]+=1
+  for t in range(40000):
+   if z<1:return V
+   if t%500<1 and time.time()>T:return
+   v=random.randrange(nv);L=af[v]
+   for c,i in L:d=df(c,i);K[i][d]-=1;z-=K[i][d]>0
+   g=9e9;w=V[v]
+   for y in random.sample(range(q),min(q,6)):
+    V[v]=y;h=0;U=[]
+    for c,i in L:d=df(c,i);h+=K[i][d]>0;K[i][d]+=1;U.append((i,d))
+    for i,d in U:K[i][d]-=1
+    if h<g or h==g and random.random()<.5:g,w=h,y
+   V[v]=w if random.random()>.02 else random.randrange(q)
+   for c,i in L:d=df(c,i);z+=K[i][d]>0;K[i][d]+=1
+def fin(q,A,C,V,k,n,H,Y={}):
+ O=[]
+ for c,o in enumerate(C):
+  w=[None if x is None else x[1][V[x[0]]] if x[0]>=0 else 0 for x in o]
+  for g in range(q):O.append(tuple(q+Y.get((c,i),0) if w[i] is None else A[w[i]][g] for i in range(k)))
+ O+=[tuple(q+y for y in h) for h in H]
+ if len(O)!=n*n or any(len({r[a]*n+r[b] for r in O})<n*n for a in range(k) for b in range(a)):return
+ L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+ for r in O:
+  for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+ return L
+def solve(x):
+ n=x["n"];T=time.time();O=[]
+ for t in range(3,n):
+  q=n-t
+  if q>2 and (n-1)%t<1 and pp(q) and pp(t):
+   k=min((q-1)//t+2,t+1)
+   if k>3:O.append((k,t))
+ O.sort(reverse=True)
+ for j,(k,t) in enumerate(O):
+  q=n-t;A,M,S,ex=gf(q)[:4];e=(q-1)//t;H=[M[ex[e*i]] for i in range(t)]
+  C=[[(-1,H[0])]*k];Y={};nv=0
+  for r in range(k):
+   b=[];f=1
+   for i in range(k):
+    if i==r:b.append(None)
+    elif f:b.append(-1);f=0
+    else:b.append(nv);nv+=1
+   for i in range(t):Y[len(C),r]=i;C.append([None if v is None else(v,H[i]) for v in b])
+  for _ in range(e-k+2):
+   b=[-1]+list(range(nv,nv+k-1));nv+=k-1;C+=[[(v,h) for v in b] for h in H]
+  V=srch(q,S,C,[(r,s) for r in range(k) for s in range(r)],nv,T+1.85*(j+1)/len(O))
+  if V:
+   a,m=gf(t)[:2]
+   L=fin(q,A,C,V,k,n,[tuple([u]+[a[m[c][u]][w] for c in range(k-1)]) for u in range(t) for w in range(t)],Y)
+   if L:return L
+```
+
+=== IDEA
+MECHANISM: For n=q+1 (most unsettled samples), the code is a (q,k;1,1;1) quasi-difference matrix, and its automorphism is the multiplier group {+1,-1}: regular columns come in pairs c and -c. A pair of rows then needs its (q+1-k)/2 regular differences in distinct +-classes, and its k-2 infinity-column differences must close up into whole +-classes. This halves the regular unknowns but, unlike |H|=4 (expected count about 1e-10), still leaves many solutions. At k=6 the estimate is about 1e4 solutions for q=25 and 1e9 for q=29. So local search on 74-84 unknowns replaces the unstructured search of i5/i8 (144 unknowns), which timed out.
+THEOREM: For q an odd prime power and k even, a +-symmetric (q,k;1,1;1)-QDM gives TD(k,q+1), so N(q+1) >= k-2. When the search succeeds this gives 4 MOLS of orders 26 and 30 (best now 2) and of other n=q+1 where cyclic, MacNeish and Wilson give at most 3.
+WEAK POINT: The evidence is a heuristic count, and the margin at q=25 is thin (about 1e4.4). Local search can stall in the last few collisions. The count is negative for k>=8, so 54, 72, 108 and 110 are out of reach. For q even (n=33) it falls back to the unsymmetric search. Hand check, n=30, k=6: columns 1+2*12+6 = 31 = q+2. A pair (r,s) gets 0 once, 24 differences from 12 +-pairs, and 4 from infinity columns, total 29. Unknowns 12*5+6*4 = 84, so 29^84 is about 1e122.8 choices. Per pair the probability is (14!/2)/14^12 * 24/29^4, about 2.6e-8, and over 15 pairs about 1e-113.8. That predicts about 1e9 solutions, giving 4 MOLS of order 30 (mark 0.206 -> 0.412).
+```python
+import random,time
+def pp(n):
+ if n<2:return 0
+ p=2
+ while n%p:p+=1
+ while n%p<1:n//=p
+ return n==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ e=1
+ while p**e<q:e+=1
+ P=[p**i for i in range(e)];D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+ for f in range(q):
+  r=D[f];ex=[1];a=1
+  for _ in range(q-2):
+   d=D[a];c=d[-1];a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+  if 0 not in ex and len(set(ex))==q-1:break
+ lg={v:i for i,v in enumerate(ex)}
+ A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+ M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+ N=[A[b].index(0) for b in range(q)];S=[[A[a][N[b]] for b in range(q)] for a in range(q)]
+ return A,M,S,ex,lg,p,e
+def srch(q,S,C,P,nv,T):
+ af=[[] for _ in range(nv)]
+ for c,o in enumerate(C):
+  for i,(r,s) in enumerate(P):
+   if o[r] and o[s]:
+    for v in {o[r][0],o[s][0]}-{-1}:af[v].append((c,i))
+ def df(c,i):
+  r,s=P[i];a=C[c][r];b=C[c][s]
+  return S[b[1][V[b[0]]] if b[0]>=0 else 0][a[1][V[a[0]]] if a[0]>=0 else 0]
+ while time.time()<T:
+  V=[random.randrange(q) for _ in range(nv)];K=[[0]*q for _ in P];z=0
+  for c,o in enumerate(C):
+   for i,(r,s) in enumerate(P):
+    if o[r] and o[s]:d=df(c,i);z+=K[i][d]>0;K[i][d]+=1
+  for t in range(40000):
+   if z<1:return V
+   if t%500<1 and time.time()>T:return
+   v=random.randrange(nv);L=af[v]
+   for c,i in L:d=df(c,i);K[i][d]-=1;z-=K[i][d]>0
+   g=9e9;w=V[v]
+   for y in random.sample(range(q),min(q,6)):
+    V[v]=y;h=0;U=[]
+    for c,i in L:d=df(c,i);h+=K[i][d]>0;K[i][d]+=1;U.append((i,d))
+    for i,d in U:K[i][d]-=1
+    if h<g or h==g and random.random()<.5:g,w=h,y
+   V[v]=w if random.random()>.02 else random.randrange(q)
+   for c,i in L:d=df(c,i);z+=K[i][d]>0;K[i][d]+=1
+def fin(q,A,C,V,k,n,H,Y={}):
+ O=[]
+ for c,o in enumerate(C):
+  w=[None if x is None else x[1][V[x[0]]] if x[0]>=0 else 0 for x in o]
+  for g in range(q):O.append(tuple(q+Y.get((c,i),0) if w[i] is None else A[w[i]][g] for i in range(k)))
+ O+=[tuple(q+y for y in h) for h in H]
+ if len(O)!=n*n or any(len({r[a]*n+r[b] for r in O})<n*n for a in range(k) for b in range(a)):return
+ L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+ for r in O:
+  for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+ return L
+def solve(x):
+ n=x["n"];q=n-1;T=time.time();B=None
+ if q<7 or not pp(q):return
+ A,M,S=gf(q)[:3];I=list(range(q));N=M[S[0][1]]
+ for k in(6,7,8):
+  if time.time()-T>1.3:break
+  h=2 if q%2 and k%2<1 else 1;C=[[(-1,I)]*k];nv=0
+  for _ in range((q+1-k)//h):
+   b=[-1]+list(range(nv,nv+k-1));nv+=k-1
+   C+=[[(v,t) for v in b] for t in [I,N][:h]]
+  for r in range(k):
+   o=[];f=1
+   for i in range(k):
+    if i==r:o.append(None)
+    elif f:o.append((-1,I));f=0
+    else:o.append((nv,I));nv+=1
+   C.append(o)
+  V=srch(q,S,C,[(r,s) for r in range(k) for s in range(r)],nv,T+(1.3 if k==6 else 1.85))
+  L=V and fin(q,A,C,V,k,n,[(0,)*k])
+  if not L:break
+  B=L
+ return B
+```
+
+=== IDEA
+MECHANISM: Three unargued habits: (1) the symmetry is linear, multiplication by units; (2) the rows of the array are never moved, and symmetry acts only on columns and symbols; (3) every infinity column is free and unstructured. This idea reverses (1) and (2). The map sigma rotates R rows and applies a semilinear map a(x) = mu*x^(p^j) with a^R = id, optionally fixing one extra row, so k = R+F. The infinity columns become one orbit, and the fixed row's infinity column becomes (v, a(v), a^2(v), ...) instead of a constant. Only the floor(R/2) (+1) representative row pairs need checking. For q=32, GF(32)* has prime order 31, so no multiplier symmetry exists at all, but Frobenius has order 5. That reaches 33 = 32+1 with k=6, and 26 = 25+1 with R=4 (a = mu*x^5), F=1, k=5.
+THEOREM: If q is a prime power p^e (e>=2), a(x) = mu*x^(p^j) has order R, and the sigma-invariant (q,R+F;1,1;1)-QDM conditions on the representative pairs are solvable, then N(q+1) >= R+F-2. When the search succeeds this gives N(33) >= 4 and N(26) >= 3.
+WEAK POINT: It only applies to n = p^e+1 with e>=2 (33, 26, 65, 129, 244, ...). The solution count is heuristic, and for even R the antipodal pair can force collisions; the code rejects a^(R/2) = -id, but other cases are left to the search. Hand check, n=33: 34 = q+2 columns = 1 zero + 5 (infinity orbit) + 1 (fixed-row infinity column v, v^2, v^4, v^8, v^16) + 25 (5 orbits) + 2 fixed columns. Pair (0,1) sums 1+3+1+25+2 = 32 = q, and pair (0,5) sums 1+4+25+2 = 32. Unknowns 4+1+25+2 = 32, so 32^32 is about 1e48.2 choices. Three permutation conditions, each with probability 32!/32^32 (about 1e-12.8), give about 1e9.7 expected solutions, so 4 MOLS of order 33 (mark 0.317 -> 0.400).
+```python
+import random,time,math
+def pp(n):
+ if n<2:return 0
+ p=2
+ while n%p:p+=1
+ while n%p<1:n//=p
+ return n==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ e=1
+ while p**e<q:e+=1
+ P=[p**i for i in range(e)];D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+ for f in range(q):
+  r=D[f];ex=[1];a=1
+  for _ in range(q-2):
+   d=D[a];c=d[-1];a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+  if 0 not in ex and len(set(ex))==q-1:break
+ lg={v:i for i,v in enumerate(ex)}
+ A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+ M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+ N=[A[b].index(0) for b in range(q)];S=[[A[a][N[b]] for b in range(q)] for a in range(q)]
+ return A,M,S,ex,lg,p,e
+def srch(q,S,C,P,nv,T):
+ af=[[] for _ in range(nv)]
+ for c,o in enumerate(C):
+  for i,(r,s) in enumerate(P):
+   if o[r] and o[s]:
+    for v in {o[r][0],o[s][0]}-{-1}:af[v].append((c,i))
+ def df(c,i):
+  r,s=P[i];a=C[c][r];b=C[c][s]
+  return S[b[1][V[b[0]]] if b[0]>=0 else 0][a[1][V[a[0]]] if a[0]>=0 else 0]
+ while time.time()<T:
+  V=[random.randrange(q) for _ in range(nv)];K=[[0]*q for _ in P];z=0
+  for c,o in enumerate(C):
+   for i,(r,s) in enumerate(P):
+    if o[r] and o[s]:d=df(c,i);z+=K[i][d]>0;K[i][d]+=1
+  for t in range(40000):
+   if z<1:return V
+   if t%500<1 and time.time()>T:return
+   v=random.randrange(nv);L=af[v]
+   for c,i in L:d=df(c,i);K[i][d]-=1;z-=K[i][d]>0
+   g=9e9;w=V[v]
+   for y in random.sample(range(q),min(q,6)):
+    V[v]=y;h=0;U=[]
+    for c,i in L:d=df(c,i);h+=K[i][d]>0;K[i][d]+=1;U.append((i,d))
+    for i,d in U:K[i][d]-=1
+    if h<g or h==g and random.random()<.5:g,w=h,y
+   V[v]=w if random.random()>.02 else random.randrange(q)
+   for c,i in L:d=df(c,i);z+=K[i][d]>0;K[i][d]+=1
+def fin(q,A,C,V,k,n,H):
+ O=[]
+ for c,o in enumerate(C):
+  w=[None if x is None else x[1][V[x[0]]] if x[0]>=0 else 0 for x in o]
+  for g in range(q):O.append(tuple(q if w[i] is None else A[w[i]][g] for i in range(k)))
+ O+=[tuple(q+y for y in h) for h in H]
+ if len(O)!=n*n or any(len({r[a]*n+r[b] for r in O})<n*n for a in range(k) for b in range(a)):return
+ L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+ for r in O:
+  for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+ return L
+def rot(q,R,F,W,I):
+ k=R+F;C=[[(-1,I)]*k];nv=0
+ def orb(b):
+  for j in range(R):C.append([None if b[(i-j)%R] is None else(b[(i-j)%R],W[j]) for i in range(R)]+([(b[R],W[j])] if F else []))
+ orb([None,-1]+list(range(nv,nv+R-2+F)));nv+=R-2+F
+ m=q+1-k
+ for _ in range(m//R):orb([-1]+list(range(nv,nv+R-1+F)));nv+=R-1+F
+ for _ in range(m%R):C.append([(nv,W[i]) for i in range(R)]+[(-1,I)]*F);nv+=1
+ if F:C.append([(nv,W[i]) for i in range(R)]+[None]);nv+=1
+ return C,nv,k,[(0,d) for d in range(1,R//2+1)]+[(0,R)]*F
+def solve(x):
+ n=x["n"];q=n-1;T=time.time()
+ if q<8 or not pp(q):return
+ A,M,S,ex,lg,p,e=gf(q);I=list(range(q));G=[]
+ for j in range(1,e):
+  Fr=[0]+[ex[lg[y]*p**j%(q-1)] for y in range(1,q)]
+  for u in random.sample(range(1,q),min(q-1,8)):
+   a=[M[u][Fr[y]] for y in I];W=[I]
+   while len(W)<13:
+    w=[a[y] for y in W[-1]]
+    if w==I:break
+    W.append(w)
+   R=len(W)
+   if 2<R<13 and(R%2 or W[R//2]!=S[0]):
+    for F in(0,1):
+     C,nv,k,P=rot(q,R,F,W,I)
+     if k>4 and nv*math.log(q)>len(P)*(q*math.log(q)-math.lgamma(q+1)):G.append((k,random.random(),C,nv,P))
+ G.sort(key=lambda g:(-g[0],g[1]));G=G[:4]
+ for j,(k,_,C,nv,P) in enumerate(G):
+  V=srch(q,S,C,P,nv,T+1.85*(j+1)/len(G))
+  L=V and fin(q,A,C,V,k,n,[(0,)*k])
+  if L:return L
+```
+
+=== IDEA
+MECHANISM: Settle only a few small pieces, the floor(k/2) representative row pairs (0,d) of a (q,k;1,1;1)-QDM for n=q+1, and glue the rest by a rotation sigma: row i -> i+1 with values multiplied by mu, where mu has odd order k dividing q-1. There are two obstructions to gluing. Under a pure multiplier every infinity column is fixed, so its entries are constant and every row pair repeats the difference 0. With even k, the columns c and sigma^(k/2)c give the antipodal pair the same difference. Two free choices remove both. Rotating the rows together with the multiplier turns the k infinity columns into a single orbit instead of fixed columns. Taking k odd leaves no antipodal pair. What remains is a small exact problem: 4 permutation conditions on 97 unknowns for n=110 at k=9, and 3 conditions on 25 unknowns for n=30 at k=7.
+THEOREM: If q is a prime power, k is odd with k | q-1, and the sigma-invariant QDM conditions on pairs (0,d), d <= (k-1)/2, are solvable, then N(q+1) >= k-2. An optional extra fixed row (k = R+1) is used when the count allows. When the search succeeds this gives 7 MOLS of order 110 and 5 of order 44, and 5 of order 30 if a solution exists.
+WEAK POINT: Hand check, n=110: q=109, k=9. Columns 1 + 9 (infinity orbit) + 11*9 (orbits) + 2 fixed = 111 = q+2. Unknowns 7+88+2 = 97, so 109^97 is about 1e197.6 choices. The 4 pair conditions have probability (109!/109^109)^4, about 1e-183.6, so about 1e14 solutions are expected and the mark would go from 0.382 to 0.417. For n=30, k=7 the same count gives only about 1e2 (any solution would beat the known N(30) >= 4, so probably none exists). Search at q=109 in Python within 2 s is the main risk. 26, 33, 54, 72 and 108 are out of reach: no odd k >= 5 that improves them divides q-1, or the count is negative.
+```python
+import random,time,math
+def pp(n):
+ if n<2:return 0
+ p=2
+ while n%p:p+=1
+ while n%p<1:n//=p
+ return n==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ e=1
+ while p**e<q:e+=1
+ P=[p**i for i in range(e)];D=[[a//P[i]%p for i in range(e)] for a in range(q)]
+ for f in range(q):
+  r=D[f];ex=[1];a=1
+  for _ in range(q-2):
+   d=D[a];c=d[-1];a=sum(((d[i-1] if i else 0)-c*r[i])%p*P[i] for i in range(e));ex.append(a)
+  if 0 not in ex and len(set(ex))==q-1:break
+ lg={v:i for i,v in enumerate(ex)}
+ A=[[sum((x+y)%p*P[i] for i,(x,y) in enumerate(zip(D[a],D[b]))) for b in range(q)] for a in range(q)]
+ M=[[ex[(lg[a]+lg[b])%(q-1)] if a and b else 0 for b in range(q)] for a in range(q)]
+ N=[A[b].index(0) for b in range(q)];S=[[A[a][N[b]] for b in range(q)] for a in range(q)]
+ return A,M,S,ex,lg,p,e
+def srch(q,S,C,P,nv,T):
+ af=[[] for _ in range(nv)]
+ for c,o in enumerate(C):
+  for i,(r,s) in enumerate(P):
+   if o[r] and o[s]:
+    for v in {o[r][0],o[s][0]}-{-1}:af[v].append((c,i))
+ def df(c,i):
+  r,s=P[i];a=C[c][r];b=C[c][s]
+  return S[b[1][V[b[0]]] if b[0]>=0 else 0][a[1][V[a[0]]] if a[0]>=0 else 0]
+ while time.time()<T:
+  V=[random.randrange(q) for _ in range(nv)];K=[[0]*q for _ in P];z=0
+  for c,o in enumerate(C):
+   for i,(r,s) in enumerate(P):
+    if o[r] and o[s]:d=df(c,i);z+=K[i][d]>0;K[i][d]+=1
+  for t in range(40000):
+   if z<1:return V
+   if t%500<1 and time.time()>T:return
+   v=random.randrange(nv);L=af[v]
+   for c,i in L:d=df(c,i);K[i][d]-=1;z-=K[i][d]>0
+   g=9e9;w=V[v]
+   for y in random.sample(range(q),min(q,6)):
+    V[v]=y;h=0;U=[]
+    for c,i in L:d=df(c,i);h+=K[i][d]>0;K[i][d]+=1;U.append((i,d))
+    for i,d in U:K[i][d]-=1
+    if h<g or h==g and random.random()<.5:g,w=h,y
+   V[v]=w if random.random()>.02 else random.randrange(q)
+   for c,i in L:d=df(c,i);z+=K[i][d]>0;K[i][d]+=1
+def fin(q,A,C,V,k,n,H):
+ O=[]
+ for c,o in enumerate(C):
+  w=[None if x is None else x[1][V[x[0]]] if x[0]>=0 else 0 for x in o]
+  for g in range(q):O.append(tuple(q if w[i] is None else A[w[i]][g] for i in range(k)))
+ O+=[tuple(q+y for y in h) for h in H]
+ if len(O)!=n*n or any(len({r[a]*n+r[b] for r in O})<n*n for a in range(k) for b in range(a)):return
+ L=[[[0]*n for _ in range(n)] for _ in range(k-2)]
+ for r in O:
+  for h in range(k-2):L[h][r[0]][r[1]]=r[h+2]
+ return L
+def rot(q,R,F,W,I):
+ k=R+F;C=[[(-1,I)]*k];nv=0
+ def orb(b):
+  for j in range(R):C.append([None if b[(i-j)%R] is None else(b[(i-j)%R],W[j]) for i in range(R)]+([(b[R],W[j])] if F else []))
+ orb([None,-1]+list(range(nv,nv+R-2+F)));nv+=R-2+F
+ m=q+1-k
+ for _ in range(m//R):orb([-1]+list(range(nv,nv+R-1+F)));nv+=R-1+F
+ for _ in range(m%R):C.append([(nv,W[i]) for i in range(R)]+[(-1,I)]*F);nv+=1
+ if F:C.append([(nv,W[i]) for i in range(R)]+[None]);nv+=1
+ return C,nv,k,[(0,d) for d in range(1,R//2+1)]+[(0,R)]*F
+def solve(x):
+ n=x["n"];q=n-1;T=time.time()
+ if q<8 or not pp(q):return
+ A,M,S,ex=gf(q)[:4];I=list(range(q));G=[]
+ for R in range(3,14,2):
+  if(q-1)%R<1:
+   W=[M[ex[(q-1)//R*j]] for j in range(R)]
+   for F in(0,1):
+    C,nv,k,P=rot(q,R,F,W,I)
+    if k>4 and nv*math.log(q)>len(P)*(q*math.log(q)-math.lgamma(q+1)):G.append((k,C,nv,P))
+ G.sort(key=lambda g:-g[0])
+ for j,(k,C,nv,P) in enumerate(G):
+  V=srch(q,S,C,P,nv,T+1.85*(j+1)/len(G))
+  L=V and fin(q,A,C,V,k,n,[(0,)*k])
+  if L:return L
+```

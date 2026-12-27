@@ -1,0 +1,319 @@
+=== IDEA
+MECHANISM: A single recursive product tree in which every leaf may be either an algebraic array or a searched one. The leaves are fused prime OAs plus small CAs and ODCAs found by annealing in 0.05 s each for k<=8. The joint is CA(k1) x ODCA(k2) -> CA(k1*k2). AETG is the one-leaf searched tree and oa-product is the all-OA tree. Mixing them reaches instances where the best small piece is not an OA: CA(12,7,3) (annealed) x ODCA(6;3,3) (OA(9,3,3) minus its 3 constant rows) = 18 rows for 21 columns. A row-deleting anneal then runs on the whole array.
+THEOREM: CAN(2,k1*k2,v) <= CAN(2,k1,v) + ODCAN(k2,v), where ODCAN counts rows covering only the pairs (a,b) with a!=b. This holds because part 1 (A copied along blocks) covers every pair across blocks and the diagonal within a block; part 2 only has to supply the off-diagonal pairs within a block. Also ODCAN(k1*k2) <= ODCAN(k1)+ODCAN(k2) and CAN <= ODCAN+v. By hand: {k:19,v:3}: 12+6=18 (or CA(11,5,3)+ODCA(8;4,3)=19) < 21, mark 0.47 vs 0.377. {k:26,v:6}: a searched CA(<=42;4,6) plus ODCA(42;7,6) (the fused OA(49,7,7) minus its constant rows) gives <=84 < 85.
+WEAK POINT: The searched leaves get only about 0.05 s each. For v=6 the gain rests on that search reaching a CA with 4 columns and at most 42 rows. Across 10 columns at v=6 no factorization helps, so only the final anneal can win there.
+```python
+import random,time,math
+R=random.randrange
+def sa(A,k,v,dl,od=0):
+ N=len(A);V=v*v;C=[0]*(k*k*V)
+ for i in range(k):
+  for j in range(i+1,k):
+   e=(i*k+j)*V
+   for r in A:C[e+r[i]*v+r[j]]+=1
+   if od:
+    for a in range(v):C[e+a*v+a]+=N+9
+ ms=[p for p in range(k*k*V) if C[p]==0 and p//V//k<p//V%k];M=len(ms)
+ def ch(r,c,s):
+  X=A[r];o=X[c];d=0
+  if o==s:return 0
+  for j in range(k):
+   if j==c:continue
+   t=X[j]
+   if j>c:e=(c*k+j)*V+t;p=e+o*v;q=e+s*v
+   else:e=(j*k+c)*V+t*v;p=e+o;q=e+s
+   C[p]-=1
+   if C[p]==0:d+=1;ms.append(p)
+   if C[q]==0:d-=1
+   C[q]+=1
+  X[c]=s;return d
+ while M and time.time()<dl:
+  for _ in range(200):
+   while 1:
+    t=R(len(ms));p=ms[t]
+    if C[p]==0:break
+    ms[t]=ms[-1];ms.pop()
+   z,y=divmod(p,V);i,j=divmod(z,k);a,b=divmod(y,v)
+   for r in(R(N),R(N),R(N)):
+    if A[r][i]==a or A[r][j]==b:break
+   X=A[r];oi=X[i];oj=X[j]
+   d=ch(r,i,a)+ch(r,j,b)
+   if d<1 or random.random()<.05**d:M+=d
+   else:ch(r,j,oj);ch(r,i,oi)
+   if M==0:break
+  if len(ms)>9*M+50000:ms=[p for p in set(ms) if C[p]==0]
+ return M==0
+def shrink(A,k,v,dl,od=0):
+ if k*k*len(A)>2e6:return A
+ B=[r[:] for r in A];b=A
+ while time.time()<dl and len(B)>1:
+  B.pop(R(len(B)))
+  if not sa(B,k,v,dl,od):break
+  b=[r[:] for r in B]
+ return b
+def solve(x):
+ k,v=x['k'],x['v'];t0=time.time();LF={};LG={}
+ def add(D,A,c):
+  for t in range(2,min(c,k)+1):
+   if t not in D or len(A)<len(D[t]):D[t]=A
+ Q=[[a,b] for a in range(v) for b in range(v)];add(LF,Q,2);add(LG,[r for r in Q if r[0]-r[1]],2)
+ for q in range(v,2*v+2):
+  if any(q%d<1 for d in range(2,q)) or q*q>4000:continue
+  O=[[((i+e*j)%q if e<q else j)%v for e in range(q+1)] for i in range(q) for j in range(q)]
+  for A,c in((O,q+1),([r[:q] for r in O],q)):add(LF,A,c);add(LG,[r for r in A if len(set(r))>1],c)
+ F={};G={}
+ def bd(t,w):
+  n,h,a,b=(F,G)[w][t]
+  if h<1:A=(LF,LG)[w][t]
+  elif h<2:A=bd(t,1)+[[c]*t for c in range(v)]
+  else:X=bd(a,w);Y=bd(b,1);A=[[r[i//b] for i in range(a*b)] for r in X]+[[r[i%b] for i in range(a*b)] for r in Y]
+  return[r[:t] for r in A]
+ for t in range(2,k+1):
+  for w in(1,0):
+   D=(F,G)[w];L=(LF,LG)[w];e=(len(L[t]),0,0,0) if t in L else(9e9,0,0,0)
+   if w<1 and G[t][0]+v<e[0]:e=(G[t][0]+v,1,0,0)
+   for a in range(2,int(t**.5)+2):
+    c=-(-t//a)
+    for p,s in((a,c),(c,a)):
+     if 1<p<t and 1<s<t and D[p][0]+G[s][0]<e[0]:e=(D[p][0]+G[s][0],2,p,s)
+   D[t]=e
+   if 2<t<9 and t<k and time.time()<t0+.7:
+    A=shrink(bd(t,w),t,v,time.time()+.05,w)
+    if len(A)<e[0]:L[t]=A;D[t]=(len(A),0,0,0)
+ return shrink(bd(k,0),k,v,t0+1.75)
+```
+
+=== IDEA
+MECHANISM: Difference covering arrays, taken from coding and difference-set theory. The code is the set of k columns of an M x k starter matrix over Z_v such that, for every two columns, the coordinatewise differences take every value of Z_v. Adding each constant g in Z_v to every starter row gives a CA with v*M rows. The search therefore runs over M*k cells and v conditions per column pair instead of N*k cells and v^2 conditions. That makes the anneal about v times cheaper per state, so it can reach large k in 2 s of Python. The expanded array is then shrunk by an untied anneal.
+THEOREM: CAN(2,k,v) <= v*DCAN(k,v). For prime v and a first starter row of zeros, any linear [n,m]_v code in which no nonzero codeword misses a nonzero symbol gives CAN(2,v^m,v) <= v(n+1). Count for v=3, n=7, m=4: the 40 pairs +-w of nonzero codewords are each 'bad' (support carrying only 1s or only 2s) with probability 254/2186 = 0.116. That gives E[bad pairs] = 4.65, so about 1% of random [7,4]_3 codes are good. Hence CA(24;81,3), so {k:39,v:3} gets 24 < 26 (mark 0.327 vs 0.290). By the same count with n=8, m=5, {k:96,v:3} gets 27 < 30.
+WEAK POINT: N is locked to a multiple of v until the final untied anneal. For v=6, Z_6 has no field structure, and covering 6 differences wastes rows. The 1.1 s starter anneal may stall above the counting bound when k is large.
+```python
+import random,time,math
+R=random.randrange
+def sa(A,k,v,dl,KT,W):
+ N=len(A);C=[0]*(k*k*W);IV=[[] for _ in range(W)]
+ for a in range(v):
+  for b in range(v):IV[KT[a][b]].append((a,b))
+ for i in range(k):
+  for j in range(i+1,k):
+   e=(i*k+j)*W
+   for r in A:C[e+KT[r[i]][r[j]]]+=1
+ ms=[p for p in range(k*k*W) if C[p]==0 and p//W//k<p//W%k];M=len(ms)
+ def ch(r,c,s):
+  X=A[r];o=X[c];d=0
+  if o==s:return 0
+  for j in range(k):
+   if j==c:continue
+   t=X[j]
+   if j>c:e=(c*k+j)*W;p=e+KT[o][t];q=e+KT[s][t]
+   else:e=(j*k+c)*W;p=e+KT[t][o];q=e+KT[t][s]
+   C[p]-=1
+   if C[p]==0:d+=1;ms.append(p)
+   if C[q]==0:d-=1
+   C[q]+=1
+  X[c]=s;return d
+ while M and time.time()<dl:
+  for _ in range(200):
+   while 1:
+    t=R(len(ms));p=ms[t]
+    if C[p]==0:break
+    ms[t]=ms[-1];ms.pop()
+   z,y=divmod(p,W);i,j=divmod(z,k);r=R(N);X=A[r];oi=X[i];oj=X[j]
+   L=[u for u in IV[y] if u[0]==oi or u[1]==oj]
+   a,b=random.choice(L if L and R(4) else IV[y])
+   d=ch(r,i,a)+ch(r,j,b)
+   if d<1 or random.random()<.05**d:M+=d
+   else:ch(r,j,oj);ch(r,i,oi)
+   if M==0:break
+  if len(ms)>9*M+50000:ms=[p for p in set(ms) if C[p]==0]
+ return M==0
+def shrink(A,k,v,dl,KT,W):
+ if k*k*len(A)>2e6:return A
+ B=[r[:] for r in A];b=A
+ while time.time()<dl and len(B)>1:
+  B.pop(R(len(B)))
+  if not sa(B,k,v,dl,KT,W):break
+  b=[r[:] for r in B]
+ return b
+def solve(x):
+ k,v=x['k'],x['v'];t0=time.time();V=v*v
+ KF=[[a*v+b for b in range(v)] for a in range(v)];KD=[[(b-a)%v for b in range(v)] for a in range(v)]
+ m=int(math.log(v*k*k)/math.log(v/(v-1)))+2
+ S=[[0]*k]+[[R(v) for _ in range(k)] for _ in range(m)]
+ if not sa(S,k,v,t0+1,KD,v):return None
+ S=shrink(S,k,v,t0+1.1,KD,v)
+ A=[[(s+g)%v for s in r] for r in S for g in range(v)]
+ return shrink(A,k,v,t0+1.75,KF,V)
+```
+
+=== IDEA
+MECHANISM: Three habits every known method follows without argument: (1) every factor of a product is a full covering array, (2) an OA is always used with all q+1 columns, and (3) constant rows are saved only when both factors happen to share them. This idea reverses (1). The second factor only has to cover the off-diagonal pairs, because the first factor, copied along each block, already covers the diagonal inside a block. So the second factor can be an OA with q columns and its q constant rows deleted (q^2-q rows), or an OA with q+1 columns and its zero row deleted (q^2-1 rows). A DP over factorizations of k, using only GF(q) algebra, then picks the cheapest tree, and a row-deleting anneal finishes.
+THEOREM: CAN(2,k1*k2,v) <= CAN(2,k1,v)+ODCAN(k2,v), with ODCAN(q,q)=q^2-q, ODCAN(q+1,q)=q^2-1 and ODCAN additive under products. Hence CAN(2,(q+1)^a*q^b,q) <= q^2+(a-1)(q^2-1)+b(q^2-q). Checked by hand: {k:39,v:3}: 9+8+6=23 rows for 48 columns, < 26 (mark 0.348 vs 0.290). {k:96,v:3}: 9+6+6+6=27 rows for 108 columns, < 30 (mark 0.293 vs 0.251). {k:23,v:4}: 16+15=31 rows for 25 columns, < 32 (mark 0.480 vs 0.460).
+WEAK POINT: Pure algebra gains nothing for v=6, and for v=7 it ties at 91 on {k:28,v:7} (F[8]+G[7] is already optimal for this product). Those cases depend on the final anneal deleting rows, which costs O(k^2 N) per restart and is skipped for very large k.
+```python
+import random,time,math
+R=random.randrange
+def sa(A,k,v,dl):
+ N=len(A);V=v*v;C=[0]*(k*k*V)
+ for i in range(k):
+  for j in range(i+1,k):
+   e=(i*k+j)*V
+   for r in A:C[e+r[i]*v+r[j]]+=1
+ ms=[p for p in range(k*k*V) if C[p]==0 and p//V//k<p//V%k];M=len(ms)
+ def ch(r,c,s):
+  X=A[r];o=X[c];d=0
+  if o==s:return 0
+  for j in range(k):
+   if j==c:continue
+   t=X[j]
+   if j>c:e=(c*k+j)*V+t;p=e+o*v;q=e+s*v
+   else:e=(j*k+c)*V+t*v;p=e+o;q=e+s
+   C[p]-=1
+   if C[p]==0:d+=1;ms.append(p)
+   if C[q]==0:d-=1
+   C[q]+=1
+  X[c]=s;return d
+ while M and time.time()<dl:
+  for _ in range(200):
+   while 1:
+    t=R(len(ms));p=ms[t]
+    if C[p]==0:break
+    ms[t]=ms[-1];ms.pop()
+   z,y=divmod(p,V);i,j=divmod(z,k);a,b=divmod(y,v)
+   for r in(R(N),R(N),R(N)):
+    if A[r][i]==a or A[r][j]==b:break
+   X=A[r];oi=X[i];oj=X[j]
+   d=ch(r,i,a)+ch(r,j,b)
+   if d<1 or random.random()<.05**d:M+=d
+   else:ch(r,j,oj);ch(r,i,oi)
+   if M==0:break
+  if len(ms)>9*M+50000:ms=[p for p in set(ms) if C[p]==0]
+ return M==0
+def shrink(A,k,v,dl):
+ if k*k*len(A)>2e6:return A
+ B=[r[:] for r in A];b=A
+ while time.time()<dl and len(B)>1:
+  B.pop(R(len(B)))
+  if not sa(B,k,v,dl):break
+  b=[r[:] for r in B]
+ return b
+def gf(q):
+ p=2
+ while q%p:p+=1
+ n=round(math.log(q,p));P=lambda a:[a//p**i%p for i in range(n)];U=lambda d:sum(x*p**i for i,x in enumerate(d))
+ ad=[[U([(x+y)%p for x,y in zip(P(a),P(b))]) for b in range(q)] for a in range(q)]
+ for f in range(q):
+  F=P(f)
+  def mu(a,b):
+   r=[0]*2*n
+   for i,x in enumerate(P(a)):
+    for j,y in enumerate(P(b)):r[i+j]+=x*y
+   for i in range(2*n-1,n-1,-1):
+    for j in range(n):r[i-n+j]-=r[i]*F[j]
+   return U([x%p for x in r[:n]])
+  ml=[[mu(a,b) for b in range(q)] for a in range(q)]
+  if all(1 in m for m in ml[1:]):return ad,ml
+def solve(x):
+ k,v=x['k'],x['v'];t0=time.time();LF={};LG={}
+ def add(D,A,c):
+  for t in range(2,min(c,k)+1):
+   if t not in D or len(A)<len(D[t]):D[t]=A
+ Q=[[a,b] for a in range(v) for b in range(v)];add(LF,Q,2);add(LG,[r for r in Q if r[0]-r[1]],2)
+ for q in range(v,2*v+2):
+  p=2
+  while q%p:p+=1
+  z=q
+  while z%p<1:z//=p
+  if z>1 or q*q>4000:continue
+  ad,ml=gf(q);O=[[(ad[i][ml[e][j]] if e<q else j)%v for e in range(q+1)] for i in range(q) for j in range(q)]
+  P=[list(r) for r in dict.fromkeys(tuple(r[:q]) for r in O)]
+  for A,c in((O,q+1),(P,q)):add(LF,A,c);add(LG,[r for r in A if len(set(r))>1],c)
+ F={};G={}
+ for t in range(2,k+1):
+  for w in(1,0):
+   D=(F,G)[w];L=(LF,LG)[w];e=(len(L[t]),0,0,0) if t in L else(9e9,0,0,0)
+   if w<1 and G[t][0]+v<e[0]:e=(G[t][0]+v,1,0,0)
+   for a in range(2,int(t**.5)+2):
+    c=-(-t//a)
+    for p,s in((a,c),(c,a)):
+     if 1<p<t and 1<s<t and D[p][0]+G[s][0]<e[0]:e=(D[p][0]+G[s][0],2,p,s)
+   D[t]=e
+ def bd(t,w):
+  n,h,a,b=(F,G)[w][t]
+  if h<1:A=(LF,LG)[w][t]
+  elif h<2:A=bd(t,1)+[[c]*t for c in range(v)]
+  else:X=bd(a,w);Y=bd(b,1);A=[[r[i//b] for i in range(a*b)] for r in X]+[[r[i%b] for i in range(a*b)] for r in Y]
+  return[r[:t] for r in A]
+ return shrink(bd(k,0),k,v,t0+1.75)
+```
+
+=== IDEA
+MECHANISM: Settle the instance modulo a cyclic group on the columns. Columns are (block o, position u in Z_g), and every row is a shift of one of m starter rows. Each class "block pair plus position difference delta" is a small local piece that needs only the v^2-v off-diagonal pairs; v constant rows supply the whole diagonal. Gluing is hard because one starter serves every difference class at once. The free choice that removes the obstruction is the starter entries themselves, and they are annealed as tied cells (one move rewrites g cells consistently). The result has g*m+v rows, after which an untied anneal deletes single rows.
+THEOREM: If m starters over Z_v of length g*b cover all v^2-v off-diagonal pairs in every orbit difference class of Z_g, then CAN(2,g*b,v) <= g*m+v. For {k:10,v:6}, take g=10 and m=5, giving 56 rows < 59 (mark 0.605 vs 0.566). Each difference delta=1..4 has 50 (u, starter) slots for 30 required pairs, and delta=5 has 25 unordered slots for 15. A random choice leaves about 36*(35/36)^50 = 9 pairs per class uncovered, a few dozen in all, for local search over 50 cells to repair. That is a slack count; I have not exhibited the starters.
+WEAK POINT: Rows come in blocks of g, so the granularity is coarse. On {k:28,v:7}, for example, g=28 gives 28m+7, which ties at 91 for m=3. For k > v^2 it falls back to g=v, where the tied search buys little. The hand argument is a counting estimate, not explicit starters.
+```python
+import random,time,math
+R=random.randrange
+def sa(A,k,v,dl,od=0,T=lambda r,c:[(r,c)]):
+ N=len(A);V=v*v;C=[0]*(k*k*V)
+ for i in range(k):
+  for j in range(i+1,k):
+   e=(i*k+j)*V
+   for r in A:C[e+r[i]*v+r[j]]+=1
+   if od:
+    for a in range(v):C[e+a*v+a]+=N+9
+ ms=[p for p in range(k*k*V) if C[p]==0 and p//V//k<p//V%k];M=len(ms)
+ def ch(r,c,s):
+  X=A[r];o=X[c];d=0
+  if o==s:return 0
+  for j in range(k):
+   if j==c:continue
+   t=X[j]
+   if j>c:e=(c*k+j)*V+t;p=e+o*v;q=e+s*v
+   else:e=(j*k+c)*V+t*v;p=e+o;q=e+s
+   C[p]-=1
+   if C[p]==0:d+=1;ms.append(p)
+   if C[q]==0:d-=1
+   C[q]+=1
+  X[c]=s;return d
+ while M and time.time()<dl:
+  for _ in range(100):
+   while 1:
+    t=R(len(ms));p=ms[t]
+    if C[p]==0:break
+    ms[t]=ms[-1];ms.pop()
+   z,y=divmod(p,V);i,j=divmod(z,k);a,b=divmod(y,v)
+   for r in(R(N),R(N),R(N)):
+    if A[r][i]==a or A[r][j]==b:break
+   X=A[r];oi=X[i];oj=X[j]
+   d=sum(ch(u,w,a) for u,w in T(r,i))+sum(ch(u,w,b) for u,w in T(r,j))
+   if d<1 or random.random()<.05**d:M+=d
+   else:
+    for u,w in T(r,j):ch(u,w,oj)
+    for u,w in T(r,i):ch(u,w,oi)
+   if M==0:break
+  if len(ms)>9*M+50000:ms=[p for p in set(ms) if C[p]==0]
+ return M==0
+def shrink(A,k,v,dl):
+ if k*k*len(A)>2e6:return A
+ B=[r[:] for r in A];b=A
+ while time.time()<dl and len(B)>1:
+  B.pop(R(len(B)))
+  if not sa(B,k,v,dl):break
+  b=[r[:] for r in B]
+ return b
+def solve(x):
+ k,v=x['k'],x['v'];t0=time.time();V=v*v
+ g=k if 2*k<=V+v else v;K=g*(-(-k//g))
+ T=lambda r,c:[(r-r%g+t,c-c%g+(c%g+r%g-t)%g) for t in range(g)]
+ m=max(1,int(math.log(K*K*V)/math.log(V/(V-1)))//g+1)
+ S=[[R(v) for _ in range(K)] for _ in range(m)]
+ A=[[s[c-c%g+(c%g+t)%g] for c in range(K)] for s in S for t in range(g)];best=None
+ while time.time()<t0+1.2 and sa(A,K,v,t0+1.2,1,T):
+  best=[r[:k] for r in A]
+  if len(A)<=g:break
+  s=R(len(A)//g);A=A[:s*g]+A[s*g+g:]
+ if best is None:return None
+ best+=[[c]*k for c in range(v)]
+ return shrink(best,k,v,t0+1.75)
+```

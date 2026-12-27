@@ -1,0 +1,218 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+A covering array CA(N; 2, k, v) is an N x k array over the symbols 0..v-1 in which every two columns contain each of the v*v ordered pairs of symbols in at least one row. For k >= v + 2 columns find one with as few rows N as possible. The least N (the covering array number) is unknown for almost every such k and v; no orthogonal array has more than v + 1 columns, so N >= v*v + 1.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"k": k, "v": v}. The certificate is a list of N rows, each a list of k integers in [0, v), such that for every two columns i < j and every pair of symbols (a, b) some row has a in column i and b in column j. Let L = v*v + 1 and T = ceil(ln(v*v*k*(k-1)/2) / ln(v*v/(v*v - 1))), the number of rows at which a uniformly random array is expected to miss fewer than one pair. If the array is valid and N < T the mark is (1/N - 1/T) / (1/L - 1/T), so 1 at N = L and 0 at N = T; otherwise the mark is 0.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-greedy: 38%. AETG greedy (Cohen, Dalal, Fredman, Patton 1997), rerun with new seeds while time allows: add one row at a time, the best of up to 50 candidates; a candidate starts from a column-symbol in the most uncovered pairs, then takes the other columns in random order, each given the symbol covering the most
+- 02-oa-product: 42%. Bush/Bose orthogonal arrays OA(q^2, q+1, q, 2) over GF(q), then the standard recursive product CA(N1+N2; 2, k1*k2, v) sharing constant rows (q: least prime power >= v, extra symbols fused); the AETG greedy instead when smaller.
+
+IDEAS TRIED, most useful first:
+- i1: WARMER. Settles 45% of all, 20 that nothing before it settled (5% of what was left; small sizes 10%, large 3%). The unsettled k sit just past a threshold (q+1)^m of the OA-only product (19>16, 39>16, 96>64, 23 needs 5x5 but pays for no constant-row saving), so the recursion wastes a whole OA factor. Fix: run a DP over products of *mixed* factors (OA(q^2,q+1,q) with 1 constant row, OA(q^2,q,q) whose parallel class gives q constant rows, an infinity-circulant CA((v-1)n+1;2,n,v), a GF(v-1) "diagonal" CA((v-1)(v-2+n)+1;2,n,v)), and drop the constant rows of every non-first factor. With g = N - c this cost is additive, so f(k) = min N_1 + g(ceil(k/k_1)). Then delete any redundant rows greedily. Hand check: k
+- i4: WARMER. Settles 46% of all, 16 that nothing before it settled (4% of what was left; small sizes 3%, large 2%); too slow on 1. Lagrangian duality for the covering IP. The dual object is a weighting y_p >= 0 of the (column pair, symbol pair) constraints. Here it is maintained explicitly as multipliers W that are raised (subgradient step) on every pair still uncovered when no single-cell move has positive weighted gain. This turns row removal into a primal-dual repair. Start from the strongest explicit seed: the constant-row-cancelling OA product DP (OA(q^2,q+1,q) and OA(q^2,q,q) only). Repeatedly delete the row carrying the fewest uniquely covered pairs, then repair by moving to the cell change of best W-weighted gain 
+- i5: WARMER. Settles 26% of all, 9 that nothing before it settled (3% of what was left; small sizes 2%, large 2%). Change coordinates to s functions B_o: Z_n -> Z_{v-1} u {inf}. Column (o,c) of the starter is B_o shifted by c, and developing by +Z_{v-1} plus one all-inf row gives N=(v-1)n+1 rows for k=s*n columns. Whether two columns are covered then depends only on (o,p,c-c'), so the instance shrinks to about s^2*n/2 correlation conditions on s*n cells. i1's infinity-circulant is the case s=1 (rows = columns), which is exactly why it pays (v-1)k+1 just past each threshold. Hand check (19,3): n=7, s=3 gives N=15, mark .60 > .511. With inf at {0,1},{0,2},{0,3}, the 21 columns' inf-sets are the edges of K_7 
+- i3: COLD. Settles 17% of all, 2 that nothing before it settled (1% of what was left; small sizes 3%, large 0%); too slow on 25. Suppose no N-row array exists, and take the least counterexample. Averaging a CA over the symbol group Z_{v-1} (fixing one symbol inf) costs nothing in the counting bound, because every orbit of ordered pairs, {(x,x+d)}, {(x,inf)}, {(inf,y)}, {(inf,inf)}, needs only one representative. So the least counterexample must already fail in the invariant class: N = (v-1)b+1 with a b x k starter in which every column pair has all g differences on rows where both entries are finite, plus one row each with (finite, inf) and (inf, finite). That is a SAT instance smaller by a factor v-1. Each obstruction 
+- i7: WARMER. Settles 29% of all, 3 that nothing before it settled (1% of what was left; small sizes 1%, large 0%). Make the number f of fixed symbols a free parameter. Z_{v-f} acts on v-f symbols and fixes the other f, and a b x k starter must show, on every column pair, the v-f differences, 2f mixed classes and the f^2-f ordered fixed pairs; then N=(v-f)b+f. i1-i4 all silently take f=1, but the reachable N differ: for v=6, f=1 gives 41/46/51 and f=2 gives 42/46/50, in steps of 4 rows instead of 5. The program searches f=1 and f=2 by cell-level WalkSAT, descending b, and keeps the smaller array. Hand check: at f=1, b=7 the K_7-edge starter of idea 1 lies in the search space, so (19,3) gets N=15 (mark .60 >
+- i8: COLD. Settles 42% of all, 1 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); too slow on 2. Run a descent in the Z_{v-1} u {inf} quotient. Start from a random starter just above the product bound and repair it until it is valid. Then repeatedly delete the starter row with the fewest uniquely covered orbit classes (v-1 real rows at once) and repair with cell moves chosen by weighted gain. Whenever no move has positive gain, the weight of every uncovered class goes up (breakout). The weights are a potential that remembers hard classes across deletions; each step lowers N by v-1, and the process stops only when the weighted repair stalls. Unlike i4 it never touches the product seed, who
+- i2: COLD. Settles 37% of all, 1 that nothing before it settled (0% of what was left; small sizes 1%, large 0%). Cyclotomy. Use symbols GF-index classes Z_g plus a fixed point inf, with g=v-1, and a prime power Q = 1 mod g. The starter is the Q x Q circulant over (GF(Q),+): entry(r,c) = inf if c=r, else ind(c-r) mod g, where ind is the discrete log. Develop it by adding s in Z_g and add one all-inf row. For columns i,j the differences ind(j-r)-ind(i-r) = ind(1+w) over w in GF(Q)* minus {-1} run through ind of GF(Q) minus {0,1}, i.e. {1..Q-2} mod g, which is all of Z_g. So CAN(2,Q,v) <= (v-1)Q+1, linear in k, with no search. This fills the gap q+1 < k <= ~2q where products pay about 2q^2, which is exactly
+- i6: COLD. Settles 2% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%). Grow the Z_{v-1} u {inf} starter one column at a time. Each new column's b entries are fixed one at a time by the method of conditional expectations, on the exact pessimistic estimator sum_i sum_class prod_rows(1-P[row covers class]) under uniform completion. A new column faces only (k-1)(v+1) bad events, not k^2v^2/2 as in T, and each event is an orbit of v-1 pairs. So the deterministic rule achieves an alteration/LLL-type bound with the log in T roughly halved, and single-entry flips clean up what is left. Hand check, which is a plausibility estimate rather than a proof: for (10,6) at b=9 (N
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 40: 41%, 80: 51%, 160: 60%
+
+UNSETTLED INSTANCES, a sample:
+- size 40: {"k": 10, "v": 6} (best mark 0.681)
+- size 40: {"k": 19, "v": 3} (best mark 0.511)
+- size 40: {"k": 11, "v": 4} (best mark 0.619)
+- size 80: {"k": 26, "v": 6} (best mark 0.506)
+- size 80: {"k": 39, "v": 3} (best mark 0.396)
+- size 80: {"k": 23, "v": 4} (best mark 0.548)
+- size 160: {"k": 96, "v": 3} (best mark 0.326)
+- size 160: {"k": 28, "v": 7} (best mark 0.497)
+
+A PROGRAM TO IMPROVE OR COMBINE (i8; its reading is above):
+```python
+import random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def n0(k,v):
+ Q=[q for q in range(v,3*v+3)if pp(q)][:2]
+ L=[(2,v*v,v)]+[(q+1,q*q,1)for q in Q]+[(q,q*q,q)for q in Q]
+ @lru_cache(None)
+ def G(n,f):return min(N-c*(1-f)+(0 if a>=n else G(-(-n//a),0))for a,N,c in L)
+ return G(k,1)
+def ok(A,k,v):return k>200 or all(len({(r[i],r[j])for r in A})==v*v for i in range(k)for j in range(i+1,k))
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;C=g+2;t0=time.time();rg=random.Random(4);K=k*k*C
+ if v<3 or K>3e6:return None
+ def cl(a,c):
+  if a<g:return(c-a)%g if c<g else g
+  return g+1 if c<g else-1
+ S=[[rg.randrange(v)for _ in range(k)]for _ in range(min((n0(k,v)-2)//g,k)+1)]
+ ct=[0]*K;W=[1]*K
+ def add(R,s):
+  for i in range(k):
+   for j in range(i+1,k):
+    c=cl(R[i],R[j])
+    if c>=0:ct[(i*k+j)*C+c]+=s
+ for R in S:add(R,1)
+ U=set()
+ def rU():U.clear();U.update(o for o in range(K)if ct[o]<1 and o//C%k>o//C//k)
+ def dl(r,c,y):
+  R=S[r];z=R[c];h=[]
+  for d in range(k):
+   if d!=c:
+    if c<d:p=(c*k+d)*C;c0=cl(z,R[d]);c1=cl(y,R[d])
+    else:p=(d*k+c)*C;c0=cl(R[d],z);c1=cl(R[d],y)
+    if c0!=c1:
+     if c0>=0:h.append((p+c0,-1))
+     if c1>=0:h.append((p+c1,1))
+  return sum(W[o]*(ct[o]<1)if q>0 else-W[o]*(ct[o]==1)for o,q in h),h
+ def fix(T):
+  while U and time.time()<T:
+   o=rg.choice(list(U));p,c=divmod(o,C);i,j=divmod(p,k);M=[]
+   for r in range(len(S)):
+    a,e=S[r][i],S[r][j]
+    if c<g:
+     if e<g:M.append((r,i,(e-c)%g))
+     if a<g:M.append((r,j,(a+c)%g))
+    elif c==g:
+     if a<g:M.append((r,j,g))
+     elif e==g:M.append((r,i,rg.randrange(g)))
+    elif e<g:M.append((r,i,g))
+    elif a==g:M.append((r,j,rg.randrange(g)))
+   if not M:continue
+   G,_,m=max((dl(*m)[0],rg.random(),m)for m in M)
+   if G<1:
+    for u in U:W[u]+=1
+   _,h=dl(*m);S[m[0]][m[1]]=m[2]
+   for o,q in h:
+    ct[o]+=q
+    if ct[o]<1:U.add(o)
+    else:U.discard(o)
+  return not U
+ rU();best=None
+ while time.time()-t0<1.8 and fix(t0+1.85):
+  best=[r[:]for r in S]
+  if len(S)<=g+2:break
+  z=min(range(len(S)),key=lambda r:sum(ct[(i*k+j)*C+c]==1 for i in range(k)for j in range(i+1,k)for c in[cl(S[r][i],S[r][j])]if c>=0))
+  add(S.pop(z),-1);rU()
+ if best is None:return None
+ A=[[(y+t)%g if y<g else g for y in r]for r in best for t in range(g)]+[[g]*k]
+ return A if ok(A,k,v)else None
+```
+
+A PROGRAM TO IMPROVE OR COMBINE (i4; its reading is above):
+```python
+import math,random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ n=round(math.log(q,p))
+ D=lambda a:[a//p**i%p for i in range(n)]
+ E=lambda d:sum(c*p**i for i,c in enumerate(d))
+ A=[[E([(x+y)%p for x,y in zip(D(a),D(b))])for b in range(q)]for a in range(q)]
+ for f in range(q):
+  F=D(f)
+  def m(a,b):
+   r=[0]*2*n
+   for i,x in enumerate(D(a)):
+    for j,y in enumerate(D(b)):r[i+j]+=x*y
+   for i in range(2*n-1,n-1,-1):
+    c=r[i];r[i]=0
+    for j in range(n):r[i-n+j]-=c*F[j]
+   return E([x%p for x in r[:n]])
+  M=[[m(a,b)for b in range(q)]for a in range(q)]
+  if all(1 in M[a]for a in range(1,q)):return A,M
+def solve(x):
+ k,v=x["k"],x["v"];t=time.time();F={}
+ for q in[q for q in range(v,2*v+3)if pp(q)][:2]:
+  A,M=gf(q);R=[[A[a][M[m][b]]%v for m in range(q)]+[b%v]for a in range(q)for b in range(q)]
+  F['o',q]=R;F['z',q]=[r[:q]for r in R]
+ F['t']=[[a,b]for a in range(v)for b in range(v)]
+ K=list(F);lib=[(len(F[y][0]),len(F[y]),sum(len(set(r))<2 for r in F[y]))for y in K]
+ @lru_cache(None)
+ def G(n,f=0):return min(((N if f else N-c)+(0 if kc>=n else G(-(-n//kc))[0]),i)for i,(kc,N,c)in enumerate(lib))
+ def B(n,f=0):
+  i=G(n,f)[1];kc=lib[i][0];R=F[K[i]]
+  if kc>=n:return R
+  S=[b for b in B(-(-n//kc))if len(set(b))>1];m=len(S[0])
+  return[[a[i]for i in range(kc)for j in range(m)]for a in R]+[[b[j]for i in range(kc)for j in range(m)]for b in S]
+ C=[list(r)for r in dict.fromkeys(tuple(r[:k])for r in B(k,1))]
+ vv=v*v;Z=k*k*vv
+ if Z>3e6:return C
+ ix=lambda c,d,a,b:(c*k+d)*vv+a*v+b if c<d else(d*k+c)*vv+b*v+a
+ ct=[0]*Z;W=[1]*Z;rg=random.Random(5);U=set()
+ for r in C:
+  for i in range(k):
+   for j in range(i+1,k):ct[ix(i,j,r[i],r[j])]+=1
+ def cell(r,c,y):
+  w=C[r];x=w[c]
+  for d in range(k):
+   if d!=c:
+    o=ix(c,d,x,w[d]);ct[o]-=1
+    if ct[o]<1:U.add(o)
+    o=ix(c,d,y,w[d]);ct[o]+=1;U.discard(o)
+  w[c]=y
+ def gain(r,c,y):
+  w=C[r];x=w[c];s=0
+  for d in range(k):
+   if d!=c:
+    o=ix(c,d,y,w[d]);s+=W[o]*(ct[o]<1);o=ix(c,d,x,w[d]);s-=W[o]*(ct[o]==1)
+  return s
+ best=[r[:]for r in C]
+ while time.time()-t<1.8 and len(C)>vv+1:
+  z=min(range(len(C)),key=lambda e:sum(ct[ix(i,j,C[e][i],C[e][j])]<2 for i in range(k)for j in range(i+1,k)))
+  r=C.pop(z)
+  for i in range(k):
+   for j in range(i+1,k):
+    o=ix(i,j,r[i],r[j]);ct[o]-=1
+    if ct[o]<1:U.add(o)
+  while U and time.time()-t<1.8:
+   o=rg.choice(list(U));p,e=divmod(o,vv);i,j=divmod(p,k);a,b=divmod(e,v)
+   mv=[(gain(e,i,a),rg.random(),e,i,a)for e in range(len(C))if C[e][j]==b]+[(gain(e,j,b),rg.random(),e,j,b)for e in range(len(C))if C[e][i]==a]
+   if mv:s,_,e,c,y=max(mv)
+   else:e=rg.randrange(len(C));cell(e,i,a);s,c,y=0,j,b
+   if s<1:
+    for u in U:W[u]+=1
+   cell(e,c,y)
+  if U:break
+  best=[r[:]for r in C]
+ return best
+```
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. combine: Take two methods that fail on different instances. Do not run one after the other. Find the single construction of which both are special cases.
+  2. import: coding: Bring in a tool from coding theory, design theory or additive combinatorics: characters, difference sets, polynomial method, containers. Say what plays the part of the code.
+  3. break a habit: List three choices every known method makes without argument (an order, a symmetry, a prime, a size of the first piece). Reverse one of them.
+  4. local to global: Settle the instance modulo several small moduli, or on several small pieces, and glue. What is the obstruction to gluing, and which free choice removes it?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

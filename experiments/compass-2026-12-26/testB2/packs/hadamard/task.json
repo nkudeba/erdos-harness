@@ -1,0 +1,4 @@
+{"title": "Hadamard matrices of large order",
+ "statement": "For every order n = 4m in the given range there is an n x n matrix H with entries +1 and -1 whose rows are pairwise orthogonal, that is H H^T = n I (the Hadamard conjecture, open since 1893; Paley's constructions and Sylvester doubling do not reach every order).",
+ "output": "An instance is {\"n\": n} with n divisible by 4. The certificate is a list of exactly n integers, row i of H encoded as the integer sum of 2^j over the columns j (0 <= j < n) where H[i][j] = -1; so each integer is in [0, 2^n). The mark is 1 if every two different rows are orthogonal (as bit strings, every two rows differ in exactly n/2 positions), and 0 otherwise.",
+ "train": [100, 200, 400], "held": [600, 900], "k": 12, "seconds": 2.0, "max_chars": 4000}

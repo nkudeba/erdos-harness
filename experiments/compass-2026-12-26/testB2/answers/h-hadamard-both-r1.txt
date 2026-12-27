@@ -1,0 +1,47 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+For every order n = 4m in the given range there is an n x n matrix H with entries +1 and -1 whose rows are pairwise orthogonal, that is H H^T = n I (the Hadamard conjecture, open since 1893; Paley's constructions and Sylvester doubling do not reach every order).
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"n": n} with n divisible by 4. The certificate is a list of exactly n integers, row i of H encoded as the integer sum of 2^j over the columns j (0 <= j < n) where H[i][j] = -1; so each integer is in [0, 2^n). The mark is 1 if every two different rows are orthogonal (as bit strings, every two rows differ in exactly n/2 positions), and 0 otherwise.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-sylvester: 8%. Sylvester's construction (1867): for n a power of 2, double H -> [[H, H], [H, -H]] starting from the 1x1 matrix [1].
+- 02-paley: 39%. Paley's constructions (1933) over a prime field: order q+1 for a prime q = 3 mod 4 (type I) and 2(q+1) for a prime q = 1 mod 4 (type II), then Sylvester doubling.
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 100: 50%, 200: 67%, 400: 67%
+
+UNSETTLED INSTANCES, a sample:
+- size 100: {"n": 188}
+- size 100: {"n": 156}
+- size 100: {"n": 116}
+- size 200: {"n": 268}
+- size 200: {"n": 292}
+- size 200: {"n": 244}
+- size 200: {"n": 260}
+- size 400: {"n": 520}
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. leftovers: Look only at the unsettled instances. What do they have in common that the settled ones lack? Name that property, then find the construction that uses it as an advantage.
+  2. import: algebra: Bring in a theorem from algebra or algebraic geometry that nobody uses on this problem: finite fields, norm forms, class groups, resultants, group actions, representation theory. Say which object plays which part.
+  3. opposite: Suppose the statement is false. Describe the least counterexample as sharply as you can: what must it satisfy? Turn each thing it cannot avoid into a construction that settles it.
+  4. import: optimisation: Bring in duality: linear, integer or semidefinite programming, flows, matchings, transport. What is the dual object, and is there an explicit rule for it?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

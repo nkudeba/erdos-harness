@@ -1,0 +1,256 @@
+=== IDEA
+MECHANISM: Write a week as a word f in G^s over an abelian group G of order g (any group, not just a field). The week's groups are the translates {(i, f_i + b) : i < s}, one for each b in G. A set of words is a valid schedule exactly when the word matrix is a partial difference matrix: for every pair of columns i<j, the values f_j - f_i are distinct across words. The search then picks whole weeks (s-1 free coordinates against C(s,2) difference tables) instead of single golfers. A first-moment count says a next word exists while 1 - k/g > g^(-2/s). That gives about 14 words for (24,7) (mark 0.50 > 0.423), about 24 for (38,7) (0.53 > 0.442) and about 17 for (28,7) (0.52 > 0.419). For (14,8), 7 words exist (explicit construction in idea 3), which is 0.43 > 0.286. Greedy then extends.
+THEOREM: Every abelian group G of order g carries a partial (g,s;1) difference matrix with at least g(1 - g^(-2/s)) - O(1) rows. So the golfer problem has that many weeks, which is about 0.6W for s=7 and g around 30-50.
+WEAK POINT: Sequential depth-first word choice can stall below the first-moment bound. For small g, e.g. (10,7), the bound is about 4.8 words, which barely ties the best known 4 weeks. Building the group table costs O(g^2).
+```python
+import random,time,itertools
+def ext(g,s,W,wk,T):
+    n=g*s;M=[0]*n
+    def up(k):
+        for G in k:
+            m=0
+            for a in G:m|=1<<a
+            for a in G:M[a]|=m
+    for k in wk:up(k)
+    while len(wk)<W and time.time()<T:
+        nw=None
+        while not nw and time.time()<T:
+            o=list(range(n));random.shuffle(o);o.sort(key=lambda p:-bin(M[p]).count("1"))
+            L=set(o);k=[]
+            for p in o:
+                if p not in L:continue
+                G=[p];L.discard(p);m=M[p]
+                for q in o:
+                    if len(G)==s:break
+                    if q in L and not m>>q&1:G.append(q);L.discard(q);m|=M[q]
+                if len(G)<s:break
+                k.append(G)
+            if len(k)==g:nw=k
+        if not nw:break
+        wk.append(nw);up(nw)
+    return wk
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;W=(n-1)//(s-1);t0=time.time();T=t0+1.85;random.seed(11)
+    fac=[];h=g;p=2
+    while h>1:
+        while h%p==0:fac.append(p);h//=p
+        p+=1
+    opts=[[g]]
+    if len(set(fac))<len(fac):opts.append(fac)
+    bw=[];bS=None
+    for k,d in enumerate(opts):
+        dl=t0+1.1*(k+1)/len(opts)
+        E=list(itertools.product(*[range(v) for v in d]));I={e:j for j,e in enumerate(E)}
+        S=[[I[tuple((a-b)%v for a,b,v in zip(u,w,d))] for w in E] for u in E]
+        D=[[set() for _ in range(s)] for _ in range(s)];ws=[];f=[0]*s;fails=0
+        def rec(i,c):
+            if i==s:return 1
+            for v in random.sample(range(g),g):
+                c[0]-=1
+                if c[0]<0:return 0
+                if all(S[v][f[j]] not in D[j][i] for j in range(i)):
+                    f[i]=v
+                    if rec(i+1,c):return 1
+            return 0
+        while time.time()<dl and fails<4:
+            if rec(1,[3000*s]):
+                ws.append(f[:]);fails=0
+                for i in range(s):
+                    for j in range(i):D[j][i].add(S[f[i]][f[j]])
+            else:fails+=1
+        if len(ws)>len(bw):bw,bS=ws,S
+    if bw:wk=[[[i*g+bS[f[i]][bS[0][b]] for i in range(s)] for b in range(g)] for f in bw]
+    else:wk=[[list(range(i*s,i*s+s)) for i in range(g)]]
+    return ext(g,s,W,wk,T)
+```
+
+=== IDEA
+MECHANISM: Cyclic quotient. Index golfers by Z_m x Z_w, where w divides gs and m = gs/w, and take the w weeks to be the column shifts of one base partition P0. The schedule is valid exactly when every key (row pair, column difference mod w) appears at most once among P0's pairs. P0's groups need not be transversal, so w can be any divisor of gs, and the load is about w/W. A random P0 has about pairs^2/(2*keys) collisions in expectation (the alteration step). Moser-Tardos-style resampling then swaps a point of a colliding pair with a random point, keeping moves that do not raise the number of collisions; a fixed seed makes this deterministic. By hand, for (14,8) with w=8 and m=14: P0 holds 14*C(8,2) = 392 pairs and there are 91*8 + 14*3 = 770 keys, a load of 51%. That gives 8 weeks, mark 0.50 > 0.286. Similarly (15,6) with w=10 gives 0.56 > 0.438, (18,9) with w=9 gives 0.42 > 0.263, and (10,7) with w=7 (210 pairs, 345 keys) gives 0.6 > 0.3.
+THEOREM: For every divisor w of gs with w <= cW (fixed c<1), Z_(gs/w) x Z_w has a base partition into g blocks of size s that uses each (row pair, difference) key at most once. By the local lemma each collision event depends on O(s^2 m) others. This gives at least w weeks.
+WEAK POINT: w must divide gs. When gs has no divisor between about 0.45W and 0.8W (e.g. (38,7) has only 19 and 14), the method only matches greedy. Pure-Python swap search may be too slow for gs in the several hundreds at high load.
+```python
+import random,time
+from collections import defaultdict
+def ext(g,s,W,wk,T):
+    n=g*s;M=[0]*n
+    def up(k):
+        for G in k:
+            m=0
+            for a in G:m|=1<<a
+            for a in G:M[a]|=m
+    for k in wk:up(k)
+    while len(wk)<W and time.time()<T:
+        nw=None
+        while not nw and time.time()<T:
+            o=list(range(n));random.shuffle(o);o.sort(key=lambda p:-bin(M[p]).count("1"))
+            L=set(o);k=[]
+            for p in o:
+                if p not in L:continue
+                G=[p];L.discard(p);m=M[p]
+                for q in o:
+                    if len(G)==s:break
+                    if q in L and not m>>q&1:G.append(q);L.discard(q);m|=M[q]
+                if len(G)<s:break
+                k.append(G)
+            if len(k)==g:nw=k
+        if not nw:break
+        wk.append(nw);up(nw)
+    return wk
+def base(n,w,s,dl):
+    m=n//w;R=[p//w for p in range(n)];Q=[p%w for p in range(n)]
+    def key(p,q):
+        a,b,c,d=R[p],R[q],Q[p],Q[q]
+        if a>b:a,b,c,d=b,a,d,c
+        e=(d-c)%w
+        if a==b:
+            e=min(e,w-e)
+            if 2*e==w:return -1
+        return (a*m+b)*w+e
+    P=list(range(n));random.shuffle(P)
+    B=[P[k:k+s] for k in range(0,n,s)];bl=[0]*n
+    for k,G in enumerate(B):
+        for p in G:bl[p]=k
+    C=defaultdict(int);C[-1]=1
+    for G in B:
+        for i in range(s):
+            for j in range(i):C[key(G[i],G[j])]+=1
+    cost=sum(v*(v-1)//2 for v in C.values())
+    while cost>0 and time.time()<dl:
+        for _ in range(300):
+            p=random.randrange(n);X=bl[p];GX=B[X]
+            if not any(C[key(p,r)]>1 for r in GX if r!=p):continue
+            q=random.randrange(n);Y=bl[q]
+            if Y==X:continue
+            GY=B[Y];ch=[]
+            for r in GX:
+                if r!=p:ch+=[(key(p,r),-1),(key(q,r),1)]
+            for r in GY:
+                if r!=q:ch+=[(key(q,r),-1),(key(p,r),1)]
+            d=0
+            for k,v in ch:
+                if v<0:C[k]-=1;d-=C[k]
+                else:d+=C[k];C[k]+=1
+            if d<=0 or random.random()<.02:
+                cost+=d;GX[GX.index(p)]=q;GY[GY.index(q)]=p;bl[p]=Y;bl[q]=X
+            else:
+                for k,v in ch:C[k]-=v
+    return B if cost==0 else None
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;W=(n-1)//(s-1);t0=time.time();T=t0+1.85;random.seed(5)
+    wk=[[list(range(i*s,i*s+s)) for i in range(g)]]
+    for w in [w for w in range(int(.85*W),1,-1) if n%w==0]:
+        now=time.time()
+        if now>t0+1.3:break
+        B=base(n,w,s,min(t0+1.3,now+.4))
+        if B:
+            wk=[[[p//w*w+(p%w+t)%w for p in G] for G in B] for t in range(w)];break
+    return ext(g,s,W,wk,T)
+```
+
+=== IDEA
+MECHANISM: Bose's construction silently fixes two things: the label group is trivial (g = q), and s <= q. Free both. Let a prime power q divide g with h = g/q >= 2, and use golfers (i,(e,z)) with e in Z_h and z in GF(q). Week a in GF(q) puts row i < q at offset (eps_a(i), a*i). If s = q+1, an extra conic row sits at offset (beta_a, a^2). Since a^2 - a*i = a'^2 - a'*i only when a + a' = i, the conic's collisions form a matching on the weeks, and labels 0/1 in Z_h separate the two weeks of each matched pair. Hand check for (14,8) with q=7, h=2: a pair of rows i<j<7 differs by a(j-i), which is distinct over a. For the pair (i,7), the second coordinates coincide only when a+a'=i, where the labels gamma differ by construction. For the pair (0,7), a and -a get beta values 0 and 1. That gives 7 weeks, mark 6/14 = 0.429 > 0.286 before greedy extension. The same rule gives (18,10) with q=9 (0.44) and (10,6) with q=5 (0.40).
+THEOREM: If a prime power q divides g, g/q >= 2 and s <= q+1, the (g,s) social golfer problem has at least q weeks. The case s = q+1 uses a conic row whose collision matching is absorbed by the Z_(g/q) labels.
+WEAK POINT: It gives only q weeks, which is about W/h. It beats greedy only when h = 2 (mark about (s-2)/(2s-1)). For h >= 3, or when no suitable q divides g (e.g. (24,7), (52,7)), it adds nothing beyond the greedy tail.
+```python
+import random,time
+def ext(g,s,W,wk,T):
+    n=g*s;M=[0]*n
+    def up(k):
+        for G in k:
+            m=0
+            for a in G:m|=1<<a
+            for a in G:M[a]|=m
+    for k in wk:up(k)
+    while len(wk)<W and time.time()<T:
+        nw=None
+        while not nw and time.time()<T:
+            o=list(range(n));random.shuffle(o);o.sort(key=lambda p:-bin(M[p]).count("1"))
+            L=set(o);k=[]
+            for p in o:
+                if p not in L:continue
+                G=[p];L.discard(p);m=M[p]
+                for q in o:
+                    if len(G)==s:break
+                    if q in L and not m>>q&1:G.append(q);L.discard(q);m|=M[q]
+                if len(G)<s:break
+                k.append(G)
+            if len(k)==g:nw=k
+        if not nw:break
+        wk.append(nw);up(nw)
+    return wk
+def field(q):
+    p=next(d for d in range(2,q+1) if q%d==0);k=1
+    while p**k<q:k+=1
+    if p**k!=q:return None
+    dg=lambda v:[v//p**j%p for j in range(k)]
+    nm=lambda c:sum(c[j]%p*p**j for j in range(k))
+    A=[[nm([a+b for a,b in zip(dg(u),dg(v))]) for v in range(q)] for u in range(q)]
+    for r in range(q):
+        R=dg(r)
+        def mul(u,v):
+            c=[0]*(2*k)
+            for i,a in enumerate(dg(u)):
+                for j,b in enumerate(dg(v)):c[i+j]+=a*b
+            for e in range(2*k-1,k-1,-1):
+                t=c[e];c[e]=0
+                for j in range(k):c[e-k+j]-=t*R[j]
+            return nm(c)
+        Mu=[[mul(u,v) for v in range(q)] for u in range(q)]
+        if all(1 in Mu[u] for u in range(1,q)):return A,Mu
+    return None
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;W=(n-1)//(s-1);T=time.time()+1.85;random.seed(2)
+    wk=[[list(range(i*s,i*s+s)) for i in range(g)]]
+    for q in range(max(s-1,2),g+1):
+        if g%q:continue
+        h=g//q
+        if q==s-1 and h<2:continue
+        F=field(q)
+        if not F:continue
+        A,Mu=F;neg=[A[v].index(0) for v in range(q)];ws=[]
+        for a in range(q):
+            ga=lambda i:1 if a>A[i][neg[a]] else 0
+            b=ga(0);f=[]
+            for i in range(s):
+                if i<q:f.append(((b-ga(i))%h if s>q else random.randrange(h),Mu[a][i]))
+                else:f.append((b,Mu[a][a]))
+            ws.append(f)
+        wk=[[[i*g+(e+c//q)%h*q+A[z][c%q] for i,(e,z) in enumerate(f)] for c in range(g)] for f in ws]
+    return ext(g,s,W,wk,T)
+```
+
+=== IDEA
+MECHANISM: Keep week-by-week construction, but find each week with an ejection chain instead of restarts. An unplaced golfer goes into the group where it has the fewest conflicts (randomised ties). The conflicting members are ejected, or one random member if the group is full and has no conflicts, and an ejected golfer is barred from returning to that group for a short tabu tenure. The potential is the number of unplaced golfers; the week is done at 0. Greedy restarts die in the late regime because the chance that a whole random week succeeds decays exponentially in the number of forced last groups. An ejection chain repairs only the local defect, so it finds weeks after greedy has stopped. It stops when no chain empties the unplaced set within the time budget.
+THEOREM: (Hajnal-Szemeredi regime, proved part.) While the unmet graph has minimum degree >= (1-1/s)n, a K_s-factor exists and the ejection walk finds one in polynomially many steps, which guarantees about n/(s(s-1)) weeks. The claim this rule rests on is that the walk keeps finding factors down to unmet degree about (s-1)(1+eps), i.e. (1-o(1))W weeks.
+WEAK POINT: Not verified by hand on a listed instance. Single-week local search can still stall where greedy stalls, because earlier weeks were chosen with no look-ahead. Big-int popcounts in Python limit the number of chain steps on large instances.
+```python
+import random,time
+def solve(x):
+    g,s=x["g"],x["s"];n=g*s;W=(n-1)//(s-1);T=time.time()+1.85;random.seed(4)
+    pc=lambda v:bin(v).count("1");M=[1<<p for p in range(n)];wk=[]
+    while len(wk)<W and time.time()<T:
+        o=sorted(range(n),key=lambda p:(-pc(M[p]),random.random()))
+        G=[[] for _ in range(g)];gm=[0]*g;U=[]
+        for p in o:
+            for k in range(g):
+                if len(G[k])<s and not M[p]&gm[k]:G[k].append(p);gm[k]|=1<<p;break
+            else:U.append(p)
+        tb={};it=0
+        while U and time.time()<T:
+            it+=1;p=U.pop(random.randrange(len(U)));bv=9e9;bk=-1;bc=0
+            for k in range(g):
+                if tb.get(p*g+k,0)>it:continue
+                c=M[p]&gm[k];v=pc(c)+(len(G[k])>=s and not c)+random.random()
+                if v<bv:bv,bk,bc=v,k,c
+            if bk<0:U.append(p);continue
+            k=bk;ej=[r for r in G[k] if bc>>r&1]
+            if len(G[k])-len(ej)>=s:ej=[random.choice(G[k])]
+            for r in ej:
+                G[k].remove(r);gm[k]^=1<<r;U.append(r);tb[r*g+k]=it+5+random.randrange(10)
+            G[k].append(p);gm[k]|=1<<p
+        if U:break
+        wk.append(G)
+        for k in range(g):
+            for a in G[k]:M[a]|=gm[k]
+    return wk or [[list(range(i*s,i*s+s)) for i in range(g)]]
+```

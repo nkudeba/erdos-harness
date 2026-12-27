@@ -1,0 +1,374 @@
+=== IDEA
+MECHANISM: Restate a Goethals-Seidel Hadamard matrix of order 4t as four polynomials X_i(z) of degree < t with ±1 coefficients and sum_i |X_i(zeta)|^2 = 4t at every t-th root of unity. A Golay pair (A, B) of length g has |A(z)|^2 + |B(z)|^2 = 2g on the whole unit circle. So the four polynomials A(z) ± z^g and B(z) ± z^g, i.e. the sequences (A,+1), (A,-1), (B,+1), (B,-1), sum to 2(2g) + 4 = 4(g+1). This gives order 4(g+1) for g = 2^a or 10*2^a, and these orders are not q+1 or 2(q+1) for a prime q. Hand check: 260 = 4*(64+1), with 259 = 7*37 and 129 = 3*43, so Paley misses 260 but g = 64 = 2^6 works. 520 is 260 doubled.
+THEOREM: For every Golay number g (here 2^a and 10*2^a) there is a circulant Goethals-Seidel Hadamard matrix of order 4(g+1), and so one of order 2^e*4(g+1). New orders include 260, 520, 324, 1028, 2052 and 2564.
+WEAK POINT: The orders reached are very sparse: m = n/2^e/4 must be one more than a Golay number. It never reaches n/4 prime with n/4 - 1 not a Golay number (116, 156, 188, 268, 292). The length-26 seed is left out, so 4*(26*2^a+1) is also missed.
+```python
+def gs(xs):
+    m = len(xs[0])
+    tr = str.maketrans('01', '10')
+    S = [''.join('1' if v < 0 else '0' for v in x) for x in xs]
+    Y = [s[::-1] for s in S]
+    L = (((0, 0, 1), (1, 1, 1), (2, 1, 1), (3, 1, 1)),
+         ((1, 1, -1), (0, 0, 1), (3, 2, 1), (2, 2, -1)),
+         ((2, 1, -1), (3, 2, -1), (0, 0, 1), (1, 2, 1)),
+         ((3, 1, -1), (2, 2, 1), (1, 2, -1), (0, 0, 1)))
+    out = []
+    for blk in L:
+        for g in range(m):
+            parts = []
+            for k, ty, sg in blk:
+                s = S[k]
+                if ty == 0:
+                    r = s[m - g:] + s[:m - g]
+                elif ty == 1:
+                    r = Y[k][g:] + Y[k][:g]
+                else:
+                    q = (g + 1) % m
+                    r = s[q:] + s[:q]
+                parts.append(r if sg > 0 else r.translate(tr))
+            out.append(int(''.join(parts)[::-1], 2))
+    return out
+
+def solve(x):
+    n = x["n"]
+    if n < 8 or n % 4:
+        return None
+    def golay(g):
+        if g < 1:
+            return None
+        if g & (g - 1) == 0:
+            A, B, r = [1], [1], g
+        elif g % 10 == 0 and (g // 10) & (g // 10 - 1) == 0:
+            A = [1, 1, -1, 1, -1, 1, -1, -1, 1, 1]
+            B = [1, 1, -1, 1, 1, 1, 1, 1, -1, -1]
+            r = g // 10
+        else:
+            return None
+        while r > 1:
+            A, B = A + B, A + [-v for v in B]
+            r //= 2
+        return A, B
+    m, e, P = n, 0, None
+    while m % 4 == 0 and m >= 8:
+        P = golay(m // 4 - 1)
+        if P:
+            break
+        m //= 2
+        e += 1
+    if not P:
+        return None
+    A, B = P
+    rows = gs([A + [1], A + [-1], B + [1], B + [-1]])
+    N = m
+    for _ in range(e):
+        mk = (1 << N) - 1
+        rows = [r | r << N for r in rows] + [r | (r ^ mk) << N for r in rows]
+        N *= 2
+    return rows
+```
+
+=== IDEA
+MECHANISM: For a symmetric ±1 sequence of odd length w, each of the (w-1)/2 independent periodic-autocorrelation values is roughly N(0, w). So among the 2^(2(w-1)) quadruples, about 2^(2(w-1)) / (c w)^((w-1)/4) should have total autocorrelation zero, which is far more than 1 for small w (about 10^2 for w = 13). That makes a birthday collision certain. The random choice is replaced by an exhaustive meet-in-the-middle scan in a fixed order, keyed on the PAF vector packed into one integer. The Williamson matrices it returns feed the trivial T-sequences of length t <= 4 (the Baumert-Hall array) and then a Goethals-Seidel array. Hand check: 156 = 4*3*13, so t = 3 and w = 13 (Williamson matrices of order 13 exist; 64 candidates per matrix, at most 2080 pairs). 155 = 5*31 and 77 = 7*11, so prime Paley misses 156. The same rule gives 52 (t = 1, w = 13).
+THEOREM: If Williamson matrices of odd order w exist (all odd w <= 33 do) and t is in {1,2,3,4} with gcd(t,w) = 1, then there is a Hadamard matrix of order 2^e*4tw. The deterministic collision scan finds the Williamson matrices for every odd w <= 21.
+WEAK POINT: The scan is exponential in w, so it is capped at w <= 21. For large hidden n it only settles n = 2^e*4tw with tiny w, which is a vanishing fraction. Williamson matrices also do not exist for w = 35, 47, 53, 59, so 188 = 4*47 is out of reach in principle.
+```python
+from math import gcd
+
+def gs(xs):
+    m = len(xs[0])
+    tr = str.maketrans('01', '10')
+    S = [''.join('1' if v < 0 else '0' for v in x) for x in xs]
+    Y = [s[::-1] for s in S]
+    L = (((0, 0, 1), (1, 1, 1), (2, 1, 1), (3, 1, 1)),
+         ((1, 1, -1), (0, 0, 1), (3, 2, 1), (2, 2, -1)),
+         ((2, 1, -1), (3, 2, -1), (0, 0, 1), (1, 2, 1)),
+         ((3, 1, -1), (2, 2, 1), (1, 2, -1), (0, 0, 1)))
+    out = []
+    for blk in L:
+        for g in range(m):
+            parts = []
+            for k, ty, sg in blk:
+                s = S[k]
+                if ty == 0:
+                    r = s[m - g:] + s[:m - g]
+                elif ty == 1:
+                    r = Y[k][g:] + Y[k][:g]
+                else:
+                    q = (g + 1) % m
+                    r = s[q:] + s[:q]
+                parts.append(r if sg > 0 else r.translate(tr))
+            out.append(int(''.join(parts)[::-1], 2))
+    return out
+
+def will(w):
+    h = (w - 1) // 2
+    seqs, pk = [], []
+    for bits in range(1 << h):
+        a = [1] * w
+        for i in range(h):
+            if bits >> i & 1:
+                a[i + 1] = a[w - 1 - i] = -1
+        seqs.append(a)
+        pk.append(sum(sum(a[j] * a[(j + s) % w] for j in range(w)) << (10 * s)
+                      for s in range(1, h + 1)))
+    D = {}
+    K = len(seqs)
+    for i in range(K):
+        for j in range(i, K):
+            k = pk[i] + pk[j]
+            D.setdefault(k, (i, j))
+            if -k in D:
+                c, d = D[-k]
+                return seqs[i], seqs[j], seqs[c], seqs[d]
+    return None
+
+def solve(x):
+    n = x["n"]
+    if n < 4 or n % 4:
+        return None
+    m, e, W, t, w = n // 4, 0, None, 1, 1
+    while True:
+        for t in (1, 2, 3, 4):
+            w = m // t
+            if m % t == 0 and w % 2 == 1 and w <= 21 and gcd(t, w) == 1:
+                W = will(w)
+                if W:
+                    break
+        if W:
+            break
+        if m % 2:
+            return None
+        m //= 2
+        e += 1
+    T = (((0, 1), (1, 1), (2, 1), (3, 1)),
+         ((1, -1), (0, 1), (3, 1), (2, -1)),
+         ((2, -1), (3, -1), (0, 1), (1, 1)),
+         ((3, -1), (2, 1), (1, -1), (0, 1)))
+    M = t * w
+    xs = [[T[i][k % t][1] * W[T[i][k % t][0]][k % w] for k in range(M)] for i in range(4)]
+    rows = gs(xs)
+    N = 4 * M
+    for _ in range(e):
+        mk = (1 << N) - 1
+        rows = [r | r << N for r in rows] + [r | (r ^ mk) << N for r in rows]
+        N *= 2
+    return rows
+```
+
+=== IDEA
+MECHANISM: The known Paley method silently fixes the field degree at k = 1. Freeing it (q = p^k) keeps every identity the proof uses: QQ^T = qI - J, QJ = 0, and chi(-1) = (-1)^((q-1)/2). The quadratic character of GF(p^k) is read off a primitive polynomial, found by cycling powers of x until all q-1 nonzero residues appear. Rows of the Jacobsthal matrix are built digit-wise over (Z_p)^k. Hand check: 244 = 3^5 + 1, and 243 = 3 mod 4, so Paley I over GF(243) works (244 = 2(11^2 + 1) too). 243, 121 and 61 = 244/4 do not give a prime-q Paley order: 243 and 121 are not prime, and 2(61+1) = 124, not 244.
+THEOREM: For every odd prime power q, there is a Hadamard matrix of order q+1 if q = 3 mod 4 and of order 2(q+1) if q = 1 mod 4, and hence of these orders times any power of 2. New orders include 52, 100, 244, 340, 344, 1460 and more.
+WEAK POINT: Prime powers that are not primes are sparse (about sqrt(N) of them below N), so most large hidden orders are not of this form. It settles none of 116, 156, 188, 260, 268, 292 or 520.
+```python
+def pp(q):
+    if q < 3:
+        return None
+    p = 2
+    while p * p <= q and q % p:
+        p += 1
+    if q % p:
+        p = q
+    k = 0
+    while q % p == 0:
+        q //= p
+        k += 1
+    return (p, k) if q == 1 else None
+
+def chi(p, k):
+    q = p ** k
+    for c0 in range(q):
+        f = [c0 // p ** i % p for i in range(k)]
+        if f[0] == 0:
+            continue
+        a, lg = [1] + [0] * (k - 1), {}
+        for i in range(q - 1):
+            c = 0
+            for d in reversed(a):
+                c = c * p + d
+            if c in lg:
+                break
+            lg[c] = i
+            t = a[-1]
+            a = [0] + a[:-1]
+            if t:
+                a = [(a[j] - t * f[j]) % p for j in range(k)]
+        else:
+            s = [0] * q
+            for c, i in lg.items():
+                s[c] = 1 - 2 * (i % 2)
+            return s
+    return None
+
+def paley(n):
+    for q, ty in ((n - 1, 1), (n // 2 - 1, 2)):
+        if ty == 2 and n % 8 != 4:
+            continue
+        r = pp(q)
+        if not r:
+            continue
+        p, k = r
+        s = chi(p, k)
+        ch = ['1' if v < 0 else '0' for v in s]
+        def dr(a):
+            L, w = [0], 1
+            for j in range(k):
+                aj = a // w % p
+                L = [l + (aj - d) % p * w for d in range(p) for l in L]
+                w *= p
+            return L
+        if ty == 1:
+            return [0] + [int(('1' + ''.join(ch[c] for c in dr(a)))[::-1], 2) for a in range(q)]
+        m0 = {1: '00', -1: '11', 0: '01'}
+        m1 = {1: '01', -1: '10', 0: '11'}
+        C = [[0] + [1] * q] + [[1] + [s[c] for c in dr(a)] for a in range(q)]
+        return [int(''.join(mp[v] for v in cr)[::-1], 2) for cr in C for mp in (m0, m1)]
+    return None
+
+def solve(x):
+    n = x["n"]
+    if n < 4 or n % 4:
+        return None
+    m, e = n, 0
+    while m % 4 == 0:
+        R = paley(m)
+        if R:
+            break
+        m //= 2
+        e += 1
+    else:
+        return None
+    for _ in range(e):
+        k = (1 << m) - 1
+        R = [r | r << m for r in R] + [r | (r ^ k) << m for r in R]
+        m *= 2
+    return R
+```
+
+=== IDEA
+MECHANISM: A descent on the order. One step splits n = 8ab into the two smaller orders 4a and 4b. The Agaian/Craigen-Seberry-Zhang product rebuilds n: split H1 (order 4a) into row halves P and Q, set X = (P+Q)/2 and Y = (P-Q)/2 (disjoint supports, XX^T = YY^T = 2aI, XY^T = 0), split H2 (order 4b) into column halves R and S, and output X(x)R + Y(x)S, which has K K^T = 2a(RR^T + SS^T) = 8ab I. The orders strictly decrease, so the descent stops at Paley leaves (prime powers allowed), Sylvester leaves, or halvings, and a cheap memoised feasibility pass picks the path before any matrix is built. Hand check: 520 = 8*5*13 descends to (20, 52), with 20 = 19+1 (Paley I) and 52 = 2(5^2+1) (Paley II). Paley plus doubling misses 520: 519 = 3*173, 259 = 7*37, 129 = 3*43.
+THEOREM: Hadamard orders are closed under (4a, 4b) -> 8ab. Hence every n whose descent tree of 8ab-splits and halvings ends in orders q+1 or 2(q+1) for prime powers q, or in 1 or 2, is a Hadamard order.
+WEAK POINT: A split only ever produces multiples of 8, so it cannot help n = 4 mod 8 (116, 156, 188, 244 by itself, 260, 268, 292). Most of the 8ab orders it finds are already Paley-plus-doubling orders, so its new hits beyond the prime-power leaves are few (520 is one).
+```python
+from functools import lru_cache
+
+def pp(q):
+    if q < 3:
+        return None
+    p = 2
+    while p * p <= q and q % p:
+        p += 1
+    if q % p:
+        p = q
+    k = 0
+    while q % p == 0:
+        q //= p
+        k += 1
+    return (p, k) if q == 1 else None
+
+def chi(p, k):
+    q = p ** k
+    for c0 in range(q):
+        f = [c0 // p ** i % p for i in range(k)]
+        if f[0] == 0:
+            continue
+        a, lg = [1] + [0] * (k - 1), {}
+        for i in range(q - 1):
+            c = 0
+            for d in reversed(a):
+                c = c * p + d
+            if c in lg:
+                break
+            lg[c] = i
+            t = a[-1]
+            a = [0] + a[:-1]
+            if t:
+                a = [(a[j] - t * f[j]) % p for j in range(k)]
+        else:
+            s = [0] * q
+            for c, i in lg.items():
+                s[c] = 1 - 2 * (i % 2)
+            return s
+    return None
+
+def paley(n):
+    for q, ty in ((n - 1, 1), (n // 2 - 1, 2)):
+        if ty == 2 and n % 8 != 4:
+            continue
+        r = pp(q)
+        if not r:
+            continue
+        p, k = r
+        s = chi(p, k)
+        ch = ['1' if v < 0 else '0' for v in s]
+        def dr(a):
+            L, w = [0], 1
+            for j in range(k):
+                aj = a // w % p
+                L = [l + (aj - d) % p * w for d in range(p) for l in L]
+                w *= p
+            return L
+        if ty == 1:
+            return [0] + [int(('1' + ''.join(ch[c] for c in dr(a)))[::-1], 2) for a in range(q)]
+        m0 = {1: '00', -1: '11', 0: '01'}
+        m1 = {1: '01', -1: '10', 0: '11'}
+        C = [[0] + [1] * q] + [[1] + [s[c] for c in dr(a)] for a in range(q)]
+        return [int(''.join(mp[v] for v in cr)[::-1], 2) for cr in C for mp in (m0, m1)]
+    return None
+
+def mult(M, Q):
+    n1, n2 = len(M), len(Q)
+    h1, h2 = n1 // 2, n2 // 2
+    mk = (1 << h2) - 1
+    lo = [r & mk for r in Q]
+    hi = [r >> h2 for r in Q]
+    out = []
+    for i in range(h1):
+        p, q = M[i], M[i + h1]
+        sp = [((p >> j & 1) != (q >> j & 1), p >> j & 1, j * h2) for j in range(n1)]
+        for k in range(n2):
+            row = 0
+            for uh, fl, sh in sp:
+                b = hi[k] if uh else lo[k]
+                if fl:
+                    b ^= mk
+                row |= b << sh
+            out.append(row)
+    return out
+
+@lru_cache(None)
+def plan(n):
+    if n in (1, 2):
+        return ('b',)
+    if n % 4:
+        return None
+    if pp(n - 1) or (n % 8 == 4 and pp(n // 2 - 1)):
+        return ('p',)
+    if plan(n // 2):
+        return ('d',)
+    if n % 8 == 0:
+        c, a = n // 8, 1
+        while a * a <= c:
+            if c % a == 0 and plan(4 * a) and plan(4 * (c // a)):
+                return ('m', 4 * a, 4 * (c // a))
+            a += 1
+    return None
+
+def build(n):
+    pl = plan(n)
+    if pl[0] == 'b':
+        return [0] if n == 1 else [0, 2]
+    if pl[0] == 'p':
+        return paley(n)
+    if pl[0] == 'd':
+        h = build(n // 2)
+        N = n // 2
+        mk = (1 << N) - 1
+        return [r | r << N for r in h] + [r | (r ^ mk) << N for r in h]
+    return mult(build(pl[1]), build(pl[2]))
+
+def solve(x):
+    n = x["n"]
+    if n < 4 or n % 4 or not plan(n):
+        return None
+    return build(n)
+```

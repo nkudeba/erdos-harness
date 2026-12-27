@@ -1,0 +1,366 @@
+=== IDEA
+MECHANISM: Leftovers: the unsettled instances are the larger ones, where swap search stalls with m≈12-80 holes; at that point every single swap that fills a hole breaks a unique difference, and the slack sits in the duplicated edges. In a random tree (n/e leaves) about 0.7m of those duplicated edges hang on leaves, and a leaf carries one edge, so a cyclic relabelling of k leaves touches exactly k edges. Leaf ejection chain: move a leaf onto the partner label of a hole (parent label ± hole), hand its old label to the displaced leaf, repeat up to 12 times, and keep the best prefix. This stops on a leaf whose difference is duplicated, and it passes through temporarily worse middle states that monotone swap search never accepts.
+THEOREM: Every tree with at least n/4 leaves (so almost every tree) is graceful: from any labelling with a hole, some leaf ejection chain of length <= 12, interleaved with hole-targeted swaps, raises the number of distinct differences.
+WEAK POINT: A large-difference hole k can only be filled by a leaf whose parent label q is extreme (q±k must stay in 0..n-1), so chains rarely start on those holes and the plain targeted swaps (pair (i,i+k) sampled uniformly) must do that work. Trees with few leaves get nothing. I did not check it by hand on the listed instances: their edge lists are cut off in the brief.
+```python
+import random,time
+def solve(x):
+ T=time.time()+1.7;n=x["n"];R=random.random;C=random.choice;rr=random.randrange
+ A=[[] for _ in range(n)]
+ for u,v in x["edges"]:A[u].append(v);A[v].append(u)
+ def B(s):
+  d=[-1]*n;d[s]=0;o=[s];p=[-1]*n
+  for u in o:
+   for w in A[u]:
+    if d[w]<0:d[w]=d[u]+1;p[w]=u;o.append(w)
+  return d,o,p
+ d,o,p=B(0);d,o,p=B(o[-1]);c=o[-1]
+ for _ in range(d[c]//2):c=p[c]
+ d,o,p=B(c);L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ P=[0]*n
+ for v in range(n):P[L[v]]=v
+ K=[0]*n
+ for u,v in x["edges"]:K[abs(L[u]-L[v])]+=1
+ M=[k for k in range(1,n) if K[k]==0]
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for w in A[a]:
+   if w!=b:
+    o=abs(X-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  for w in A[b]:
+   if w!=a:
+    o=abs(Y-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for w in A[a]:
+   if w!=b:
+    o=abs(Y-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  for w in A[b]:
+   if w!=a:
+    o=abs(X-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=H()
+  if not k:return 0
+  i=rr(n-k)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  l=L[u];W=[w for w in A[u] if K[abs(l-L[w])]>1]
+  w=C(W or A[u]);v=P[t];g=mv(w,v)
+  if g<0:mv(w,v);g=0
+  return g
+ lf=[len(a)==1 for a in A];F=[v for v in range(n) if lf[v]];Q=[a[0] for a in A]
+ def ch():
+  for _ in range(12):
+   c=C(F)
+   if K[abs(L[c]-L[Q[c]])]>1:break
+  S=[];g=0;bg=-9;bl=0;U={c}
+  for _ in range(12):
+   q=L[Q[c]];b=None;bs=0
+   for _ in range(10):
+    k=H()
+    if not k:break
+    for t in(q+k,q-k):
+     if 0<=t<n:
+      h=P[t]
+      if lf[h]and h not in U:
+       s=2+(K[abs(t-L[Q[h]])]>1)
+       if s>bs:bs=s;b=h
+    if bs>2:break
+   if b is None:break
+   g+=mv(c,b);S.append((c,b));U.add(b);c=b
+   if g>bg:bg=g;bl=len(S)
+   if g>0:break
+  if bg<0 or bg==0 and R()<.7:bg=0;bl=0
+  for a,b in reversed(S[bl:]):mv(a,b)
+  return bg
+ D=n-1-len(M);it=0
+ while D<n-1:
+  it+=1
+  if it&63==0:
+   if time.time()>T:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n) if K[k]==0]
+  D+=ch() if F and R()<.4 else tm()
+ return L
+```
+
+=== IDEA
+MECHANISM: Representation theory of Z_N, N=2n-1: a labelling is graceful iff its edge-difference polynomial P_L(z)=sum over edges of z^(L(u)-L(v))+z^(L(v)-L(u)) equals -1 at every nontrivial N-th root of unity. Parseval turns the distance from that flat spectrum into the exact quadratic energy sum_d c_d^2 - (n-1). Unlike the distinct count, it tells triples from doubles and doubles from singles, so it has a slope where swap search sees a plateau. Simulated annealing on this energy (targeted hole-filling proposals plus small label-shift swaps, temperature 1.0 -> 0.15 over the time budget) accepts the uphill moves that hill climbing refuses.
+THEOREM: L is graceful iff P_L(w) = -1 for all w with w^(2n-1)=1, w!=1, and sum over w!=1 of |P_L(w)+1|^2 = 2(2n-1)(sum_d c_d^2 - (n-1)); if annealing on this energy always reaches 0, every tree is graceful.
+WEAK POINT: The temperature schedule is untuned. At n >= 1500, Python allows only ~10^5 moves in the budget, so annealing may not cool far enough and can end worse than plain hill climbing; the program returns the best labelling it saw. Not checked by hand on the listed instances: their edge lists are cut off in the brief.
+```python
+import random,time,math
+def solve(x):
+ t0=time.time();n=x["n"];R=random.random;C=random.choice;rr=random.randrange;ex=math.exp
+ A=[[] for _ in range(n)]
+ for u,v in x["edges"]:A[u].append(v);A[v].append(u)
+ def B(s):
+  d=[-1]*n;d[s]=0;o=[s];p=[-1]*n
+  for u in o:
+   for w in A[u]:
+    if d[w]<0:d[w]=d[u]+1;p[w]=u;o.append(w)
+  return d,o,p
+ d,o,p=B(0);d,o,p=B(o[-1]);c=o[-1]
+ for _ in range(d[c]//2):c=p[c]
+ d,o,p=B(c);L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ P=[0]*n
+ for v in range(n):P[L[v]]=v
+ K=[0]*n
+ for u,v in x["edges"]:K[abs(L[u]-L[v])]+=1
+ M=[k for k in range(1,n) if K[k]==0];Z=[0]
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0;q=0
+  for w in A[a]:
+   if w!=b:
+    o=abs(X-L[w]);k=K[o];K[o]=k-1;q+=1-2*k
+    if k==1:g-=1;M.append(o)
+  for w in A[b]:
+   if w!=a:
+    o=abs(Y-L[w]);k=K[o];K[o]=k-1;q+=1-2*k
+    if k==1:g-=1;M.append(o)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for w in A[a]:
+   if w!=b:
+    o=abs(Y-L[w]);k=K[o];K[o]=k+1;q+=2*k+1
+    if k==0:g+=1
+  for w in A[b]:
+   if w!=a:
+    o=abs(X-L[w]);k=K[o];K[o]=k+1;q+=2*k+1
+    if k==0:g+=1
+  Z[0]=g;return q
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ D=n-1-len(M);bD=D;bL=L[:];it=0;T0=1.;T1=.15;tp=T0
+ while D<n-1:
+  it+=1
+  if it&255==0:
+   e=(time.time()-t0)/1.75
+   if e>1:break
+   tp=T0*(T1/T0)**e
+   if len(M)>4*n:M[:]=[k for k in range(1,n) if K[k]==0]
+  if R()<.85:
+   k=H()
+   if not k:break
+   i=rr(n-k)
+   if R()<.5:u=P[i];t=i+k
+   else:u=P[i+k];t=i
+   l=L[u];W=[w for w in A[u] if K[abs(l-L[w])]>1];a=C(W or A[u]);b=P[t]
+  else:l=rr(n-1);a=P[l];b=P[min(n-1,l+1+rr(3))]
+  q=mv(a,b)
+  if q<=0 or R()<ex(-q/tp):D+=Z[0]
+  else:mv(a,b)
+  if D>bD:bD=D;bL=L[:]
+ return L if D==n-1 else bL
+```
+
+=== IDEA
+MECHANISM: Least counterexample T (all smaller trees graceful). (a) For every leaf l, no graceful labelling of T-l puts l's parent at 0 or n-2, since otherwise l <- n-1 (after complementing) extends it. (b) In any graceful labelling, the edges with differences n-1..n-k join only the 2k extreme labels [0,k) U [n-k,n), so T must block every top-down growth in which difference d is realised by giving a new vertex the free partner a±d of an already labelled vertex a. The construction does exactly that growth: largest d first, the holder must still have an unlabelled neighbour, and every incidental difference must be new. The scarce large differences (only n-d label pairs realise d) are therefore placed by construction. The greedy only skips a d once free labels thin out, i.e. at small d, where n-d label pairs realise d. Those are the cheapest holes for the hole-targeted swap repair that follows, the reverse of swap search's difficulty profile.
+THEOREM: Every tree has a top-down graceful labelling: listing the edges by decreasing difference, each new edge attaches one new vertex to the vertices already labelled, and that vertex takes the free partner label of its neighbour (outside-in caterpillar labellings are the special case).
+WEAK POINT: The greedy may stall at mid-range d if the frontier vertices (labelled, with unlabelled neighbours) hold the wrong labels, and the fill step then creates many collisions for a plain hill-climbing repair. The candidate score (prefer new vertices with many unlabelled neighbours) is a guess. Not checked by hand on the listed instances: their edge lists are cut off in the brief.
+```python
+import random,time
+def solve(x):
+ T=time.time();n=x["n"];R=random.random;C=random.choice;rr=random.randrange;sm=random.sample
+ A=[[] for _ in range(n)]
+ for u,v in x["edges"]:A[u].append(v);A[v].append(u)
+ L=[-1]*n;U=[-1]*n;K=[0]*n;un=[len(a) for a in A];fr=list(range(n));fi=list(range(n))
+ def st(v,l):
+  L[v]=l;U[l]=v;j=fi[l];z=fr[-1];fr[j]=z;fi[z]=j;fr.pop()
+  for w in A[v]:
+   un[w]-=1
+   if L[w]>=0:K[abs(l-L[w])]+=1
+ def ok(v,f):
+  s=set()
+  for w in A[v]:
+   if L[w]>=0:
+    e=abs(f-L[w])
+    if K[e]or e in s:return 0
+    s.add(e)
+  return 1
+ g=lambda v:len(A[v]);u0=max(range(n),key=g);st(u0,0);st(max(A[u0],key=g),n-1)
+ for d in range(n-2,0,-1):
+  if not fr or time.time()>T+.7:break
+  if K[d]:continue
+  m=len(fr)
+  if m<n-d:G=[(f,a)for f in sm(fr,min(m,120))for a in(f-d,f+d)if 0<=a<n and U[a]>=0]
+  else:G=[(i,i+d)if U[i]<0 else(i+d,i)for i in sm(range(n-d),min(n-d,120))if(U[i]<0)!=(U[i+d]<0)]
+  bs=-1
+  for f,a in G[:15]:
+   h=U[a]
+   if un[h]:
+    for v in A[h]:
+     if L[v]<0 and ok(v,f):
+      s=un[v]+R()
+      if s>bs:bs=s;bv=v;bf=f
+  if bs>=0:st(bv,bf)
+ o=[u0];sn=[0]*n;sn[u0]=1
+ for u in o:
+  for w in A[u]:
+   if not sn[w]:sn[w]=1;o.append(w)
+ for v in o:
+  if L[v]<0:
+   bs=-99;q=25 if time.time()<T+1.3 else 1
+   for f in sm(fr,min(len(fr),q)):
+    s=set();c=0
+    for w in A[v]:
+     if L[w]>=0:e=abs(f-L[w]);c+=1 if K[e]==0 and e not in s else-1;s.add(e)
+    if c>bs:bs=c;bf=f
+   st(v,bf)
+ P=[0]*n
+ for v in range(n):P[L[v]]=v
+ M=[k for k in range(1,n) if K[k]==0]
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0
+  for w in A[a]:
+   if w!=b:
+    o=abs(X-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  for w in A[b]:
+   if w!=a:
+    o=abs(Y-L[w]);K[o]-=1
+    if K[o]==0:g-=1;M.append(o)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for w in A[a]:
+   if w!=b:
+    o=abs(Y-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  for w in A[b]:
+   if w!=a:
+    o=abs(X-L[w])
+    if K[o]==0:g+=1
+    K[o]+=1
+  return g
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ def tm():
+  k=H()
+  if not k:return 0
+  i=rr(n-k)
+  if R()<.5:u=P[i];t=i+k
+  else:u=P[i+k];t=i
+  l=L[u];W=[w for w in A[u] if K[abs(l-L[w])]>1]
+  w=C(W or A[u]);v=P[t];g=mv(w,v)
+  if g<0:mv(w,v);g=0
+  return g
+ D=n-1-len(M);it=0
+ while D<n-1:
+  it+=1
+  if it&255==0:
+   if time.time()>T+1.75:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n) if K[k]==0]
+  D+=tm()
+ return L
+```
+
+=== IDEA
+MECHANISM: Lagrangian duality on the constraints "difference d is realised". The dual object is a price lambda_d on each difference, started at the explicit rule lambda_d = 1 + max(0, ln(n/(2(n-d)))): minus the log of d's expected count 2(n-d)/n under the uniform fractional labelling x_{v,l}=1/n, so scarce large differences cost more. Whenever 60 moves pass without a priced improvement, every current hole's price rises by 1 (dual ascent, i.e. breakout). The primal search minimises total priced holes with hole-targeted swaps, holes chosen by price. A difference that keeps going missing becomes expensive enough to be bought back at the cost of cheap ones, which breaks the plateaus that sideways swap search wanders on.
+THEOREM: Discrete saddle-point theorem (Wah-Shang): (L, lambda) with lambda > 0 is a saddle point of sum_d lambda_d*[d missing in L] iff L has no missing difference, i.e. L is graceful; if dual ascent from the scarcity prices always reaches a saddle point, every tree is graceful.
+WEAK POINT: Prices grow without decay, so the search can cycle, trading the same few holes back and forth, and the stall threshold 60 is arbitrary. The priced objective can lower the plain distinct count, so the program returns the best labelling seen, which may be the one from before the breakouts. Not checked by hand on the listed instances: their edge lists are cut off in the brief.
+```python
+import random,time,math
+def solve(x):
+ T=time.time()+1.75;n=x["n"];R=random.random;C=random.choice;rr=random.randrange
+ A=[[] for _ in range(n)]
+ for u,v in x["edges"]:A[u].append(v);A[v].append(u)
+ def B(s):
+  d=[-1]*n;d[s]=0;o=[s];p=[-1]*n
+  for u in o:
+   for w in A[u]:
+    if d[w]<0:d[w]=d[u]+1;p[w]=u;o.append(w)
+  return d,o,p
+ d,o,p=B(0);d,o,p=B(o[-1]);c=o[-1]
+ for _ in range(d[c]//2):c=p[c]
+ d,o,p=B(c);L=[0]*n;lo=0;hi=n-1
+ for v in o:
+  if d[v]%2:L[v]=hi;hi-=1
+  else:L[v]=lo;lo+=1
+ P=[0]*n
+ for v in range(n):P[L[v]]=v
+ K=[0]*n
+ for u,v in x["edges"]:K[abs(L[u]-L[v])]+=1
+ M=[k for k in range(1,n) if K[k]==0];Z=[0]
+ Wt=[0.]+[1+max(0.,math.log(n/(2.*(n-k)))) for k in range(1,n)]
+ def mv(a,b):
+  X=L[a];Y=L[b];g=0;q=0.
+  for w in A[a]:
+   if w!=b:
+    o=abs(X-L[w]);K[o]-=1
+    if K[o]==0:g-=1;q-=Wt[o];M.append(o)
+  for w in A[b]:
+   if w!=a:
+    o=abs(Y-L[w]);K[o]-=1
+    if K[o]==0:g-=1;q-=Wt[o];M.append(o)
+  L[a]=Y;L[b]=X;P[X]=b;P[Y]=a
+  for w in A[a]:
+   if w!=b:
+    o=abs(Y-L[w])
+    if K[o]==0:g+=1;q+=Wt[o]
+    K[o]+=1
+  for w in A[b]:
+   if w!=a:
+    o=abs(X-L[w])
+    if K[o]==0:g+=1;q+=Wt[o]
+    K[o]+=1
+  Z[0]=g;return q
+ def H():
+  while M:
+   i=rr(len(M));k=M[i]
+   if K[k]==0:return k
+   M[i]=M[-1];M.pop()
+  return 0
+ D=n-1-len(M);bD=D;bL=L[:];it=0;s=0
+ while D<n-1:
+  it+=1
+  if it&255==0:
+   if time.time()>T:break
+   if len(M)>4*n:M[:]=[k for k in range(1,n) if K[k]==0]
+  k=H();j=H()
+  if Wt[j]>Wt[k]:k=j
+  if not k:break
+  if R()<.9:
+   i=rr(n-k)
+   if R()<.5:u=P[i];t=i+k
+   else:u=P[i+k];t=i
+   l=L[u];V=[w for w in A[u] if K[abs(l-L[w])]>1];a=C(V or A[u]);b=P[t]
+  else:
+   a=rr(n);b=rr(n)
+   if a==b:continue
+  q=mv(a,b)
+  if q>-1e-9:
+   D+=Z[0]
+   if q>1e-9:s=0
+   else:s+=1
+  else:mv(a,b);s+=1
+  if s>60:
+   s=0
+   for k in range(1,n):
+    if K[k]==0:Wt[k]+=1
+  if D>bD:bD=D;bL=L[:]
+ return L if D==n-1 else bL
+```

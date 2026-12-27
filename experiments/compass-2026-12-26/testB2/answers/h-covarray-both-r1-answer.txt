@@ -1,0 +1,269 @@
+=== IDEA
+MECHANISM: The unsettled k sit just past a threshold (q+1)^m of the OA-only product (19>16, 39>16, 96>64, 23 needs 5x5 but pays for no constant-row saving), so the recursion wastes a whole OA factor. Fix: run a DP over products of *mixed* factors (OA(q^2,q+1,q) with 1 constant row, OA(q^2,q,q) whose parallel class gives q constant rows, an infinity-circulant CA((v-1)n+1;2,n,v), a GF(v-1) "diagonal" CA((v-1)(v-2+n)+1;2,n,v)), and drop the constant rows of every non-first factor. With g = N - c this cost is additive, so f(k) = min N_1 + g(ceil(k/k_1)). Then delete any redundant rows greedily. Hand check: k=19,v=3: OA(9,4,3) x circ CA(11;2,5,3) (h(u)=[u==1]; its all-infinity row is dropped) gives 9+10=19 rows < 21 (mark 0.437 vs 0.377). k=39,v=3: OA(9,4,3) x OA(9,4,3) x OA(9,3,3) gives 9+8+6=23 < 26 (0.348 vs 0.290). k=96,v=3: 9+6+6+6=27 on 108 columns < 30 (0.293 vs 0.251). k=23,v=4: 16+15=31 < 32 (0.480 vs 0.460). k=26,v=6: diag CA(41;2,4,6) x OA(49,7,7) fused gives 41+42=83 < 85 (0.377 vs 0.365).
+THEOREM: If CA(N_i;2,k_i,v) has c_i constant rows, then CAN(2, prod k_i, v) <= N_1 + sum_{i>=2}(N_i - c_i). In particular CAN(2, 4*3^m, 3) <= 9+6m, and CAN(2, 4k', v) <= (v-1)(v+2)+1 + CAN'(k') for v-1 a prime power.
+WEAK POINT: When v+1 or v is not a prime power and k is about v+2..2v (v=7, k=28; v=4, k=11), every factor costs about v^2 and it only ties. The circulant h is found by random search, which may fail for large v.
+```python
+import math,random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ n=round(math.log(q,p))
+ D=lambda a:[a//p**i%p for i in range(n)]
+ E=lambda d:sum(c*p**i for i,c in enumerate(d))
+ A=[[E([(x+y)%p for x,y in zip(D(a),D(b))])for b in range(q)]for a in range(q)]
+ for f in range(q):
+  F=D(f)
+  def m(a,b):
+   r=[0]*2*n
+   for i,x in enumerate(D(a)):
+    for j,y in enumerate(D(b)):r[i+j]+=x*y
+   for i in range(2*n-1,n-1,-1):
+    c=r[i];r[i]=0
+    for j in range(n):r[i-n+j]-=c*F[j]
+   return E([x%p for x in r[:n]])
+  M=[[m(a,b)for b in range(q)]for a in range(q)]
+  if all(1 in M[a]for a in range(1,q)):return A,M
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;t=time.time();F={}
+ for q in[q for q in range(v,2*v+3)if pp(q)][:2]:
+  A,M=gf(q);R=[[A[a][M[m][b]]%v for m in range(q)]+[b%v]for a in range(q)for b in range(q)]
+  F['o',q]=R;F['z',q]=[r[:q]for r in R]
+ F['t']=[[a,b]for a in range(v)for b in range(v)]
+ rg=random.Random(7)
+ for n in range(g+2,3*v+4):
+  for _ in range(1 if g==2 else 3000):
+   if time.time()-t>.7:break
+   h=[0]+[int(u==1)if g==2 else rg.randrange(g)for u in range(1,n)]
+   if all(len({(h[(u+d)%n]-h[u])%g for u in range(1,n)if(u+d)%n})==g for d in range(1,n)):
+    F['c',n]=[[g if c==r else(h[(c-r)%n]+s)%g for c in range(n)]for r in range(n)for s in range(g)]+[[g]*n];break
+ if g>2 and pp(g):
+  A,M=gf(g)
+  for n in range(3,g+1):F['d',n]=[[A[M[c][e]][s]for c in range(n)]for e in range(1,g)for s in range(g)]+[[g if c==r else s for c in range(n)]for r in range(n)for s in range(g)]+[[g]*n]
+ K=list(F);lib=[(len(F[y][0]),len(F[y]),sum(len(set(r))<2 for r in F[y]))for y in K]
+ @lru_cache(None)
+ def G(n,f=0):return min(((N if f else N-c)+(0 if kc>=n else G(-(-n//kc))[0]),i)for i,(kc,N,c)in enumerate(lib))
+ def B(n,f=0):
+  i=G(n,f)[1];kc=lib[i][0];R=F[K[i]]
+  if kc>=n:return R
+  S=[b for b in B(-(-n//kc))if len(set(b))>1];m=len(S[0])
+  return[[a[i]for i in range(kc)for j in range(m)]for a in R]+[[b[j]for i in range(kc)for j in range(m)]for b in S]
+ C=[list(r)for r in dict.fromkeys(tuple(r[:k])for r in B(k,1))]
+ vv=v*v
+ if len(C)*k*k<3e6 and k*k*vv<4e6:
+  P=[(i,j,(i*k+j)*vv)for i in range(k)for j in range(i+1,k)]
+  I=[[o+r[i]*v+r[j]for i,j,o in P]for r in C];ct=[0]*(k*k*vv)
+  for s in I:
+   for o in s:ct[o]+=1
+  O=[]
+  for r,s in sorted(zip(C,I),key=lambda z:sum(ct[o]<2 for o in z[1])):
+   if all(ct[o]>1 for o in s):
+    for o in s:ct[o]-=1
+   else:O.append(r)
+  C=O
+ return C
+```
+=== IDEA
+MECHANISM: Cyclotomy. Use symbols GF-index classes Z_g plus a fixed point inf, with g=v-1, and a prime power Q = 1 mod g. The starter is the Q x Q circulant over (GF(Q),+): entry(r,c) = inf if c=r, else ind(c-r) mod g, where ind is the discrete log. Develop it by adding s in Z_g and add one all-inf row. For columns i,j the differences ind(j-r)-ind(i-r) = ind(1+w) over w in GF(Q)* minus {-1} run through ind of GF(Q) minus {0,1}, i.e. {1..Q-2} mod g, which is all of Z_g. So CAN(2,Q,v) <= (v-1)Q+1, linear in k, with no search. This fills the gap q+1 < k <= ~2q where products pay about 2q^2, which is exactly where non-prime-power v lose. Hand check: k=10, v=6: g=5, Q=11 gives 5*11+1 = 56 < 59 (mark 0.605 vs 0.566). Also used as a product factor (constant all-inf row dropped) and against OA(q^2,q,q).
+THEOREM: For every prime power Q with (v-1) | (Q-1) and Q >= v+1, CAN(2,Q,v) <= (v-1)Q+1. Hence CAN(2,k,v) <= (v-1)(k+o(k))+1 for every v, by Linnik/Dirichlet on primes = 1 mod (v-1).
+WEAK POINT: It is linear in k, so it is useless once k >> v (v=3 instances, k=26 with v=6), and it only wins when no prime power lies in [v, k-1].
+```python
+import math
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ n=round(math.log(q,p))
+ D=lambda a:[a//p**i%p for i in range(n)]
+ E=lambda d:sum(c*p**i for i,c in enumerate(d))
+ A=[[E([(x+y)%p for x,y in zip(D(a),D(b))])for b in range(q)]for a in range(q)]
+ for f in range(q):
+  F=D(f)
+  def m(a,b):
+   r=[0]*2*n
+   for i,x in enumerate(D(a)):
+    for j,y in enumerate(D(b)):r[i+j]+=x*y
+   for i in range(2*n-1,n-1,-1):
+    c=r[i];r[i]=0
+    for j in range(n):r[i-n+j]-=c*F[j]
+   return E([x%p for x in r[:n]])
+  M=[[m(a,b)for b in range(q)]for a in range(q)]
+  if all(1 in M[a]for a in range(1,q)):return A,M
+def cy(Q,g,n):
+ if all(Q%d for d in range(2,int(Q**.5)+1)):s=lambda c,r:(c-r)%Q;u=lambda a,b:a*b%Q
+ else:A,M=gf(Q);ng=[A[x].index(0)for x in range(Q)];s=lambda c,r:A[c][ng[r]];u=lambda a,b:M[a][b]
+ for w in range(1,Q):
+  L=[1]
+  for _ in range(Q-2):L.append(u(L[-1],w))
+  if len(set(L))==Q-1:break
+ I={e:i for i,e in enumerate(L)}
+ return[[g if c==r else(I[s(c,r)]+t)%g for c in range(n)]for r in range(Q)for t in range(g)]+[[g]*n]
+def P(R,S):
+ S=[b for b in S if len(set(b))>1];a,m=len(R[0]),len(S[0])
+ return[[r[i]for i in range(a)for j in range(m)]for r in R]+[[b[j]for i in range(a)for j in range(m)]for b in S]
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1
+ if g<1:return None
+ def Qf(n):
+  Q=max(n,g+2)
+  while not(pp(Q)and(Q-1)%g<1 and(Q<300 or all(Q%d for d in range(2,int(Q**.5)+1)))):Q+=1
+  return Q
+ q=next(q for q in range(v,3*v)if pp(q));A,M=gf(q)
+ R=[[A[a][M[m][b]]%v for m in range(q)]+[b%v]for a in range(q)for b in range(q)]
+ n1,n2=max(2,-(-k//q)),max(2,-(-k//(q+1)))
+ c=[(g*Qf(k)+1,lambda:cy(Qf(k),g,k)),(g*Qf(n1)+1+q*q-q,lambda:P(cy(Qf(n1),g,n1),[r[:q]for r in R])),(q*q+g*Qf(n2),lambda:P(R,cy(Qf(n2),g,n2)))]
+ C=min(c,key=lambda z:z[0])[1]()
+ C=[list(r)for r in dict.fromkeys(tuple(r[:k])for r in C)]
+ vv=v*v
+ if len(C)*k*k<3e6 and k*k*vv<4e6:
+  Pp=[(i,j,(i*k+j)*vv)for i in range(k)for j in range(i+1,k)]
+  I=[[o+r[i]*v+r[j]for i,j,o in Pp]for r in C];ct=[0]*(k*k*vv)
+  for s in I:
+   for o in s:ct[o]+=1
+  O=[]
+  for r,s in sorted(zip(C,I),key=lambda z:sum(ct[o]<2 for o in z[1])):
+   if all(ct[o]>1 for o in s):
+    for o in s:ct[o]-=1
+   else:O.append(r)
+  C=O
+ return C
+```
+=== IDEA
+MECHANISM: Suppose no N-row array exists, and take the least counterexample. Averaging a CA over the symbol group Z_{v-1} (fixing one symbol inf) costs nothing in the counting bound, because every orbit of ordered pairs, {(x,x+d)}, {(x,inf)}, {(inf,y)}, {(inf,inf)}, needs only one representative. So the least counterexample must already fail in the invariant class: N = (v-1)b+1 with a b x k starter in which every column pair has all g differences on rows where both entries are finite, plus one row each with (finite, inf) and (inf, finite). That is a SAT instance smaller by a factor v-1. Each obstruction becomes a clause: cell exactly-one, a difference witness, inf separation, plus row/column translation normalisation. Binary-search b in [v+2, k+1] with pysat under a conflict budget. Hand check: k=10, v=6: b=11 is satisfiable (the cyclotomic starter of idea 2 truncated to 10 columns is a model) and b=10 likely is too (infinity-circulant). So the search ends at N <= 5*11+1 = 56 < 59, possibly 51 or 46.
+THEOREM: Conjecture: for k <= 3v, the Z_{v-1}-invariant covering array number is at most CAN(2,k,v)+v-2, so the invariant SAT optimum settles every small instance to within one orbit.
+WEAK POINT: The encoding is O(b k^2 v^2) clauses, so for k around 100 it cannot even be built in 2 s. A tight b may be neither proved nor found within the budget, in which case it returns None.
+```python
+import time
+from pysat.solvers import Solver
+def solve(x):
+ k,v=x["k"],x["v"];g=v-1;t=time.time()
+ if g<1:return None
+ def run(b):
+  X=lambda r,c,a:1+(r*k+c)*v+a
+  cl=[];n=[b*k*v]
+  def nw():n[0]+=1;return n[0]
+  for r in range(b):
+   cl.append([X(r,0,0),X(r,0,g)])
+   for c in range(k):cl+=[[X(r,c,a)for a in range(v)]]+[[-X(r,c,a),-X(r,c,e)]for a in range(v)for e in range(a)]
+  cl+=[[X(0,c,0),X(0,c,g)]for c in range(k)]
+  for i in range(k):
+   if time.time()-t>1.7:return None
+   for j in range(k):
+    if i==j:continue
+    L=[]
+    for r in range(b):w=nw();L.append(w);cl+=[[-w,X(r,i,g)],[-w,-X(r,j,g)]]
+    cl.append(L)
+    if j<i:continue
+    for d in range(g):
+     L=[]
+     for r in range(b):y=nw();L.append(y);cl+=[[-y,-X(r,i,g)],[-y,-X(r,j,g)]]+[[-y,-X(r,i,a),X(r,j,(a+d)%g)]for a in range(g)]
+     cl.append(L)
+  s=Solver(name='m22',bootstrap_with=cl);s.conf_budget(40000);ok=s.solve_limited();m=s.get_model()if ok else None;s.delete()
+  if not m:return None
+  m=set(l for l in m if l>0)
+  E=[[next(a for a in range(v)if X(r,c,a)in m)for c in range(k)]for r in range(b)]
+  return[[e if e==g else(e+z)%g for e in R]for R in E for z in range(g)]+[[g]*k]
+ lo,hi=v+2,k+1;best=None
+ if hi*k*k*v>4e5:hi=max(lo,int(4e5/(k*k*v)))
+ while lo<=hi and time.time()-t<1.7:
+  md=(lo+hi)//2;r=run(md)
+  if r:best=r;hi=md-1
+  else:lo=md+1
+ return best
+```
+=== IDEA
+MECHANISM: Lagrangian duality for the covering IP. The dual object is a weighting y_p >= 0 of the (column pair, symbol pair) constraints. Here it is maintained explicitly as multipliers W that are raised (subgradient step) on every pair still uncovered when no single-cell move has positive weighted gain. This turns row removal into a primal-dual repair. Start from the strongest explicit seed: the constant-row-cancelling OA product DP (OA(q^2,q+1,q) and OA(q^2,q,q) only). Repeatedly delete the row carrying the fewest uniquely covered pairs, then repair by moving to the cell change of best W-weighted gain (gain = weight newly covered minus weight of pairs left uncovered). It reaches instances the others miss because it starts below AETG and the plain OA product, then strictly descends. Hand check, from the seed alone before any descent: k=39,v=3 gives 9+8+6 = 23 < 26; k=96,v=3 gives 9+6+6+6 = 27 < 30; k=23,v=4 gives 16+15 = 31 < 32. The repair can only lower these, and it targets k=11,v=4 (seed 28).
+THEOREM: If W follows the subgradient rule, then whenever the repair stalls with uncovered set U, the multipliers form a dual certificate that no array within one cell move covers U. Conjecture: from the product seed, at least one row can always be removed while N > CAN(2,k,v)+v.
+WEAK POINT: Each step costs O(Nk/v * k), so for k in the hundreds only a few hundred steps fit in 2 s. On the huge hidden instances it will mostly return the seed, and the gain then comes from the seed alone.
+```python
+import math,random,time
+from functools import lru_cache
+def pp(q):
+ p=2
+ while q%p:p+=1
+ while q%p<1:q//=p
+ return q==1
+def gf(q):
+ p=2
+ while q%p:p+=1
+ n=round(math.log(q,p))
+ D=lambda a:[a//p**i%p for i in range(n)]
+ E=lambda d:sum(c*p**i for i,c in enumerate(d))
+ A=[[E([(x+y)%p for x,y in zip(D(a),D(b))])for b in range(q)]for a in range(q)]
+ for f in range(q):
+  F=D(f)
+  def m(a,b):
+   r=[0]*2*n
+   for i,x in enumerate(D(a)):
+    for j,y in enumerate(D(b)):r[i+j]+=x*y
+   for i in range(2*n-1,n-1,-1):
+    c=r[i];r[i]=0
+    for j in range(n):r[i-n+j]-=c*F[j]
+   return E([x%p for x in r[:n]])
+  M=[[m(a,b)for b in range(q)]for a in range(q)]
+  if all(1 in M[a]for a in range(1,q)):return A,M
+def solve(x):
+ k,v=x["k"],x["v"];t=time.time();F={}
+ for q in[q for q in range(v,2*v+3)if pp(q)][:2]:
+  A,M=gf(q);R=[[A[a][M[m][b]]%v for m in range(q)]+[b%v]for a in range(q)for b in range(q)]
+  F['o',q]=R;F['z',q]=[r[:q]for r in R]
+ F['t']=[[a,b]for a in range(v)for b in range(v)]
+ K=list(F);lib=[(len(F[y][0]),len(F[y]),sum(len(set(r))<2 for r in F[y]))for y in K]
+ @lru_cache(None)
+ def G(n,f=0):return min(((N if f else N-c)+(0 if kc>=n else G(-(-n//kc))[0]),i)for i,(kc,N,c)in enumerate(lib))
+ def B(n,f=0):
+  i=G(n,f)[1];kc=lib[i][0];R=F[K[i]]
+  if kc>=n:return R
+  S=[b for b in B(-(-n//kc))if len(set(b))>1];m=len(S[0])
+  return[[a[i]for i in range(kc)for j in range(m)]for a in R]+[[b[j]for i in range(kc)for j in range(m)]for b in S]
+ C=[list(r)for r in dict.fromkeys(tuple(r[:k])for r in B(k,1))]
+ vv=v*v;Z=k*k*vv
+ if Z>3e6:return C
+ ix=lambda c,d,a,b:(c*k+d)*vv+a*v+b if c<d else(d*k+c)*vv+b*v+a
+ ct=[0]*Z;W=[1]*Z;rg=random.Random(5);U=set()
+ for r in C:
+  for i in range(k):
+   for j in range(i+1,k):ct[ix(i,j,r[i],r[j])]+=1
+ def cell(r,c,y):
+  w=C[r];x=w[c]
+  for d in range(k):
+   if d!=c:
+    o=ix(c,d,x,w[d]);ct[o]-=1
+    if ct[o]<1:U.add(o)
+    o=ix(c,d,y,w[d]);ct[o]+=1;U.discard(o)
+  w[c]=y
+ def gain(r,c,y):
+  w=C[r];x=w[c];s=0
+  for d in range(k):
+   if d!=c:
+    o=ix(c,d,y,w[d]);s+=W[o]*(ct[o]<1);o=ix(c,d,x,w[d]);s-=W[o]*(ct[o]==1)
+  return s
+ best=[r[:]for r in C]
+ while time.time()-t<1.8 and len(C)>vv+1:
+  z=min(range(len(C)),key=lambda e:sum(ct[ix(i,j,C[e][i],C[e][j])]<2 for i in range(k)for j in range(i+1,k)))
+  r=C.pop(z)
+  for i in range(k):
+   for j in range(i+1,k):
+    o=ix(i,j,r[i],r[j]);ct[o]-=1
+    if ct[o]<1:U.add(o)
+  while U and time.time()-t<1.8:
+   o=rg.choice(list(U));p,e=divmod(o,vv);i,j=divmod(p,k);a,b=divmod(e,v)
+   mv=[(gain(e,i,a),rg.random(),e,i,a)for e in range(len(C))if C[e][j]==b]+[(gain(e,j,b),rg.random(),e,j,b)for e in range(len(C))if C[e][i]==a]
+   if mv:s,_,e,c,y=max(mv)
+   else:e=rg.randrange(len(C));cell(e,i,a);s,c,y=0,j,b
+   if s<1:
+    for u in U:W[u]+=1
+   cell(e,c,y)
+  if U:break
+  best=[r[:]for r in C]
+ return best
+```

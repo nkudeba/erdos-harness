@@ -1,0 +1,387 @@
+=== IDEA
+MECHANISM: BFS-level labelling and swap search are both points on one family. The family is swap search with a bipartite-preference parameter pr. A move that would put a label outside its vertex's colour block (low block [0,a) or high block [a,n)) is allowed only with probability pr. BFS-levels is pr=0 with no moves (an alpha-labelling). Plain swap search is pr=1. Running at pr=0 searches only alpha-labellings (a!b! of them instead of n!). There every difference is high-minus-low, so differences never cancel by sign and two same-colour vertices are never adjacent. pr then rises to 0.25 for the last 30%, and both colour classes are tried as the low side. Instances where free swap search stalls on sign-mixed plateaus become reachable inside the structured alpha subspace.
+THEOREM: Every tree is graceful. More strongly, almost every tree has a graceful labelling that is an alpha-labelling, or is within a few cross-class transpositions of one, for one of its two colour classes taken as the low side.
+WEAK POINT: Some trees have no alpha-labelling, and the share of random trees that have one may shrink as n grows. Then the pr=0 phase only shapes the start and the late relaxed phase does the real work. The sample instances in the brief are truncated, so I could not hand-check this on any of them. By hand I checked only that same-block swaps keep the labelling an alpha-labelling and never touch an edge between the two swapped vertices.
+```python
+def solve(x):
+ import random,time
+ n=x["n"];E=x["edges"];T0=time.time();R=random.Random(7);ne=len(E)
+ A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ def bfs(s):
+  p=[-1]*n;p[s]=s;o=[s]
+  for u in o:
+   for w in A[u]:
+    if p[w]<0:p[w]=u;o.append(w)
+  return p,o
+ p,o=bfs(0);p,o=bfs(o[-1]);c=o[-1];pa=[c]
+ while p[c]!=c:c=p[c];pa.append(c)
+ p,o=bfs(pa[len(pa)//2]);s=[0]*n
+ for u in o[1:]:s[u]=s[p[u]]^1
+ G=[n,None]
+ for side in(0,1):
+  L=[0]*n;lo=0;hi=n-1
+  for u in o:
+   if s[u]==side:L[u]=lo;lo+=1
+   else:L[u]=hi;hi-=1
+  a0=lo;P=[0]*n
+  for v in range(n):P[L[v]]=v
+  C=[0]*n
+  for u,v in E:C[abs(L[u]-L[v])]+=1
+  m=C[1:].count(0);best=m;BL=L[:]
+  t1=T0+.88*(side+1);tr=t1-.3*(t1-time.time());pr=0.;it=0
+  while m:
+   if it&127==0:
+    tn=time.time()
+    if tn>t1:break
+    if tn>tr:pr=.25
+    Ml=[d for d in range(1,n) if C[d]==0]
+    Bl=[e for e in E if C[abs(L[e[0]]-L[e[1]])]>1] or E
+   it+=1
+   u,w=R.choice(Bl) if R.random()<.9 else E[R.randrange(ne)]
+   if R.random()<.5:u,w=w,u
+   y=L[w];d=R.choice(Ml);bu=L[u]<a0
+   op=[t for t in(y+d,y-d) if 0<=t<n and((t<a0)==bu or R.random()<pr)]
+   if not op:continue
+   v=P[R.choice(op)]
+   if v==u:continue
+   a=L[u];b=L[v];ch={}
+   for z,e,f in((u,a,b),(v,b,a)):
+    for t in A[z]:
+     if t!=u and t!=v:
+      k=L[t];g=abs(e-k);h=abs(f-k)
+      if g!=h:ch[g]=ch.get(g,0)-1;ch[h]=ch.get(h,0)+1
+   dm=0
+   for k,q in ch.items():
+    if q:
+     if C[k]==0:dm-=1
+     elif C[k]+q==0:dm+=1
+   if dm<=0 or R.random()<.002:
+    for k,q in ch.items():C[k]+=q
+    L[u]=b;L[v]=a;P[b]=u;P[a]=v;m+=dm
+    if m<best:best=m;BL=L[:]
+  if best<G[0]:G=[best,BL]
+  if not best:break
+ return G[1]
+```
+=== IDEA
+MECHANISM: Characters of Z/k. The code is the multiset of edge differences, and the target codeword is {1..n-1}. The character (-1)^x gives an exact invariant: since |a-b| = a+b (mod 2), the sum of the differences is congruent mod 2 to the sum of labels over odd-degree vertices. A graceful labelling needs that sum to be C(n,2) mod 2. So half of all labellings, including half of all m=1 states (missing d and duplicated x of opposite parity), can never reach m=0, and plain swap search spends about half its time there. The rule moves once into the right parity coset and rejects every swap that would leave it. The characters mod k=2..5 add a soft second signal: the number of edges whose difference is divisible by k must equal floor((n-1)/k). On plateaus where m does not change, this deviation breaks ties.
+THEOREM: Every tree has a graceful labelling, reachable by swaps that stay in the coset sum over odd-degree v of f(v) = C(n,2) (mod 2), passing through labellings whose difference counts mod 2..5 approach those of {1..n-1}. Equivalently, swap search confined to the right parity coset has no dead ends on random trees.
+WEAK POINT: Rejecting parity-changing swaps also removes some useful moves, so the restricted swap graph may have fewer escapes. The mod-k penalty is only a heuristic tie-break and could steer sideways moves badly. The sample instances are truncated, so I could not hand-check this on any of them. By hand I checked the invariant (sum |a-b| = sum deg(v)f(v) mod 2) and the swap parity rule: a swap changes the parity exactly when the two vertices have degrees of different parity and labels of different parity.
+```python
+def solve(x):
+ import random,time
+ n=x["n"];E=x["edges"];T=time.time()+1.8;R=random.Random(5)
+ A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ def bfs(s):
+  p=[-1]*n;p[s]=s;o=[s]
+  for u in o:
+   for w in A[u]:
+    if p[w]<0:p[w]=u;o.append(w)
+  return p,o
+ p,o=bfs(0);p,o=bfs(o[-1]);c=o[-1];pa=[c]
+ while p[c]!=c:c=p[c];pa.append(c)
+ p,o=bfs(pa[len(pa)//2]);s=[0]*n
+ for u in o[1:]:s[u]=s[p[u]]^1
+ L=[0]*n;lo=0;hi=n-1
+ for u in o:
+  if s[u]==0:L[u]=lo;lo+=1
+  else:L[u]=hi;hi-=1
+ P=[0]*n;C=[0]*n
+ for v in range(n):P[L[v]]=v
+ for u,v in E:C[abs(L[u]-L[v])]+=1
+ od=[len(z)&1 for z in A];K=(2,3,4,5);TT=[(n-1)//k for k in K]
+ Z=[sum(1 for u,v in E if abs(L[u]-L[v])%k==0) for k in K];M=[C[1:].count(0)]
+ def dl(u,v):
+  a=L[u];b=L[v];ch={}
+  for z,e,f in((u,a,b),(v,b,a)):
+   for t in A[z]:
+    if t!=u and t!=v:
+     k=L[t];g=abs(e-k);h=abs(f-k)
+     if g!=h:ch[g]=ch.get(g,0)-1;ch[h]=ch.get(h,0)+1
+  dm=0
+  for k,q in ch.items():
+   if q:
+    if C[k]==0:dm-=1
+    elif C[k]+q==0:dm+=1
+  return dm,ch
+ def ap(u,v,dm,ch):
+  for k,q in ch.items():
+   C[k]+=q
+   for i in range(4):
+    if k%K[i]==0:Z[i]+=q
+  a=L[u];b=L[v];L[u]=b;L[v]=a;P[b]=u;P[a]=v;M[0]+=dm
+ if sum(L[v] for v in range(n) if od[v])%2!=n*(n-1)//2%2:
+  bb=None
+  for _ in range(800):
+   u=R.randrange(n);v=R.randrange(n)
+   if od[u]!=od[v] and(L[u]^L[v])&1:
+    dm,ch=dl(u,v)
+    if bb is None or dm<bb[0]:bb=(dm,u,v,ch)
+  if bb:ap(bb[1],bb[2],bb[0],bb[3])
+ best=M[0];BL=L[:];it=0
+ while M[0]:
+  if it&127==0:
+   if time.time()>T:break
+   Ml=[d for d in range(1,n) if C[d]==0]
+   Bl=[e for e in E if C[abs(L[e[0]]-L[e[1]])]>1] or E
+  it+=1
+  u,w=R.choice(Bl)
+  if R.random()<.5:u,w=w,u
+  y=L[w];d=R.choice(Ml);op=[t for t in(y+d,y-d) if 0<=t<n]
+  if not op:continue
+  v=P[R.choice(op)]
+  if v==u or(od[u]!=od[v] and(L[u]^L[v])&1):continue
+  dm,ch=dl(u,v)
+  if dm>0 and R.random()>.002:continue
+  dz=[0]*4
+  for k,q in ch.items():
+   for i in range(4):
+    if k%K[i]==0:dz[i]+=q
+  dp=sum(abs(Z[i]+dz[i]-TT[i])-abs(Z[i]-TT[i]) for i in range(4))
+  if dm or dp<=0 or R.random()<.3:
+   ap(u,v,dm,ch)
+   if M[0]<best:best=M[0];BL=L[:]
+ return BL
+```
+=== IDEA
+MECHANISM: Break the habit "labels stay a permutation and differences may collide". Reverse it: differences stay a perfect bijection onto 1..n-1 and labels may collide. In this dual space each tree edge (parent p, child v) holds a distinct difference dv and a sign. A vertex's label is the root label plus the signed differences along its root path. The objective is the number of empty label slots in [0,n-1]. A move gives a colliding or out-of-range vertex the difference that lands it on an empty slot, swapping differences with the edge that held it, or flips a sign. Each move shifts one or two whole subtrees. These are long-range moves that no single label swap can make, and every visited state already has all n-1 differences. The dual search starts from a short swap-search result whose duplicated differences are reassigned to the missing ones (preferring leaf edges). If it reaches zero empty slots, the labelling is graceful. Otherwise the best dual state is turned back into a permutation, polished briefly, and the better result is returned.
+THEOREM: For every tree there is a bijection sigma: E -> {1..n-1} and an orientation of the edges whose path-sum labelling is injective into [0,n-1]. This is equivalent to gracefulness. The rule would show it is reachable by subtree-shift moves from a near-graceful start.
+WEAK POINT: Shifting a large subtree moves many labels at once. Deep vertices with big subtrees can make the collision landscape rough, and the cost per move grows with subtree size, which is about sqrt(n) on average. If the dual search does not reach zero, converting back can lose to the primal start, and then only the primal result is returned. The sample instances are truncated, so I could not hand-check this on any of them. By hand I checked that zero empty slots with a bijective dv gives a graceful labelling, and that nested subtree shifts compose correctly because labels are path sums.
+```python
+def solve(x):
+ import random,time
+ n=x["n"];E=x["edges"];T0=time.time();R=random.Random(3)
+ A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ def bfs(s):
+  p=[-1]*n;p[s]=s;o=[s]
+  for u in o:
+   for w in A[u]:
+    if p[w]<0:p[w]=u;o.append(w)
+  return p,o
+ p,o=bfs(0);p,o=bfs(o[-1]);c=o[-1];pa=[c]
+ while p[c]!=c:c=p[c];pa.append(c)
+ rt=pa[len(pa)//2];p,o=bfs(rt);s=[0]*n
+ for u in o[1:]:s[u]=s[p[u]]^1
+ L=[0]*n;lo=0;hi=n-1
+ for u in o:
+  if s[u]==0:L[u]=lo;lo+=1
+  else:L[u]=hi;hi-=1
+ def ls(L,te):
+  L=L[:];P=[0]*n
+  for v in range(n):P[L[v]]=v
+  C=[0]*n
+  for u,v in E:C[abs(L[u]-L[v])]+=1
+  m=C[1:].count(0);bm=m;BL=L[:];it=0
+  while m:
+   if it&127==0:
+    if time.time()>te:break
+    Ml=[d for d in range(1,n) if C[d]==0]
+    Bl=[e for e in E if C[abs(L[e[0]]-L[e[1]])]>1] or E
+   it+=1
+   u,w=R.choice(Bl)
+   if R.random()<.5:u,w=w,u
+   y=L[w];d=R.choice(Ml);op=[t for t in(y+d,y-d) if 0<=t<n]
+   if not op:continue
+   v=P[R.choice(op)]
+   if v==u:continue
+   a=L[u];b=L[v];ch={}
+   for z,e,f in((u,a,b),(v,b,a)):
+    for t in A[z]:
+     if t!=u and t!=v:
+      k=L[t];g=abs(e-k);h=abs(f-k)
+      if g!=h:ch[g]=ch.get(g,0)-1;ch[h]=ch.get(h,0)+1
+   dm=0
+   for k,q in ch.items():
+    if q:
+     if C[k]==0:dm-=1
+     elif C[k]+q==0:dm+=1
+   if dm<=0 or R.random()<.002:
+    for k,q in ch.items():C[k]+=q
+    L[u]=b;L[v]=a;P[b]=u;P[a]=v;m+=dm
+    if m<bm:bm=m;BL=L[:]
+  return bm,BL
+ m0,BL=ls(L,T0+.5)
+ if not m0:return BL
+ sz=[1]*n;ch=[[] for _ in range(n)]
+ for v in reversed(o[1:]):sz[p[v]]+=sz[v]
+ for v in o[1:]:ch[p[v]].append(v)
+ D=[];tin=[0]*n;st=[rt]
+ while st:v=st.pop();tin[v]=len(D);D.append(v);st+=ch[v]
+ dv=[0]*n;sg=[1]*n;Ed=[-1]*n;X=[]
+ for v in sorted(o[1:],key=lambda v:-sz[v]):
+  r=BL[v]-BL[p[v]];sg[v]=1 if r>0 else -1;k=abs(r)
+  if Ed[k]<0:Ed[k]=v;dv[v]=k
+  else:X.append(v)
+ X.sort(key=lambda v:abs(BL[v]-BL[p[v]]))
+ for v,k in zip(X,[k for k in range(1,n) if Ed[k]<0]):dv[v]=k;Ed[k]=v
+ Q=[0]*n;Q[rt]=BL[rt]
+ for v in o[1:]:Q[v]=Q[p[v]]+sg[v]*dv[v]
+ O=[0]*n
+ for a in Q:
+  if 0<=a<n:O[a]+=1
+ V=O.count(0)
+ def sh(v,dl):
+  g=0
+  for y in D[tin[v]:tin[v]+sz[v]]:
+   a=Q[y]
+   if 0<=a<n:
+    O[a]-=1
+    if not O[a]:g+=1
+   a+=dl;Q[y]=a
+   if 0<=a<n:
+    if not O[a]:g-=1
+    O[a]+=1
+  return g
+ bV=V;BQ=Q[:];it=0;nr=o[1:]
+ while V:
+  if it&63==0:
+   if time.time()>T0+1.5:break
+   Bv=[v for v in nr if not 0<=Q[v]<n or O[Q[v]]>1] or nr
+   Ev=[a for a in range(n) if not O[a]]
+  it+=1
+  b=R.choice(Bv)
+  if R.random()<.75:
+   y=R.choice(Ev);q=Q[p[b]];nd=abs(y-q);ns=1 if y>q else -1
+  else:nd=dv[b]+R.choice((-2,-1,1,2));ns=sg[b]*R.choice((1,1,1,-1))
+  if not 0<nd<n:continue
+  e=Ed[nd];od=dv[b];d1=ns*nd-sg[b]*od;d2=0 if e==b else sg[e]*(od-nd)
+  g=sh(b,d1)+(sh(e,d2) if d2 else 0)
+  if g<=0 or R.random()<.003:
+   V+=g
+   if e!=b:dv[e]=od;Ed[od]=e
+   dv[b]=nd;sg[b]=ns;Ed[nd]=b
+   if V<bV:bV=V;BQ=Q[:]
+  else:
+   if d2:sh(e,-d2)
+   sh(b,-d1)
+ if not bV:return BQ
+ own=[-1]*n;fr=[]
+ for v in o:
+  a=BQ[v]
+  if 0<=a<n and own[a]<0:own[a]=v
+  else:fr.append(v)
+ Lp=[0]*n
+ for a in range(n):
+  if own[a]>=0:Lp[own[a]]=a
+ for v,a in zip(fr,[a for a in range(n) if own[a]<0]):Lp[v]=a
+ m1,L1=ls(Lp,T0+1.8)
+ return L1 if m1<m0 else BL
+```
+=== IDEA
+MECHANISM: Solve exactly on small pieces and glue. A piece is a window of about 80 leaves. The rest of the labelling stays fixed, and the window's leaves may only permute their own labels among themselves, so the result is always a permutation. A leaf's label touches only one edge, so the piece is a 3-index assignment: leaf times free label gives difference |x - parent label|. Pysat solves it exactly, with each difference used at most once among "good" pairs (differences the fixed part does not use) and a cardinality bound forcing strictly fewer wasted leaves than now. So every SAT answer lowers m by at least 1. That is a coordinated many-leaf rearrangement that swap moves would need to find by luck. The obstruction to gluing is that no permutation of the window realises the needed differences, for example when a large missing difference needs a label at the extremes. The free choice that removes it is window selection. The window seeds with leaves on duplicated edges, then grows by adding the leaf that currently owns label q±d, for q the parent label of a window leaf and d a missing difference, which plants at least one good pair per missing difference. Swap-search slices between windows keep the internal edges distinct.
+THEOREM: Leaf-completion lemma: for a random tree, any labelling whose non-leaf edges have distinct differences extends to a graceful labelling by permuting leaf labels, with Hall-type conditions on windows. With this, every tree whose internal part admits such a labelling is graceful.
+WEAK POINT: Duplicates on internal edges cannot be fixed by a leaf window and rely on the swap slices. Good pairs are sparse (about (m+k)/n per leaf-label pair), so a window may be UNSAT and waste time. If pysat is missing, this falls back to swap slices only. The sample instances are truncated, so I could not hand-check this on any of them. By hand I checked the counting argument: new distinct count >= D' + k - (w0-1) = D_old + 1.
+```python
+def solve(x):
+ import random,time
+ n=x["n"];E=x["edges"];T0=time.time();R=random.Random(11)
+ A=[[] for _ in range(n)]
+ for u,v in E:A[u].append(v);A[v].append(u)
+ def bfs(s):
+  p=[-1]*n;p[s]=s;o=[s]
+  for u in o:
+   for w in A[u]:
+    if p[w]<0:p[w]=u;o.append(w)
+  return p,o
+ p,o=bfs(0);p,o=bfs(o[-1]);c=o[-1];pa=[c]
+ while p[c]!=c:c=p[c];pa.append(c)
+ p,o=bfs(pa[len(pa)//2]);s=[0]*n
+ for u in o[1:]:s[u]=s[p[u]]^1
+ L=[0]*n;lo=0;hi=n-1
+ for u in o:
+  if s[u]==0:L[u]=lo;lo+=1
+  else:L[u]=hi;hi-=1
+ P=[0]*n;C=[0]*n;St=[0]
+ def rc():
+  for i in range(n):C[i]=0
+  for u,v in E:C[abs(L[u]-L[v])]+=1
+  for v in range(n):P[L[v]]=v
+  St[0]=C[1:].count(0)
+ rc();G=[St[0],L[:]]
+ def ls(te):
+  m=St[0];it=0
+  while m:
+   if it&127==0:
+    if time.time()>te:break
+    Ml=[d for d in range(1,n) if C[d]==0]
+    Bl=[e for e in E if C[abs(L[e[0]]-L[e[1]])]>1] or E
+   it+=1
+   u,w=R.choice(Bl)
+   if R.random()<.5:u,w=w,u
+   y=L[w];d=R.choice(Ml);op=[t for t in(y+d,y-d) if 0<=t<n]
+   if not op:continue
+   v=P[R.choice(op)]
+   if v==u:continue
+   a=L[u];b=L[v];ch={}
+   for z,e,f in((u,a,b),(v,b,a)):
+    for t in A[z]:
+     if t!=u and t!=v:
+      k=L[t];g=abs(e-k);h=abs(f-k)
+      if g!=h:ch[g]=ch.get(g,0)-1;ch[h]=ch.get(h,0)+1
+   dm=0
+   for k,q in ch.items():
+    if q:
+     if C[k]==0:dm-=1
+     elif C[k]+q==0:dm+=1
+   if dm<=0 or R.random()<.002:
+    for k,q in ch.items():C[k]+=q
+    L[u]=b;L[v]=a;P[b]=u;P[a]=v;m+=dm
+    if m<G[0]:G[0]=m;G[1]=L[:]
+  St[0]=m
+ try:
+  from pysat.solvers import Solver
+  from pysat.card import CardEnc,EncType
+  from pysat.formula import IDPool
+  ok=1
+ except Exception:ok=0
+ lf=[v for v in range(n) if len(A[v])==1];il=[0]*n
+ for v in lf:il[v]=1
+ def win(k):
+  W={v for v in lf if C[abs(L[v]-L[A[v][0]])]>1}
+  W=set(R.sample(sorted(W),min(len(W),k//3)))
+  Ml=[d for d in range(1,n) if C[d]==0];t=0
+  while len(W)<k and t<20*k:
+   t+=1
+   if W and Ml and R.random()<.7:
+    q=L[A[R.choice(tuple(W))][0]];d=R.choice(Ml)
+    for y in(q+d,q-d):
+     if 0<=y<n and il[P[y]]:W.add(P[y])
+   else:W.add(R.choice(lf))
+  W=list(W);k=len(W);F=[L[v] for v in W];H=[L[A[v][0]] for v in W]
+  for i in range(k):C[abs(F[i]-H[i])]-=1
+  pl=IDPool();Y={};gd={};ws=[];cur=set()
+  for i in range(k):
+   for j in range(k):
+    dd=abs(F[j]-H[i])
+    if C[dd]==0:Y[i,j]=pl.id((i,j));gd.setdefault(dd,[]).append(Y[i,j])
+    elif i==j:Y[i,j]=pl.id((i,j));ws.append(Y[i,j])
+   if C[abs(F[i]-H[i])]==0:cur.add(abs(F[i]-H[i]))
+  for i in range(k):C[abs(F[i]-H[i])]+=1
+  w0=k-len(cur)
+  if w0<1:return
+  cl=[]
+  for i in range(k):
+   for q in([Y[i,j] for j in range(k) if(i,j)in Y],[Y[j,i] for j in range(k) if(j,i)in Y]):
+    cl+=CardEnc.equals(lits=q,bound=1,vpool=pl,encoding=EncType.seqcounter).clauses
+  for g in gd.values():
+   if len(g)>1:cl+=CardEnc.atmost(lits=g,bound=1,vpool=pl,encoding=EncType.seqcounter).clauses
+  if ws:cl+=[[-l] for l in ws] if w0==1 else CardEnc.atmost(lits=ws,bound=w0-1,vpool=pl,encoding=EncType.seqcounter).clauses
+  with Solver(name='g4',bootstrap_with=cl) as S:
+   S.conf_budget(20000)
+   if S.solve_limited():
+    md=set(S.get_model())
+    for(i,j),y in Y.items():
+     if y in md:L[W[i]]=F[j]
+  rc()
+ ls(T0+.6)
+ while St[0] and time.time()<T0+1.7:
+  if ok and lf:
+   try:win(80)
+   except Exception:rc()
+   if St[0]<G[0]:G[0]=St[0];G[1]=L[:]
+  ls(min(time.time()+.15,T0+1.8))
+ return G[1]
+```

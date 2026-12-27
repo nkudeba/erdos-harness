@@ -1,0 +1,378 @@
+=== IDEA
+MECHANISM: In every unsettled instance the top quotient q = N/(product of the lower moduli) lands where the 0/1-ternary set is sparse. For example, N=1038 gives 8 blocks of 27 times q=38, and the ternary set has 14 elements below 38 while r_3(38)=16. The top digit of x = a + M*t needs no doubling, because any 3-AP-free T works there. So build a mixed-radix product whose lower digits are optimal blocks A_s in base 2s-1 and whose top digit is an exactly optimal AP-free set of [0,q) found by branch-and-bound, choose the radices by DP, then fill greedily. By hand for N=1038: {a0+3a1+9a2+27t : a_i in {0,1}, t in T}, with T a 16-element AP-free subset of [0,37], has 128 elements (mark about 0.57, against 112 and 0.407 for the known methods); even a 15-element T gives 120 (about 0.49). For N=4131: the 11-element block in [0,21] (base 43) times 2 x T(32) with |T|=14 gives 308 (about 0.48, against 0.294).
+THEOREM: r_3(N) >= r_3(s) * F(floor((N-s)/(2s-1))+1), applied recursively and ending at a top block with F(q)=r_3(q) for q <= 41. Every level except the top pays the factor 2 for doubling, so |S| is about N^theta * q^(e_q - theta), where e_q = log r_3(q)/log q is about 0.75 for q near 40. That is a constant factor of 1.3 to 1.6 over the ternary-top product at every N.
+WEAK POINT: Python branch-and-bound for the tight block sizes (16 in [0,36] or [0,37]) may hit its time cap and return 15. The gain is only a constant factor, so on very large hidden N the mark falls toward (log q*(e_q-theta))/(log N*0.119).
+```python
+import time
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+K=41
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BL={}
+def t01(m):
+    while m:
+        if m%3==2:return 0
+        m//=3
+    return 1
+def blk(L,dl):
+    if L in BL:return BL[L]
+    best=[m for m in range(L) if t01(m)];tg=R[L];S=[]
+    def rec(i,fb):
+        nonlocal best
+        if len(S)>len(best):best=S[:]
+        if len(best)>=tg or time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+R[L-x]<=len(best):return 0
+            if fb>>x&1:continue
+            f=fb
+            for y in S:
+                z=2*x-y
+                if z<L:f|=1<<z
+            S.append(x)
+            if rec(x+1,f):return 1
+            S.pop()
+        return 0
+    rec(0,0)
+    if len(best)>=tg:BL[L]=best
+    return best
+@lru_cache(None)
+def F(n):
+    b=(R[n],(('T',n),)) if n<=K else (0,())
+    for s in LOW:
+        M=2*s-1;q=(n-s)//M+1
+        if q<2:break
+        v=R[s]*F(q)[0]
+        if v>b[0]:b=(v,((s,M),)+F(q)[1])
+    return b
+def build(N,t0):
+    X=[0];m=1
+    for p in F(N)[1]:
+        top=p[0]=='T'
+        B=blk(p[1] if top else p[0],min(t0+1.2,time.time()+.45))
+        X=[a+m*b for b in B for a in X]
+        if not top:m*=p[1]
+    return sorted(X)
+def fill(S,N,dl):
+    if len(S)>1500:return S
+    In=bytearray(N);bad=bytearray(N)
+    def mark(x,L):
+        for y in L:
+            u=2*x-y;w=2*y-x
+            if 0<=u<N:bad[u]=1
+            if 0<=w<N:bad[w]=1
+            if (x+y)%2==0:bad[(x+y)//2]=1
+    for i,x in enumerate(S):
+        In[x]=1;mark(x,S[:i])
+        if time.time()>dl:return S
+    T=list(S)
+    for z in range(N):
+        if not In[z] and not bad[z]:
+            mark(z,T);T.append(z);In[z]=1
+            if time.time()>dl:break
+    return T
+def solve(x):
+    N=x["N"];t0=time.time()
+    return [y+1 for y in fill(build(N,t0),N,t0+1.75)]
+```
+
+=== IDEA 2
+MECHANISM: Cyclic digits: if A is a subset of Z_p with no nontrivial a+c = 2b (mod p), then x = a + p*t is AP-free whenever T is, with base p rather than 2s-1. Unions of cosets of a subgroup H of F_p^* (plus 0 or not) are H-invariant, so an AP check over coset representatives only certifies them. This adds radices and densities the interval blocks cannot reach, and the same DP mixes them with interval blocks and an exact top block. Checked by hand: the cubic residues mod 19, {1,7,8,11,12,18}, have no pair sum in 2H = {2,3,5,14,16,17}, so they are AP-free in Z_19 (6 in base 19, where the best interval block has r_3(10)=5). The DP contains the interval options, so N=1038 still reaches 128 > 112.
+THEOREM: For odd m and A in Z_m 3-AP-free mod m, r_3(mn) >= |A| r_3(n). For example r_3(19n) >= 6 r_3(n), so r_3(N) >= max over mixed chains of the product of the cyclic sizes c(p), the interval sizes r_3(s), and r_3(q).
+WEAK POINT: Cyclic AP-free sets are rarely denser than r_3((p+1)/2)/p, and only Z_19-type cases strictly win, so the gain over idea 1 may appear on few N. The coset enumeration also costs startup time.
+```python
+import time
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+K=41
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BL={};CY=[]
+def t01(m):
+    while m:
+        if m%3==2:return 0
+        m//=3
+    return 1
+def blk(L,dl):
+    if L in BL:return BL[L]
+    best=[m for m in range(L) if t01(m)];tg=R[L];S=[]
+    def rec(i,fb):
+        nonlocal best
+        if len(S)>len(best):best=S[:]
+        if len(best)>=tg or time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+R[L-x]<=len(best):return 0
+            if fb>>x&1:continue
+            f=fb
+            for y in S:
+                z=2*x-y
+                if z<L:f|=1<<z
+            S.append(x)
+            if rec(x+1,f):return 1
+            S.pop()
+        return 0
+    rec(0,0)
+    if len(best)>=tg:BL[L]=best
+    return best
+def cyc():
+    out=[]
+    for p in [7,11,13,19,23,29,31,37,43]:
+        g=next(g for g in range(2,p) if len({pow(g,i,p) for i in range(p-1)})==p-1)
+        i2=(p+1)//2;bs=[]
+        for k in range(2,7):
+            if (p-1)%k:continue
+            C=[[pow(g,i+k*j,p) for j in range((p-1)//k)] for i in range(k)]
+            for msk in range(1,1<<k):
+                ch=[C[i] for i in range(k) if msk>>i&1]
+                for z in (0,1):
+                    U=set(v for c in ch for v in c)
+                    if z:U.add(0)
+                    if len(U)<=max(len(bs),R[(p+1)//2]):continue
+                    reps=[c[0] for c in ch]+([0] if z else [])
+                    if all((a+c)*i2%p not in U for a in reps for c in U if c!=a):bs=sorted(U)
+        if bs:out.append((p,tuple(bs)))
+    return out
+@lru_cache(None)
+def F(n):
+    b=(R[n],(('T',n),)) if n<=K else (0,())
+    for s in LOW:
+        M=2*s-1;q=(n-s)//M+1
+        if q<2:break
+        v=R[s]*F(q)[0]
+        if v>b[0]:b=(v,(('I',s,M),)+F(q)[1])
+    for p,A in CY:
+        q=n//p
+        if q<2:continue
+        v=len(A)*F(q)[0]
+        if v>b[0]:b=(v,(('C',p,A),)+F(q)[1])
+    return b
+def build(N,t0):
+    X=[0];m=1
+    for p in F(N)[1]:
+        d=min(t0+1.2,time.time()+.45)
+        if p[0]=='T':B=blk(p[1],d)
+        elif p[0]=='I':B=blk(p[1],d);
+        else:B=p[2]
+        X=[a+m*b for b in B for a in X]
+        if p[0]=='I':m*=p[2]
+        elif p[0]=='C':m*=p[1]
+    return sorted(X)
+def fill(S,N,dl):
+    if len(S)>1500:return S
+    In=bytearray(N);bad=bytearray(N)
+    def mark(x,L):
+        for y in L:
+            u=2*x-y;w=2*y-x
+            if 0<=u<N:bad[u]=1
+            if 0<=w<N:bad[w]=1
+            if (x+y)%2==0:bad[(x+y)//2]=1
+    for i,x in enumerate(S):
+        In[x]=1;mark(x,S[:i])
+        if time.time()>dl:return S
+    T=list(S)
+    for z in range(N):
+        if not In[z] and not bad[z]:
+            mark(z,T);T.append(z);In[z]=1
+            if time.time()>dl:break
+    return T
+def solve(x):
+    global CY
+    N=x["N"];t0=time.time()
+    if not CY:CY=cyc();F.cache_clear()
+    return [y+1 for y in fill(build(N,t0),N,t0+1.75)]
+```
+
+=== IDEA 3
+MECHANISM: Suppose the known product-fill set were optimal at some least N. Then every digit level must already be an extremal AP-free set of its own range, which the ternary top digit is not, since any AP-free T can replace it. The set must also be stable under "remove one element, re-add everything it freed". So seed with the optimal-digit mixed-radix product (128 at N=1038 by the hand computation of idea 1). Then run a plateau walk: keep, for each non-member, the number of pairs it would complete; pick a member x at random; delete it whenever some non-members are blocked only by pairs through x; greedily add the freed ones. Size never drops, and each time two or more fit, it grows.
+THEOREM: Any N where |output| > |product-fill| witnesses that the product sets are not swap-stable. In particular r_3(N) >= |LS(seed)| >= prod r_3(s_i) * r_3(q).
+WEAK POINT: Element-level swaps rarely uncover structured gains, so above the seed the improvement may be just a few elements. The O(|S|^2) counters restrict the walk to |S| <= 1500, so for large N it adds nothing to the seed.
+```python
+import time,random
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+K=41
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BL={}
+def t01(m):
+    while m:
+        if m%3==2:return 0
+        m//=3
+    return 1
+def blk(L,dl):
+    if L in BL:return BL[L]
+    best=[m for m in range(L) if t01(m)];tg=R[L];S=[]
+    def rec(i,fb):
+        nonlocal best
+        if len(S)>len(best):best=S[:]
+        if len(best)>=tg or time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+R[L-x]<=len(best):return 0
+            if fb>>x&1:continue
+            f=fb
+            for y in S:
+                z=2*x-y
+                if z<L:f|=1<<z
+            S.append(x)
+            if rec(x+1,f):return 1
+            S.pop()
+        return 0
+    rec(0,0)
+    if len(best)>=tg:BL[L]=best
+    return best
+@lru_cache(None)
+def F(n):
+    b=(R[n],(('T',n),)) if n<=K else (0,())
+    for s in LOW:
+        M=2*s-1;q=(n-s)//M+1
+        if q<2:break
+        v=R[s]*F(q)[0]
+        if v>b[0]:b=(v,((s,M),)+F(q)[1])
+    return b
+def build(N,t0):
+    X=[0];m=1
+    for p in F(N)[1]:
+        top=p[0]=='T'
+        B=blk(p[1] if top else p[0],min(t0+1.1,time.time()+.4))
+        X=[a+m*b for b in B for a in X]
+        if not top:m*=p[1]
+    return sorted(X)
+def ls(S,N,dl):
+    if len(S)>1500:return S
+    In=bytearray(N);c=[0]*N;P=[]
+    def upd(x,d):
+        for y in P:
+            if y!=x:
+                u=2*x-y;w=2*y-x
+                if 0<=u<N:c[u]+=d
+                if 0<=w<N:c[w]+=d
+                if (x+y)%2==0:c[(x+y)//2]+=d
+    for x in S:
+        upd(x,1);P.append(x);In[x]=1
+        if time.time()>dl:return S
+    for z in range(N):
+        if not In[z] and c[z]==0:upd(z,1);P.append(z);In[z]=1
+    best=P[:]
+    while time.time()<dl:
+        x=random.choice(P);own={}
+        for y in P:
+            if y!=x:
+                for z in (2*x-y,2*y-x):
+                    if 0<=z<N:own[z]=own.get(z,0)+1
+                if (x+y)%2==0:
+                    z=(x+y)//2;own[z]=own.get(z,0)+1
+        Z=[z for z,k in own.items() if not In[z] and c[z]==k]
+        if not Z:continue
+        P.remove(x);In[x]=0;upd(x,-1)
+        random.shuffle(Z)
+        for z in Z:
+            if c[z]==0 and not In[z]:upd(z,1);P.append(z);In[z]=1
+        if len(P)>len(best):best=P[:]
+    return best
+def solve(x):
+    N=x["N"];t0=time.time()
+    return [y+1 for y in ls(build(N,t0),N,t0+1.8)]
+```
+
+=== IDEA 4
+MECHANISM: Treat radix selection as a max-product knapsack, i.e. a shortest path in log space. Its Lagrangian dual prices a lower block at log b(s) - theta*log(2s-1), and the remainder goes to one undoubled top digit. Solve that top digit as an integer program (a CNF with all AP clauses plus a cardinality constraint, using pysat with a conflict budget) for q up to 72, which branch-and-bound cannot reach. That widens the menu of top quotients the DP can land on: an exact top block of 20-22 in [0,66]-[0,72] instead of a doubled level. An UNSAT result within budget acts as the dual certificate that lowers the target. It falls back to branch-and-bound if pysat is missing. By hand, N=1038 still reaches 2*2*2*T(38) = 128 > 112, and N=4131 reaches at least 308 (11 x 2 x 14).
+THEOREM: r_3(N) >= max over chains of prod r_3(s_i) * r_3(q) with q <= 72 (the top block's exponent stays near 0.72). Each certified top block is an exact witness for the known values r_3(q) at q <= 72.
+WEAK POINT: SAT with seqcounter cardinality at k about 20-22 may exhaust its conflict budget, which falls back to smaller k. If pysat is absent from the grader, this is identical to idea 1.
+```python
+import time
+from functools import lru_cache
+R=[0,1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,9,9,10,10,11,11,11,11,12,12,13,13,13,13,14,14,14,14,15,16,16,16,16,16]
+RX=R+[16,16,16,16,16,17,17,17,18,18,18,18,19,19,19,19,19,20,20,20,20,20,20,20,20,21,21,21,22,22,22]
+K=41
+try:
+    from pysat.solvers import Solver
+    from pysat.card import CardEnc,EncType
+    KT=72
+except Exception:
+    Solver=None;KT=41
+LOW=[2,5,13,14,18,20,22,26,28,32,36,37]
+BL={}
+def t01(m):
+    while m:
+        if m%3==2:return 0
+        m//=3
+    return 1
+def blk(L,dl):
+    best=[m for m in range(L) if t01(m)];tg=R[L];S=[]
+    def rec(i,fb):
+        nonlocal best
+        if len(S)>len(best):best=S[:]
+        if len(best)>=tg or time.time()>dl:return 1
+        for x in range(i,L):
+            if len(S)+R[L-x]<=len(best):return 0
+            if fb>>x&1:continue
+            f=fb
+            for y in S:
+                z=2*x-y
+                if z<L:f|=1<<z
+            S.append(x)
+            if rec(x+1,f):return 1
+            S.pop()
+        return 0
+    rec(0,0)
+    return best
+def ok(B):
+    S=set(B)
+    return all((a+c)%2 or (a+c)//2 not in S for a in B for c in B if a<c)
+def sblk(L,dl):
+    if L in BL:return BL[L]
+    if Solver is None:
+        B=blk(L,dl);BL[L]=B;return B
+    best=[m for m in range(L) if t01(m)];k=RX[L]
+    cl=[[-(a+1),-(a+d+1),-(a+2*d+1)] for d in range(1,L) for a in range(L-2*d)]
+    try:
+        while k>len(best) and time.time()<dl:
+            e=CardEnc.atleast(lits=list(range(1,L+1)),bound=k,top_id=L,encoding=EncType.seqcounter)
+            s=Solver(name='g3',bootstrap_with=cl+e.clauses)
+            s.conf_budget(20000)
+            if s.solve_limited():
+                ms=set(v for v in s.get_model() if v>0)
+                B=[i for i in range(L) if i+1 in ms]
+                if ok(B):best=B
+            s.delete()
+            if len(best)<k:k-=1
+    except Exception:
+        if L<=K:best=blk(L,dl)
+    if len(best)>=RX[L]:BL[L]=best
+    return best
+@lru_cache(None)
+def F(n):
+    b=(RX[n],(('T',n),)) if n<=KT else (0,())
+    for s in LOW:
+        M=2*s-1;q=(n-s)//M+1
+        if q<2:break
+        v=R[s]*F(q)[0]
+        if v>b[0]:b=(v,((s,M),)+F(q)[1])
+    return b
+def build(N,t0):
+    X=[0];m=1
+    for p in F(N)[1]:
+        top=p[0]=='T'
+        B=sblk(p[1] if top else p[0],min(t0+1.3,time.time()+.5))
+        X=[a+m*b for b in B for a in X]
+        if not top:m*=p[1]
+    return sorted(X)
+def fill(S,N,dl):
+    if len(S)>1500:return S
+    In=bytearray(N);bad=bytearray(N)
+    def mark(x,L):
+        for y in L:
+            u=2*x-y;w=2*y-x
+            if 0<=u<N:bad[u]=1
+            if 0<=w<N:bad[w]=1
+            if (x+y)%2==0:bad[(x+y)//2]=1
+    for i,x in enumerate(S):
+        In[x]=1;mark(x,S[:i])
+        if time.time()>dl:return S
+    T=list(S)
+    for z in range(N):
+        if not In[z] and not bad[z]:
+            mark(z,T);T.append(z);In[z]=1
+            if time.time()>dl:break
+    return T
+def solve(x):
+    N=x["N"];t0=time.time()
+    return [y+1 for y in fill(build(N,t0),N,t0+1.75)]
+```

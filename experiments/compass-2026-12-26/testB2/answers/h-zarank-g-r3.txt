@@ -1,0 +1,201 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+Zarankiewicz problem for 2 by 2: z(n; 2, 2) is the largest number of ones in an n by n 0-1 matrix that has no 2 by 2 all-ones submatrix (no two rows have ones in two common columns). Reiman's bound says z(n; 2, 2) <= n (1 + sqrt(4n - 3)) / 2, with equality when n = q^2 + q + 1 for a prime power q (projective planes); for other n the true value is unknown and the bound is believed not to be reached. Make the matrix as full as possible. The sizes n are at least 150 and never of the form q^2 + q + 1 with q a prime power.
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"n": n}. The certificate is a list of exactly n rows; row r is a list of distinct integers in 0..n-1, the columns where row r has a one. Any two rows may share at most one column, otherwise the mark is 0. Let E be the total number of ones, B = floor(n (1 + sqrt(4n - 3)) / 2) the Reiman bound and L = 2n - 1 (a full row plus a full column). The mark is 0 if E <= L, otherwise 1 - ln(1 + B - E) / ln(1 + B - L): it counts how much of the gap to the Reiman bound is closed, on a logarithmic scale, and is 1 only at E = B.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-greedy: 11%. Greedy insertion: row by row, add every one that keeps the matrix free of 2 by 2 all-ones submatrices, scanning the columns cyclically from a random start, up to the row degree (1 + sqrt(4n - 3)) / 2 of the Reiman bound.
+- 02-plane-fill: 21%. The incidence matrix of the projective plane PG(2, p) for the largest prime p with p^2 + p + 1 <= n (Reiman; Brown, Erdos-Renyi-Sos), then the remaining rows and columns filled greedily (row by row, then column by column).
+
+IDEAS TRIED, most useful first:
+- i1: FADES. Settles 34% of all, 32 that nothing before it settled (17% of what was left; small sizes 29%, large 12%). The unsettled sizes all sit far above the last prime plane, which puts them fairly close below the next prime-power plane PG(2,q). Plane-fill only uses primes below n, so it never sees planes like q=32. Rule: take the smallest prime power q with N=q^2+q+1>n and delete k=N-n points and k lines as an affine grid: the line at infinity, t whole parallel classes and t verticals, plus the matching points (point at infinity, slope points, points on those verticals). The deleted parts share t^2q+2tq+2t+1 incidences, and those come back. By hand: n=171 (q=13, k=12) gives I=33, E=2562-336+33=2259, mark 
+- i2: WARMER. Settles 36% of all, 26 that nothing before it settled (3% of what was left; small sizes 3%, large 2%). A Singer cycle (the cyclic group GF(q^3)*/GF(q)* acting on PG(2,q)) writes the plane as a circulant: line i is D+i mod N, with D a planar difference set. For any unit t mod N, tD is again a planar difference set, so the multiplier group can be used to cluster D near 0. The k-by-k principal deletion then keeps sum_d max(0,k-|td-s|) incidences, so a truncation is just the circulant's principal submatrix. Because 1 is a difference of D, t=1 already gives 2k-1. By hand: n=171 gives E>=2249, mark >=0.444 (best known 0.172). n=1055 gives 3 incidences (the most possible for k=2), E=34752, mark 0.67.
+- i5: FADES. Settles 36% of all, 3 that nothing before it settled (0% of what was left; small sizes 1%, large 0%). Write points and lines of PG(2,q) as primitive integer vectors in Z^3, reduced mod p, with incidence v.w = 0. The short vectors (max-norm <= h) form a self-dual configuration. When 3h^2 < p its incidences are exact over the integers, so they do not depend on q. For small k it is much denser than pencils, whole parallel classes or Singer intervals. Rule: delete the top-k lines and top-k points of the height-h set, then polish with the exact top-k alternation. By hand for n=171 (q=13, k=12): the 13 height-1 vectors carry 9 lines with 4 points (types (1,0,0) and (1,+-1,0)) and 3-4 lines with 3 po
+- i3: SAME WALL. Settles 35% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i2. Suppose some n reached the bound. Then almost every column pair would be covered exactly once, so after deleting from a plane the deleted lines must lie almost entirely inside the deleted points: the deleted part must itself be a closed, Reiman-extremal configuration, i.e. a subplane. Subplanes appear as orbits of Singer subgroups: for every divisor m of N, delete whole and partial cosets j+mZ_N of points and the best-matching line cosets, scoring every shift r exactly with a difference histogram. For q a square, the m with N/m=q0^2+q0+1 gives Baer subplanes, and j of them share j*k0*(q0+j) in
+- i4: SAME WALL. Settles 36% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i2. A truncation keeps (q+1)(N-2k)+x^T A y ones, where A is the plane's incidence matrix and x, y are 0/1 indicators of the deleted points and lines with |x|=|y|=k: a bilinear program. With y fixed, the LP in x is a fractional knapsack. Its dual has one price lambda (the k-th largest line count), and complementary slackness gives the exact rule "delete the top-k points by number of deleted lines through them", and symmetrically for lines. Alternating these two exact LP steps (Konno's mountain climbing) never lowers I. Seeded with the affine grid and then with random pencil seeds, it can only impro
+- i6: SAME WALL. Settles 36% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i5. Start from a dense superset larger than k-by-k: the orbit HxH of the diagonal torus diag(1,a,b), with a and b in a multiplicative subgroup H of order r | q-1 (or j consecutive cosets of it), plus the three fixed triangle vertices, plus every line that meets this set twice. Shrinking it to k-by-k at random keeps I0*k^2/(mP*mL) incidences in expectation. The method of conditional expectations turns this into exact min-degree peeling: always remove the point or line that keeps (I-d)/((m-1)m') largest. The exact alternation then polishes the result. The torus orbit is a 3-net (three rich pencils t
+- i7: SAME WALL. Settles 36% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i6. i1 deletes the affine grid of side q (whole parallel classes); the parameter it fixes without saying so is the side. Free it: seed with the box [0,a)x[0,b) of small field elements, for every a,b from about sqrt(k/3) up to q, take the top-k lines through the box, and alternate exactly. The alternation adds the points at infinity of the richest directions by itself. For prime q a small box is an integer Szemeredi-Trotter grid whose rich lines (slopes 0, inf, +-1, +-2, +-1/2) give about k^{4/3} incidences, far more than pencils or Singer intervals when k < q. By hand for n=171 (q=13, k=12), box 3
+- i8: SAME WALL. Settles 36% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i7. Iterate the join-meet (von Staudt) closure from a frame. One step adds every point that lies on the largest number (>= 2) of lines already spanned by the current set. After each step, take the top-k lines and alternate exactly, keeping the best result. The closure visits the most collinear configurations first. It stops at 4k points, or when the set is closed, which happens exactly at the prime-field subplane PG(2,p) for p = 2 or 3 (one new point is then adjoined and the iteration continues). By hand for n=171: the frame (4 points, 6 spanned lines) gains the 3 diagonal points (score 2). The 7 
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 150: 54%, 400: 71%, 1000: 66%
+
+UNSETTLED INSTANCES, a sample:
+- size 150: {"n": 152} (best mark 0.381)
+- size 150: {"n": 171} (best mark 0.487)
+- size 150: {"n": 158} (best mark 0.405)
+- size 400: {"n": 473} (best mark 0.317)
+- size 400: {"n": 423} (best mark 0.272)
+- size 400: {"n": 465} (best mark 0.307)
+- size 1000: {"n": 1166} (best mark 0.255)
+- size 1000: {"n": 1055} (best mark 0.670)
+
+A PROGRAM TO IMPROVE OR COMBINE (i7; its reading is above):
+```python
+import itertools,time
+def ppw(q):
+ p=2
+ while p*p<=q and q%p:p+=1
+ if q%p:p=q
+ h=0;r=q
+ while r%p==0:r//=p;h+=1
+ return (p,h) if r==1 else None
+def field(q,p,h):
+ dig=lambda a:[a//p**i%p for i in range(h)]
+ num=lambda d:sum(v*p**i for i,v in enumerate(d))
+ A=[[num([(u+w)%p for u,w in zip(dig(a),dig(b))]) for b in range(q)] for a in range(q)]
+ for c in itertools.product(range(p),repeat=h):
+  if c[0]==0:continue
+  def nx(a,c=c):
+   d=dig(a);t=d[-1];e=[0]+d[:-1]
+   return num([(e[i]-t*c[i])%p for i in range(h)])
+  a=nx(1);j=1
+  while a!=1 and j<q:a=nx(a);j+=1
+  if j==q-1:break
+ ex=[1]*(q-1)
+ for i in range(1,q-1):ex[i]=nx(ex[i-1])
+ lg=[0]*q
+ for i,v in enumerate(ex):lg[v]=i
+ M=[[0 if a*b==0 else ex[(lg[a]+lg[b])%(q-1)] for b in range(q)] for a in range(q)]
+ return A,M,ex
+def base(n):
+ q=2
+ while q*q+q+1<n or not ppw(q):q+=1
+ p,h=ppw(q);A,M,ex=field(q,p,h);N=q*q+q+1;k=N-n;Q=q*q
+ Ls=[[Q+m for m in range(q+1)]]+[[c*q+y for y in range(q)]+[Q+q] for c in range(q)]
+ Ls+=[[t*q+A[M[m][t]][b] for t in range(q)]+[Q+m] for m in range(q) for b in range(q)]
+ PL=[[] for _ in range(N)]
+ for i,l in enumerate(Ls):
+  for v in l:PL[v].append(i)
+ srt=lambda c:sorted(range(N),key=c.__getitem__,reverse=True)[:k]
+ def climb(S):
+  d=[0]*N
+  for v in S:
+   for l in PL[v]:d[l]+=1
+  L=srt(d);b=(-1,0,0)
+  for _ in range(40):
+   c=[0]*N
+   for l in L:
+    for v in Ls[l]:c[v]+=1
+   P=srt(c);d=[0]*N
+   for v in P:
+    for l in PL[v]:d[l]+=1
+   L=srt(d);J=sum(d[l] for l in L)
+   if J<=b[0]:break
+   b=(J,P,L)
+  return b
+ def out(b):
+  sp=set(b[1]);sl=set(b[2]);ix={}
+  for v in range(N):
+   if v not in sp:ix[v]=len(ix)
+  return [[ix[v] for v in Ls[l] if v in ix] for l in range(N) if l not in sl]
+ return q,p,ex,N,k,Q,Ls,PL,climb,out
+def solve(x):
+ T=time.time();q,p,ex,N,k,Q,Ls,PL,climb,out=base(x["n"])
+ best=(-1,0,0)
+ for a in range(2,q+1):
+  for b in(a,a+1):
+   if b<=q and k<=3*a*b and a*b<=2*k+q and time.time()-T<1.6:
+    r=climb([u*q+v for u in range(a) for v in range(b)])
+    if r[0]>best[0]:best=r
+ if best[0]<0:best=climb(list(range(q)))
+ return out(best)
+```
+
+A PROGRAM TO IMPROVE OR COMBINE (i2; its reading is above):
+```python
+import itertools,math,time,bisect
+def ppw(q):
+    p=2
+    while p*p<=q and q%p:p+=1
+    if q%p:p=q
+    h=0;r=q
+    while r%p==0:r//=p;h+=1
+    return (p,h) if r==1 else None
+def field(q,p,h):
+    dig=lambda a:[a//p**i%p for i in range(h)]
+    num=lambda d:sum(v*p**i for i,v in enumerate(d))
+    A=[[num([(u+w)%p for u,w in zip(dig(a),dig(b))]) for b in range(q)] for a in range(q)]
+    if h==1:
+        for g in range(1,p):
+            a=1;k=0
+            while True:
+                a=a*g%p;k+=1
+                if a==1:break
+            if k==p-1:break
+        nx=lambda a:a*g%p
+    else:
+        for c in itertools.product(range(p),repeat=h):
+            if c[0]==0:continue
+            def nx(a,c=c):
+                d=dig(a);t=d[-1];e=[0]+d[:-1]
+                return num([(e[i]-t*c[i])%p for i in range(h)])
+            a=1;k=0
+            while True:
+                a=nx(a);k+=1
+                if a==1 or k>=q:break
+            if a==1 and k==q-1:break
+    ex=[1]*(q-1)
+    for i in range(1,q-1):ex[i]=nx(ex[i-1])
+    lg=[0]*q
+    for i,v in enumerate(ex):lg[v]=i
+    M=[[0 if a*b==0 else ex[(lg[a]+lg[b])%(q-1)] for b in range(q)] for a in range(q)]
+    return A,M
+def order(n):
+    q=1
+    while True:
+        q+=1
+        if q*q+q+1>=n and ppw(q):return q
+def singer(q,A,M):
+    N=q*q+q+1;R=range(q)
+    for a in R:
+     for b in R:
+      for c in range(1,q):
+        if any(M[M[t][t]][t]==A[A[M[a][M[t][t]]][M[b][t]]][c] for t in R):continue
+        v=(1,0,0);D=[0]
+        for i in range(1,N+1):
+            c0,c1,c2=v;v=(M[c2][c],A[c0][M[c2][b]],A[c1][M[c2][a]])
+            if v[1]==v[2]==0:break
+            if v[2]==0:D.append(i)
+        if i==N:return D
+def solve(x):
+    T=time.time();n=x["n"];q=order(n);A,M=field(q,*ppw(q));D=singer(q,A,M)
+    N=q*q+q+1;k=N-n;best=(-1,1,0)
+    for t in range(1,N//2+1):
+        if time.time()-T>1.2:break
+        if math.gcd(t,N)>1:continue
+        E=sorted(t*d%N for d in D);X=[e-N for e in E]+E+[e+N for e in E];S=[0]
+        for e in X:S.append(S[-1]+e)
+        for s in E:
+            a=bisect.bisect_right(X,s-k);b=bisect.bisect_right(X,s);c=bisect.bisect_left(X,s+k)
+            v=(k-s)*(b-a)+S[b]-S[a]+(k+s)*(c-b)-S[c]+S[b]
+            if v>best[0]:best=(v,t,s)
+    v,t,s=best;G=[(t*d-s)%N for d in D]
+    return [[j-k for j in ((i+g)%N for g in G) if j>=k] for i in range(k,N)]
+```
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. combine: Take two methods that fail on different instances. Do not run one after the other. Find the single construction of which both are special cases.
+  2. import: coding: Bring in a tool from coding theory, design theory or additive combinatorics: characters, difference sets, polynomial method, containers. Say what plays the part of the code.
+  3. break a habit: List three choices every known method makes without argument (an order, a symmetry, a prime, a size of the first piece). Reverse one of them.
+  4. local to global: Settle the instance modulo several small moduli, or on several small pieces, and glue. What is the obstruction to gluing, and which free choice removes it?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```

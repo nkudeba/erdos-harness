@@ -1,0 +1,138 @@
+You propose new ideas for a hard problem. A machine will measure it, so a plausible story is worth nothing.
+
+THE PROBLEM:
+For every order n = 4m in the given range there is an n x n matrix H with entries +1 and -1 whose rows are pairwise orthogonal, that is H H^T = n I (the Hadamard conjecture, open since 1893; Paley's constructions and Sylvester doubling do not reach every order).
+
+THE MEASUREMENT. Your idea must come as a short Python program with a function `solve(x)`. It receives one instance and
+returns a certificate that settles it, or None. An instance is {"n": n} with n divisible by 4. The certificate is a list of exactly n integers, row i of H encoded as the integer sum of 2^j over the columns j (0 <= j < n) where H[i][j] = -1; so each integer is in [0, 2^n). The mark is 1 if every two different rows are orthogonal (as bit strings, every two rows differ in exactly n/2 positions), and 0 otherwise.
+The program has 2 seconds an instance and at most 4000 characters. It may import only array, bisect, collections, dataclasses, decimal, fractions, functools, heapq, itertools, json, math, operator, pysat, random, re, statistics, string, time, typing, and
+it may not touch files. It is scored on instances like the ones below and on much larger ones that you do not see. Search that works only because an instance is small will fail there, and so will a table of answers. What scores is a
+RULE.
+
+WHAT EXISTS:
+KNOWN METHODS (share of the instances each settles):
+- 01-sylvester: 8%. Sylvester's construction (1867): for n a power of 2, double H -> [[H, H], [H, -H]] starting from the 1x1 matrix [1].
+- 02-paley: 39%. Paley's constructions (1933) over a prime field: order q+1 for a prime q = 3 mod 4 (type I) and 2(q+1) for a prime q = 1 mod 4 (type II), then Sylvester doubling.
+
+IDEAS TRIED, most useful first:
+- i1: WARMER. Settles 53% of all, 5 that nothing before it settled (23% of what was left; small sizes 17%, large 25%). The leftovers are almost all n = 4*odd (116,156,188,244,260,268,292), so doubling can never reach them; they must be hit by a direct rule at order exactly n, and the known Paley rule is only run on PRIME q, while some leftovers have n-1 or n/2-1 a prime POWER (244: 243 = 3^5 = 3 mod 4, also 122 = 121+1 with 121 = 11^2 = 1 mod 4). Build GF(p^k) from a polynomial f for which x has multiplicative order p^k-1 (checked by walking the powers of x), read the quadratic character off the parity of the discrete log, and run Paley I/II plus doubling over that field.
+- i2: SAME WALL. Settles 56% of all, 1 that nothing before it settled (6% of what was left; small sizes 0%, large 17%); same wall as i1. Representation theory of Z4: a skew signed permutation X = I_(h/2) (x) [[0,1],[-1,0]] is a complex structure (X^2 = -I, X^T = -X). Tensor it against a symmetric conference matrix C of order c = q+1 (q = 1 mod 4 prime power, C^2 = (c-1)I, zero diagonal): M = (XH) (x) C + H (x) I. C and I have complementary supports so M is +-1, and M M^T = h(c-1)I + hI + h(X+X^T)(x)C = hcI because X is skew. This multiplies any Hadamard order h by any conference order c, reaching 8*odd orders whose half is not an order (doubling dead) and whose n-1, n/2-1 are not prime powers (Paley dead).
+- i3: SAME WALL. Settles 53% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i1. Suppose n0 is the least order with no Hadamard matrix. Then n0 = 4 mod 8 (else n0/2 is a smaller multiple of 4, hence an order, and doubling settles n0); n0 is no Kronecker product of smaller orders; n0-1 and n0/2-1 are not prime powers; and n0 carries no regular Hadamard difference set. Each item becomes a rule: Paley over GF(p^k), Kronecker closure, and the one regular-difference-set family with an explicit rule, the Stanton-Sprott twin prime power set D = {(x,y): chi(x)chi'(y)=1} u {(x,0)} in GF(q) x GF(q+2), bordered to order (q+1)^2. The program is the closure of all of these, so a counte
+- i4: SAME WALL. Settles 56% of all, 0 that nothing before it settled (0% of what was left; small sizes 0%, large 0%); same wall as i2. Complementary slackness as a construction (Agayan). Split H1 (order h1) into column halves [A|B] and set E = (A+B)/2, F = (A-B)/2: a primal/dual pair with exactly complementary supports (at each entry exactly one is nonzero), EE^T+FF^T = (h1/2)I. Split H2 (order h2) into row halves C, D: CC^T = DD^T = h2 I and CD^T = 0 (orthogonal pair, zero duality gap). Then K = E(x)C + F(x)D is +-1 and KK^T = (h1/2)h2 I. Explicit rule: orders 4a, 4b give 8ab, which reaches 8*odd orders whose half is not an order, where doubling is dead.
+
+STILL UNSETTLED BY EVERYTHING TOGETHER, by size: 100: 42%, 200: 50%, 400: 42%
+
+UNSETTLED INSTANCES, a sample:
+- size 100: {"n": 188}
+- size 100: {"n": 156}
+- size 100: {"n": 116}
+- size 200: {"n": 236}
+- size 200: {"n": 372}
+- size 200: {"n": 232}
+- size 400: {"n": 668}
+- size 400: {"n": 712}
+
+A PROGRAM TO IMPROVE OR COMBINE (i2; its reading is above):
+```python
+from functools import lru_cache
+def pp(q):
+    if q<3:return 0
+    p=2
+    while p*p<=q and q%p:p+=1
+    if q%p:p=q
+    k=0
+    while q%p==0:q//=p;k+=1
+    return q==1 and (p,k)
+
+def jac(p,k):
+    q=p**k;c=[-1]*q;c[0]=0
+    if k==1:
+        for x in range(1,q):c[x*x%q]=1
+    else:
+        for f in range(1,q):
+            g=[f//p**i%p for i in range(k)]
+            if g[0]==0:continue
+            c=[0]*q;v=[1]+[0]*(k-1);s=1;ok=1
+            for i in range(q-1):
+                e=sum(v[j]*p**j for j in range(k))
+                if c[e]:ok=0;break
+                c[e]=s;s=-s;t=v[-1];v=[0]+v[:-1]
+                v=[(v[j]-t*g[j])%p for j in range(k)]
+            if ok:break
+    R=[]
+    for a in range(q):
+        L=[0]
+        for d in range(k):
+            P=p**d;b=a//P%p
+            L=[y+(t-b)%p*P for t in range(p) for y in L]
+        R.append([c[e] for e in L])
+    return R
+
+def base(m):
+    if m<3:return [[1]] if m==1 else [[1,1],[1,-1]]
+    q=m-1;z=pp(q)
+    if z and q%4==3:
+        Q=jac(*z);H=[[1]*m]
+        for i in range(q):
+            r=[-1]+Q[i];r[i+1]=1;H.append(r)
+        return H
+    q=m//2-1;z=pp(q)
+    if m%4==0 and z and q%4==1:
+        Q=jac(*z);c=q+1;C=[[0]+[1]*q]+[[1]+r for r in Q];H=[];G=[]
+        for i in range(c):
+            a=C[i][:];a[i]=1;b=C[i][:];b[i]=-1;H.append(a+b)
+            a=C[i][:];a[i]=-1;b=[-v for v in C[i]];b[i]=-1;G.append(a+b)
+        return H+G
+    return None
+
+def toi(H):return [int(''.join('1' if v<0 else '0' for v in r)[::-1],2) for r in H]
+
+def hc(H,c,Q):
+    C=[[0]+[1]*(c-1)]+[[1]+r for r in Q];N=[[-v for v in r] for r in C];h=len(H)
+    X=[H[a+1] if a%2==0 else [-v for v in H[a-1]] for a in range(h)];R=[]
+    for a in range(h):
+        for i in range(c):
+            w=[]
+            for b in range(h):
+                s=(C[i] if X[a][b]>0 else N[i])[:];s[i]=H[a][b];w+=s
+            R.append(w)
+    return R
+
+@lru_cache(None)
+def had(m):
+    H=base(m)
+    if H:return H
+    if m%4==0:
+        h=had(m//2)
+        if h:return [r+r for r in h]+[r+[-v for v in r] for r in h]
+    for c in range(6,m//2+1,4):
+        if m%c==0 and m//c%2==0:
+            z=pp(c-1)
+            if z:
+                h=had(m//c)
+                if h:return hc(h,c,jac(*z))
+    return None
+
+def solve(x):
+    H=had(x["n"]);return toi(H) if H else None
+```
+
+WRITE 4 IDEAS, one for each lens below, as different from each other as you can:
+  1. other coordinates: Restate the problem in different objects: a graph, a lattice, a polynomial identity, an automaton, a matrix. Choose the form in which the unsettled instances look simple.
+  2. import: probability: Bring in a probabilistic or entropy argument (alteration, local lemma, nibble, concentration), then remove the randomness by an explicit deterministic rule.
+  3. generalise: Prove more. Add a free parameter that the known methods fix without saying so, and use the freedom on the unsettled instances.
+  4. import: dynamics: Bring in an iteration: a descent, a continued fraction, a substitution, a greedy process with a potential function. What does one step do to an unsettled instance, and why does it stop?
+
+A program scores only for instances that nothing above settles. A known method in other words scores 0, and so does running the
+known methods one after another. Prefer an idea that settles a few unsettled instances for a clear reason over one that hopes to
+settle many. Work out by hand that it settles at least one of the instances above before you answer.
+
+Answer with 4 blocks, one per lens and in order, each in exactly this form:
+=== IDEA
+MECHANISM: <one or two sentences: the idea, and why it reaches instances the others miss>
+THEOREM: <the general statement this would prove if the rule always works>
+WEAK POINT: <where it is most likely to fail>
+```python
+def solve(x):
+    ...
+```
