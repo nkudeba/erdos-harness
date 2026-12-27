@@ -109,3 +109,27 @@ Reproduces A388302 for n ≤ 41. The public frontier is n = 505, so nothing is n
   - a 3,708-cell claim set from 26 Dec sits inside a 392 MB Zenodo zip, which needs download approval;
   - `front` said "fast" (88 records, 5 live tables), but nothing turned that into a decision to stop;
   - there is no ILP solver.
+
+## Arcs (`arcs/`): four lower bounds above the best values found, valid by my own checker
+
+An (n, r)-arc in PG(2, q) is a set of n points with no line meeting it in more than r points; m_r(2, q) is the largest n.
+
+| cell | found | best value found elsewhere (the agent's sources, spot-checked by me) | file |
+|---|---|---|---|
+| m_14(2,23) | 293 | 291, Braun 2019 Table 3 | `found/q23_r14_n293_*.txt` |
+| m_17(2,23) | 362 | 361, same table | `found/q23_r17_n362_*_s5.txt` |
+| m_18(2,23) | 388 | 387, same table | `found/q23_r18_n388_*.txt` |
+| m_17(2,29) | 454 | 453, Dospayev, Zenodo 25132303 (v1.6, 12 Dec), improving Daskalov's 452 | `found/q29_r17_n454_*_s1.txt` |
+
+- **My checker** (`arcs/tools/myarc_verify.py`, from the definition, prime q, every one of the q²+q+1 lines counted) accepts all
+  four. It refuses a copy with one extra point (15 on a line), a point repeated as a multiple, and the zero triple.
+- **Prior art, spot-checks of my own today:**
+  - `evidence.py front` on three wordings: fast, 83 records, live tables for q = 11, 13 and 17, none for q = 23 or 29;
+  - topic searches on GitHub and Zenodo for PG(2,23) and PG(2,29): only Dospayev's dataset and repository;
+  - that repository's README (last push 13 Dec) lists no q = 23 entry for r = 14, 17 or 18, and none above 453 for q = 29,
+    r = 17.
+
+  The agent also read Braun 2019 and 2021, Daskalov 2024/25 and all seven Dospayev versions. I did not re-read those tables
+  myself.
+- **Not checked:** Google Scholar citing lists and MinT. Nobody has reviewed these; they are lower bounds by explicit
+  construction, so a valid file is the whole proof of the bound, provided the table values are as cited.

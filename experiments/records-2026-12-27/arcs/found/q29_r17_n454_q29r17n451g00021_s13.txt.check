@@ -1,0 +1,2 @@
+found/q29_r17_n454_q29r17n451g00021_s13.txt: q=29 n=454 distinct=True lines=871 max_on_line=17 hist={0: 4, 1: 4, 2: 16, 3: 4, 13: 10, 14: 31, 15: 146, 16: 334, 17: 322} -> PASS (n,17)-arc
+PASS found/q29_r17_n454_q29r17n451g00021_s13.txt n=454 points, 871 lines, at most 17 on a line (r=17) line spectrum {0: 4, 1: 4, 2: 16, 3: 4, 13: 10, 14: 31, 15: 146, 16: 334, 17: 322}

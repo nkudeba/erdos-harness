@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "namespace": "arcs",
+ "id": "pg2-29-17",
+ "field": "math",
+ "source": {
+  "ref": "Zenodo record 25132303 (version 1.6 of doi:10.5281/zenodo.25010037, 12 Dec 2026), file arc_453_17_PG2_29.txt",
+  "url": "https://doi.org/10.5281/zenodo.25132303"
+ },
+ "statement": "Is there a set of more than 453 points in the projective plane over the field with 29 elements with at most 17 points on every line? (The published tables have 453 as the best known size.)",
+ "open": true,
+ "success": "at least 454 points that the frozen checker accepts",
+ "known_best": {
+  "value": 453,
+  "direction": "max",
+  "source": "lower bound in the source above",
+  "as_of": "2026-12-27"
+ },
+ "verifier": {
+  "kind": "certificate",
+  "checker": {
+   "path": "checkers/arc.py",
+   "sha256": "aa30cfe5ba41b2e959ddd07dce33d3cf01a177a0c03eeea85807480e340ca15b"
+  },
+  "params": {
+   "q": 29,
+   "r": 17,
+   "n": 454
+  },
+  "selftest": {
+   "artifact": {
+    "path": "artifacts/conic-29.json",
+    "sha256": "7f54231f924387016444cc7301897b42804748358b557d9b51496ed6d7950fdd"
+   },
+   "params": {
+    "q": 29,
+    "r": 2,
+    "n": 30
+   },
+   "bad": [
+    {
+     "path": "artifacts/conic-29-one-point-more.json",
+     "sha256": "927b3f324ca78add7b9bfc062a8c9e1ba34da70e020a3e991b175a8411fa6365"
+    },
+    {
+     "path": "artifacts/conic-29-one-point-short.json",
+     "sha256": "6dd849b25130fa23d5860a2eac7b04e7edf2cb7480c47301cb7e212899fd5d8a"
+    },
+    {
+     "path": "artifacts/conic-29-multiple.json",
+     "sha256": "245ffe91895edaa0e5372e80d2045a6e22f7f916bc6b0f61d1bd8b9d65624173"
+    }
+   ]
+  },
+  "seconds": 60
+ },
+ "literature": {
+  "openalex_fields": [
+   26
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "On 2026-12-27 a set of 454 points was found here (experiments/records-2026-12-27/arcs). Not reviewed or published; a new run should aim at 455."
+}

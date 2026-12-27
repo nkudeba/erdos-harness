@@ -1,0 +1,2 @@
+found/q23_r17_n362_Da5g00035n361_s5.txt: q=23 n=362 distinct=True lines=553 max_on_line=17 hist={0: 8, 10: 4, 12: 4, 13: 18, 14: 43, 15: 92, 16: 144, 17: 240} -> PASS (n,17)-arc
+PASS found/q23_r17_n362_Da5g00035n361_s5.txt n=362 points, 553 lines, at most 17 on a line (r=17) line spectrum {0: 8, 10: 4, 12: 4, 13: 18, 14: 43, 15: 92, 16: 144, 17: 240}

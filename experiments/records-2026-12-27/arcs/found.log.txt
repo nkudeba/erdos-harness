@@ -1,0 +1,10 @@
+ABOVE q=23 r=14 n=292 table=291 file=found/q23_r14_n292_q23r14n289g00030_s1.txt 04:16:10
+ABOVE q=23 r=14 n=292 table=291 file=found/q23_r14_n292_q23r14n289g00030_s2.txt 04:16:22
+ABOVE q=23 r=14 n=292 table=291 file=found/q23_r14_n292_q23r14n289g00030_s13.txt 04:16:34
+ABOVE q=23 r=14 n=292 table=291 file=found/q23_r14_n292_q23r14n289g00032_s13.txt 04:17:10
+ABOVE q=23 r=14 n=293 table=292 file=found/q23_r14_n293_R2q23r14n289g00030_s1.txt 04:37:08
+ABOVE q=29 r=17 n=454 table=453 file=found/q29_r17_n454_q29r17n451g00021_s1.txt 05:00:59
+ABOVE q=29 r=17 n=454 table=453 file=found/q29_r17_n454_q29r17n451g00021_s13.txt 05:01:20
+ABOVE q=23 r=17 n=362 table=361 file=found/q23_r17_n362_Da5g00035n361_s5.txt 05:41:42
+ABOVE q=23 r=17 n=362 table=361 file=found/q23_r17_n362_Da5g00035n361_s105.txt 05:41:54
+ABOVE q=23 r=18 n=388 table=387 file=found/q23_r18_n388_Da6g00035n384_s106.txt 05:59:17

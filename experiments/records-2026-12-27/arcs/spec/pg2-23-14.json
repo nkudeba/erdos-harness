@@ -1,0 +1,66 @@
+{
+ "schema_version": 2,
+ "namespace": "arcs",
+ "id": "pg2-23-14",
+ "field": "math",
+ "source": {
+  "ref": "M. Braun, New lower bounds on the size of (n,r)-arcs in PG(2,q), J. Combin. Des. 27 (2019), arXiv:1808.02702, Table 3",
+  "url": "https://arxiv.org/abs/1808.02702"
+ },
+ "statement": "Is there a set of more than 291 points in the projective plane over the field with 23 elements with at most 14 points on every line? (The published tables have 291 as the best known size.)",
+ "open": true,
+ "success": "at least 293 points that the frozen checker accepts",
+ "known_best": {
+  "value": 291,
+  "direction": "max",
+  "source": "lower bound in the source above",
+  "as_of": "2026-12-27"
+ },
+ "verifier": {
+  "kind": "certificate",
+  "checker": {
+   "path": "checkers/arc.py",
+   "sha256": "aa30cfe5ba41b2e959ddd07dce33d3cf01a177a0c03eeea85807480e340ca15b"
+  },
+  "params": {
+   "q": 23,
+   "r": 14,
+   "n": 293
+  },
+  "selftest": {
+   "artifact": {
+    "path": "artifacts/conic-23.json",
+    "sha256": "f25dfd16851af68a13465088995b320a67da6524c8805346a7ebc4812649508c"
+   },
+   "params": {
+    "q": 23,
+    "r": 2,
+    "n": 24
+   },
+   "bad": [
+    {
+     "path": "artifacts/conic-23-one-point-more.json",
+     "sha256": "df121da637bf3961eae4d0cc0401251a2acc7fe48706b062d93ac8303d1e6f3b"
+    },
+    {
+     "path": "artifacts/conic-23-one-point-short.json",
+     "sha256": "fbe4f4cca8887b3810c8d32d59c5af454e50ba6c4bec008e4f7971cccadd862c"
+    },
+    {
+     "path": "artifacts/conic-23-multiple.json",
+     "sha256": "accb6b95f82798aacde9a1db5e328cc4284cc557fa0e722d2d6672bf7b0711e7"
+    }
+   ]
+  },
+  "seconds": 60
+ },
+ "literature": {
+  "openalex_fields": [
+   26
+  ],
+  "sites": [
+   "arxiv.org"
+  ]
+ },
+ "notes": "On 2026-12-27 a set of 293 points was found here (experiments/records-2026-12-27/arcs). Not reviewed or published; a new run should aim at 294."
+}
