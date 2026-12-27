@@ -218,5 +218,11 @@
   "url": "https://proofatlas.ai/sitemap.xml",
   "fetched": "2026-12-27",
   "trimmed": "written by hand on 2026-12-27 in the format of the live sitemap read that day (robots.txt allows it); entries invented"
+ },
+ "github-readme-table.md": {
+  "status": 200,
+  "url": "https://api.github.com/repos/<owner>/<name>/readme (Accept: application/vnd.github.raw)",
+  "fetched": "2026-12-27",
+  "trimmed": "written by hand in the live format of a table README; sentences adapted from two public packages"
  }
 }

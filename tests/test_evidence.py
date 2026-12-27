@@ -289,7 +289,8 @@ class OtherAdapters(Base):
     def test_requests_say_nothing_about_who_asks(self):
         self.reply = status(500)
         for name, s in E.SOURCES.items():
-            q = E.Query("769" if name.startswith("erdos") else "12345678" if name == "oeis" else "Erdős sumsets",
+            q = E.Query("769" if name.startswith("erdos") else "12345678" if name == "oeis" else "someone/sumsets"
+                        if name == "github-readme" else "Erdős sumsets",
                         since=date(2026, 6, 1))
             url = s.build_url(q, None)
             self.assertTrue(url.startswith(f"https://{s.host}/"), url)
@@ -487,7 +488,8 @@ class Refusal(Base):
                 for f in (self.dir / "hosts").glob("*.json"):
                     f.unlink()
                 self.urls.clear()
-                q = "76" if name.startswith("erdos") else "12345678" if name == "oeis" else "sumsets"
+                q = ("76" if name.startswith("erdos") else "12345678" if name == "oeis" else "someone/sumsets"
+                     if name == "github-readme" else "sumsets")
                 a = self.ask(name, q, lambda u: reply)
                 self.assertEqual((a.status, len(self.urls)), ("failed", 1), (name, reply))
                 self.assertAlmostEqual(a.retry_after, 900 if reply.headers else 60, delta=1)
@@ -1018,10 +1020,62 @@ class Fronts(Base):
         self.assertEqual(f.counts["zenodo"], 1)                                   # the October record is outside the window
         self.assertTrue(all(d >= "2026-11-25" for d, *_ in f.newest))
 
+    def test_live_tables_are_read_for_cells_not_found_only_when_asked(self):
+        asked = []
+        notes = lambda repo: (asked.append(repo) or (None, ["gap 658 at k=46 was not found"]))
+        with patch.object(E, "harvest", notes):
+            f = self.run_front()
+            self.assertEqual((asked, f.unfound), ([], ()))
+            with patch.object(E, "ask", self.answers()), patch.object(E, "sweep", lambda qs, srcs, **k: [
+                    self.answers()(s, E.Query(q, since=k.get("since"))) for s in srcs for q in qs]):
+                f = E.front(["covering array"], days=30, harvest_tables=3)
+        self.assertEqual(asked, ["someone/ca-tools"])                       # live tables only
+        self.assertEqual(f.unfound, (("someone/ca-tools", "gap 658 at k=46 was not found"),))
+        self.assertIn("1 not-found note(s) in live tables", f.line())
+
     def test_a_source_that_did_not_answer_leaves_it_unchecked(self):
         f = self.run_front(fail=("zenodo",))
         self.assertEqual((f.verdict, f.missing), ("unchecked", ("zenodo",)))
         self.assertIn("NOT answered: zenodo", f.line())
+
+
+class Readmes(Base):
+    """A table's README names the cells its authors tried and did not find. On #854 (2026-12-27) four such cells fell to a
+    different search within a minute: the cheapest targets there were."""
+    def readme(self, url):
+        if url.endswith("/repos/leanprover-community/mathlib4/readme"):
+            return E.Reply(200, {}, "# mathlib4\nThe Lean mathematical library.")
+        if url.endswith("/repos/someone/gap-table/readme"):
+            return saved("github-readme-table.md")
+        return status(404, '{"message": "Not Found"}')
+
+    def test_the_cells_tried_and_not_found_are_harvested(self):
+        self.reply = self.readme
+        a, lines = E.harvest("someone/gap-table")
+        self.assertEqual(a.status, "ok")
+        text = " | ".join(lines)
+        self.assertIn("658/660 at $k=47$ were not found by our searches", text)     # bold markup does not hide it
+        self.assertIn("remain uncertified", text)
+        self.assertIn("SEARCH_INCOMPLETE", text)
+        self.assertNotIn("every even gap", text)          # a range that was found is not a gap in the table
+        self.assertNotIn("remains open", text)            # no number, no cell
+        self.assertEqual(len(lines), 3)
+
+    def test_no_readme_is_an_empty_answer_and_harvests_nothing(self):
+        self.reply = self.readme
+        self.assertEqual([(a.status, lines) for a, lines in [E.harvest("someone/empty")]], [("empty", [])])
+
+    def test_a_failed_read_harvests_nothing(self):
+        self.reply = status(500)
+        a, lines = E.harvest("someone/gap-table")
+        self.assertEqual((a.status, lines), ("failed", []))
+
+    def test_only_a_repository_name_is_asked(self):
+        self.reply = self.readme
+        with self.assertRaises(ValueError):
+            E.SOURCES["github-readme"].check(E.Query("primorial gaps"))
+        E.harvest("someone/gap-table")
+        self.assertTrue(all("/repos/" in u for u in self.urls))
 
 
 class CommandLine(Base):

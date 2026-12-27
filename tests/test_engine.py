@@ -1436,6 +1436,13 @@ class LiteratureGate(unittest.TestCase):
                      lit_search=H.LiteratureSearch(self.search, front=broken))
         self.assertIn("WAS NOT ESTABLISHED (the front check failed (OSError))", call.prompts("engine-frontier")[0])
 
+    def test_cells_a_live_table_did_not_find_reach_the_prompts(self):
+        block = H.front_block({"verdict": "fast", "line": "fast: 9 record(s)", "tables": [["a/t", "Gap table", "https://x", "2026-12-26"]],
+                               "unfound": [["a/t", "gaps 658/660 at k=47 were not found by our searches"]]})
+        self.assertIn("CELLS A LIVE TABLE SAYS IT TRIED AND DID NOT FIND", block)
+        self.assertIn("- a/t: gaps 658/660 at k=47 were not found", block)
+        self.assertNotIn("DID NOT FIND", H.front_block({"verdict": "fast", "line": "fast: 9 record(s)", "tables": []}))
+
     def test_no_search_means_no_gate(self):
         # a benchmark or masked run passes no search: a paper could reveal the published answer
         call = FakeCall(self.script(True), cost=0.05)

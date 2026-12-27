@@ -5979,6 +5979,10 @@ def front_block(front: dict | None) -> str:
                 "any value a record, compare it with the live tables on the day.")
     rows = [f"- live table: {t[0]} (last change {t[3]}): {t[1]} <{t[2]}>" for t in front.get("tables") or []][:12]
     rows += [f"- {d} {src}: {title} <{url}>" for d, src, _ref, title, url in front.get("newest") or []][:12]
+    notes = [f"- {repo}: {line}" for repo, line in front.get("unfound") or []][:12]
+    if notes:
+        rows += ["CELLS A LIVE TABLE SAYS IT TRIED AND DID NOT FIND (its own README; cheap, checkable first targets: attack them "
+                 "with a search unlike theirs, after checking your search on cells they did find):", *notes]
     return ("HOW FAST THIS TOPIC MOVES (machine-made results first appear on Zenodo, GitHub, arXiv, rstation and proofatlas; "
             f"last 30 days): {front['line']}\n" + "\n".join(rows) + "\nA record, bound or construction you aim at must be "
             "compared, on the day, with these live tables and recent claims: a value one of them already lists is not a record, "
@@ -8868,11 +8872,11 @@ class Harness:
         """evidence.front on the gate's own queries. The log gets the verdict and counts, never a query, a title or a name:
         a repository's owner may be a person."""
         import evidence as E
-        f = E.front(queries[:4])
+        f = E.front(queries[:4], harvest_tables=4)
         self.log.event("engine", "literature_front", verdict=f.verdict, counts=f.counts, tables=len(f.live_tables),
-                       missing=list(f.missing))
+                       missing=list(f.missing), unfound=len(f.unfound))
         return {"verdict": f.verdict, "line": f.line(), "tables": [list(t) for t in f.live_tables],
-                "newest": [list(n) for n in f.newest]}
+                "newest": [list(n) for n in f.newest], "unfound": [list(u) for u in f.unfound]}
 
     def _web_caller(self):
         """`web(purpose, prompt, budget) -> (text, cost)`: one WebSearch/WebFetch call (ClaudeCliBackend.complete_web),

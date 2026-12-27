@@ -451,6 +451,9 @@ Covered by `tests/test_cluster_library.py`.
   - `SOLVER_LINE` tells model-written scripts this, and `tests/test_sat_slices.py` pins it.
 - `native_decide` is banned in proofs. Kernel `decide` has timed out at 420 s on a 3,003-case check, so
   finite certificates must be small or Bool-reflected.
+  - What worked for big-number certificates (2026-12-27, #854): `set_option maxRecDepth 100000` and `decide +kernel` on a
+    `Decidable` predicate. It checked gcds of 80-digit numbers at about 650 points per witness, 11 witnesses a file, in 7–8 s
+    with no axioms. Plain `decide` stopped at the elaborator's recursion limit. The kernel's `Nat.gcd` is fast; case splits are not.
 - macOS has no `timeout` binary; use a perl alarm.
 - **A plain check's `infos` is always empty.** Lean prints every info message (`Try this`, `#check`, `#print axioms`)
   with no `file:line:col` prefix, so `LeanChecker._parse` cannot tell where one starts.
@@ -1475,6 +1478,15 @@ found", and only while the source still finds a control paper it must hold.
   - The engine's literature gate runs it on its own queries (`LiteratureSearch.front`). `front_block` puts the result in the
     map and every session prompt. The log gets the verdict and counts only.
   - `fast` means: compare any record target on the day. `unchecked` means: its silence says nothing.
+- **What did the newest table try and not find? `evidence.harvest("owner/name")`, or `python evidence.py harvest owner/name`.**
+  It reads a repository's README (source `github-readme`) and returns the sentences that name cells tried and not settled
+  ("were not found", "remain uncertified", "SEARCH_INCOMPLETE"), with a number in them.
+  - Why: on 2026-12-27 the best target of the round was one README sentence written the day before. "Gaps 636/642 at k = 46
+    and 658/660 at k = 47 were not found by our searches." All four fell to a different search within a minute, and #854's
+    public bounds moved from F(46) ≥ 636 and F(47) ≥ 658 to F(46) ≥ 658 and F(47) ≥ 682
+    (`experiments/records-2026-12-27/VERIFY.md`).
+  - `front(..., harvest_tables=N)` reads the N newest live tables. The engine reads 4, and `front_block` lists their cells as
+    first targets. Check your search on cells they DID find before trusting it on theirs.
 
 **What judges see.**
 - The referee, the adversary and the settles judges read the statement and the proof, not the authors' pitch

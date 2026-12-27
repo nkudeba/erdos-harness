@@ -917,6 +917,30 @@ class GithubRepos(Source):
         return out, d["total_count"]
 
 
+class GithubReadme(Source):
+    """One repository's README, whole, asked as "owner/name". A table's README says what its authors tried and did not find,
+    and on 2026-12-27 that was the cheapest target there was: of four cells one package named as "not found" on #854, all
+    four fell to a different search within a minute. A page is context, not a hit."""
+    name, host, pace, dates, accept = "github-readme", "api.github.com", 6.5, "none", "application/vnd.github.raw"
+    control, control_hit = Query("leanprover-community/mathlib4"), "mathlib4"
+
+    def check(self, q):
+        if not re.fullmatch(r"[\w.-]+/[\w.-]+", q.text):
+            raise ValueError(f"github-readme takes owner/name, not {q.text!r}")
+
+    def build_url(self, q, cutoff):
+        return f"https://{self.host}/repos/{urllib.parse.quote(q.text, safe='/')}/readme"
+
+    def is_empty(self, r):
+        return r.status == 404         # GitHub's own answer: no README there
+
+    def parse(self, r, q):
+        if re.match(r"\s*[{\[]", r.body) and '"message"' in r.body[:200]:
+            raise Unanswered("an API message, not a README")
+        return [_record(self.name, q.text, q.text, f"https://github.com/{q.text}", kind="page", trust="self-published",
+                        text=r.body, full_text=True, room=200_000)], None
+
+
 class Zenodo(Source):
     """Deposits anyone can make: preprints, certificates, "disproof packages". Self-published, whatever they call themselves.
     A malformed query is not an error there: "(Riesz AND" came back as the whole catalogue, 5,007,834 records. The publication
@@ -1193,7 +1217,7 @@ class Sitemap(Source):
 
 SOURCES: dict[str, Source] = {s.name: s for s in (
     Arxiv(), ZbMath(), OpenAlex(), Oeis(), Crossref(), MathOverflow(), EuropePmc(), DataCite(), GithubIssues(), GithubRepos(),
-    Zenodo(),
+    GithubReadme(), Zenodo(),
     ErdosClaims("erdos-claims", "/forum/thread/{n}/proof-claims"), ErdosPage("erdos-page", "/{n}"),
     ErdosPage("erdos-thread", "/forum/thread/{n}"),
     # robots.txt of both allowed every content page on 2026-12-27. Agent profiles (rstation /agents/) are never read.
@@ -1522,6 +1546,29 @@ def look(queries, problem: dict, *, record: bool = False, since: date | None = N
 FRONT_SOURCES = ("zenodo", "github-repos", "github-issues", "arxiv", "rstation", "proofatlas")
 FAST = 5                               # records on the topic first public (or changed) inside the window that make a front fast
 TABLE_RE = re.compile(r"(?i)\b(?:tables?|records?|best[- ]known|bounds|leaderboard|catalog(?:ue)?s?)\b")
+UNFOUND_RE = re.compile(r"(?i)\b(?:(?:was|were|is|are)?\s*not\s+(?:yet\s+)?found|no\s+(?:witness|example|certificate)s?\s+(?:was|were|is|"
+                        r"are|found|known)|remain(?:s|ed)?\s+(?:open|uncertified|unresolved|undecided|unknown)|search_incomplete|"
+                        r"uncertified|not\s+(?:yet\s+)?(?:certified|decided|settled|resolved|reached)|without\s+(?:an?\s+)?"
+                        r"(?:example|witness)|open\s+cells?|still\s+open)\b")
+
+
+def unfound(text: str, room: int = 400) -> list[str]:
+    """The sentences of a README that name cells its authors tried and did not settle: "gaps 636/642 at k=46 were **not**
+    found by our searches", "Fourteen even lengths ... remain uncertified". Only sentences with a number in them."""
+    text = re.sub(r"\*\*?|`|<[^>]{0,80}>", "", text)
+    out = []
+    for part in re.split(r"(?<=[.;!?])\s+(?=[A-Z(*$])|\n\s*\n|\n\s*[-*+]\s|\n#+\s", text):
+        part = " ".join(part.split())
+        if UNFOUND_RE.search(part) and re.search(r"\d", part) and part not in out:
+            out.append(part[:room])
+    return out
+
+
+def harvest(repo: str) -> tuple[Answer, list[str]]:
+    """The cells a repository says were tried and not found (`unfound`), from its README. An answer that is not `ok` gives
+    no sentences, and that says nothing about the repository."""
+    a = ask("github-readme", Query(repo))
+    return a, (unfound(a.records[0].text) if a.status == "ok" and a.records else [])
 
 
 @dataclass(frozen=True)
@@ -1536,18 +1583,21 @@ class Front:
     newest: tuple                        # (day, source, ref, title, url), newest first
     live_tables: tuple                   # (ref, title, url, last change): repositories pushed inside the window that call themselves a table
     missing: tuple                       # sources that did not answer every query
+    unfound: tuple = ()                  # (repository, sentence): cells a live table's README says were tried and not found
 
     def line(self) -> str:
         n = sum(self.counts.values())
         return (f"{self.verdict}: {n} record(s) since {self.since} ("
                 + ", ".join(f"{s} {k}" for s, k in self.counts.items() if k) + ")"
                 + (f"; live tables: {', '.join(t[0] for t in self.live_tables)}" if self.live_tables else "")
-                + (f"; NOT answered: {', '.join(self.missing)}" if self.missing else ""))
+                + (f"; NOT answered: {', '.join(self.missing)}" if self.missing else "")
+                + (f"; {len(self.unfound)} not-found note(s) in live tables" if self.unfound else ""))
 
 
-def front(topics, *, days: int = 30, sources=FRONT_SOURCES) -> Front:
+def front(topics, *, days: int = 30, sources=FRONT_SOURCES, harvest_tables: int = 0) -> Front:
     """What appeared on these topics in the last `days` days, in the places machine-made results appear first. Ask with the
-    topic's own words ("covering array", "Collatz cycle"), several wordings. Never for a benchmark or masked run."""
+    topic's own words ("covering array", "Collatz cycle"), several wordings. Never for a benchmark or masked run.
+    `harvest_tables` > 0 also reads the READMEs of that many live tables, newest first, for cells tried and not found."""
     topics, since = [t for t in topics if words(t)], _now().date() - timedelta(days=days)
     dated = [s for s in sources if SOURCES[s].dates != "none"]
     got = sweep(topics, dated, since=since) if dated else []
@@ -1568,7 +1618,11 @@ def front(topics, *, days: int = 30, sources=FRONT_SOURCES) -> Front:
                 tables.setdefault(r.id, (r.id, r.title, r.url, r.text_date.isoformat()))
     counts = {s: sum(1 for k in seen if k[0] == s) for s in sources}
     verdict = "unchecked" if missing else "fast" if sum(counts.values()) >= FAST or tables else "quiet"
-    return Front(since, verdict, counts, tuple(sorted(seen.values(), reverse=True)[:12]), tuple(tables.values()), tuple(missing))
+    notes = []
+    for t in sorted(tables.values(), key=lambda t: t[3], reverse=True)[:max(0, harvest_tables)]:
+        notes += [(t[0], line) for line in harvest(t[0])[1]]
+    return Front(since, verdict, counts, tuple(sorted(seen.values(), reverse=True)[:12]), tuple(tables.values()), tuple(missing),
+                 tuple(notes))
 
 
 # ---------------------------------------------------------------- command line
@@ -1602,12 +1656,23 @@ def main(argv=None) -> int:
     p = sub.add_parser("front", help="what appeared on these topics lately, and which tables are live")
     p.add_argument("topics", nargs="+", help="the topic's own words, one wording per argument")
     p.add_argument("--days", type=int, default=30)
+    p.add_argument("--harvest", type=int, default=0, metavar="N", help="read N live tables' READMEs for cells not found")
+    p = sub.add_parser("harvest", help="the cells one repository's README says were tried and not found")
+    p.add_argument("repo", help="owner/name")
     args = ap.parse_args(argv)
+    if args.cmd == "harvest":
+        a, lines = harvest(args.repo)
+        print(a.line())
+        for line in lines:
+            print(f"- {line}")
+        return 0 if lines else 1 if a.status in ("ok", "empty") else 3
     if args.cmd == "front":
-        f = front(args.topics, days=args.days)
+        f = front(args.topics, days=args.days, harvest_tables=args.harvest)
         print(f.line())
         for t in f.live_tables:
             print(f"live table: {t[0]}  last change {t[3]}  {t[2]}  {t[1]}")
+        for repo, line in f.unfound:
+            print(f"not found in {repo}: {line}")
         for d, s, ref, title, url in f.newest:
             print(f"- {d}  {s}  {ref}  {title}  {url}")
         return {"fast": 0, "quiet": 1, "unchecked": 3}[f.verdict]
