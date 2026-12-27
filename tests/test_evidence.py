@@ -1033,6 +1033,15 @@ class Fronts(Base):
         self.assertEqual(f.unfound, (("someone/ca-tools", "gap 658 at k=46 was not found"),))
         self.assertIn("1 not-found note(s) in live tables", f.line())
 
+    def test_records_off_the_topic_are_not_counted(self):
+        rec = lambda title: E._record("zenodo", title, title, "https://x", dated="2026-12-20")
+        self.assertTrue(E.about(rec("New bounds for covering arrays"), ["covering array"]))
+        self.assertTrue(E.about(rec("Primorial gap certificates"), ["spectral form", "primorial gaps"]))
+        self.assertFalse(E.about(rec("Spectral form factors on the ramp"), ["primorial gaps"]))
+        self.assertFalse(E.about(rec("Covering systems of congruences"), ["covering array"]))
+        f = self.run_front()
+        self.assertNotIn("someone/homework", [t[0] for t in f.live_tables])
+
     def test_a_source_that_did_not_answer_leaves_it_unchecked(self):
         f = self.run_front(fail=("zenodo",))
         self.assertEqual((f.verdict, f.missing), ("unchecked", ("zenodo",)))

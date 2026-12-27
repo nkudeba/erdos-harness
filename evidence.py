@@ -44,6 +44,7 @@ import sys
 import tempfile
 import time
 import urllib.error
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -1594,6 +1595,17 @@ class Front:
                 + (f"; {len(self.unfound)} not-found note(s) in live tables" if self.unfound else ""))
 
 
+def about(rec: Record, topics) -> bool:
+    """The record names every word of at least one wording, each word or a longer form of it ("array" in "arrays"). Zenodo
+    and GitHub issues match loosely: on 2026-12-27 half of a front's dated items were off the topic ("spectral form factors"
+    for "primorial gaps")."""
+    fold = lambda x: unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()      # Erdős, Erdos
+    have = set(re.findall(r"[a-z0-9]+", fold(f"{rec.id} {rec.title} {rec.text[:600]}")))   # a batch's long file list is not its topic
+    stem = lambda w: w[:-1] if len(w) > 3 and w.endswith("s") else w
+    wordings = [re.findall(r"[a-z0-9]+", fold(" ".join(words(t)))) for t in topics]
+    return any(all(any(h.startswith(stem(w)) for h in have) for w in ws) for ws in wordings if ws)
+
+
 def front(topics, *, days: int = 30, sources=FRONT_SOURCES, harvest_tables: int = 0) -> Front:
     """What appeared on these topics in the last `days` days, in the places machine-made results appear first. Ask with the
     topic's own words ("covering array", "Collatz cycle"), several wordings. Never for a benchmark or masked run.
@@ -1609,12 +1621,12 @@ def front(topics, *, days: int = 30, sources=FRONT_SOURCES, harvest_tables: int 
     for a in got:
         for r in a.records if a.status == "ok" else ():
             day = r.first_public or r.text_date
-            if day and day >= since:
+            if day and day >= since and about(r, topics):
                 seen.setdefault((r.source, r.id), (day.isoformat(), r.source, r.ref, r.title, r.url))
     tables = {}
     for a in pushed:
         for r in a.records if a.status == "ok" else ():
-            if r.text_date and r.text_date >= since and TABLE_RE.search(f"{r.id} {r.title} {r.text}"):
+            if r.text_date and r.text_date >= since and TABLE_RE.search(f"{r.id} {r.title} {r.text}") and about(r, topics):
                 tables.setdefault(r.id, (r.id, r.title, r.url, r.text_date.isoformat()))
     counts = {s: sum(1 for k in seen if k[0] == s) for s in sources}
     verdict = "unchecked" if missing else "fast" if sum(counts.values()) >= FAST or tables else "quiet"
