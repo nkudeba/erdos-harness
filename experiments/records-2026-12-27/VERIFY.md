@@ -101,7 +101,8 @@ definition on the problem page (`erdos/forum/854.page.txt`).
   (`lean/Gap684_47.lean`, 88 s, no axioms).
 - With every even g ≤ 680 (the chain), 684 (ours) and 686 (the published maximal gap, A048670(47)), F(47) is 682 if gap
   682 does not occur, and 688 if it does.
-- Gap 682 missed 8 warm-start seeds from the 680 witness and 2 cold seeds, all 300 s, each ending with one offset uncovered.
+- Gap 682 missed 8 warm-start seeds from the 680 witness, 2 more from the 684 witness and 4 cold seeds (14 runs), all 300 s,
+  each ending with one offset uncovered. Gap 686 (known to occur) missed its one warm-start run, so a miss proves little.
   At 197#, gap 634 missed 8 warm-start seeds. Those cells may not exist: the Atlas, as cited in a public README, lists
   634–640 at 197# without an example.
 
@@ -141,5 +142,9 @@ An (n, r)-arc in PG(2, q) is a set of n points with no line meeting it in more t
 
   The agent also read Braun 2019 and 2021, Daskalov 2024/25 and all seven Dospayev versions. I did not re-read those tables
   myself.
+- **28 Dec, re-read by me:** Braun 2019 Table 3 (arXiv HTML v2) lists 291, 361, 387 for q = 23 and 452 for q = 29, r = 17;
+  Braun 2021 lists no q = 23 value; Dospayev's Zenodo v1.6 (latest) gives m_17(2,29) >= 453 and for q = 23 only (195,10).
+- **Published** on the user's OK to github.com/nkudeba/christmas-2026-result, commit c73e5d1 (`arcs-q23-q29/`), with F(46) = 662
+  (`erdos-854/`, all 330 cells now also in core Lean, six files, no axioms).
 - **Not checked:** Google Scholar citing lists and MinT. Nobody has reviewed these; they are lower bounds by explicit
   construction, so a valid file is the whole proof of the bound, provided the table values are as cited.
