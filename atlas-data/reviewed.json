@@ -838,12 +838,17 @@
   "393": {
     "rationale": [
       "Resolution campaign ripeness screen 2026-10-19: SETTLE CHANCE 0.00, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: No settling line is plausible, so this line aims at major progress (significance 3), not at settling the problem. Why nothing settles it: - `Tendsto f atTop atTop` means: for every m, only finitely many n have f(n) ≤ m. With S = {0, 2} this contains Brocard's ",
-      "Resolution campaign scout 2026-10-20 ($19.42, informal): 1 validated-new claims (significance 1); best: There are absolute constants c > 0 and n_0 with the following property. Let n_1 ≥ n_0, ℓ = log n_1, let S ⊆ {0..m} with 0, m ∈ S, d = |S| ≥ 2, m ≤ ℓ, and H = ⌊c·ℓ/log ℓ⌋. Then there are no n_1 < n_2 < n_3 ≤ n_1 + H with d | n_2 − n_1, d | n"
+      "Resolution campaign scout 2026-10-20 ($19.42, informal): 1 validated-new claims (significance 1); best: There are absolute constants c > 0 and n_0 with the following property. Let n_1 ≥ n_0, ℓ = log n_1, let S ⊆ {0..m} with 0, m ∈ S, d = |S| ≥ 2, m ≤ ℓ, and H = ⌊c·ℓ/log ℓ⌋. Then there are no n_1 < n_2 < n_3 ≤ n_1 + H with d | n_2 − n_1, d | n",
+      "2026-12-27: our search reproduces OEIS A388302 for n <= 41 and nothing more. The public frontier is n = 505, so a bounded search below it finds nothing new."
     ],
     "sources": [
-      "resolution/results.jsonl"
+      "resolution/results.jsonl",
+      "experiments/records-2026-12-27/VERIFY.md"
     ],
-    "assessed": "2026-10-20"
+    "assessed": "2026-12-29",
+    "requirements": [
+      "Any record attempt must start beyond n = 505 (check A388302 on the day first)."
+    ]
   },
   "396": {
     "rationale": [
@@ -1722,6 +1727,24 @@
       "experiments/open-top3/848-assessment.md",
       "atlas-data/forum/848.json"
     ]
+  },
+  "854": {
+    "rationale": [
+      "F(46) = 662 (2026-12-28): every even gap 2..660 occurs at 199# (330 witnesses, checked from the definition in Python and in core Lean by decide +kernel, no axioms). With A048670(46) = 660 (Hagedorn, Math. Comp. 2009, published, not re-run) no gap of 662 exists. The best public bound before 27 Dec 2026 was F(46) >= 636.",
+      "F(47) is 682 or 688 (2026-12-28): every even gap up to 680 occurs at 211#, gap 684 occurs (witness checked in Python and Lean), and 686 is the maximal gap (A048670(47)). Gap 682 missed 14 local-search runs of 300 s; one warm run also missed the known gap 686, so a miss proves little.",
+      "These are values at single k. The problem asks for the growth of F(k) and for part (ii); both stay open."
+    ],
+    "requirements": [
+      "To decide F(47): find gap 682 at 211# (many short seeded local-search runs, warm starts from the 680 and 684 witnesses or from Ziller-Morack's maximal configurations), or prove it absent with an exhaustive sieve method as Ziller did for k <= 44.",
+      "For the problem itself: an asymptotic argument about F(k); more values only inform conjectures."
+    ],
+    "sources": [
+      "https://github.com/nkudeba/christmas-2026-result/tree/main/erdos-854",
+      "experiments/records-2026-12-27/erdos/e854/F46.md",
+      "experiments/records-2026-12-27/VERIFY.md"
+    ],
+    "brief_updated": "2026-12-29",
+    "assessed": "2026-12-29"
   },
   "859": {
     "rationale": [

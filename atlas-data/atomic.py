@@ -22,8 +22,28 @@ explicitly designed to run things at the same time (`--open` attacks both direct
 because the project's own instructions say the Atlas is what decides which problem we attack next. A
 finding that is silently dropped is exactly the failure the Atlas exists to prevent.
 """
-import contextlib, fcntl, json, os, tempfile
+import contextlib, json, os, tempfile
 from pathlib import Path
+
+try:                                      # POSIX
+    import fcntl
+    def _lock(f):
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+    def _unlock(f):
+        fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+except ImportError:                       # native Windows: the same exclusive lock, on the lock file's first byte
+    import msvcrt, time
+    def _lock(f):
+        while True:
+            try:
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                return
+            except OSError:
+                time.sleep(0.05)
+    def _unlock(f):
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def atomic_write(path: Path, text: str) -> None:
@@ -32,7 +52,7 @@ def atomic_write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
     try:
-        with os.fdopen(fd, "w") as f:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:     # the same bytes on every platform
             f.write(text)
             f.flush()
             os.fsync(f.fileno())          # the bytes are on disk before anything points at them
@@ -59,8 +79,8 @@ def locked(path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     lock = path.parent / f".{path.name}.lock"
     with open(lock, "w") as f:
-        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        _lock(f)
         try:
             yield
         finally:
-            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+            _unlock(f)
