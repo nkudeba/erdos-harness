@@ -1,0 +1,74 @@
+# Result: the structured protocol did not help, and the direct attempt was far stronger than predicted
+
+Run 2026-12-29, under `PROTOCOL.md` (commit 6f87c5e, written before any answer existed). 30 proposers, 15 blind judges,
+then 14 hostile referees. Answers: `answers/`. Blind grades, unblinded: `grades/` and `grades.jsonl`.
+
+## Primary measure
+
+Per item, B's grade against A's: **B better on 0 items, A better on 2, tied on 13.** The pre-registered bar for B was a
+one-sided sign test p ≤ 0.10 in B's favour. B lost both untied items, so there is no evidence the protocol helps. In the other
+direction, 2–0 is p = 0.25: not significant evidence that it hurts.
+
+## Secondary measures
+
+| | A, direct | B, structured | predicted A | predicted B |
+|---|---|---|---|---|
+| hit | **14** | 12 | 3 | 4 |
+| partial | 1 | 3 | 3 | 4 |
+| miss | 0 | 0 | 9 | 7 |
+| correct verdict | 14 / 15 | 11 / 15 | about 11 | about 11 |
+| complete (judge's view) | 14 | 11 | — | — |
+
+The prediction of the level was wrong by a factor of four. I expected a fresh agent to find the published key idea on 3 of 15
+items. It found it on 14, and the judge called 14 of those arguments complete.
+
+## Where B lost
+
+- #152 and #884: A committed to a verdict and proved it; B ended `unsure` with a partial idea.
+- #1148: B found the key idea but ended `unsure` (wrong verdict, not complete).
+- #387: both arms ended `unsure` with a partial idea. It is the only item A did not hit.
+
+B's agents ran longer (for example #152: 85 min against 27; #884: 73 min against 53) and used more tokens. The four steps
+spend the budget on data, barriers and a 54-tool scan, and the agent then commits less often. Steps 1–3 were meant to
+prevent a premature commitment; on these items commitment was what paid.
+
+## How far to trust the 14
+
+- One judge per item, who read the idea note. "Complete" was that judge's opinion.
+- **Independent check:** a hostile referee read only the brief and arm A's answer, with no note, tested the key lemma in
+  Python, and wrote a verdict. See "Referee check" below.
+- Recall: the probe found no recall of these problems' resolution status, and only one answer cites a source near the
+  answer (#997 cites 2013–2016 partial results). The model may still know the techniques.
+- Selection: these are problems that were resolved in 2026, many of them with AI help. They were chosen by the world for
+  being reachable that year. The problems still open are the ones that were not.
+
+## Referee check
+
+A second, independent check of arm A's 14 hits: one hostile referee per answer, a fresh agent that read only the brief and
+the answer (no idea note), was told to find a fatal error, and tested the key lemma in Python. **All 14 returned `sound`**,
+with no first failing step (`referee/<n>-A.json`).
+
+So two model checks, made without seeing each other, agree that a fresh agent with no harness proved 14 of the 15 train
+items. Neither check is Lean or a human. The referee's measured record (CLAUDE.md, "How good are the judges?") is 48 of 48
+on proofs with planted errors; how often it passes a subtly wrong proof that nobody planted is not measured. Read 14 as
+"probably 12 to 14 genuine proofs", not as 14 verified ones.
+
+## What this means for the primary goal
+
+1. **Do not build the tool-card protocol into the engine.** It did not help on the pre-registered measure, it did slightly
+   worse on every secondary one, and it took longer.
+2. **The direct attempt is the strong arm, and the harness does not use it.** A fresh agent given only the statement and
+   "decide it and prove it" found the published idea on 14 of 15 items, and both checks call the proofs sound. On two of these
+   items the harness's own pipeline needed far more: #678 took three runs and replayed attacks before its proof assembled, and
+   #435's hard step took $66 over three operator-funded resumes (CLAUDE.md). The engine never makes this attempt. It splits a
+   problem into a frontier map, targets and angles, and its sessions are assigned pieces.
+3. **So, on problems of this class, finding the idea is not the bottleneck.** What stops the harness on open conjectures is one
+   of these, and the next test has to say which:
+   - its pipeline loses capability that a plain attempt has (fragmenting the problem, partial targets, a Lean-first descent);
+   - the open problems are harder in kind than the ones the world resolved in 2026;
+   - too few whole-problem attempts are made on the right open problems.
+4. **Next (plan step 7): the direct-attempt loop on open problems.** For each target: several independent direct attempts on the
+   whole problem (no web, a Python sandbox, the arm-A brief, which allows a partial result clearly labelled); a hostile
+   referee with no note on every answer; one repair round for a `gap` with the referee's report; a literature search by topic
+   words on anything `sound`; and the Lean pipeline for a complete answer. A result counts only if it is sound, survives the
+   search, and goes into the Atlas. Targets come first from problems with recent activity and no claim on the site.
