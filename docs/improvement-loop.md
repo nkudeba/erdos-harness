@@ -17,7 +17,8 @@ is `benchmarks/timesplit/loop.py` (state, budget, diagnosis, branch commits) and
   `loop.py status` shows what is spent and what is reserved. Before any launch, `loop.py can-spend --usd <estimate>`
   must say OK. The session driving the loop also spends; that cost is not measurable from here, and it is not
   counted against the cap.
-- **Commit to branch `harness-loop`** through `loop.py commit`, never to `main`, and never push. The commit is
+- **Commit to branch `harness-loop`** through `loop.py commit`, never to `main`. **Every commit is pushed at once**
+  (operator, 2026-12-29; `gitpush.py`), and `loop.py status` prints `NOT PUSHED` for any that is not. The commit is
   built in a temporary index: HEAD, the index and the working tree are untouched, because another session shares
   this checkout. Merging is the operator's decision.
 - **Dev evaluations may be launched without asking**, within the budget.

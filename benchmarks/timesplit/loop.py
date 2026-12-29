@@ -8,7 +8,7 @@ where runs get blocked, and commits to its own branch. No model calls anywhere i
     python3 benchmarks/timesplit/loop.py register --kind run --name <tag> --estimate 40
     python3 benchmarks/timesplit/loop.py can-spend --usd 40  # exit 1 if the cap would be crossed
     python3 benchmarks/timesplit/loop.py set --phase screen [--note "..."]
-    python3 benchmarks/timesplit/loop.py commit -m "iteration 1: ..."   # to branch harness-loop, HEAD untouched
+    python3 benchmarks/timesplit/loop.py commit -m "iteration 1: ..."   # to branch harness-loop, HEAD untouched, then pushed
 """
 from __future__ import annotations
 import argparse, json, os, re, subprocess, sys, tempfile
@@ -18,13 +18,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+import gitpush                                                      # noqa: E402
+
 LOOP = HERE / "loop"
 STATE = LOOP / "state.json"
 RESULTS = HERE / "results"
 BRANCH = "harness-loop"
 # what a loop commit may contain. The atlas guidance files are per-run temporaries and never belong in a commit.
-COMMIT_PATHS = ["harness.py", "CLAUDE.md", ".gitignore", "docs", "tests", "benchmarks/timesplit"]
-CO_AUTHOR = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+COMMIT_PATHS = ["harness.py", "gitpush.py", "CLAUDE.md", ".gitignore", "docs", "tests", "benchmarks/timesplit"]
+CO_AUTHOR = "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 
 
 def now() -> str:
@@ -280,6 +283,8 @@ def commit_to_branch(message: str, paths: list[str] | None = None, branch: str =
     commit = git("commit-tree", tree, "-p", parent, "-m", body)
     # the expected old value makes the update atomic: an empty one means the branch must not exist yet
     git("update-ref", f"refs/heads/{branch}", commit, tip or "")
+    # commit-tree runs no hook, so the push is made here; a failed one leaves the commit and says why
+    print(gitpush.report(gitpush.push(ROOT, branch)), file=sys.stderr)
     return commit
 
 
@@ -315,8 +320,12 @@ def main() -> int:
     k.add_argument("--problem", required=True)
     k.add_argument("--note", required=True)
     args = ap.parse_args()
+    for problem in gitpush.install(ROOT):
+        print(problem, file=sys.stderr)
     state = load_state()
     if args.cmd == "status":
+        for b, n in gitpush.unpushed(ROOT).items():
+            print(f"NOT PUSHED: {n} commit(s) on {b}. Run: python gitpush.py")
         for s in stop_signals(state):
             if stops_the_loop(s) and not s["acknowledged"]:
                 print(f"STOP SIGNAL: {s['kind']} of {s['split']} #{s['problem']} in {s['tag']} ({s['run_dir']}). Handle "

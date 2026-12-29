@@ -93,7 +93,8 @@ def inputs_signature(root: Path = ROOT) -> str:
 
 
 def _git(repo: Path, *args, check=False, timeout=120) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, timeout=timeout, check=check)
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, timeout=timeout, check=check,
+                          env={**os.environ, "ERDOS_NO_AUTOPUSH": "1"})       # this module pushes, and reconciles, itself
 
 
 def _busy(repo: Path) -> str | None:

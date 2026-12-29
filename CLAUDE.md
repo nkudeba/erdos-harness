@@ -4,6 +4,18 @@ LLM + Lean 4 harness for Erdős problems. `harness.py` is the pipeline, `formal/
 `runs/<ts>-erdos<N>/` holds every run, `knowledge/solved/` holds verified proofs, `atlas-data/` holds the
 feasibility ranking of the whole 1,217-problem catalogue.
 
+## Push every commit, and record every update
+
+- **Every commit is pushed as soon as it is made** (operator, 2026-12-29: "Please always push"). 109 commits had sat on one
+  machine for four days, because the loop's rules said never to push.
+  - `python gitpush.py --install` puts the hooks into a clone. Run it once per clone; `loop.py` and `resolution.py loop` do it too.
+  - `python gitpush.py --check` lists what origin lacks. Run it before you say that work is finished.
+  - Each branch goes to the branch of the same name. Nothing is forced, so never amend or rebase a commit that is already out.
+  - **The repository is public.** The outgoing commits are scanned first, and a key, a token or a private file stops the push.
+    Take it out of the unpushed commits; do not work around the scan. `tests/test_gitpush.py`.
+- **Every update to an Erdős problem goes into the Atlas at once, without asking** (operator, 2026-12-29). That covers a value, a
+  bound, a failed search, an earlier claim somebody else made, a dead route. Use `record_finding.py`, below.
+
 ## Keep the Atlas current — do this as you learn, not at the end
 
 **It now keeps itself current too.** The publisher LaunchAgent re-ranks on any change, commits and pushes

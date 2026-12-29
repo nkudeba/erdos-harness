@@ -58,6 +58,7 @@ sys.path.insert(0, str(ROOT / "atlas-data"))
 sys.path.insert(0, str(ROOT / "benchmarks" / "timesplit"))
 sys.path.insert(0, str(ROOT))
 from atomic import atomic_write, atomic_write_json, locked       # noqa: E402
+import gitpush                                                   # noqa: E402
 
 # The least settle chance (the deep dive's own `SETTLE CHANCE`) that buys a deep pass, unless a claim is already rated 3.
 SETTLE_FLOOR = 0.1
@@ -1065,10 +1066,10 @@ def flag_statement_finding(n: int, run_dir: Path, summary: str, complete: dict, 
 def commit(paths: list[str], msg: str) -> None:
     """Best effort: commit the resolution campaign's own files. The publisher commits atlas-data."""
     subprocess.run(["git", "add", "--", *paths], cwd=ROOT, capture_output=True)
-    r = subprocess.run(["git", "commit", "-q", "-m", msg + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    r = subprocess.run(["git", "commit", "-q", "-m", msg + "\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
                         "--", *paths], cwd=ROOT, capture_output=True, text=True)
     if r.returncode == 0:
-        subprocess.run(["git", "push", "-q", "origin", "main"], cwd=ROOT, capture_output=True, timeout=120)
+        print(gitpush.report(gitpush.push(ROOT)), file=sys.stderr)      # whatever branch this checkout is on
 
 
 # ---------------------------------------------------------------- one step
@@ -1495,6 +1496,8 @@ def single_instance():
 
 
 def loop() -> None:
+    for problem in gitpush.install(ROOT):
+        print(problem, file=sys.stderr)
     lock = single_instance()
     if lock is None:
         log("another resolution campaign loop is already running; this one exits")
