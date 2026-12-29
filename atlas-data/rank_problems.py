@@ -196,7 +196,18 @@ def open_value(p,m,state,ctx,tags,resolved,area_points):
     return {'score':total,'signals':points,'rationale':notes}
 
 
-CLAIM_RE=re.compile(r'full proof|counter-?example|refut|resolv|closes? this problem|solution to this problem',re.I)
+# The claims page lists claims as 'This project claims ...' (or paper, formalisation, ...) under Recent developments, and
+# counts submitted ones as 'Proof claims (N)'. Its banner 'cannot be resolved with a finite computation' is not a claim:
+# it used to match 'resolv', and a re-fetched page without it lost the penalty just as real claims appeared (2026-12-29).
+CLAIM_RE=re.compile(r'full proof|counter-?example|refut|resolv|closes? this problem|solution to this problem'
+                    r'|\bthis (?:project|paper|preprint|formali[sz]ation|note|work|article|repository) claims\b'
+                    r'|proof claims \(\s*[1-9]',re.I)
+CLAIM_BOILERPLATE=re.compile(r'cannot be resolved with a finite computation',re.I)
+
+
+def has_claim(claims):
+    """Whether a cached claims page carries a proof claim, its banner aside."""
+    return bool(claims.strip()) and bool(CLAIM_RE.search(CLAIM_BOILERPLATE.sub('',claims)))
 
 
 def forum_text(pid):
@@ -261,7 +272,7 @@ def assess(p,m,e,verified):
     if not resolved and m.get('prize','no')!='no':add('Prize-bearing unresolved problem',-4,'An unresolved prize problem receives a conservative difficulty prior.')
     if state in {'independent','not provable','not disprovable'}:
         add('Foundational limit',-25,'The catalogue reports an independence or one-sided provability obstruction; the intended axioms are decisive.','Clarify the foundational setting. Do not claim a Lean proof of the original direction by adding an unapproved axiom.')
-    if claims.strip() and CLAIM_RE.search(claims):
+    if has_claim(claims):
         add('Unverified resolution claim on the site',-8,
             'The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness.',
             'Read and judge the existing claim before spending a run; if it stands, this is not an open target.')
