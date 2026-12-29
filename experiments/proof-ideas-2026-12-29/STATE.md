@@ -18,3 +18,14 @@
   proofs came from.
 - Progress (2026-12-29 ~22:05 UTC): graded 1141, 435, 1037, 387, 678, 259; judges running for 990 and 152. Batch 2 still
   out: 283 A/B, 1148 A/B. Batch 3 launched (258, 1179, 884, 997, 619) at 34% of the 5-hour limit.
+
+## Test finished (2026-12-29 ~23:30 UTC), commit 876d17a: see RESULT.md
+- A 14 hits, B 12; B better 0, A better 2; all 14 of A's hits `sound` by no-note hostile referees.
+- Step 7 = direct-attempt loop on OPEN problems (RESULT.md, item 4). Pilot set-up, in progress:
+  - today's problem DB: scratchpad\fresh\problems-2026-12-29.yaml (via scratchpad\fresh_open.py, PYTHONUTF8=1);
+  - forum/claims fetched for 956 738 1144 1143 1131 1017 911 885 1062 1201 (atlas-data/forum/<n>.json);
+  - a triage agent writes scratchpad\triage\candidates.md (statement, known, claims, fit, ranking);
+  - then per chosen problem: 3 proposers with the arm-A brief (statement from the page; partial results allowed, labelled),
+    folders scratchpad\open\<n>-<k>\; then a no-note hostile referee per answer; repair once on `gap`; literature search by
+    topic words (evidence.py) on anything `sound`; record every outcome in the Atlas (record_finding.py, no asking).
+  - Pacing: 5-hour window resets 00:40 UTC; stop before 85%.

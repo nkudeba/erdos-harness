@@ -4,7 +4,7 @@
     "snapshot": "2026-09-09",
     "preview": false,
     "method": "v1: evidence-aware heuristic; scores are NOT probabilities; ties ordered by problem number.",
-    "manually_reviewed": 160,
+    "manually_reviewed": 169,
     "sources": [
       {
         "url": "https://www.erdosproblems.com/range/1-1217",
@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "f2779e83675e3c4a93f91a44ac426714206683baeb22ee69e943599d80af01d1",
-    "manual_reviews_sha256": "c85184d35584d9495819aed6ae7e6dec35a7ca348138bf7d5a493d02b28747a4"
+    "manual_reviews_sha256": "f1ef73d7b0f1f132f4e9b4b5a11bece8b66795dcdc7a016100927c20938143d3"
   },
   "problems": [
     {
@@ -30495,6 +30495,8 @@
       "rationale": [
         "Forum, 2026-10-06: a Lean proof of the k = 4 case from an explicit witness is in formal-conjectures PR #6509 (not merged). Two further partial constructions on the square-sum side come with rerunnable certificates, and neither resolves k = 5.",
         "v6 screen 2026-10-08 ($9.75, informal): validated new at significance 1: an explicit near-configuration R = {0, 2062016, 14170112, 24040016, 78094016}, C = {872^2, 4328^2, 5003^2, 11672^2, -1496512} with r+c a perfect square for 24 of the 25 pairs (all but (0, -1496512)).",
+        "As of 2026-12-29: k = 2, 3, 4 are proved (Erdős–Rosenfeld, Jiménez-Urroz, Bremner), and the latest thread post (yichengpan, 29 Sep 2026: one new 5×4 square-sum pair among about 4.9×10^8 specializations of Choudhry's family; Chabauty fails because the Jacobian ranks exceed the genus) says k = 5 is open; earlier AI-assisted searches (sammausberg, Aleksanndr_NFA; the latter's 8410 primitive triples with d_j ≤ 40 gave no 5 numbers sharing 4 differences) gave only partial results.",
+        "Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a negative answer; the cached page names no author or verification, so it is unverified, and it would need nonexistence for some k.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Divisor and prime-factor APIs are represented in previous successful runs.",
@@ -30503,11 +30505,12 @@
       "requirements": [
         "The open frontier is k = 5. A witness for it would be a certifiable partial result; the full problem needs a construction for every k.",
         "Complete such a configuration, or prove the obstruction the probes' genus-5 curve (Jacobian a product of elliptic curves) points to.",
+        "The case k = 5: a 6×5 rational square-sum grid (equivalently N_1 < … < N_5 with |∩ D(N_i)| ≥ 5), which careful searches have not found, or an obstruction for some k that would back the unverified negative claim.",
         "Resolve natural/integer coercions and retrieve factorization lemmas early.",
         "Freeze the corrected statement and record the scope choice."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Reviewed on 2026-10-07 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -30573,7 +30576,7 @@
         "certifiedMax": 0
       },
       "assessed": {
-        "on": "2026-10-07",
+        "on": "2026-12-29",
         "sources": [
           "atlas-data/forum/885.json",
           "https://www.erdosproblems.com/forum/thread/885",
@@ -45721,18 +45724,19 @@
       "score": 7,
       "harness": "Untried",
       "rationale": [
+        "As of 2026-12-29: Recent developments lists two claims with no author, AI use or verification given: a 'project' claiming G_α(u) = ⌈2√u⌉ for all u when α ∈ (2,3), and a 'paper' claiming G_α(u) = ⌊α⌋u − C(u,2) when ⌊α⌋ ≥ 2u − 3 plus a more complicated description for all α and u (the page notes that formula is a lower bound for all α ≥ 3); both are unverified and the claims page lists nothing. Thomas Bloom (29 Apr 2026) confirms the problem is one of Green–Ruzsa's equivalent forms of the arithmetic Kakeya conjecture; Przemek Chojecki's AI-assisted (GPT-5.5 Pro) note gets F ≫ u^{6/11} for α ≥ 3 from that link; Nat Sothanaphan's standard check found minor issues and judged the connection not new, which Bloom confirmed.",
+        "The statement is ambiguous (multiples of the union of the p_i, or s multiples of a single p_i; unanswered in the thread), and the α ≥ 3, u → ∞ regime is equivalent to arithmetic Kakeya, so it is much harder than it looks.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
-        "An optimal bound or classification is requested; a single construction may cover only one direction.",
-        "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness."
+        "An optimal bound or classification is requested; a single construction may cover only one direction."
       ],
       "requirements": [
+        "Fix the reading of the statement first. Then check the claimed α ∈ (2,3) answer G_α(u) = ⌈2√u⌉ (Erdős–Selfridge had it for square u), or work in the α ≥ 3 regime, which is equivalent to arithmetic Kakeya (Chojecki's unconditional F ≫ u^{6/11} via that link is the stated bound there). Small-u exact values are computable but already covered by the paper's claim.",
         "Use Mathlib arithmetic/factorization lemmas and exact certificates.",
-        "Separate upper and lower bounds and check that they meet the requested precision.",
-        "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
+        "Separate upper and lower bounds and check that they meet the requested precision."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -45747,7 +45751,7 @@
           "points": -5
         },
         {
-          "label": "Unverified resolution claim on the site",
+          "label": "Problem-specific manual review adjustment",
           "points": -8
         }
       ],
@@ -45774,13 +45778,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/1143",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/1143.json"
+        ],
+        "searchFloor": null
       },
       "rank": 725,
       "tier": "Frontier"
@@ -48262,97 +48273,6 @@
       "tier": "Frontier"
     },
     {
-      "id": 1201,
-      "statement": "Is it true that for every $\\epsilon,\\eta>0$ there exists a $k$ such that the density of $n$ for which\\[P(n(n+1)\\cdots(n+k))>n^{1-\\epsilon}\\]is at least $1-\\eta$ (where $P(m)$ is the greatest prime divisor of $m$)?",
-      "status": "Unsolved",
-      "state": "open",
-      "tags": [
-        "number theory",
-        "primes"
-      ],
-      "score": 6,
-      "harness": "Untried",
-      "rationale": [
-        "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
-        "An external formal statement is available; this does not establish a formal solution.",
-        "Arithmetic and divisibility match the existing successful proof corpus.",
-        "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
-        "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness."
-      ],
-      "requirements": [
-        "Use Mathlib arithmetic/factorization lemmas and exact certificates.",
-        "Prove the asymptotic statement with its full quantifiers and error control.",
-        "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
-      ],
-      "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
-      "signals": [
-        {
-          "label": "Base: unresolved target",
-          "points": 15
-        },
-        {
-          "label": "External formal statement exists",
-          "points": 3
-        },
-        {
-          "label": "Library fit: number theory",
-          "points": 5
-        },
-        {
-          "label": "Asymptotic or density target",
-          "points": -9
-        },
-        {
-          "label": "Unverified resolution claim on the site",
-          "points": -8
-        }
-      ],
-      "partial": {
-        "score": 45,
-        "signals": [
-          {
-            "label": "Base: certified partial results",
-            "points": 20
-          },
-          {
-            "label": "Proved special case available",
-            "points": 18
-          },
-          {
-            "label": "Faithful formal statement exists",
-            "points": 8
-          },
-          {
-            "label": "Library fit",
-            "points": 5
-          },
-          {
-            "label": "Asymptotic core",
-            "points": -6
-          }
-        ],
-        "rationale": [
-          "Partial value is judged on lemmas the harness could certify, not on resolving the problem.",
-          "The discussion reports a proved special case or partial result; formalizing one is a complete, checkable contribution that does not overclaim.",
-          "An external formal statement removes the encoding risk, so effort goes into the mathematics rather than the contract.",
-          "Reachable partial results still need the relevant Mathlib development.",
-          "The substance is asymptotic, so finite lemmas stay peripheral to the actual question."
-        ]
-      },
-      "url": "https://www.erdosproblems.com/1201",
-      "manual": false,
-      "prize": "no",
-      "evidence": {
-        "best": "untried",
-        "runs": 0,
-        "benchmarkRuns": 0,
-        "certifiedMax": 0
-      },
-      "rank": 752,
-      "tier": "Frontier"
-    },
-    {
       "id": 64,
       "statement": "Does every finite graph with minimum degree at least 3 contain a cycle of length $2^k$ for some $k\\geq 2$?",
       "status": "Unsolved",
@@ -48478,7 +48398,7 @@
         ],
         "searchFloor": 18500000000.0
       },
-      "rank": 753,
+      "rank": 752,
       "tier": "Frontier"
     },
     {
@@ -48557,7 +48477,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 754,
+      "rank": 753,
       "tier": "Frontier"
     },
     {
@@ -48672,7 +48592,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 755,
+      "rank": 754,
       "tier": "Frontier"
     },
     {
@@ -48777,7 +48697,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 756,
+      "rank": 755,
       "tier": "Frontier"
     },
     {
@@ -48896,7 +48816,7 @@
         "searchFloor": 1000000000.0
       },
       "brief": "---\nproblem: 677\nupdated: 2026-09-11\nrun: 20260910-191150-338872-erdos677\noutcome: not_proved\nsolved: false\ncertified: 12\nsearch_floor: 1000000000.0\ncost_usd: 34.25\n---\n\n## What the problem asks\n\nTake a run of whole numbers, say the k numbers just after n: n+1, n+2, up to n+k. Their \"least common multiple\" is the smallest number that every one of them divides into evenly. Call it M(n,k). The question, from Erdős, is whether this value can ever repeat: if you slide the run far enough along the number line so the new run starts at or beyond n+k (that is, m ≥ n+k, so the two runs do not overlap), must the least common multiple always be different? The problem is listed as open on the problem catalogue, and remains open. Nothing here changes that.\n\n## What we tried\n\nWe ran the harness in research mode on the problem, with some context supplied by the operator. Two directions were pursued: trying to prove the statement, and trying to break it by finding one concrete example of a repeat. The proving direction hit an infrastructure error and produced nothing usable. The disproving direction returned partial progress. Alongside the run, an earlier assessment had already reduced the question to more tractable pieces and swept ranges of numbers by computer looking for a repeat. Twelve small side results were written out and machine-checked in the Lean proof system, which verifies each step mechanically. The run cost $34.25 and recorded four infrastructure failures.\n\n## What we found\n\nNo repeat was found, and no proof was produced. The two easiest cases, k = 1 and k = 2 (runs of one or two numbers), are settled by elementary reasoning: there the least common multiple simply grows as you slide along, so it cannot repeat. The general case is untouched. A computer sweep found no example anywhere it looked; the recorded search bound is 1,000,000,000, and its recorded kind is exhaustive, meaning every case in that range was actually enumerated. For the k = 3 case the whole question collapses to one equation in two unknowns, and the only solution found in the swept range involves overlapping runs, which the statement permits. Repeats do occur, but only for runs that overlap by a small gap.\n\n## What would move it\n\nTwo routes. To break the statement, someone needs one explicit triple of numbers (n, k, m) with the runs not overlapping and the two least common multiples equal. Our evidence says not to look by brute force: the swept ranges are empty and the structure found there suggests a bounded search is close to futile. To prove it, someone needs a general argument that works for every run length k at once. The known number-theory tools give results only for one fixed k at a time, and even k = 3 already turns into a hard equation-solving problem. Worth formalising meanwhile: the k ≤ 2 cases, a periodicity fact, and a smoothness fact. Those are side results, not the problem.\n\n*Written automatically at the end of run `20260910-191150-338872-erdos677`. A machine-checked proof certifies the statement it names, not the problem; nothing here has had independent human review.*\n",
-      "rank": 757,
+      "rank": 756,
       "tier": "Frontier"
     },
     {
@@ -48997,7 +48917,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 758,
+      "rank": 757,
       "tier": "Frontier"
     },
     {
@@ -49081,7 +49001,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 759,
+      "rank": 758,
       "tier": "Frontier"
     },
     {
@@ -49192,7 +49112,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 760,
+      "rank": 759,
       "tier": "Frontier"
     },
     {
@@ -49293,7 +49213,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 761,
+      "rank": 760,
       "tier": "Frontier"
     },
     {
@@ -49378,7 +49298,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 762,
+      "rank": 761,
       "tier": "Frontier"
     },
     {
@@ -49484,7 +49404,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 763,
+      "rank": 762,
       "tier": "Frontier"
     },
     {
@@ -49584,7 +49504,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 764,
+      "rank": 763,
       "tier": "Frontier"
     },
     {
@@ -49684,7 +49604,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 765,
+      "rank": 764,
       "tier": "Frontier"
     },
     {
@@ -49790,7 +49710,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 766,
+      "rank": 765,
       "tier": "Frontier"
     },
     {
@@ -49877,7 +49797,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 767,
+      "rank": 766,
       "tier": "Frontier"
     },
     {
@@ -49983,7 +49903,7 @@
         "sources": [],
         "searchFloor": null
       },
-      "rank": 768,
+      "rank": 767,
       "tier": "Frontier"
     },
     {
@@ -50082,7 +50002,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 769,
+      "rank": 768,
       "tier": "Frontier"
     },
     {
@@ -50173,7 +50093,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 770,
+      "rank": 769,
       "tier": "Frontier"
     },
     {
@@ -50258,7 +50178,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 771,
+      "rank": 770,
       "tier": "Frontier"
     },
     {
@@ -50352,7 +50272,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 772,
+      "rank": 771,
       "tier": "Frontier"
     },
     {
@@ -50444,7 +50364,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 773,
+      "rank": 772,
       "tier": "Frontier"
     },
     {
@@ -50545,7 +50465,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 774,
+      "rank": 773,
       "tier": "Frontier"
     },
     {
@@ -50624,7 +50544,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 775,
+      "rank": 774,
       "tier": "Frontier"
     },
     {
@@ -50707,7 +50627,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 776,
+      "rank": 775,
       "tier": "Frontier"
     },
     {
@@ -50803,7 +50723,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 777,
+      "rank": 776,
       "tier": "Frontier"
     },
     {
@@ -50912,7 +50832,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 778,
+      "rank": 777,
       "tier": "Frontier"
     },
     {
@@ -51001,7 +50921,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 779,
+      "rank": 778,
       "tier": "Frontier"
     },
     {
@@ -51090,7 +51010,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 780,
+      "rank": 779,
       "tier": "Frontier"
     },
     {
@@ -51176,7 +51096,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 781,
+      "rank": 780,
       "tier": "Frontier"
     },
     {
@@ -51267,7 +51187,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 782,
+      "rank": 781,
       "tier": "Frontier"
     },
     {
@@ -51369,7 +51289,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 783,
+      "rank": 782,
       "tier": "Frontier"
     },
     {
@@ -51471,7 +51391,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 784,
+      "rank": 783,
       "tier": "Frontier"
     },
     {
@@ -51570,7 +51490,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 785,
+      "rank": 784,
       "tier": "Frontier"
     },
     {
@@ -51659,7 +51579,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 786,
+      "rank": 785,
       "tier": "Frontier"
     },
     {
@@ -51805,7 +51725,7 @@
         "searchFloor": 1e+18
       },
       "brief": "---\nproblem: 242\nupdated: 2026-09-24\nrun: 20260923-113735-833279-erdos242\noutcome: partial\nsolved: false\ncertified: 8\nsearch_floor: 1e+18\ncost_usd: 15.94\n---\n\n## What the problem asks\n\nTake any whole number n larger than 2. The question is whether 4/n can always be written as a sum of three fractions of the form 1/x, where x is a whole number and the three x's are all different. Such a fraction, with 1 on top, is called a unit fraction. For example, 4/3 = 1/1 + 1/4 + 1/12. The catalogue lists the problem as open and \"falsifiable\". That means a single number n with no such sum would disprove it. The claim must hold for every n, and nobody has shown that it does.\n\n## What we tried\n\nWe ran an automated research program in two directions. One direction tried to prove the claim. The other tried to find a number n where it fails. Each direction splits the goal into smaller statements. It tries to settle each one and passes the rest to the next cycle. Both directions stopped after 2 cycles because no further piece could be settled. The small results were checked in Lean. Lean is a computer system that verifies proofs line by line. The formal version reads n as a whole number and treats the equation as exact arithmetic with fractions. These are the standard readings. No outside help was recorded. The run cost $15.94.\n\n## What we found\n\nThis work is partial. The problem is not solved. The most useful reduction is this: if 4/p has a sum for a prime p, then so does 4/n for every multiple n of p. A prime is a number whose only divisors are 1 and itself. Explicit formulas then handle every prime except those leaving remainder 1 when divided by 24. Eight lemmas were certified, meaning checked in Lean. They cover several of these formula families. An earlier note on the same day also records extra families based on remainders when divided by 840 and by 11. One open statement remains. It is the hard core of the problem. The summary reduction statements were written in Lean but not proved there. No counterexample was found.\n\n## What would move it\n\nThe run searched for no new numbers. A published check, which we did not rerun, reports that the claim holds for all n up to 10^18. So a counterexample search within reach is not useful. Notes on the problem suggest certifying more of the known published formula families. That would shrink the remaining open case further. It would still not solve the problem. A full answer needs one of two things. The first is one formula that covers all remaining primes. The second is an actual counterexample beyond the checked range. The counterexample stage failed in every cycle of an earlier run on this problem. It has since been fixed, so later runs should use the working version.\n\n*Written automatically at the end of run `20260923-113735-833279-erdos242`. A machine-checked proof certifies the statement it names, not the problem; nothing here has had independent human review.*\n",
-      "rank": 787,
+      "rank": 786,
       "tier": "Frontier"
     },
     {
@@ -51898,7 +51818,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 788,
+      "rank": 787,
       "tier": "Frontier"
     },
     {
@@ -51984,7 +51904,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 789,
+      "rank": 788,
       "tier": "Frontier"
     },
     {
@@ -52085,7 +52005,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 790,
+      "rank": 789,
       "tier": "Frontier"
     },
     {
@@ -52180,7 +52100,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 791,
+      "rank": 790,
       "tier": "Frontier"
     },
     {
@@ -52261,7 +52181,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 792,
+      "rank": 791,
       "tier": "Frontier"
     },
     {
@@ -52375,7 +52295,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 793,
+      "rank": 792,
       "tier": "Frontier"
     },
     {
@@ -52455,7 +52375,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 794,
+      "rank": 793,
       "tier": "Frontier"
     },
     {
@@ -52574,7 +52494,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 795,
+      "rank": 794,
       "tier": "Frontier"
     },
     {
@@ -52670,7 +52590,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 796,
+      "rank": 795,
       "tier": "Frontier"
     },
     {
@@ -52750,7 +52670,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 797,
+      "rank": 796,
       "tier": "Frontier"
     },
     {
@@ -52847,7 +52767,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 798,
+      "rank": 797,
       "tier": "Frontier"
     },
     {
@@ -52936,7 +52856,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 799,
+      "rank": 798,
       "tier": "Frontier"
     },
     {
@@ -53018,7 +52938,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 800,
+      "rank": 799,
       "tier": "Frontier"
     },
     {
@@ -53113,7 +53033,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 801,
+      "rank": 800,
       "tier": "Frontier"
     },
     {
@@ -53208,7 +53128,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 802,
+      "rank": 801,
       "tier": "Frontier"
     },
     {
@@ -53288,7 +53208,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 803,
+      "rank": 802,
       "tier": "Frontier"
     },
     {
@@ -53402,7 +53322,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 804,
+      "rank": 803,
       "tier": "Frontier"
     },
     {
@@ -53487,7 +53407,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 805,
+      "rank": 804,
       "tier": "Frontier"
     },
     {
@@ -53589,7 +53509,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 806,
+      "rank": 805,
       "tier": "Frontier"
     },
     {
@@ -53685,7 +53605,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 807,
+      "rank": 806,
       "tier": "Frontier"
     },
     {
@@ -53780,7 +53700,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 808,
+      "rank": 807,
       "tier": "Frontier"
     },
     {
@@ -53870,7 +53790,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 809,
+      "rank": 808,
       "tier": "Frontier"
     },
     {
@@ -53965,7 +53885,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 810,
+      "rank": 809,
       "tier": "Frontier"
     },
     {
@@ -54048,7 +53968,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 811,
+      "rank": 810,
       "tier": "Frontier"
     },
     {
@@ -54143,7 +54063,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 812,
+      "rank": 811,
       "tier": "Frontier"
     },
     {
@@ -54239,7 +54159,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 813,
+      "rank": 812,
       "tier": "Frontier"
     },
     {
@@ -54325,7 +54245,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 814,
+      "rank": 813,
       "tier": "Frontier"
     },
     {
@@ -54426,7 +54346,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 815,
+      "rank": 814,
       "tier": "Frontier"
     },
     {
@@ -54521,7 +54441,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 816,
+      "rank": 815,
       "tier": "Frontier"
     },
     {
@@ -54617,7 +54537,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 817,
+      "rank": 816,
       "tier": "Frontier"
     },
     {
@@ -54718,7 +54638,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 818,
+      "rank": 817,
       "tier": "Frontier"
     },
     {
@@ -54824,7 +54744,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 819,
+      "rank": 818,
       "tier": "Frontier"
     },
     {
@@ -54910,7 +54830,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 820,
+      "rank": 819,
       "tier": "Frontier"
     },
     {
@@ -55010,7 +54930,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 821,
+      "rank": 820,
       "tier": "Frontier"
     },
     {
@@ -55095,7 +55015,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 822,
+      "rank": 821,
       "tier": "Frontier"
     },
     {
@@ -55181,7 +55101,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 823,
+      "rank": 822,
       "tier": "Frontier"
     },
     {
@@ -55266,7 +55186,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 824,
+      "rank": 823,
       "tier": "Frontier"
     },
     {
@@ -55365,7 +55285,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 825,
+      "rank": 824,
       "tier": "Frontier"
     },
     {
@@ -55465,7 +55385,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 826,
+      "rank": 825,
       "tier": "Frontier"
     },
     {
@@ -55552,7 +55472,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 827,
+      "rank": 826,
       "tier": "Frontier"
     },
     {
@@ -55672,7 +55592,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 828,
+      "rank": 827,
       "tier": "Frontier"
     },
     {
@@ -55782,7 +55702,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 829,
+      "rank": 828,
       "tier": "Frontier"
     },
     {
@@ -55903,7 +55823,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 830,
+      "rank": 829,
       "tier": "Frontier"
     },
     {
@@ -56009,7 +55929,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 831,
+      "rank": 830,
       "tier": "Frontier"
     },
     {
@@ -56120,7 +56040,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 832,
+      "rank": 831,
       "tier": "Frontier"
     },
     {
@@ -56233,7 +56153,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 833,
+      "rank": 832,
       "tier": "Frontier"
     },
     {
@@ -56358,7 +56278,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 834,
+      "rank": 833,
       "tier": "Frontier"
     },
     {
@@ -56464,7 +56384,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 835,
+      "rank": 834,
       "tier": "Frontier"
     },
     {
@@ -56580,7 +56500,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 836,
+      "rank": 835,
       "tier": "Frontier"
     },
     {
@@ -56677,7 +56597,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 837,
+      "rank": 836,
       "tier": "Frontier"
     },
     {
@@ -56777,7 +56697,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 838,
+      "rank": 837,
       "tier": "Frontier"
     },
     {
@@ -56893,7 +56813,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 839,
+      "rank": 838,
       "tier": "Frontier"
     },
     {
@@ -57000,7 +56920,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 840,
+      "rank": 839,
       "tier": "Frontier"
     },
     {
@@ -57106,7 +57026,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 841,
+      "rank": 840,
       "tier": "Frontier"
     },
     {
@@ -57227,7 +57147,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 842,
+      "rank": 841,
       "tier": "Frontier"
     },
     {
@@ -57321,7 +57241,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 843,
+      "rank": 842,
       "tier": "Frontier"
     },
     {
@@ -57399,7 +57319,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 844,
+      "rank": 843,
       "tier": "Frontier"
     },
     {
@@ -57489,7 +57409,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 845,
+      "rank": 844,
       "tier": "Frontier"
     },
     {
@@ -57584,7 +57504,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 846,
+      "rank": 845,
       "tier": "Frontier"
     },
     {
@@ -57684,7 +57604,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 847,
+      "rank": 846,
       "tier": "Frontier"
     },
     {
@@ -57785,7 +57705,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 848,
+      "rank": 847,
       "tier": "Frontier"
     },
     {
@@ -57874,7 +57794,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 849,
+      "rank": 848,
       "tier": "Frontier"
     },
     {
@@ -57980,7 +57900,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 850,
+      "rank": 849,
       "tier": "Frontier"
     },
     {
@@ -58078,7 +57998,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 851,
+      "rank": 850,
       "tier": "Frontier"
     },
     {
@@ -58197,7 +58117,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 852,
+      "rank": 851,
       "tier": "Frontier"
     },
     {
@@ -58282,7 +58202,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 853,
+      "rank": 852,
       "tier": "Frontier"
     },
     {
@@ -58381,7 +58301,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 854,
+      "rank": 853,
       "tier": "Frontier"
     },
     {
@@ -58465,7 +58385,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 855,
+      "rank": 854,
       "tier": "Frontier"
     },
     {
@@ -58570,7 +58490,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 856,
+      "rank": 855,
       "tier": "Frontier"
     },
     {
@@ -58665,7 +58585,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 857,
+      "rank": 856,
       "tier": "Frontier"
     },
     {
@@ -58771,7 +58691,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 858,
+      "rank": 857,
       "tier": "Frontier"
     },
     {
@@ -58876,7 +58796,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 859,
+      "rank": 858,
       "tier": "Frontier"
     },
     {
@@ -58982,7 +58902,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 860,
+      "rank": 859,
       "tier": "Frontier"
     },
     {
@@ -59082,7 +59002,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 861,
+      "rank": 860,
       "tier": "Frontier"
     },
     {
@@ -59185,7 +59105,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 862,
+      "rank": 861,
       "tier": "Frontier"
     },
     {
@@ -59270,7 +59190,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 863,
+      "rank": 862,
       "tier": "Frontier"
     },
     {
@@ -59359,7 +59279,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 864,
+      "rank": 863,
       "tier": "Frontier"
     },
     {
@@ -59462,7 +59382,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 865,
+      "rank": 864,
       "tier": "Frontier"
     },
     {
@@ -59548,7 +59468,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 866,
+      "rank": 865,
       "tier": "Frontier"
     },
     {
@@ -59628,7 +59548,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 867,
+      "rank": 866,
       "tier": "Frontier"
     },
     {
@@ -59738,7 +59658,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 868,
+      "rank": 867,
       "tier": "Frontier"
     },
     {
@@ -59822,7 +59742,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 869,
+      "rank": 868,
       "tier": "Frontier"
     },
     {
@@ -59918,7 +59838,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 870,
+      "rank": 869,
       "tier": "Frontier"
     },
     {
@@ -60014,7 +59934,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 871,
+      "rank": 870,
       "tier": "Frontier"
     },
     {
@@ -60122,7 +60042,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 872,
+      "rank": 871,
       "tier": "Frontier"
     },
     {
@@ -60212,7 +60132,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 873,
+      "rank": 872,
       "tier": "Frontier"
     },
     {
@@ -60306,7 +60226,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 874,
+      "rank": 873,
       "tier": "Frontier"
     },
     {
@@ -60415,7 +60335,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 875,
+      "rank": 874,
       "tier": "Frontier"
     },
     {
@@ -60539,7 +60459,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 876,
+      "rank": 875,
       "tier": "Frontier"
     },
     {
@@ -60645,7 +60565,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 877,
+      "rank": 876,
       "tier": "Frontier"
     },
     {
@@ -60755,7 +60675,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 878,
+      "rank": 877,
       "tier": "Frontier"
     },
     {
@@ -60863,7 +60783,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 879,
+      "rank": 878,
       "tier": "Frontier"
     },
     {
@@ -60947,7 +60867,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 880,
+      "rank": 879,
       "tier": "Frontier"
     },
     {
@@ -61020,7 +60940,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 881,
+      "rank": 880,
       "tier": "Frontier"
     },
     {
@@ -61125,7 +61045,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 882,
+      "rank": 881,
       "tier": "Frontier"
     },
     {
@@ -61232,7 +61152,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 883,
+      "rank": 882,
       "tier": "Frontier"
     },
     {
@@ -61321,7 +61241,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 884,
+      "rank": 883,
       "tier": "Frontier"
     },
     {
@@ -61414,7 +61334,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 885,
+      "rank": 884,
       "tier": "Frontier"
     },
     {
@@ -61517,7 +61437,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 886,
+      "rank": 885,
       "tier": "Frontier"
     },
     {
@@ -61616,7 +61536,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 887,
+      "rank": 886,
       "tier": "Frontier"
     },
     {
@@ -61722,7 +61642,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 888,
+      "rank": 887,
       "tier": "Frontier"
     },
     {
@@ -61819,7 +61739,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 889,
+      "rank": 888,
       "tier": "Frontier"
     },
     {
@@ -61923,7 +61843,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 890,
+      "rank": 889,
       "tier": "Frontier"
     },
     {
@@ -62006,7 +61926,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 891,
+      "rank": 890,
       "tier": "Frontier"
     },
     {
@@ -62099,7 +62019,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 892,
+      "rank": 891,
       "tier": "Frontier"
     },
     {
@@ -62179,7 +62099,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 893,
+      "rank": 892,
       "tier": "Frontier"
     },
     {
@@ -62292,7 +62212,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 894,
+      "rank": 893,
       "tier": "Frontier"
     },
     {
@@ -62405,7 +62325,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 895,
+      "rank": 894,
       "tier": "Frontier"
     },
     {
@@ -62501,7 +62421,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 896,
+      "rank": 895,
       "tier": "Frontier"
     },
     {
@@ -62601,7 +62521,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 897,
+      "rank": 896,
       "tier": "Frontier"
     },
     {
@@ -62700,7 +62620,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 898,
+      "rank": 897,
       "tier": "Frontier"
     },
     {
@@ -62784,7 +62704,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 899,
+      "rank": 898,
       "tier": "Frontier"
     },
     {
@@ -62883,7 +62803,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 900,
+      "rank": 899,
       "tier": "Frontier"
     },
     {
@@ -62968,7 +62888,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 901,
+      "rank": 900,
       "tier": "Frontier"
     },
     {
@@ -63079,7 +62999,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 902,
+      "rank": 901,
       "tier": "Frontier"
     },
     {
@@ -63189,7 +63109,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 903,
+      "rank": 902,
       "tier": "Frontier"
     },
     {
@@ -63293,7 +63213,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 904,
+      "rank": 903,
       "tier": "Frontier"
     },
     {
@@ -63399,7 +63319,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 905,
+      "rank": 904,
       "tier": "Frontier"
     },
     {
@@ -63506,7 +63426,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 906,
+      "rank": 905,
       "tier": "Frontier"
     },
     {
@@ -63596,7 +63516,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 907,
+      "rank": 906,
       "tier": "Frontier"
     },
     {
@@ -63694,7 +63614,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 908,
+      "rank": 907,
       "tier": "Frontier"
     },
     {
@@ -63795,7 +63715,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 909,
+      "rank": 908,
       "tier": "Frontier"
     },
     {
@@ -63884,7 +63804,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 910,
+      "rank": 909,
       "tier": "Frontier"
     },
     {
@@ -63973,7 +63893,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 911,
+      "rank": 910,
       "tier": "Frontier"
     },
     {
@@ -64057,7 +63977,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 912,
+      "rank": 911,
       "tier": "Frontier"
     },
     {
@@ -64142,7 +64062,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 913,
+      "rank": 912,
       "tier": "Frontier"
     },
     {
@@ -64243,7 +64163,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 914,
+      "rank": 913,
       "tier": "Frontier"
     },
     {
@@ -64340,7 +64260,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 915,
+      "rank": 914,
       "tier": "Frontier"
     },
     {
@@ -64446,7 +64366,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 916,
+      "rank": 915,
       "tier": "Frontier"
     },
     {
@@ -64537,7 +64457,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 917,
+      "rank": 916,
       "tier": "Frontier"
     },
     {
@@ -64639,7 +64559,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 918,
+      "rank": 917,
       "tier": "Frontier"
     },
     {
@@ -64750,7 +64670,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 919,
+      "rank": 918,
       "tier": "Frontier"
     },
     {
@@ -64852,7 +64772,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 920,
+      "rank": 919,
       "tier": "Frontier"
     },
     {
@@ -64964,7 +64884,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 921,
+      "rank": 920,
       "tier": "Frontier"
     },
     {
@@ -65060,7 +64980,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 922,
+      "rank": 921,
       "tier": "Frontier"
     },
     {
@@ -65149,7 +65069,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 923,
+      "rank": 922,
       "tier": "Frontier"
     },
     {
@@ -65240,7 +65160,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 924,
+      "rank": 923,
       "tier": "Frontier"
     },
     {
@@ -65342,7 +65262,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 925,
+      "rank": 924,
       "tier": "Frontier"
     },
     {
@@ -65452,7 +65372,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 926,
+      "rank": 925,
       "tier": "Frontier"
     },
     {
@@ -65549,7 +65469,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 927,
+      "rank": 926,
       "tier": "Frontier"
     },
     {
@@ -65654,7 +65574,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 928,
+      "rank": 927,
       "tier": "Frontier"
     },
     {
@@ -65750,7 +65670,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 929,
+      "rank": 928,
       "tier": "Frontier"
     },
     {
@@ -65845,7 +65765,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 930,
+      "rank": 929,
       "tier": "Frontier"
     },
     {
@@ -65945,7 +65865,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 931,
+      "rank": 930,
       "tier": "Frontier"
     },
     {
@@ -66045,7 +65965,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 932,
+      "rank": 931,
       "tier": "Frontier"
     },
     {
@@ -66166,7 +66086,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 933,
+      "rank": 932,
       "tier": "Frontier"
     },
     {
@@ -66248,7 +66168,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 934,
+      "rank": 933,
       "tier": "Frontier"
     },
     {
@@ -66344,7 +66264,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 935,
+      "rank": 934,
       "tier": "Frontier"
     },
     {
@@ -66467,7 +66387,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 936,
+      "rank": 935,
       "tier": "Frontier"
     },
     {
@@ -66574,7 +66494,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 937,
+      "rank": 936,
       "tier": "Frontier"
     },
     {
@@ -66676,7 +66596,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 938,
+      "rank": 937,
       "tier": "Frontier"
     },
     {
@@ -66789,7 +66709,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 939,
+      "rank": 938,
       "tier": "Frontier"
     },
     {
@@ -66885,7 +66805,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 940,
+      "rank": 939,
       "tier": "Frontier"
     },
     {
@@ -66981,7 +66901,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 941,
+      "rank": 940,
       "tier": "Frontier"
     },
     {
@@ -67077,7 +66997,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 942,
+      "rank": 941,
       "tier": "Frontier"
     },
     {
@@ -67174,7 +67094,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 943,
+      "rank": 942,
       "tier": "Frontier"
     },
     {
@@ -67264,7 +67184,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 944,
+      "rank": 943,
       "tier": "Frontier"
     },
     {
@@ -67376,7 +67296,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 945,
+      "rank": 944,
       "tier": "Frontier"
     },
     {
@@ -67471,7 +67391,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 946,
+      "rank": 945,
       "tier": "Frontier"
     },
     {
@@ -67561,7 +67481,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 947,
+      "rank": 946,
       "tier": "Frontier"
     },
     {
@@ -67658,7 +67578,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 948,
+      "rank": 947,
       "tier": "Frontier"
     },
     {
@@ -67764,7 +67684,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 949,
+      "rank": 948,
       "tier": "Frontier"
     },
     {
@@ -67827,7 +67747,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 950,
+      "rank": 949,
       "tier": "Frontier"
     },
     {
@@ -67913,7 +67833,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 951,
+      "rank": 950,
       "tier": "Frontier"
     },
     {
@@ -68022,7 +67942,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 952,
+      "rank": 951,
       "tier": "Frontier"
     },
     {
@@ -68124,7 +68044,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 953,
+      "rank": 952,
       "tier": "Frontier"
     },
     {
@@ -68210,7 +68130,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 954,
+      "rank": 953,
       "tier": "Frontier"
     },
     {
@@ -68305,7 +68225,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 955,
+      "rank": 954,
       "tier": "Frontier"
     },
     {
@@ -68418,7 +68338,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 956,
+      "rank": 955,
       "tier": "Frontier"
     },
     {
@@ -68523,7 +68443,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 957,
+      "rank": 956,
       "tier": "Frontier"
     },
     {
@@ -68613,7 +68533,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 958,
+      "rank": 957,
       "tier": "Frontier"
     },
     {
@@ -68705,7 +68625,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 959,
+      "rank": 958,
       "tier": "Frontier"
     },
     {
@@ -68799,7 +68719,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 960,
+      "rank": 959,
       "tier": "Frontier"
     },
     {
@@ -68894,7 +68814,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 961,
+      "rank": 960,
       "tier": "Frontier"
     },
     {
@@ -69004,7 +68924,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 962,
+      "rank": 961,
       "tier": "Frontier"
     },
     {
@@ -69107,7 +69027,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 963,
+      "rank": 962,
       "tier": "Frontier"
     },
     {
@@ -69209,7 +69129,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 964,
+      "rank": 963,
       "tier": "Frontier"
     },
     {
@@ -69311,7 +69231,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 965,
+      "rank": 964,
       "tier": "Frontier"
     },
     {
@@ -69419,7 +69339,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 966,
+      "rank": 965,
       "tier": "Frontier"
     },
     {
@@ -69509,7 +69429,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 967,
+      "rank": 966,
       "tier": "Frontier"
     },
     {
@@ -69594,7 +69514,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 968,
+      "rank": 967,
       "tier": "Frontier"
     },
     {
@@ -69690,7 +69610,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 969,
+      "rank": 968,
       "tier": "Frontier"
     },
     {
@@ -69770,7 +69690,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 970,
+      "rank": 969,
       "tier": "Frontier"
     },
     {
@@ -69879,7 +69799,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 971,
+      "rank": 970,
       "tier": "Frontier"
     },
     {
@@ -69968,7 +69888,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 972,
+      "rank": 971,
       "tier": "Frontier"
     },
     {
@@ -70058,7 +69978,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 973,
+      "rank": 972,
       "tier": "Frontier"
     },
     {
@@ -70142,7 +70062,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 974,
+      "rank": 973,
       "tier": "Frontier"
     },
     {
@@ -70233,7 +70153,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 975,
+      "rank": 974,
       "tier": "Frontier"
     },
     {
@@ -70324,7 +70244,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 976,
+      "rank": 975,
       "tier": "Frontier"
     },
     {
@@ -70417,7 +70337,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 977,
+      "rank": 976,
       "tier": "Frontier"
     },
     {
@@ -70502,7 +70422,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 978,
+      "rank": 977,
       "tier": "Frontier"
     },
     {
@@ -70587,7 +70507,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 979,
+      "rank": 978,
       "tier": "Frontier"
     },
     {
@@ -70666,7 +70586,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 980,
+      "rank": 979,
       "tier": "Frontier"
     },
     {
@@ -70747,7 +70667,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 981,
+      "rank": 980,
       "tier": "Frontier"
     },
     {
@@ -70845,7 +70765,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 982,
+      "rank": 981,
       "tier": "Frontier"
     },
     {
@@ -70935,7 +70855,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 983,
+      "rank": 982,
       "tier": "Frontier"
     },
     {
@@ -71029,7 +70949,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 984,
+      "rank": 983,
       "tier": "Frontier"
     },
     {
@@ -71124,7 +71044,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 985,
+      "rank": 984,
       "tier": "Frontier"
     },
     {
@@ -71204,7 +71124,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 986,
+      "rank": 985,
       "tier": "Frontier"
     },
     {
@@ -71293,7 +71213,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 987,
+      "rank": 986,
       "tier": "Frontier"
     },
     {
@@ -71383,7 +71303,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 988,
+      "rank": 987,
       "tier": "Frontier"
     },
     {
@@ -71480,7 +71400,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 989,
+      "rank": 988,
       "tier": "Frontier"
     },
     {
@@ -71569,7 +71489,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 990,
+      "rank": 989,
       "tier": "Frontier"
     },
     {
@@ -71669,7 +71589,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 991,
+      "rank": 990,
       "tier": "Frontier"
     },
     {
@@ -71754,7 +71674,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 992,
+      "rank": 991,
       "tier": "Frontier"
     },
     {
@@ -71848,7 +71768,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 993,
+      "rank": 992,
       "tier": "Frontier"
     },
     {
@@ -71945,7 +71865,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 994,
+      "rank": 993,
       "tier": "Frontier"
     },
     {
@@ -72035,7 +71955,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 995,
+      "rank": 994,
       "tier": "Frontier"
     },
     {
@@ -72141,7 +72061,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 996,
+      "rank": 995,
       "tier": "Frontier"
     },
     {
@@ -72236,7 +72156,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 997,
+      "rank": 996,
       "tier": "Frontier"
     },
     {
@@ -72335,7 +72255,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 998,
+      "rank": 997,
       "tier": "Frontier"
     },
     {
@@ -72425,7 +72345,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 999,
+      "rank": 998,
       "tier": "Frontier"
     },
     {
@@ -72506,7 +72426,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1000,
+      "rank": 999,
       "tier": "Frontier"
     },
     {
@@ -72611,7 +72531,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1001,
+      "rank": 1000,
       "tier": "Frontier"
     },
     {
@@ -72710,7 +72630,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1002,
+      "rank": 1001,
       "tier": "Frontier"
     },
     {
@@ -72795,7 +72715,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1003,
+      "rank": 1002,
       "tier": "Frontier"
     },
     {
@@ -72884,7 +72804,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1004,
+      "rank": 1003,
       "tier": "Frontier"
     },
     {
@@ -72984,7 +72904,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1005,
+      "rank": 1004,
       "tier": "Frontier"
     },
     {
@@ -73069,7 +72989,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1006,
+      "rank": 1005,
       "tier": "Frontier"
     },
     {
@@ -73148,7 +73068,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1007,
+      "rank": 1006,
       "tier": "Frontier"
     },
     {
@@ -73243,7 +73163,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1008,
+      "rank": 1007,
       "tier": "Frontier"
     },
     {
@@ -73322,7 +73242,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1009,
+      "rank": 1008,
       "tier": "Frontier"
     },
     {
@@ -73401,7 +73321,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1010,
+      "rank": 1009,
       "tier": "Frontier"
     },
     {
@@ -73489,7 +73409,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1011,
+      "rank": 1010,
       "tier": "Frontier"
     },
     {
@@ -73583,7 +73503,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1012,
+      "rank": 1011,
       "tier": "Frontier"
     },
     {
@@ -73673,7 +73593,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1013,
+      "rank": 1012,
       "tier": "Frontier"
     },
     {
@@ -73765,7 +73685,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1014,
+      "rank": 1013,
       "tier": "Frontier"
     },
     {
@@ -73856,7 +73776,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1015,
+      "rank": 1014,
       "tier": "Frontier"
     },
     {
@@ -73954,7 +73874,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1016,
+      "rank": 1015,
       "tier": "Frontier"
     },
     {
@@ -74036,7 +73956,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1017,
+      "rank": 1016,
       "tier": "Frontier"
     },
     {
@@ -74127,7 +74047,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1018,
+      "rank": 1017,
       "tier": "Frontier"
     },
     {
@@ -74201,7 +74121,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1019,
+      "rank": 1018,
       "tier": "Frontier"
     },
     {
@@ -74290,7 +74210,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1020,
+      "rank": 1019,
       "tier": "Frontier"
     },
     {
@@ -74381,7 +74301,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1021,
+      "rank": 1020,
       "tier": "Frontier"
     },
     {
@@ -74465,7 +74385,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1022,
+      "rank": 1021,
       "tier": "Frontier"
     },
     {
@@ -74566,7 +74486,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1023,
+      "rank": 1022,
       "tier": "Frontier"
     },
     {
@@ -74657,7 +74577,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1024,
+      "rank": 1023,
       "tier": "Frontier"
     },
     {
@@ -74771,7 +74691,7 @@
         "searchFloor": null
       },
       "brief": "---\nproblem: 655\nupdated: 2026-10-15\nrun: 20261015-000603-617862-resolve-lean-erdos655\noutcome: proved\nsolved: false\ncertified: 0\ncost_usd: 0.82\n---\n\n## What the problem asks\n\nTake n points on a flat plane. They must follow one rule: if you draw a circle centred on any one of the points, that circle passes through at most two of the other points. Now measure the distance between every pair of points and count how many different lengths appear. The question asks whether that count is always noticeably more than half of n. \"Noticeably more\" means at least (1+c) times n/2, for some fixed positive number c, once n is large enough. In plain terms, the question is whether the rule forces many different distances, beyond a basic minimum.\n\n## What we tried\n\nThis run worked in research mode and cost $0.82. It used Lean, a computer program that checks every step of a proof mechanically. It worked with a fixed formal version of the question written in Lean. It tried to prove that this formal version is false. No computer search over examples was done, and none was needed. Two earlier Lean attempts on 2026-10-14 did not finish. Before that, an informal written argument had been accepted by a referee, an adversary and two judges. An earlier model put the chance of settling the question at 0.88. That figure is an unvalidated estimate made before any work began.\n\n## What we found\n\nLean accepted a complete proof that the formal version, as written, is false. The proof relies on no unproven assumptions. The example is the regular polygon: n points spaced evenly around a circle, for any n of 3 or more. These points obey the rule, because a circle centred at one of them crosses the polygon's circle in at most two places. Yet they produce only about n/2 different distances, since opposite steps around the polygon give equal lengths. A second check shows every set that obeys the rule has at least about (n−1)/2 distances. These two supporting steps were written down in Lean, but they were not proved there separately. This is not a solution of the published problem.\n\n## What would move it\n\nThe formal version may leave out a condition from the original problem. One example is a \"general position\" condition, which would forbid special layouts such as the regular polygon. If a condition like that is missing, our result only shows that the formal version is too weak. It says nothing about the problem Erdős meant. The next step is to compare the formal statement carefully with the original source. If a condition was dropped, the formal version should be corrected and the work restarted. This problem's status in the catalogue is unknown. Any existing claims about it should be checked before treating this result as new.\n\n*Written automatically at the end of run `20261015-000603-617862-resolve-lean-erdos655`. A machine-checked proof certifies the statement it names, not the problem; nothing here has had independent human review.*\n",
-      "rank": 1025,
+      "rank": 1024,
       "tier": "Frontier"
     },
     {
@@ -74870,7 +74790,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1026,
+      "rank": 1025,
       "tier": "Frontier"
     },
     {
@@ -74976,7 +74896,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1027,
+      "rank": 1026,
       "tier": "Frontier"
     },
     {
@@ -75060,7 +74980,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1028,
+      "rank": 1027,
       "tier": "Frontier"
     },
     {
@@ -75145,7 +75065,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1029,
+      "rank": 1028,
       "tier": "Frontier"
     },
     {
@@ -75236,7 +75156,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1030,
+      "rank": 1029,
       "tier": "Frontier"
     },
     {
@@ -75322,7 +75242,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1031,
+      "rank": 1030,
       "tier": "Frontier"
     },
     {
@@ -75412,7 +75332,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1032,
+      "rank": 1031,
       "tier": "Frontier"
     },
     {
@@ -75507,7 +75427,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1033,
+      "rank": 1032,
       "tier": "Frontier"
     },
     {
@@ -75608,7 +75528,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1034,
+      "rank": 1033,
       "tier": "Frontier"
     },
     {
@@ -75697,7 +75617,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1035,
+      "rank": 1034,
       "tier": "Frontier"
     },
     {
@@ -75794,7 +75714,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1036,
+      "rank": 1035,
       "tier": "Frontier"
     },
     {
@@ -75889,7 +75809,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1037,
+      "rank": 1036,
       "tier": "Frontier"
     },
     {
@@ -76001,7 +75921,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1038,
+      "rank": 1037,
       "tier": "Frontier"
     },
     {
@@ -76102,7 +76022,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1039,
+      "rank": 1038,
       "tier": "Frontier"
     },
     {
@@ -76198,7 +76118,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1040,
+      "rank": 1039,
       "tier": "Frontier"
     },
     {
@@ -76289,7 +76209,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1041,
+      "rank": 1040,
       "tier": "Frontier"
     },
     {
@@ -76402,7 +76322,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1042,
+      "rank": 1041,
       "tier": "Frontier"
     },
     {
@@ -76499,7 +76419,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1043,
+      "rank": 1042,
       "tier": "Frontier"
     },
     {
@@ -76595,7 +76515,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1044,
+      "rank": 1043,
       "tier": "Frontier"
     },
     {
@@ -76690,7 +76610,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1045,
+      "rank": 1044,
       "tier": "Frontier"
     },
     {
@@ -76784,7 +76704,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1046,
+      "rank": 1045,
       "tier": "Frontier"
     },
     {
@@ -76873,7 +76793,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1047,
+      "rank": 1046,
       "tier": "Frontier"
     },
     {
@@ -76959,7 +76879,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1048,
+      "rank": 1047,
       "tier": "Frontier"
     },
     {
@@ -77068,7 +76988,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1049,
+      "rank": 1048,
       "tier": "Frontier"
     },
     {
@@ -77167,7 +77087,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1050,
+      "rank": 1049,
       "tier": "Frontier"
     },
     {
@@ -77247,7 +77167,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1051,
+      "rank": 1050,
       "tier": "Frontier"
     },
     {
@@ -77336,7 +77256,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1052,
+      "rank": 1051,
       "tier": "Frontier"
     },
     {
@@ -77424,7 +77344,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1053,
+      "rank": 1052,
       "tier": "Frontier"
     },
     {
@@ -77527,7 +77447,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1054,
+      "rank": 1053,
       "tier": "Frontier"
     },
     {
@@ -77627,7 +77547,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1055,
+      "rank": 1054,
       "tier": "Frontier"
     },
     {
@@ -77717,7 +77637,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1056,
+      "rank": 1055,
       "tier": "Frontier"
     },
     {
@@ -77770,7 +77690,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1057,
+      "rank": 1056,
       "tier": "Frontier"
     },
     {
@@ -77785,18 +77705,18 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "As of 2026-12-29: this is the triangle-free case of the Gyárfás–Sumner conjecture (the infinite form follows from the finite one by compactness), a major open conjecture. Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a proof of the full Gyárfás–Sumner conjecture; the cached page names no author, AI use or verification, so the claim is unverified, and the claims page lists nothing.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Graph encodings and extremal arguments are less represented in the harness’s verified corpus.",
-        "The statement involves an unbounded family or eventual behavior; finitely many checks cannot settle it.",
-        "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness."
+        "The statement involves an unbounded family or eventual behavior; finitely many checks cannot settle it."
       ],
       "requirements": [
+        "Prove Gyárfás–Sumner for triangle-free graphs (for every finite tree T, finite K_3-free graphs with no induced T have chromatic number bounded in terms of T), or check the unverified project claim. Not a one-day target.",
         "Build reusable graph encodings and isolate finite certificates from general graph theorems.",
-        "Construct and verify a uniform argument or an infinite family.",
-        "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
+        "Construct and verify a uniform argument or an infinite family."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -77815,12 +77735,8 @@
           "points": 2
         },
         {
-          "label": "Unverified resolution claim on the site",
-          "points": -8
-        },
-        {
-          "label": "Score floor / ceiling",
-          "points": 4
+          "label": "Problem-specific manual review adjustment",
+          "points": -4
         }
       ],
       "partial": {
@@ -77846,7 +77762,7 @@
         ]
       },
       "url": "https://www.erdosproblems.com/738",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
@@ -77854,7 +77770,14 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1058,
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/738.json"
+        ],
+        "searchFloor": null
+      },
+      "rank": 1057,
       "tier": "Frontier"
     },
     {
@@ -77918,7 +77841,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1059,
+      "rank": 1058,
       "tier": "Frontier"
     },
     {
@@ -78018,7 +77941,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1060,
+      "rank": 1059,
       "tier": "Frontier"
     },
     {
@@ -78122,7 +78045,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1061,
+      "rank": 1060,
       "tier": "Frontier"
     },
     {
@@ -78207,7 +78130,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1062,
+      "rank": 1061,
       "tier": "Frontier"
     },
     {
@@ -78292,7 +78215,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1063,
+      "rank": 1062,
       "tier": "Frontier"
     },
     {
@@ -78372,7 +78295,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1064,
+      "rank": 1063,
       "tier": "Frontier"
     },
     {
@@ -78475,7 +78398,7 @@
         "searchFloor": null
       },
       "brief": "---\nproblem: 769\nupdated: 2026-10-14\nrun: 20261014-162417-471965-resolve-lean-erdos769\noutcome: not_proved\nsolved: false\ncertified: 12\ncost_usd: 6.69\n---\n\n## What the problem asks\n\nTake a cube in n dimensions, where n is the number of directions it extends in. Can you cut it exactly into k smaller cubes? Here every piece must be a shrunken copy of the big cube, sitting square to it. Mathematicians call such copies \"homothetic\". For some values of k this cannot be done. Let c(n) be the smallest number such that every k from c(n) upward works. The question asks for good estimates of c(n). In particular, is c(n) always at least some fixed fraction of n^n, which is n multiplied by itself n times? That is the meaning of the symbol \"≫\" here.\n\n## What we tried\n\nThis run worked toward the \"no\" answer. The goal was to show c(n) can grow more slowly than any fixed fraction of n^n. The work was done in Lean, which is software that checks each step of a proof mechanically. The plan split the argument into 13 smaller claims, called hypotheses. All 13 were marked as dealt with. Twelve were certified, meaning Lean accepted their proofs. The thirteenth, named `erdos_769_neg_hyp_noCommon`, is not on the certified list. The overall structure fit together. But the final check of the whole proof did not pass. So the \"no\" direction is recorded as proved but unverified. The run cost $6.69.\n\n## What we found\n\nThe problem has **not** been solved. The most useful finding is a step that removes the geometry. Two moves are possible. You can cut the cube into a grid of a^n equal smaller cubes. You can also replace any one piece with a scaled copy of a full cutting. So k = 1 plus any sum of numbers of the form a^n − 1 always works. What remains is pure arithmetic about which totals such sums can reach. A related step says that for odd n ≥ 253, no whole number above 1 divides all of 2^n − 1, 3^n − 1, and so on up to (n/4 + 1)^n − 1. That was checked by computer only for odd n from 253 to 1801. These steps were checked by hand. In Lean they were stated but not proved. No search bound was recorded.\n\n## What would move it\n\nThe final verification must pass. Someone needs to find why the full proof failed the last check even though its parts fit together. The uncertified hypothesis, `noCommon`, needs a proof that Lean accepts. It is the claim that no number above 1 divides all of the a^n − 1 values. The stated arithmetic steps also need real Lean proofs, since they now rest on placeholders. Separately, an earlier informal attempt, not part of this run, wrote a full \"no\" answer. Reviewers accepted it, and it was sent to Lean. A finished, verified Lean proof would be needed before calling the question settled.\n\n*Written automatically at the end of run `20261014-162417-471965-resolve-lean-erdos769`. A machine-checked proof certifies the statement it names, not the problem; nothing here has had independent human review.*\n",
-      "rank": 1065,
+      "rank": 1064,
       "tier": "Frontier"
     },
     {
@@ -78566,7 +78489,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1066,
+      "rank": 1065,
       "tier": "Frontier"
     },
     {
@@ -78666,7 +78589,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1067,
+      "rank": 1066,
       "tier": "Frontier"
     },
     {
@@ -78761,7 +78684,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1068,
+      "rank": 1067,
       "tier": "Frontier"
     },
     {
@@ -78856,7 +78779,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1069,
+      "rank": 1068,
       "tier": "Frontier"
     },
     {
@@ -78957,7 +78880,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1070,
+      "rank": 1069,
       "tier": "Frontier"
     },
     {
@@ -79058,7 +78981,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1071,
+      "rank": 1070,
       "tier": "Frontier"
     },
     {
@@ -79148,7 +79071,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1072,
+      "rank": 1071,
       "tier": "Frontier"
     },
     {
@@ -79232,7 +79155,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1073,
+      "rank": 1072,
       "tier": "Frontier"
     },
     {
@@ -79343,7 +79266,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1074,
+      "rank": 1073,
       "tier": "Frontier"
     },
     {
@@ -79445,7 +79368,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1075,
+      "rank": 1074,
       "tier": "Frontier"
     },
     {
@@ -79523,7 +79446,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1076,
+      "rank": 1075,
       "tier": "Frontier"
     },
     {
@@ -79614,7 +79537,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1077,
+      "rank": 1076,
       "tier": "Frontier"
     },
     {
@@ -79723,7 +79646,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1078,
+      "rank": 1077,
       "tier": "Frontier"
     },
     {
@@ -79807,7 +79730,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1079,
+      "rank": 1078,
       "tier": "Frontier"
     },
     {
@@ -79906,7 +79829,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1080,
+      "rank": 1079,
       "tier": "Frontier"
     },
     {
@@ -79996,7 +79919,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1081,
+      "rank": 1080,
       "tier": "Frontier"
     },
     {
@@ -80101,7 +80024,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1082,
+      "rank": 1081,
       "tier": "Frontier"
     },
     {
@@ -80185,7 +80108,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1083,
+      "rank": 1082,
       "tier": "Frontier"
     },
     {
@@ -80274,7 +80197,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1084,
+      "rank": 1083,
       "tier": "Frontier"
     },
     {
@@ -80370,7 +80293,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1085,
+      "rank": 1084,
       "tier": "Frontier"
     },
     {
@@ -80454,7 +80377,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1086,
+      "rank": 1085,
       "tier": "Frontier"
     },
     {
@@ -80545,7 +80468,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1087,
+      "rank": 1086,
       "tier": "Frontier"
     },
     {
@@ -80630,7 +80553,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1088,
+      "rank": 1087,
       "tier": "Frontier"
     },
     {
@@ -80721,7 +80644,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1089,
+      "rank": 1088,
       "tier": "Frontier"
     },
     {
@@ -80820,7 +80743,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1090,
+      "rank": 1089,
       "tier": "Frontier"
     },
     {
@@ -80911,7 +80834,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1091,
+      "rank": 1090,
       "tier": "Frontier"
     },
     {
@@ -81002,7 +80925,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1092,
+      "rank": 1091,
       "tier": "Frontier"
     },
     {
@@ -81099,7 +81022,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1093,
+      "rank": 1092,
       "tier": "Frontier"
     },
     {
@@ -81204,7 +81127,7 @@
         "searchFloor": null
       },
       "brief": "## What the problem asks\n\nTake the product of the first k primes (the \"primorial\", written p_k#) and list the whole numbers below it that share no\nfactor with it. Look at the gaps between neighbours in that list. Erdős asked how the smallest even number that never\noccurs as such a gap, called F(k) here, grows with k, and whether many even numbers below the largest gap are missing.\nThe question is about growth, so it is about all k at once.\n\n## What we tried\n\nIn December 2026 we computed F(k) at single, large k. For each even number g we looked for a starting point x where\nthe gap g occurs, using many short runs of a local search, each started from a different random seed or from the\nsolution for the neighbouring gap. Every gap we found was checked from the definition by a separate program, and every\none at k = 46 was also checked by the Lean proof checker, with no extra assumptions.\n\n## What we found\n\n- **F(46) = 662.** Every even gap from 2 to 660 occurs below 199# (k = 46). A published computation (Hagedorn, 2009)\n  shows that no gap reaches 662 there; we did not redo that computation. The best public value before was F(46) ≥ 636.\n- **F(47) is 682 or 688.** At 211# (k = 47) every even gap up to 680 occurs, and so does 684; 686 is the largest gap\n  (published). Whether gap 682 occurs decides it. Fourteen search runs did not find it, which proves little, since one\n  run also missed the known gap 686.\n- Published at https://github.com/nkudeba/christmas-2026-result (folder `erdos-854`), with all witnesses and checkers.\n\n## What would move it\n\nThe growth question needs new mathematics, not more values. For the values, the next step is gap 682 at 211#: either a\nwitness from more search, or a proof that it cannot occur, which needs an exhaustive method like Ziller's (2020, k ≤ 44).\n",
-      "rank": 1094,
+      "rank": 1093,
       "tier": "Frontier"
     },
     {
@@ -81298,7 +81221,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1095,
+      "rank": 1094,
       "tier": "Frontier"
     },
     {
@@ -81403,7 +81326,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1096,
+      "rank": 1095,
       "tier": "Frontier"
     },
     {
@@ -81495,7 +81418,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1097,
+      "rank": 1096,
       "tier": "Frontier"
     },
     {
@@ -81590,7 +81513,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1098,
+      "rank": 1097,
       "tier": "Frontier"
     },
     {
@@ -81705,7 +81628,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1099,
+      "rank": 1098,
       "tier": "Frontier"
     },
     {
@@ -81800,7 +81723,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1100,
+      "rank": 1099,
       "tier": "Frontier"
     },
     {
@@ -81889,7 +81812,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1101,
+      "rank": 1100,
       "tier": "Frontier"
     },
     {
@@ -81990,7 +81913,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1102,
+      "rank": 1101,
       "tier": "Frontier"
     },
     {
@@ -82069,7 +81992,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1103,
+      "rank": 1102,
       "tier": "Frontier"
     },
     {
@@ -82160,7 +82083,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1104,
+      "rank": 1103,
       "tier": "Frontier"
     },
     {
@@ -82252,7 +82175,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1105,
+      "rank": 1104,
       "tier": "Frontier"
     },
     {
@@ -82364,7 +82287,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1106,
+      "rank": 1105,
       "tier": "Frontier"
     },
     {
@@ -82379,18 +82302,18 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "As of 2026-12-29: Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a proof that such an f exists; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Neither page nor thread gives a partial result; the thread (Oct 2025) only fixes the source, [Er82e, p.78].",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Ramsey statements often need nontrivial infinitary or extremal infrastructure.",
-        "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
-        "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness."
+        "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results."
       ],
       "requirements": [
+        "Prove or refute that there is f with f(C)/C → ∞ such that every graph with n vertices and e ≥ Cn edges has size Ramsey number R̂(G) > f(C)e, or check the unverified project proof. The page gives no background to build on.",
         "Check for a matching Mathlib theorem before constructing a long combinatorial proof.",
-        "Prove the asymptotic statement with its full quantifiers and error control.",
-        "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
+        "Prove the asymptotic statement with its full quantifiers and error control."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -82405,12 +82328,8 @@
           "points": -9
         },
         {
-          "label": "Unverified resolution claim on the site",
-          "points": -8
-        },
-        {
           "label": "Score floor / ceiling",
-          "points": 12
+          "points": 4
         }
       ],
       "partial": {
@@ -82436,7 +82355,7 @@
         ]
       },
       "url": "https://www.erdosproblems.com/911",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
@@ -82444,7 +82363,14 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1107,
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/911.json"
+        ],
+        "searchFloor": null
+      },
+      "rank": 1106,
       "tier": "Frontier"
     },
     {
@@ -82535,7 +82461,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1108,
+      "rank": 1107,
       "tier": "Frontier"
     },
     {
@@ -82635,7 +82561,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1109,
+      "rank": 1108,
       "tier": "Frontier"
     },
     {
@@ -82709,7 +82635,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1110,
+      "rank": 1109,
       "tier": "Frontier"
     },
     {
@@ -82803,7 +82729,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1111,
+      "rank": 1110,
       "tier": "Frontier"
     },
     {
@@ -82892,7 +82818,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1112,
+      "rank": 1111,
       "tier": "Frontier"
     },
     {
@@ -83000,7 +82926,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1113,
+      "rank": 1112,
       "tier": "Frontier"
     },
     {
@@ -83105,7 +83031,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1114,
+      "rank": 1113,
       "tier": "Frontier"
     },
     {
@@ -83212,7 +83138,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1115,
+      "rank": 1114,
       "tier": "Frontier"
     },
     {
@@ -83354,7 +83280,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1116,
+      "rank": 1115,
       "tier": "Frontier"
     },
     {
@@ -83461,7 +83387,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1117,
+      "rank": 1116,
       "tier": "Frontier"
     },
     {
@@ -83545,7 +83471,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1118,
+      "rank": 1117,
       "tier": "Frontier"
     },
     {
@@ -83649,7 +83575,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1119,
+      "rank": 1118,
       "tier": "Frontier"
     },
     {
@@ -83778,7 +83704,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1120,
+      "rank": 1119,
       "tier": "Frontier"
     },
     {
@@ -83873,7 +83799,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1121,
+      "rank": 1120,
       "tier": "Frontier"
     },
     {
@@ -83963,7 +83889,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1122,
+      "rank": 1121,
       "tier": "Frontier"
     },
     {
@@ -83979,18 +83905,19 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "As of 2026-12-29: Przemek Chojecki (27 Apr 2026, AI-assisted, GPT-5.5 Pro) claims h(n) = Θ(n^{4/3}): the upper bound is Erdős–Pach's n^{4/3}, the lower bound Valtr's strictly-convex-norm construction (whose translates overlap) plus a disjointness and unit-distance conversion. Nat Sothanaphan's standard check found no issues, but the same post reports that the Aristotle Lean formalisation covers less than half of the note and that Valtr announced the same result in a workshop abstract with no published version found; and the claims page lists nothing; the claim is checked and not disputed, with credit to Valtr under discussion.",
+        "Not a target: under that checked claim the stated question, including h(n) > n^{1+c}, is settled up to constants; what is left (the constants, or Erdős–Pach's n^{7/5} bound for non-translates) is not the stated problem.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Geometric incidence and configuration reasoning needs substantial formal setup.",
-        "An optimal bound or classification is requested; a single construction may cover only one direction.",
-        "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness."
+        "An optimal bound or classification is requested; a single construction may cover only one direction."
       ],
       "requirements": [
+        "Little is left: check or complete the Θ(n^{4/3}) argument (Valtr's construction plus the disjointness conversion; the Lean formalisation is less than half done), or determine the constant in h(n) = Θ(n^{4/3}).",
         "Choose exact coordinates or a reusable geometric model before proof search.",
-        "Separate upper and lower bounds and check that they meet the requested precision.",
-        "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
+        "Separate upper and lower bounds and check that they meet the requested precision."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -84005,12 +83932,8 @@
           "points": -5
         },
         {
-          "label": "Unverified resolution claim on the site",
-          "points": -8
-        },
-        {
           "label": "Score floor / ceiling",
-          "points": 10
+          "points": 2
         }
       ],
       "partial": {
@@ -84046,7 +83969,7 @@
         ]
       },
       "url": "https://www.erdosproblems.com/956",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
@@ -84054,7 +83977,14 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1123,
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/956.json"
+        ],
+        "searchFloor": null
+      },
+      "rank": 1122,
       "tier": "Frontier"
     },
     {
@@ -84144,7 +84074,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1124,
+      "rank": 1123,
       "tier": "Frontier"
     },
     {
@@ -84250,7 +84180,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1125,
+      "rank": 1124,
       "tier": "Frontier"
     },
     {
@@ -84345,7 +84275,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1126,
+      "rank": 1125,
       "tier": "Frontier"
     },
     {
@@ -84462,7 +84392,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1127,
+      "rank": 1126,
       "tier": "Frontier"
     },
     {
@@ -84561,7 +84491,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1128,
+      "rank": 1127,
       "tier": "Frontier"
     },
     {
@@ -84666,7 +84596,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1129,
+      "rank": 1128,
       "tier": "Frontier"
     },
     {
@@ -84766,7 +84696,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1130,
+      "rank": 1129,
       "tier": "Frontier"
     },
     {
@@ -84860,7 +84790,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1131,
+      "rank": 1130,
       "tier": "Frontier"
     },
     {
@@ -84950,7 +84880,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1132,
+      "rank": 1131,
       "tier": "Frontier"
     },
     {
@@ -85064,7 +84994,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1133,
+      "rank": 1132,
       "tier": "Frontier"
     },
     {
@@ -85160,7 +85090,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1134,
+      "rank": 1133,
       "tier": "Frontier"
     },
     {
@@ -85262,7 +85192,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1135,
+      "rank": 1134,
       "tier": "Frontier"
     },
     {
@@ -85359,7 +85289,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1136,
+      "rank": 1135,
       "tier": "Frontier"
     },
     {
@@ -85453,7 +85383,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1137,
+      "rank": 1136,
       "tier": "Frontier"
     },
     {
@@ -85554,7 +85484,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1138,
+      "rank": 1137,
       "tier": "Frontier"
     },
     {
@@ -85653,7 +85583,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1139,
+      "rank": 1138,
       "tier": "Frontier"
     },
     {
@@ -85749,7 +85679,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1140,
+      "rank": 1139,
       "tier": "Frontier"
     },
     {
@@ -85840,7 +85770,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1141,
+      "rank": 1140,
       "tier": "Frontier"
     },
     {
@@ -85854,18 +85784,18 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "As of 2026-12-29: Recent developments (page edited 22 Dec 2026) lists a 'project' claiming f(n,k) ~ B(k/n²)n² with B an explicit piecewise algebraic function; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Known: Erdős–Goodman–Pósa's f(n,k) ≤ n²/4 (sharp at K_{n/2,n/2}) and Győri–Keszegh's complete answer in the K_4-free case; Erdős's question itself only asks vaguely whether the bound can be 'sharpened' for k > n²/4.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Graph encodings and extremal arguments are less represented in the harness’s verified corpus.",
-        "An optimal bound or classification is requested; a single construction may cover only one direction.",
-        "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness."
+        "An optimal bound or classification is requested; a single construction may cover only one direction."
       ],
       "requirements": [
+        "Fix a sharp form first. The natural one, first-order asymptotics f(n,k) ~ B(k/n²)n² for k > n²/4, is what the unverified project claims, so an attempt would check that B or prove the asymptotic independently.",
         "Build reusable graph encodings and isolate finite certificates from general graph theorems.",
-        "Separate upper and lower bounds and check that they meet the requested precision.",
-        "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
+        "Separate upper and lower bounds and check that they meet the requested precision."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -85884,12 +85814,8 @@
           "points": 2
         },
         {
-          "label": "Unverified resolution claim on the site",
-          "points": -8
-        },
-        {
-          "label": "Score floor / ceiling",
-          "points": 4
+          "label": "Problem-specific manual review adjustment",
+          "points": -4
         }
       ],
       "partial": {
@@ -85915,7 +85841,7 @@
         ]
       },
       "url": "https://www.erdosproblems.com/1017",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
@@ -85923,7 +85849,14 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1142,
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/1017.json"
+        ],
+        "searchFloor": null
+      },
+      "rank": 1141,
       "tier": "Frontier"
     },
     {
@@ -86018,7 +85951,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1143,
+      "rank": 1142,
       "tier": "Frontier"
     },
     {
@@ -86114,7 +86047,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1144,
+      "rank": 1143,
       "tier": "Frontier"
     },
     {
@@ -86211,7 +86144,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1145,
+      "rank": 1144,
       "tier": "Frontier"
     },
     {
@@ -86306,7 +86239,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1146,
+      "rank": 1145,
       "tier": "Frontier"
     },
     {
@@ -86404,7 +86337,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1147,
+      "rank": 1146,
       "tier": "Frontier"
     },
     {
@@ -86530,7 +86463,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1148,
+      "rank": 1147,
       "tier": "Frontier"
     },
     {
@@ -86640,7 +86573,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1149,
+      "rank": 1148,
       "tier": "Frontier"
     },
     {
@@ -86735,7 +86668,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1150,
+      "rank": 1149,
       "tier": "Frontier"
     },
     {
@@ -86836,7 +86769,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1151,
+      "rank": 1150,
       "tier": "Frontier"
     },
     {
@@ -86850,23 +86783,23 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "As of 2026-12-29: damekdavis (19 Apr 2026, AI-assisted, initial solution by GPT 5.4 pro) claims f(n) = c_2 n + o(n) with c_2 effectively computable, which passed Nat Sothanaphan's standard check. Irrationality is claimed by a conjectures.io Lean formalisation (claims page, posted 27 Sep 2026 by Thomas Bloom, who has not verified the proof or the formalisation), and DavidTurturean (23 Sep 2026, AI-assisted, GPT-6-Astra Pro) claims the limit is transcendental; both are unverified, and the problem is still marked open pending review.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
         "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
         "An optimal bound or classification is requested; a single construction may cover only one direction.",
-        "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness.",
         "The discussion contains an ambiguity or correction signal; resolve the intended formulation before testing."
       ],
       "requirements": [
+        "Both questions carry claims: verify the conjectures.io Lean irrationality proof (including that its statement is faithful) or the transcendence argument, or compute digits of c_2 (Lebensold: 0.6725 ≤ c_2 ≤ 0.6736), which is a checkable object rather than a proof.",
         "Use Mathlib arithmetic/factorization lemmas and exact certificates.",
         "Prove the asymptotic statement with its full quantifiers and error control.",
         "Separate upper and lower bounds and check that they meet the requested precision.",
-        "Read and judge the existing claim before spending a run; if it stands, this is not an open target.",
         "Freeze the corrected statement and record the scope choice."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -86889,16 +86822,12 @@
           "points": -5
         },
         {
-          "label": "Unverified resolution claim on the site",
-          "points": -8
-        },
-        {
           "label": "Statement-interpretation risk",
           "points": -3
         },
         {
-          "label": "Score floor / ceiling",
-          "points": 3
+          "label": "Problem-specific manual review adjustment",
+          "points": -5
         }
       ],
       "partial": {
@@ -86934,7 +86863,7 @@
         ]
       },
       "url": "https://www.erdosproblems.com/1062",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
@@ -86942,7 +86871,14 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1152,
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/1062.json"
+        ],
+        "searchFloor": null
+      },
+      "rank": 1151,
       "tier": "Frontier"
     },
     {
@@ -87038,7 +86974,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1153,
+      "rank": 1152,
       "tier": "Frontier"
     },
     {
@@ -87148,7 +87084,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1154,
+      "rank": 1153,
       "tier": "Frontier"
     },
     {
@@ -87232,7 +87168,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1155,
+      "rank": 1154,
       "tier": "Frontier"
     },
     {
@@ -87338,7 +87274,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1156,
+      "rank": 1155,
       "tier": "Frontier"
     },
     {
@@ -87444,7 +87380,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1157,
+      "rank": 1156,
       "tier": "Frontier"
     },
     {
@@ -87528,7 +87464,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1158,
+      "rank": 1157,
       "tier": "Frontier"
     },
     {
@@ -87648,7 +87584,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1159,
+      "rank": 1158,
       "tier": "Frontier"
     },
     {
@@ -87754,7 +87690,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1160,
+      "rank": 1159,
       "tier": "Frontier"
     },
     {
@@ -87858,7 +87794,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1161,
+      "rank": 1160,
       "tier": "Frontier"
     },
     {
@@ -87947,7 +87883,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1162,
+      "rank": 1161,
       "tier": "Frontier"
     },
     {
@@ -88038,7 +87974,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1163,
+      "rank": 1162,
       "tier": "Frontier"
     },
     {
@@ -88147,7 +88083,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1164,
+      "rank": 1163,
       "tier": "Frontier"
     },
     {
@@ -88252,7 +88188,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1165,
+      "rank": 1164,
       "tier": "Frontier"
     },
     {
@@ -88358,7 +88294,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1166,
+      "rank": 1165,
       "tier": "Frontier"
     },
     {
@@ -88454,7 +88390,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1167,
+      "rank": 1166,
       "tier": "Frontier"
     },
     {
@@ -88553,7 +88489,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1168,
+      "rank": 1167,
       "tier": "Frontier"
     },
     {
@@ -88649,7 +88585,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1169,
+      "rank": 1168,
       "tier": "Frontier"
     },
     {
@@ -88745,7 +88681,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1170,
+      "rank": 1169,
       "tier": "Frontier"
     },
     {
@@ -88849,7 +88785,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1171,
+      "rank": 1170,
       "tier": "Frontier"
     },
     {
@@ -88922,7 +88858,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1172,
+      "rank": 1171,
       "tier": "Frontier"
     },
     {
@@ -89007,7 +88943,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1173,
+      "rank": 1172,
       "tier": "Frontier"
     },
     {
@@ -89091,7 +89027,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1174,
+      "rank": 1173,
       "tier": "Frontier"
     },
     {
@@ -89160,7 +89096,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1175,
+      "rank": 1174,
       "tier": "Frontier"
     },
     {
@@ -89244,7 +89180,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1176,
+      "rank": 1175,
       "tier": "Frontier"
     },
     {
@@ -89334,7 +89270,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1177,
+      "rank": 1176,
       "tier": "Frontier"
     },
     {
@@ -89402,7 +89338,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1178,
+      "rank": 1177,
       "tier": "Frontier"
     },
     {
@@ -89465,7 +89401,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1179,
+      "rank": 1178,
       "tier": "Frontier"
     },
     {
@@ -89480,18 +89416,21 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "As of 2026-12-29: the 'in particular' asymptotic min I = 2 − (1+o(1))/n has a checked disproof: Liam Price's AI-assisted (GPT-5.5 Pro) note (26 Apr 2026) passed Nat Sothanaphan's standard check, Recent developments lists a project counterexample with min I ≤ 2 − (106/105)/n, and Brutman–Toledano's numerics (c ≈ 1.094219) and mzn's certified rational brackets (n ≤ 5) and upper witnesses (n ≤ 10; AI-assisted verifier, d_10 ≥ 1.1084) agree.",
+        "The exact minimum is open in practice: an unattributed 'project' claims the minimal value (unverified), and Zeraoulia Rafik's unrefereed preprint claims an unconditional 2 − O(1/n) lower bound but is internally inconsistent (its conditional constant conflicts with its own numerics, with the disproof and with Brutman–Toledano).",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Limits, function spaces and analytic estimates create a larger formalization burden.",
         "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
         "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness."
       ],
       "requirements": [
+        "Prove an unconditional lower bound min I ≥ 2 − O(1/n) (the published bound, Erdős–Szabados–Varma–Vértesi 1994, is only 2 − O((log n)^2/n)), or show that c = lim n(2 − min I) exists and pin it near 1.094.",
         "Freeze domains and convergence hypotheses and assemble the missing analytic lemmas.",
         "Prove the asymptotic statement with its full quantifiers and error control.",
         "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -89542,7 +89481,7 @@
         ]
       },
       "url": "https://www.erdosproblems.com/1131",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
@@ -89550,7 +89489,14 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1180,
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/1131.json"
+        ],
+        "searchFloor": null
+      },
+      "rank": 1179,
       "tier": "Frontier"
     },
     {
@@ -89647,7 +89593,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1181,
+      "rank": 1180,
       "tier": "Frontier"
     },
     {
@@ -89744,7 +89690,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1182,
+      "rank": 1181,
       "tier": "Frontier"
     },
     {
@@ -89845,7 +89791,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1183,
+      "rank": 1182,
       "tier": "Frontier"
     },
     {
@@ -89860,18 +89806,19 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "As of 2026-12-29: the claims page has one claim, by Sigurd William Rachlew Høystad (AI-assisted: GPT 6 Astra, GPT 5.6 Sol Pro, Fable 5; submitted 2026-09-06), of a full affirmative proof that transfers squarefree Gaussian lower bounds to the complete model by covariance comparisons and then applies a fresh-prime Gaussian approximation; its notes say a standalone Lean build and an axiom audit passed. Recent developments lists it ('This project claims an affirmative proof'); its 6 comments are not in the cache, so whether it is verified or disputed is unknown: treat it as unverified.",
+        "Before the claim: Atherfold (2025) gives the almost-sure upper bound N^{1/2}(log N)^{1+o(1)}; Harper's infinitely-often lower bound and Durkan–Pearce-Crump's matching upper bound cover only Steinhaus and squarefree-Rademacher f, and a 5 Sep 2026 literature search found no published 'not O(√N)' for this completely multiplicative model.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Probabilistic estimates need measure-theoretic setup and careful finite/infinite distinctions.",
-        "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
-        "The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness."
+        "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results."
       ],
       "requirements": [
+        "If the claim holds, little new mathematics is left: check that its Lean statement is faithful to the completely multiplicative ±1 model and that the proof is sound. An independent attempt needs an almost-sure lower bound beyond √N for the complete (not squarefree) Rademacher model.",
         "Formalize the probability space and isolate the concentration or expectation inequality.",
-        "Prove the asymptotic statement with its full quantifiers and error control.",
-        "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
+        "Prove the asymptotic statement with its full quantifiers and error control."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -89886,12 +89833,8 @@
           "points": -9
         },
         {
-          "label": "Unverified resolution claim on the site",
-          "points": -8
-        },
-        {
           "label": "Score floor / ceiling",
-          "points": 12
+          "points": 4
         }
       ],
       "partial": {
@@ -89922,7 +89865,7 @@
         ]
       },
       "url": "https://www.erdosproblems.com/1144",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
@@ -89930,7 +89873,14 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1184,
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/1144.json"
+        ],
+        "searchFloor": null
+      },
+      "rank": 1183,
       "tier": "Frontier"
     },
     {
@@ -90025,7 +89975,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1185,
+      "rank": 1184,
       "tier": "Frontier"
     },
     {
@@ -90123,7 +90073,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1186,
+      "rank": 1185,
       "tier": "Frontier"
     },
     {
@@ -90213,7 +90163,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1187,
+      "rank": 1186,
       "tier": "Frontier"
     },
     {
@@ -90293,7 +90243,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1188,
+      "rank": 1187,
       "tier": "Frontier"
     },
     {
@@ -90359,7 +90309,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1189,
+      "rank": 1188,
       "tier": "Frontier"
     },
     {
@@ -90443,7 +90393,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1190,
+      "rank": 1189,
       "tier": "Frontier"
     },
     {
@@ -90528,7 +90478,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1191,
+      "rank": 1190,
       "tier": "Frontier"
     },
     {
@@ -90611,7 +90561,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1192,
+      "rank": 1191,
       "tier": "Frontier"
     },
     {
@@ -90699,7 +90649,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1193,
+      "rank": 1192,
       "tier": "Frontier"
     },
     {
@@ -90778,7 +90728,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1194,
+      "rank": 1193,
       "tier": "Frontier"
     },
     {
@@ -90890,7 +90840,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1195,
+      "rank": 1194,
       "tier": "Frontier"
     },
     {
@@ -90979,7 +90929,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1196,
+      "rank": 1195,
       "tier": "Frontier"
     },
     {
@@ -91047,7 +90997,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1197,
+      "rank": 1196,
       "tier": "Frontier"
     },
     {
@@ -91136,7 +91086,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1198,
+      "rank": 1197,
       "tier": "Frontier"
     },
     {
@@ -91225,7 +91175,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1199,
+      "rank": 1198,
       "tier": "Frontier"
     },
     {
@@ -91310,7 +91260,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1200,
+      "rank": 1199,
       "tier": "Frontier"
     },
     {
@@ -91395,7 +91345,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1201,
+      "rank": 1200,
       "tier": "Frontier"
     },
     {
@@ -91448,7 +91398,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1202,
+      "rank": 1201,
       "tier": "Frontier"
     },
     {
@@ -91532,7 +91482,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1203,
+      "rank": 1202,
       "tier": "Frontier"
     },
     {
@@ -91590,7 +91540,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1204,
+      "rank": 1203,
       "tier": "Frontier"
     },
     {
@@ -91665,7 +91615,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1205,
+      "rank": 1204,
       "tier": "Frontier"
     },
     {
@@ -91755,7 +91705,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1206,
+      "rank": 1205,
       "tier": "Frontier"
     },
     {
@@ -91846,7 +91796,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1207,
+      "rank": 1206,
       "tier": "Frontier"
     },
     {
@@ -91942,7 +91892,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1208,
+      "rank": 1207,
       "tier": "Frontier"
     },
     {
@@ -92033,7 +91983,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1209,
+      "rank": 1208,
       "tier": "Frontier"
     },
     {
@@ -92123,7 +92073,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1210,
+      "rank": 1209,
       "tier": "Frontier"
     },
     {
@@ -92219,7 +92169,7 @@
         "benchmarkRuns": 0,
         "certifiedMax": 0
       },
-      "rank": 1211,
+      "rank": 1210,
       "tier": "Frontier"
     },
     {
@@ -92321,7 +92271,7 @@
         ],
         "searchFloor": null
       },
-      "rank": 1212,
+      "rank": 1211,
       "tier": "Frontier"
     },
     {
@@ -92429,6 +92379,105 @@
         "on": "2026-10-15",
         "sources": [
           "resolution/results.jsonl"
+        ],
+        "searchFloor": null
+      },
+      "rank": 1212,
+      "tier": "Frontier"
+    },
+    {
+      "id": 1201,
+      "statement": "Is it true that for every $\\epsilon,\\eta>0$ there exists a $k$ such that the density of $n$ for which\\[P(n(n+1)\\cdots(n+k))>n^{1-\\epsilon}\\]is at least $1-\\eta$ (where $P(m)$ is the greatest prime divisor of $m$)?",
+      "status": "Unsolved",
+      "state": "open",
+      "tags": [
+        "number theory",
+        "primes"
+      ],
+      "score": 1,
+      "harness": "Untried",
+      "rationale": [
+        "As of 2026-12-29: Przemek Chojecki's AI-assisted (GPT-5.5 Pro) note (30 Apr 2026) derives the statement from Matomäki–Radziwiłł by a short argument; Nat Sothanaphan's standard check found no issues, and Terence Tao notes it gives lower density ≥ 1 − η, the reading Will Sawin and Thomas Bloom (1 May 2026) say Erdős intended. The page has no Recent developments entry and the claims page lists nothing; existence of the natural density is addressed only by a follow-up note conditional on an unproven hypothesis LPD(α,h).",
+        "Score lowered from 6 to 1: under the lower-density reading the stated question has a checked claimed answer, so it is not a target.",
+        "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
+        "An external formal statement is available; this does not establish a formal solution.",
+        "Arithmetic and divisibility match the existing successful proof corpus.",
+        "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results."
+      ],
+      "requirements": [
+        "Under the lower-density reading only checking the Matomäki–Radziwiłł argument is left. The natural-density version is addressed only conditionally (#{n ≤ N : P⁺(n⋯(n+h−1)) ≤ n^α} ~ ρ(1/α)^h N for 1/2 < α < 1, assuming LPD(α,h)), so an attempt would have to remove that hypothesis or find another route.",
+        "Use Mathlib arithmetic/factorization lemmas and exact certificates.",
+        "Prove the asymptotic statement with its full quantifiers and error control."
+      ],
+      "formal": "External formal statement reported; no completed external Lean resolution recorded.",
+      "review": "Reviewed on 2026-12-29 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
+      "signals": [
+        {
+          "label": "Base: unresolved target",
+          "points": 15
+        },
+        {
+          "label": "External formal statement exists",
+          "points": 3
+        },
+        {
+          "label": "Library fit: number theory",
+          "points": 5
+        },
+        {
+          "label": "Asymptotic or density target",
+          "points": -9
+        },
+        {
+          "label": "Problem-specific manual review adjustment",
+          "points": -13
+        }
+      ],
+      "partial": {
+        "score": 45,
+        "signals": [
+          {
+            "label": "Base: certified partial results",
+            "points": 20
+          },
+          {
+            "label": "Proved special case available",
+            "points": 18
+          },
+          {
+            "label": "Faithful formal statement exists",
+            "points": 8
+          },
+          {
+            "label": "Library fit",
+            "points": 5
+          },
+          {
+            "label": "Asymptotic core",
+            "points": -6
+          }
+        ],
+        "rationale": [
+          "Partial value is judged on lemmas the harness could certify, not on resolving the problem.",
+          "The discussion reports a proved special case or partial result; formalizing one is a complete, checkable contribution that does not overclaim.",
+          "An external formal statement removes the encoding risk, so effort goes into the mathematics rather than the contract.",
+          "Reachable partial results still need the relevant Mathlib development.",
+          "The substance is asymptotic, so finite lemmas stay peripheral to the actual question."
+        ]
+      },
+      "url": "https://www.erdosproblems.com/1201",
+      "manual": true,
+      "prize": "no",
+      "evidence": {
+        "best": "untried",
+        "runs": 0,
+        "benchmarkRuns": 0,
+        "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-29",
+        "sources": [
+          "atlas-data/forum/1201.json"
         ],
         "searchFloor": null
       },
