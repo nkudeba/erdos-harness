@@ -19,6 +19,9 @@ RULES = """## Rules
 - Work only inside this folder. You may write and run Python here (standard library, plus numpy, scipy, sympy, networkx
   and mpmath if installed). Compute early: small cases, the extremal examples, the quantity a proof would need.
 - Do not use the web, a browser, or any search tool, and do not read any file outside this folder.
+- Resources (the operator's machine was overloaded on 2026-12-30): do not start WSL or any Linux tool; run Python on
+  Windows only; keep each computation under 10 minutes wall time and 2 GB of memory; one heavy computation at a time;
+  use fixed seeds and save results to files, so an interruption loses nothing.
 - Write `ANSWER.md` in this folder early, and keep it up to date. If you run out of time, what is in it counts.
 - A false claim is worse than none: audit every step before you call it proved. Check each lemma on small cases by
   computer before you rely on it.

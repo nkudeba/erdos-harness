@@ -75,3 +75,11 @@ P(settled in this run), my estimate before attempts:
 | g16 | Zhao: A ⊂ [N] of size N^{1/3−o(1)} with no x+2y+3z coincidence | Green P16 | 0.03 |
 
 P(at least one settled) ≈ 0.3 if independent. Screen: one direct attempt each, then a hostile referee on every claim.
+
+## Changes during the run
+
+- **2026-12-30, resources.** The app restarted mid-screen with all 10 attempts running, and the operator asked to keep WSL
+  from taking the machine's resources. ~/.wslconfig now caps WSL (4 threads, 6 GB, 2 GB swap, gradual reclaim, off after 2
+  idle minutes). Briefs now forbid WSL and long or heavy computations, and at most 5 agents run at once.
+- **2026-12-30, resume, don't restart.** Stopped attempts are resumed from their transcripts (SendMessage), which keeps
+  their partial work; srin-1 had already found its certificate when it was stopped.
