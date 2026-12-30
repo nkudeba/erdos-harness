@@ -53,3 +53,6 @@
   public; #1060's general barrier and a(11) <= 5.03e41 beyond the record. Round 3 (frontier ratchet) running: 6 attempts
   on #1060 and #1056 in scratchpad\open3\<n>-<lens>\, briefs = round-2 brief + refereed results + novelty report + a lens
   (1 avoid the crowd, 2 import a tool, 3 build the missing ingredient). Next: referee per problem, novelty check, Atlas.
+- ~05:35 UTC 12-30: round 3 done and written up (5/6 sound and beyond the frontier; all barriers). Round-4 briefs
+  written (scratchpad\open4\<n>-<k>\): constructive only, no barrier target; #1060 aims at unconditional sup f = infinity,
+  #1056 at pentads/K >= 6 via duplication chains or counting. Launch after the 05:40 UTC usage reset.
