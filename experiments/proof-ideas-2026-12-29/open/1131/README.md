@@ -10,7 +10,7 @@ the brief and the answer and write their own numerical checks.
 |---|---|---|
 | 1 (`ANSWER-1.md`) | **min I ≥ 2 − C/n for all n, absolute C** (the open sharp-order lower bound) | two independent: sound, sound (`ref-1a.json`, `ref-1b.json`) |
 | 2 (`ANSWER-2.md`) | I ≥ 2 − (2+πD)/n − O((1+D)/n²), D = a Hall deficiency of the nodes against the zeros of P_{n−1}; conditional, not the open statement | one: sound (`ref-2.json`) |
-| 3 (`ANSWER-3.md`) | I ≥ 2 − 8(1+T_c)/n, T_c = a phase compression; conditional; exact Legendre identities (A)–(C) | see `ref-3.json` when in |
+| 3 (`ANSWER-3.md`) | I ≥ 2 − 8(1+T_c)/n, T_c = a phase compression; conditional; exact Legendre identities (A)–(C) | one: sound (`ref-3.json`) |
 
 Attempt 1's idea: I(x) = tr(Q_x^{-1}) for the frame operator Q_x of the reproducing kernels. Two lower bounds: Σ λ_n(x_k)
 (Christoffel function) and, by Hilbert–Schmidt Cauchy–Schwarz with the fixed test operator V = c·Q_z^{-1} built from the
