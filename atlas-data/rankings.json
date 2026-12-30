@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "55c9e37b910fa0c5cb9f697991cf080027ea5eb0211492994f617e6dbb25e977"
+    "manual_reviews_sha256": "cdde205d45c5ffa88a9cc6ff2fcb903d718fb7fd608d27b61ee55bdfa2c1a8fa"
   },
   "problems": [
     {
@@ -41647,6 +41647,7 @@
         "Reading (2026-10-08): the site's sentence omits 'for all large x'. The EVERYWHERE version is disproved on the forum (third-party, not verified by us): on 28 Jan 2026 Nat Sothanaphan with ChatGPT showed that 101/42, 367/103 and 113/24 generate a free multiplicative semigroup whose elements differ by at least 1 (Matveev's bound plus de Weger's LLL reduction). The Barreto-Leeham step extends this to an infinite sequence, so the count beats pi(x) just below 5; a later note does the same just below 7, 11, 13 and 17. formal-conjectures' main theorem is the EVENTUAL version (for all sufficiently large x), which the thread calls harder and which stays open.",
         "2026-12-30 triage (TRIAGE.md): finite-x counterexamples exist (thread: ChatGPT, Sothanaphan, Tao/AlphaEvolve; exact m(3..6) on Zenodo); results for finite modifications of the primes (Zenodo). The large-x question is open in both directions as far as found.",
         "2026-12-30 round-2 direct attempts (3, no web), one hostile referee (exact separation checks to 3e5) found all three SOUND: (1) limsup N(x)/x = 1 forces the a_i to be exactly the primes (sharp: primes minus P plus P^2 has density P/(P+1)); (2) if the omitted primes have convergent reciprocal sum (or the integer terms generate a monoid of positive lower density), every a_i is an integer, so #{a_i <= x} <= pi(x) for EVERY x; (3) infinite non-integral systems from real quadratic fields of narrow class number 1 that obey (1+o(1))pi(x). Rigidity near the primes only; no Chebyshev or (1+o(1))pi(x) bound in general and no large-x counterexample. Novelty check pending.",
+        "2026-12-30 novelty check of the round-2 results: KNOWN. Near-prime integrality (omitted primes of convergent reciprocal sum force integer generators) is the core of Ruzsa, 'Beurling-integers with lacunarity', Math. Pannonica 30 (2024) 34-40, arXiv:2311.11127, Thm 1 (refereed); its Thm 6 Example 1 is a separated Q(sqrt 2) system. Density-one rigidity (limsup N(x)/x = 1 iff the primes) and totally-real-field systems are in Cinna Davis, 'Solved conjectures' (itsdavis.com, repo 1337isnot1337/solved-conjectures, 2026-11-20 to 12-12; AI-assisted, not refereed). Only the positive-lower-density-monoid form of integrality and a short-range Mertens bound were not found, both minor. The Beurling-variant disproof preprint is Pavlenkov-Zorin arXiv:2611.37453 (not 1-separated).",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -41740,7 +41741,8 @@
           "https://www.erdosproblems.com/forum/thread/951",
           "experiments/idea-engine-2026-10-02/REPORT.md",
           "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md",
-          "experiments/proof-ideas-2026-12-29/open/round2/951/"
+          "experiments/proof-ideas-2026-12-29/open/round2/951/",
+          "experiments/proof-ideas-2026-12-29/open/round2/951/NOVELTY.md"
         ],
         "searchFloor": null
       },
