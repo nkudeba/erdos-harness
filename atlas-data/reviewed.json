@@ -1894,7 +1894,8 @@
   "951": {
     "rationale": [
       "Reading (2026-10-08): the site's sentence omits 'for all large x'. The EVERYWHERE version is disproved on the forum (third-party, not verified by us): on 28 Jan 2026 Nat Sothanaphan with ChatGPT showed that 101/42, 367/103 and 113/24 generate a free multiplicative semigroup whose elements differ by at least 1 (Matveev's bound plus de Weger's LLL reduction). The Barreto-Leeham step extends this to an infinite sequence, so the count beats pi(x) just below 5; a later note does the same just below 7, 11, 13 and 17. formal-conjectures' main theorem is the EVENTUAL version (for all sufficiently large x), which the thread calls harder and which stays open.",
-      "2026-12-30 triage (TRIAGE.md): finite-x counterexamples exist (thread: ChatGPT, Sothanaphan, Tao/AlphaEvolve; exact m(3..6) on Zenodo); results for finite modifications of the primes (Zenodo). The large-x question is open in both directions as far as found."
+      "2026-12-30 triage (TRIAGE.md): finite-x counterexamples exist (thread: ChatGPT, Sothanaphan, Tao/AlphaEvolve; exact m(3..6) on Zenodo); results for finite modifications of the primes (Zenodo). The large-x question is open in both directions as far as found.",
+      "2026-12-30 round-2 direct attempts (3, no web), one hostile referee (exact separation checks to 3e5) found all three SOUND: (1) limsup N(x)/x = 1 forces the a_i to be exactly the primes (sharp: primes minus P plus P^2 has density P/(P+1)); (2) if the omitted primes have convergent reciprocal sum (or the integer terms generate a monoid of positive lower density), every a_i is an integer, so #{a_i <= x} <= pi(x) for EVERY x; (3) infinite non-integral systems from real quadratic fields of narrow class number 1 that obey (1+o(1))pi(x). Rigidity near the primes only; no Chebyshev or (1+o(1))pi(x) bound in general and no large-x counterexample. Novelty check pending."
     ],
     "requirements": [
       "An infinitely-often counterexample, or #{a_i <= x} <= (1+o(1)) pi(x)."
@@ -1902,7 +1903,8 @@
     "sources": [
       "https://www.erdosproblems.com/forum/thread/951",
       "experiments/idea-engine-2026-10-02/REPORT.md",
-      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md",
+      "experiments/proof-ideas-2026-12-29/open/round2/951/"
     ],
     "assessed": "2026-12-30"
   },
