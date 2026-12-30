@@ -1,0 +1,12 @@
+2 mlim 25 windows 9 checks 52 0.0
+3 mlim 42 windows 10 checks 94 0.0
+4 mlim 851 windows 336 checks 4798 0.0
+5 mlim 1232 windows 399 checks 7652 0.1
+6 mlim 652 windows 120 checks 2824 0.1
+7 mlim 3109 windows 807 checks 22856 0.2
+8 mlim 2097 windows 382 checks 12532 0.3
+9 mlim 1050 windows 97 checks 3652 0.3
+10 mlim 5259 windows 876 checks 36610 0.5
+11 mlim 16597 windows 3189 checks 148332 1.6
+12 mlim 2762 windows 218 checks 11139 1.7
+done 6443 250541

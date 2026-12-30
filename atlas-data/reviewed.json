@@ -1428,7 +1428,8 @@
       "Deductive-loop candidate, rank 3 (2026-09-16; fit 62): the k<=2 case is proved, d_k is periodic (certified), and for each fixed k the statement reduces to a Diophantine equation - k=3 is x^3-x = 2(y^3-y), swept to y<1e9 with only the allowed overlapping pair. The natural skeleton is '#677 <= (for every k>=3 the k-th equation has no admissible solution)', with the k<=2 lemmas discharged and, for k=3, an effective Thue bound (Baker-type) entering as a PUBLISHED premise. The residual is uniform-in-k finiteness, which is research-grade; the loop can make that explicit and certify the reductions.",
       "Resolution campaign ripeness screen 2026-10-15: SETTLE CHANCE 0.06, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: Statement to refute. Find an explicit triple (m, n, k) with k ≥ 3, m ≥ n + k and `lcmInterval m k = lcmInterval n k`. Then prove the negation of `erdos_677` in Lean by exhibiting the witness and evaluating both lcms. Fallback if the search is exhaustive and fi",
       "Resolution campaign ripeness screen 2026-10-16: SETTLE CHANCE 0.01, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: No settling line is plausible, so this line aims at the largest explicit range instead. The only known \"sufficiently large\" result is Erdős's finiteness for each fixed k. It comes from Siegel's theorem and is ineffective, so no threshold N0 can be extracted fr",
-      "2026-12-30 triage (TRIAGE.md): very crowded (about 40 repositories): Lean proofs for all k <= 4, adjacent blocks and a separation bound; k = 6 claimed; m - n > 9k; a Zenodo series claims uniform effective finiteness for k >= 7 and exclusion for ln k >= 30000. Open core: k small relative to n."
+      "2026-12-30 triage (TRIAGE.md): very crowded (about 40 repositories): Lean proofs for all k <= 4, adjacent blocks and a separation bound; k = 6 claimed; m - n > 9k; a Zenodo series claims uniform effective finiteness for k >= 7 and exclusion for ln k >= 30000. Open core: k small relative to n.",
+      "2026-12-30 round-2 direct attempts (3, no web), one hostile referee (re-ran the finite search over k <= 150, m <= 2.011e6 and every constant) found all three SOUND: in every solution, for ALL n and k, x/gcd(x,y) >= 3 for x in (n,n+k], y in (m,m+k], and 4x != 3y; so (n,n+k] has no prime and no 2p, and (m,m+k] no p, 2p, 3p, 4p (anchor lemma + Schoenfeld 1976 short-interval primes + finite search). Also m >= 16000(k+1), so n > 5660k; a doubling obstruction for k != 3; uniform (x+y)/gcd(x,y) >= (log((m+1)/k) - 1.80)/2.0777. The core case (both blocks in prime gaps, no low-height pair) is untouched. Novelty check against the ~40 repos and Zenodo pending."
     ],
     "requirements": [
       "The case k small relative to n (k >= 7), beyond the claimed effective-finiteness series."
@@ -1443,7 +1444,8 @@
       "knowledge/partial/677/",
       "atlas-data/deductive-candidates.md",
       "resolution/results.jsonl",
-      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md",
+      "experiments/proof-ideas-2026-12-29/open/round2/677/"
     ]
   },
   "678": {
