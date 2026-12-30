@@ -44,3 +44,8 @@
   Prior-art agent writing scratchpad\lit1131\REPORT.md: Ghuffy1/erdos-1131-exact-minimum (Lean "minimal value" project),
   palomar-registry PALOMAR-2026-12-15-000057 (106/105 counterexample), Rafik preprints.org 202601.0875 (claims O(1/n) lower bound).
   Do NOT record #1131 as new until that report is in; record outcome either way.
+- ~02:30 UTC 12-30: pilot written up in RESULT.md (#1131 blind rediscovery of arXiv:2612.04889; #911 settled on Palomar).
+  Full re-fetch of 639 unsolved: 17 Palomar Lean resolutions recorded. Round 2: prior-art-first triage (open/round2/TRIAGE.md)
+  picked #1060, #1056, #951, #677; 12 direct attempts running in scratchpad\open\<n>-<k>\ (briefs list known claims, ask for
+  progress beyond them). Next: no-note hostile referee per answer that claims something new; a topic-word novelty check on any
+  sound claim against TRIAGE.md's sources plus erdosproblemaday.com/erdosproblems.ai; Atlas; commit.
