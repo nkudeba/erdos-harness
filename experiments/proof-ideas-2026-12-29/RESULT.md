@@ -92,3 +92,32 @@ attempts each (arm-A brief, no web), then hostile no-note referees.
   CLAUDE.md now says to follow the links and to search before attempting. Every outcome is in the Atlas.
 - Next: re-pick targets from the full re-fetch (all 639 unsolved, links and Palomar records), keep only problems with no linked
   claim of any kind, run the prior-art search FIRST, then the same direct-attempt loop.
+
+## Step 7, round 2: prior-art-first targets (2026-12-30)
+
+**Setup.** A triage searched 30 open problems with no claim on the site BEFORE any attempt (GitHub, Zenodo, arXiv,
+Palomar, erdosproblemaday.com, erdosproblems.ai; `open/round2/TRIAGE.md`). Every one carried December 2026 work. It
+picked four open cores: #1060, #1056, #951, #677. Each brief listed the known claims and asked for progress beyond them.
+3 direct attempts per problem (no web), one hostile referee per problem (own scripts), then a web novelty check.
+
+| problem | referee | best refereed result | novelty |
+|---|---|---|---|
+| #1056 | 3 sound | midpoint family (2d-1)!! - 2^d and dichotomy: pentads at 1 or 4-classes at -1 infinitely often | known: Puniru01/erdos-1056-notes (2026-12-12); a rank-one barrier only partly known |
+| #677 | 3 sound | no prime or 2p in the lower block for all n, k; n > 5660k | known: Kapre (hexagonmath 2612.05245), Wu (Palomar, Lean); only the constant 5660 vs 89 is new |
+| #951 | 3 sound | density-one rigidity; omitted primes of convergent reciprocal sum force integrality | known: Ruzsa, Math. Pannonica 2024 (refereed); Davis notes (Nov 2026) |
+| #1060 | sound, sound, gap | general polynomial-family barrier; f(n) = 11 at 5.02e41 | barrier partly new (cubres had the cubefree affine case); a(11) <= 5.03e41 new (public ~4.25e212); f = 9 known (OEIS 2020) |
+
+**What it says.**
+- Soundness is not the bottleneck: 11 of 12 answers sound under hostile referees who wrote their own checks.
+- Being at the frontier is. Three of four problems' main results were already public, in sources the triage had LISTED
+  without reading (#1056: Puniru01, summarised as "prime divisors of n!+f(n)"), MISSED (#677: a domain-restricted search
+  of hexagonmath returned nothing, and Kapre's paper is there) or that predate the model's cutoff (#951: Ruzsa 2023/2024).
+  The briefs gave the attempts a summary of prior work, never the prior work.
+- The independent attempts converge: all three #1056 attempts found the same family, two #951 attempts the same rigidity,
+  two #1060 attempts the same lemma. The first natural idea is the one the crowd also took.
+- What survived as new is mostly limitative: barriers that say what any proof must contain (#1060's nonlinear-prime
+  barrier, #1056's rank-one barrier), plus one record and one constant.
+
+**Next (round 3): the frontier ratchet.** Give the next attempts the novelty reports (the exact public frontier, with
+sources), the round's refereed results, and a distinct lens each: avoid the crowd's first idea; import a tool from another
+field; build the ingredient the barrier says is missing. Then referee and novelty-check again.
