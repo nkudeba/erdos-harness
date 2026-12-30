@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "7ef841215f62040a8054a144d0c3c211f39e3c51b1a6c84298f3756ca3778c6f"
+    "manual_reviews_sha256": "877c612cf3801e86b04998fb1358f75e2d8af07e61a11bcf68eb356b1f888b7f"
   },
   "problems": [
     {
@@ -39300,6 +39300,7 @@
         "2026-12-30 round-2 direct attempts (3, no web), one hostile referee (brute force to 3e6): attempts 1 and 2 SOUND, attempt 3 GAP (an overclaimed corollary). Best: a polynomial-family barrier: in any polynomial family of k sigma(k) collisions with one admissible prime point, the top differing node divides Phi_d(g_j), d >= 3, so it has degree >= 2 and no real zero; linear-pattern prime theorems (Green-Tao-Ziegler, Maynard-Tao) cannot by themselves make a construction of Yu's type unconditional. Records (re-checked by full divisor enumeration): f(n) = 9 exactly at n = 2^45 3^3 5 7 13 31 127 8191 131071 (1.827e30), f(n) = 11 exactly at n = 2^64 3^3 5 7 13 31 127 8191 131071 524287 (5.022e41); a Mersenne star gives f(n_U) >= |U| and an explicit f(n) >= 51. Novelty check pending.",
         "2026-12-30 novelty check of the round-2 results. Top-prime/cyclotomic lemma: known (thread, repos). Mersenne star f(n_U) >= |U|: known (Kominers, Makowski). f(n) = 9 at n = 1826980530660612389572800675840: known (OEIS A212490, Suteu 2020). NOT FOUND, so beyond the record: (1) f(n) = 11 exactly at n = 2^64 3^3 5 7 13 31 127 8191 131071 524287 = 502195626431459092275897275742487094231040, so a(11) <= 5.03e41 (best public bound ~4.25e212 from the Mersenne product); (2) the general polynomial-family barrier (any exponents, any number of variables, one admissible prime point: the top differing node divides Phi_d(g_j), d >= 3, so degree >= 2 and no real zero; odd case: every differing node nonlinear; so Dirichlet/Green-Tao-Ziegler/Maynard-Tao cannot by themselves make Yu's construction unconditional). Partial precursor: cubres/erdos-1060-research, cubefree affine-template obstruction (2026-09-05).",
         "2026-12-30 round-3 direct attempts (frontier ratchet: briefs carried round 2's results and the novelty report; 3 lenses), one hostile referee: all three SOUND and beyond the brief. A barrier theory for polynomial collision families (the class of Yu's conditional disproof): a top node P | Phi_d(g), d >= 3, is a norm from a field containing zeta_d, phi(d) | deg P, no zero over R or over Q_p for p not 1 mod d; with linear components P = H(lambda) is univariate, so a quadratic top node forces a one-variable Bunyakovsky/Landau statement; every differing node is positive definite of even degree; an odd family needs a differing node of degree >= 4. So a polynomial-family disproof of #1060 is at least as hard as a Landau-type prime-values problem. Novelty check pending.",
+        "2026-12-30 novelty check of the round-3 barrier theory: the structure of P | Phi_d(g) (norm form, phi(d) | deg P) is Capelli's theorem (1897; Schinzel 1982/2000), and the local insolubility is elementary; its APPLICATION to #1060 is not found anywhere (Yu's paper never explains why its polynomials are nonlinear norm forms): so the consequence that a polynomial-family disproof needs a one-variable Bunyakovsky/Landau statement is new. Positivity of every differing node for general exponents is new (cubres Prop 1: cubefree, affine only). The odd-case degree >= 4 and the Phi_3 two-cycle classification in C[t] are new; the integer analogue is Mills 1953 Thm 3, applied by cubres.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -39382,7 +39383,8 @@
           "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md",
           "experiments/proof-ideas-2026-12-29/open/round2/1060/",
           "experiments/proof-ideas-2026-12-29/open/round2/1060/NOVELTY.md",
-          "experiments/proof-ideas-2026-12-29/open/round3/1060/"
+          "experiments/proof-ideas-2026-12-29/open/round3/1060/",
+          "experiments/proof-ideas-2026-12-29/open/round3/1060/NOVELTY.md"
         ],
         "searchFloor": null
       },
