@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "bc93f912e467d6b23b0bc63cf411d00cd89f3f1e05ba262ee4dd1e8878a4304d"
+    "manual_reviews_sha256": "55c9e37b910fa0c5cb9f697991cf080027ea5eb0211492994f617e6dbb25e977"
   },
   "problems": [
     {
@@ -39297,6 +39297,7 @@
       "harness": "Untried",
       "rationale": [
         "2026-12-30 triage (topic-word search; details in TRIAGE.md): many December 2026 partial results: upper bounds exp((c+o(1)) log n/log log n) with c down to 0.249 (0.1528 for odd n, Koch, Zenodo); f(n) <= 7 for n <= 1e22 and f(n) <= 1 for odd n <= 1e32; a CONDITIONAL disproof by Brian Yu (2026-12-25, Lean-checked) assuming Bateman-Horn for 60 polynomials. No unconditional disproof found.",
+        "2026-12-30 round-2 direct attempts (3, no web), one hostile referee (brute force to 3e6): attempts 1 and 2 SOUND, attempt 3 GAP (an overclaimed corollary). Best: a polynomial-family barrier: in any polynomial family of k sigma(k) collisions with one admissible prime point, the top differing node divides Phi_d(g_j), d >= 3, so it has degree >= 2 and no real zero; linear-pattern prime theorems (Green-Tao-Ziegler, Maynard-Tao) cannot by themselves make a construction of Yu's type unconditional. Records (re-checked by full divisor enumeration): f(n) = 9 exactly at n = 2^45 3^3 5 7 13 31 127 8191 131071 (1.827e30), f(n) = 11 exactly at n = 2^64 3^3 5 7 13 31 127 8191 131071 524287 (5.022e41); a Mersenne star gives f(n_U) >= |U| and an explicit f(n) >= 51. Novelty check pending.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -39376,7 +39377,8 @@
       "assessed": {
         "on": "2026-12-30",
         "sources": [
-          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md",
+          "experiments/proof-ideas-2026-12-29/open/round2/1060/"
         ],
         "searchFloor": null
       },
