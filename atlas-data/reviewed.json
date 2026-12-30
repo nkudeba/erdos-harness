@@ -1251,12 +1251,17 @@
   },
   "573": {
     "rationale": [
-      "Resolution campaign ripeness screen 2026-10-19: SETTLE CHANCE 0.01, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: No line can plausibly settle the statement within days. - Why no proof is in reach. Proving `erdos_573` requires lim e/n^{3/2} = 2^{−3/2}. That needs at least limsup < 1/2, which rules out asymptotic Moore graphs, a notorious open problem. - Why no disproof is"
+      "Resolution campaign ripeness screen 2026-10-19: SETTLE CHANCE 0.01, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: No line can plausibly settle the statement within days. - Why no proof is in reach. Proving `erdos_573` requires lim e/n^{3/2} = 2^{−3/2}. That needs at least limsup < 1/2, which rules out asymptotic Moore graphs, a notorious open problem. - Why no disproof is",
+      "2026-12-30: the site lists #573 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-08-000010 v1 ('Erdős Problem 573 (Disproof)'; theorem Erdos573.erdos_573; kernel-checked by con-ron, nanoda on 2026-12-07). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
     ],
     "sources": [
-      "resolution/results.jsonl"
+      "resolution/results.jsonl",
+      "atlas-data/forum/573.json"
     ],
-    "assessed": "2026-10-19"
+    "assessed": "2026-12-30",
+    "requirements": [
+      "Check that the registered theorem matches #573 as posed; if it does, #573 is settled and not a target."
+    ]
   },
   "583": {
     "rationale": [
@@ -2306,14 +2311,16 @@
       "Resolution campaign ripeness screen 2026-10-15: SETTLE CHANCE 0.30, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: Statement to establish. Decide whether arXiv:2607.17333 proves `erdos_1199` exactly as written: ∀ χ : ℕ → Fin 2, ∃ infinite A ⊆ ℕ with χ constant on A + A. Here A + A includes the doubles 2a, and ℕ contains 0. The task is to reconstruct its argument into a com",
       "Resolution campaign scout 2026-10-15 ($18.95, informal): 2 validated-new claims (significance 1, 1); best: Let χ be a 2-colouring with no infinite A such that A+A is monochromatic. Then for every J≥0 there are Λ and T such that: if t≥T and χ≡c on [t, t+Λ], then χ(2t−2j)=1−c for all 0≤j≤J. Combined with C3 (M=1), the following holds. If χ≡c on [t",
       "Resolution campaign research program 2026-10-15 ($83.34, informal): 6 cycle(s), stopped: 6 cycles. Skeleton for TRUE: 4 lemma(s) established, 3 open. Open: (Growing sublinear buffers.) Let chain data be given, with e_j, a_j and w_j as in TARGET. Then it is impossible that both w_j → ∞ and liminf_j w_j/2^j = 0. | (Macroscopic buffers.) Let chain data be given, with e_j, a_j and w_j as in TARGET. Then liminf_j w_j/2^j = 0. | Let φ: ℕ → {0,1} be shift-free, and suppose φ_{M,w} has bounded runs for every M ≥ 1 and w ≥ 0. Then d̄(E_φ) < d̲(C_φ)/2.",
-      "Resolution campaign 2026-10-15: RESOLVED IN THE LITERATURE, affirmatively: arXiv:2607.17333 (2026-07-19), W.-X. Huang, Z. Lian, S. Shao, R. Xiao, L. Xu, S. Zhang, 'An affirmative answer to Owings's sumset question': every 2-colouring of N has an infinite B with B+B monochromatic. Found by an OpenAlex search on 2026-10-15; erdosproblems.com still lists the problem as open, with no proof claim. The campaign's earlier scout and research program ($83.34) treated it as open; their results are not new."
+      "Resolution campaign 2026-10-15: RESOLVED IN THE LITERATURE, affirmatively: arXiv:2607.17333 (2026-07-19), W.-X. Huang, Z. Lian, S. Shao, R. Xiao, L. Xu, S. Zhang, 'An affirmative answer to Owings's sumset question': every 2-colouring of N has an infinite B with B+B monochromatic. Found by an OpenAlex search on 2026-10-15; erdosproblems.com still lists the problem as open, with no proof claim. The campaign's earlier scout and research program ($83.34) treated it as open; their results are not new.",
+      "2026-12-30: the site lists #1199 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-09-000064 v1 ('Affirmative Resolution of Owings's Sumset Conjecture (Erdos Problem 1199)'; theorem Erdos1199.erdos_1199; kernel-checked by con-ron, nanoda on 2026-12-08). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
     ],
     "sources": [
-      "resolution/results.jsonl"
+      "resolution/results.jsonl",
+      "atlas-data/forum/1199.json"
     ],
-    "assessed": "2026-10-15",
+    "assessed": "2026-12-30",
     "requirements": [
-      "Lean verification of the published proof, if wanted; no settle attempt."
+      "Check that the registered theorem matches #1199 as posed; if it does, #1199 is settled and not a target."
     ]
   },
   "1201": {
@@ -2370,5 +2377,137 @@
       "benchmarks/timesplit/RESULTS.md#stop-signal-dev-1213-solved-by-discover-v2-84f21c5"
     ],
     "assessed": "2026-09-30"
+  },
+  "173": {
+    "rationale": [
+      "2026-12-30: the site lists #173 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-10-19-000008 v1 ('Erdős Problem 173: monochromatic triangles in two-colorings of the plane'; theorem Erdos173.erdos_173; kernel-checked by nanoda, con-ron on 2026-10-19). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #173 as posed; if it does, #173 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/173.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "373": {
+    "rationale": [
+      "2026-12-30: the site lists #373 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-15-000022 v1 ('Erdős Problem 373 (unconditional, via OpenAI's Lean proof of abc)'; theorem Erdos373.erdos_373; kernel-checked by con-ron, nanoda on 2026-12-12). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #373 as posed; if it does, #373 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/373.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "510": {
+    "rationale": [
+      "2026-12-30: the site lists #510 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-26-000032 v1 ('A counterexample to Chowla's cosine conjecture'; theorem Erdos510.erdos_510; kernel-checked by nanoda, con-ron on 2026-11-26). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #510 as posed; if it does, #510 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/510.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "566": {
+    "rationale": [
+      "2026-12-30: the site lists #566 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-08-000004 v1 ('Erdős Problem 566 (Disproof of Sparse Ramsey Size Linearity)'; theorem Erdos566.erdos_566; kernel-checked by nanoda, con-ron on 2026-12-03). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #566 as posed; if it does, #566 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/566.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "601": {
+    "rationale": [
+      "2026-12-30: the site lists #601 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-18-000054 v1 ('Ordinal graphs, singular remainders and finite words'; theorem Erdos601.erdos_601; kernel-checked by con-ron, nanoda on 2026-12-14). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #601 as posed; if it does, #601 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/601.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "620": {
+    "rationale": [
+      "2026-12-30: the site lists #620 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-10-000002 v1 ('Proof of Erdős Problem 620 (Erdős–Rogers Function f_{3,4}(n))'; theorem Erdos620.erdos_620; kernel-checked by con-ron, nanoda on 2026-12-09). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #620 as posed; if it does, #620 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/620.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "670": {
+    "rationale": [
+      "2026-12-30: the site lists #670 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-11-000002 v1 ('Separated distances in the fixed space R^29'; theorem Erdos670.erdos_670; kernel-checked by nanoda, con-ron on 2026-11-10). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #670 as posed; if it does, #670 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/670.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "725": {
+    "rationale": [
+      "2026-12-30: the site lists #725 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-06-000074 v1 ('Erdős Problem 725: an asymptotic formula for the number of Latin rectangles'; theorem Erdos725Target.erdos_725; kernel-checked by con-ron, nanoda on 2026-12-06). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #725 as posed; if it does, #725 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/725.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "943": {
+    "rationale": [
+      "2026-12-30: the site lists #943 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-18-000012 v1 ('Erdős Problem 943 on sums of two powerful numbers'; theorem Erdos943.erdos_943; kernel-checked by con-ron, nanoda on 2026-12-13). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #943 as posed; if it does, #943 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/943.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "1002": {
+    "rationale": [
+      "2026-12-30: the site lists #1002 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-03-000022 v1 ('Erdős Problem 1002: a Cauchy limit for a sawtooth sum'; theorem Erdos1002.erdos_1002; kernel-checked by nanoda, con-ron on 2026-12-02). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #1002 as posed; if it does, #1002 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/1002.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "1139": {
+    "rationale": [
+      "2026-12-30: the site lists #1139 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-24-000011 v1 ('Erdős Problem 1139: unbounded gaps between integers with at most two prime factors'; theorem Erdos1139Proof.erdos_1139; kernel-checked by nanoda, con-ron on 2026-11-24). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #1139 as posed; if it does, #1139 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/1139.json"
+    ],
+    "assessed": "2026-12-30"
   }
 }
