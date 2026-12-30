@@ -36,3 +36,4 @@ Log:
   lower bound beta > 2 (a proof idea), then exact s_3.
 - ~22:00 UTC: e50-1 partial, referee SOUND (modest, explicit point classes; T1 needs |y-y_n| < 1/e). Atlas #50 recorded. Not decided; numerics leave open points with 0 < f' < inf.
 - ~22:30 UTC: PRIOR-ART-2 (forward citations, OpenAlex): none settled; 7 frontiers missed items (see file). g16's 0.208 would be new (nothing above N^{1/5} known). Atlas #41 #50 #120 recorded. Resuming e120 and turan with corrected frontiers.
+- ~22:50 UTC: g16 referee SOUND (own checker, k <= 9; forged variants all caught). A_k = {1 + Σc_i 7^i + 7^k((Σc_i 4^i)^2 mod P)}, P prime in (4^k, 2·4^k]: g(N) >= (N/56)^{log2/log28} ≈ N^0.2080 > N^{1/5}. Prior art: nothing above N^{1/5} known. New partial result on Green P16 (Zhao's 1/3 still open). Files in results/g16/. Resuming lac7.
