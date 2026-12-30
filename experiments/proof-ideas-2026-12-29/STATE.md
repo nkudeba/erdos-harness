@@ -59,3 +59,7 @@
 - ~07:00 UTC 12-30: round 4 #1060 refereed (sound x3, none constructive; f(n) = 101 record, exact 2r+1 count). #1056
   round 4: answers 1 (duplication chains: r+2 congruences give a class of 3r+2) and 3 (unsure) in; answer 2 (counting)
   still running; then one referee for the three, Atlas, RESULT.md round-4 section.
+- ~18:30 UTC 12-30: operator said yes; #1060 published as result 8 of christmas-2026-result (commit 138dba4, folder
+  erdos-1060/: RESULT.md, CHECKS.md, check_records.py, check_barrier.py). Before that: a fresh prior-art check (46 sources,
+  none had it; Zenodo refused, DataCite used) and a hostile referee of the write-up (no false statement, 16 fixes made).
+  Both reports are in open/round4/1060/. Nothing else published; OEIS A212490 not edited.

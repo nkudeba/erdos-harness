@@ -165,3 +165,8 @@ polynomial-family disproof needs a Landau-type prime-values theorem), #1056's ra
 records, #677's constant. No open problem settled, and no unconditional constructive step on either core. On these two
 problems the reachable progress is limitative; the constructive core sits exactly where the barriers say it must, on
 prime values of nonlinear polynomials (#1060) and on many independent relations at one prime (#1056).
+
+**Published (2026-12-30, the operator's OK):** the #1060 results above, as result 8 of
+https://github.com/nkudeba/christmas-2026-result (folder `erdos-1060/`, commit 138dba4). The write-up re-proves the family count
+by hand (Bang's theorem and two finite searches), credits the family to Suteu, and was refereed again before the push
+(`open/round4/1060/PUB-REFEREE.md`, `PREPUB-NOVELTY.md`).
