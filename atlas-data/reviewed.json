@@ -2161,15 +2161,19 @@
   "1131": {
     "rationale": [
       "As of 2026-12-29: the 'in particular' asymptotic min I = 2 − (1+o(1))/n has a checked disproof: Liam Price's AI-assisted (GPT-5.5 Pro) note (26 Apr 2026) passed Nat Sothanaphan's standard check, Recent developments lists a project counterexample with min I ≤ 2 − (106/105)/n, and Brutman–Toledano's numerics (c ≈ 1.094219) and mzn's certified rational brackets (n ≤ 5) and upper witnesses (n ≤ 10; AI-assisted verifier, d_10 ≥ 1.1084) agree.",
-      "The exact minimum is open in practice: an unattributed 'project' claims the minimal value (unverified), and Zeraoulia Rafik's unrefereed preprint claims an unconditional 2 − O(1/n) lower bound but is internally inconsistent (its conditional constant conflicts with its own numerics, with the disproof and with Brutman–Toledano)."
+      "The exact minimum is open in practice: an unattributed 'project' claims the minimal value (unverified), and Zeraoulia Rafik's unrefereed preprint claims an unconditional 2 − O(1/n) lower bound but is internally inconsistent (its conditional constant conflicts with its own numerics, with the disproof and with Brutman–Toledano).",
+      "2026-12-29, this harness: a direct attempt (AI, no web, Python sandbox) produced an informal proof that min I >= 2 - C/n for an absolute C and all n, removing the (log n)^^2 of ESVV 1994. Route: I = tr(Q^^{-1}) for the frame operator of the reproducing kernels; the Christoffel bound sum lambda_n(x_k) and a Hilbert-Schmidt Cauchy-Schwarz bound with a fixed Gauss-Lobatto test operator are complementary, via a node-free pointwise estimate. Two independent model referees found it sound (numerics to n = 600); not Lean-checked, not human-reviewed, prior-art check pending. Two other attempts proved only conditional forms."
     ],
     "requirements": [
-      "Prove an unconditional lower bound min I ≥ 2 − O(1/n) (the published bound, Erdős–Szabados–Varma–Vértesi 1994, is only 2 − O((log n)^2/n)), or show that c = lim n(2 − min I) exists and pin it near 1.094."
+      "Prove an unconditional lower bound min I ≥ 2 − O(1/n) (the published bound, Erdős–Szabados–Varma–Vértesi 1994, is only 2 − O((log n)^2/n)), or show that c = lim n(2 − min I) exists and pin it near 1.094.",
+      "Human review of the 2 - C/n proof (experiments/proof-ideas-2026-12-29/open/1131/ANSWER-1.md) and a prior-art check against Rafik's preprint (preprints.org 202601.0875) and the Ghuffy1 Lean project; then the constant c = lim n(2 - min I), about 1.094 (the proof's own method gives about 2.4 numerically)."
     ],
     "sources": [
-      "atlas-data/forum/1131.json"
+      "atlas-data/forum/1131.json",
+      "experiments/proof-ideas-2026-12-29/open/1131/README.md"
     ],
-    "assessed": "2026-12-29"
+    "assessed": "2026-12-29",
+    "score": 1
   },
   "1133": {
     "rationale": [

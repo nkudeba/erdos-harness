@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "caf6d5f8efb7f38afadba830ba3b1ca39708571364e37f68ebb39e19a9983ed6",
-    "manual_reviews_sha256": "f1ef73d7b0f1f132f4e9b4b5a11bece8b66795dcdc7a016100927c20938143d3"
+    "manual_reviews_sha256": "6ee6c114a70bc2fa2777f4d28387dfb0598da3a0074caa677a15a8369a3db555"
   },
   "problems": [
     {
@@ -87713,6 +87713,7 @@
       "rationale": [
         "As of 2026-12-29: the 'in particular' asymptotic min I = 2 − (1+o(1))/n has a checked disproof: Liam Price's AI-assisted (GPT-5.5 Pro) note (26 Apr 2026) passed Nat Sothanaphan's standard check, Recent developments lists a project counterexample with min I ≤ 2 − (106/105)/n, and Brutman–Toledano's numerics (c ≈ 1.094219) and mzn's certified rational brackets (n ≤ 5) and upper witnesses (n ≤ 10; AI-assisted verifier, d_10 ≥ 1.1084) agree.",
         "The exact minimum is open in practice: an unattributed 'project' claims the minimal value (unverified), and Zeraoulia Rafik's unrefereed preprint claims an unconditional 2 − O(1/n) lower bound but is internally inconsistent (its conditional constant conflicts with its own numerics, with the disproof and with Brutman–Toledano).",
+        "2026-12-29, this harness: a direct attempt (AI, no web, Python sandbox) produced an informal proof that min I >= 2 - C/n for an absolute C and all n, removing the (log n)^^2 of ESVV 1994. Route: I = tr(Q^^{-1}) for the frame operator of the reproducing kernels; the Christoffel bound sum lambda_n(x_k) and a Hilbert-Schmidt Cauchy-Schwarz bound with a fixed Gauss-Lobatto test operator are complementary, via a node-free pointwise estimate. Two independent model referees found it sound (numerics to n = 600); not Lean-checked, not human-reviewed, prior-art check pending. Two other attempts proved only conditional forms.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Limits, function spaces and analytic estimates create a larger formalization burden.",
         "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
@@ -87720,6 +87721,7 @@
       ],
       "requirements": [
         "Prove an unconditional lower bound min I ≥ 2 − O(1/n) (the published bound, Erdős–Szabados–Varma–Vértesi 1994, is only 2 − O((log n)^2/n)), or show that c = lim n(2 − min I) exists and pin it near 1.094.",
+        "Human review of the 2 - C/n proof (experiments/proof-ideas-2026-12-29/open/1131/ANSWER-1.md) and a prior-art check against Rafik's preprint (preprints.org 202601.0875) and the Ghuffy1 Lean project; then the constant c = lim n(2 - min I), about 1.094 (the proof's own method gives about 2.4 numerically).",
         "Freeze domains and convergence hypotheses and assemble the missing analytic lemmas.",
         "Prove the asymptotic statement with its full quantifiers and error control.",
         "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
@@ -87746,6 +87748,10 @@
         {
           "label": "Score floor / ceiling",
           "points": 16
+        },
+        {
+          "label": "Problem-specific manual review adjustment",
+          "points": 0
         }
       ],
       "partial": {
@@ -87787,7 +87793,8 @@
       "assessed": {
         "on": "2026-12-29",
         "sources": [
-          "atlas-data/forum/1131.json"
+          "atlas-data/forum/1131.json",
+          "experiments/proof-ideas-2026-12-29/open/1131/README.md"
         ],
         "searchFloor": null
       },
