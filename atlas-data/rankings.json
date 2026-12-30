@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "4c852d75b7acd5293d304b03d07525fab3557850327888cc37b99b43c6f3ffda"
+    "manual_reviews_sha256": "ad3335a1c404eec56984ff0c5577106419af6be63dc8a208b9f4002150a05a7a"
   },
   "problems": [
     {
@@ -45520,6 +45520,7 @@
         "2026-12-30 round-2 direct attempts (3, no web), hostile referees found all three SOUND: for d = 6 mod 12, every prime factor p = 3 mod 4 of (2d-1)!! - 2^d (one exists, p >= 2d+5) has m-d, m, m+d (m=(p-1)/2) in one factorial class with value m! = +-1; so unconditionally EITHER pentads at 1 for infinitely many p OR n! = -1 has >= 3 solutions in [1,p-2] for infinitely many p. Also a rank-one barrier (one multiplicative relation forces at most 5 explicit coincidences, 4 if h(-p) = 1 mod 4) and K >= 3 for infinitely many p = 1 mod 4. Unconditional level still K >= 4 (already known); unboundedness untouched. Novelty check against jeffhino/erdos-1056-pentads and others pending.",
         "2026-12-30 novelty check of the round-2 results: the midpoint family ((2d-1)!! - 2^d, d = 6 mod 12) and the dichotomy (pentad at 1, or a 4-class at -1) are KNOWN: github Puniru01/erdos-1056-notes, public 2026-12-12, companion-source/multiplication/LOG_PRIME_SUPPORT.md section 5 (with examples mod 8527 and 563); the odd-b version (p = 1 mod 4, K >= 3) is there too. The rank-one barrier (one relation, any common value: at most 5 explicit positions, 4 if h(-p) = 1 mod 4) is only PARTLY known: Hinojosa's limitative theorem covers value 1 with seed divisibilities, and Puniru's examples attain the bound without stating it. Round 2 on #1056 was a blind rediscovery plus that modest extension.",
         "2026-12-30 round-3 direct attempts (frontier ratchet, 3 lenses), one hostile referee: sound, sound, gap. Best: a rigorous rank-2 barrier: for p = 3 mod 4, p >= 29, any group of rational relations = 1 mod p of rank r <= 2 forces at most 2+[sigma=1]+2r explicit labels at value 1 and 1+[sigma=-1]+2r at -1 (7/5 or 6/6, attained at p = 971, 71, 199, 3163), except an explicit a!b! = c! case (none with c <= 30000 besides (6,7,10)); it rests on a classification of 3-term dependences among a! and (2t-1)!!/2^t. Earlier record: rank-one barriers only (Hinojosa; round 2). Also, in a formal doubling calculus, sharp all-rank bounds in which Legendre duplication chains F_x = F_2x = ... (4^x = 1) grow forced classes like 3r; a constructive lead, not proved for actual primes. Not separately novelty-searched; the round-2 search of the same sources found only rank-one barriers.",
+        "2026-12-30 round 4 (constructive only), 3 attempts, one hostile referee: all SOUND. Only constructive, unconditional result: for every M a set of primes of positive density has at least M pairs m < n with m! = n! mod p (Chebotarev on roots of (x+1)...(x+l) - 1), so the mean number of coincident pairs is unbounded; pairs, not class sizes, and a routine Chebotarev count (not novelty-searched). Duplication chains realized on actual primes: r+2 congruences (4^x = 1, T_{2^j x} = 1, x! = sigma) give K(p) >= 3r+3 or 3r+4, but no infinite supply of such primes. No attempt reached K(p) >= 5 infinitely often.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus."
@@ -45601,7 +45602,8 @@
           "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md",
           "experiments/proof-ideas-2026-12-29/open/round2/1056/",
           "experiments/proof-ideas-2026-12-29/open/round2/1056/NOVELTY.md",
-          "experiments/proof-ideas-2026-12-29/open/round3/1056/"
+          "experiments/proof-ideas-2026-12-29/open/round3/1056/",
+          "experiments/proof-ideas-2026-12-29/open/round4/1056/"
         ],
         "searchFloor": null
       },

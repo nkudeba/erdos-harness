@@ -147,3 +147,21 @@ novelty check (#1060).
 **Next.** Round 4 without the barrier target: constructive progress only, seeded with the duplication-chain lead for
 #1056, and for #1060 the reduction lemma (many coprime gadgets with one ratio) with sieve-built near-gadgets, which no
 barrier above excludes.
+
+## Step 7, round 4: constructive only (2026-12-30)
+
+Same two problems, barriers excluded. #1060 aimed at sup f = infinity unconditionally; #1056 at K(p) >= 5 infinitely often
+(duplication chains, counting over primes, free). One referee per problem: 6 of 6 sound.
+- **#1060:** nothing infinite. A finite record: f(2^(P-1)·196560·∏M) = 2|M|+1 exactly for any set M of Mersenne primes with
+  p >= 5, so an explicit n with f(n) = 101 from the 50 known ones (record: 52). Near-gadget supply by a descent search.
+  Every attempt names the same wall: infinitude needs Mersenne- or Bunyakovsky-type prime values, which is what round 3's
+  barrier predicts.
+- **#1056:** one unconditional constructive statement, routine: for every M, a positive-density set of primes has at
+  least M coincident factorial pairs (Chebotarev). Duplication chains hold on actual primes but need congruences nobody
+  can supply infinitely often.
+
+**Rounds 2-4 together.** 30 direct attempts, 28 sound. New beyond the public record: #1060's barrier theory (a
+polynomial-family disproof needs a Landau-type prime-values theorem), #1056's rank-2 barrier, the f(n) = 11 and f(n) = 101
+records, #677's constant. No open problem settled, and no unconditional constructive step on either core. On these two
+problems the reachable progress is limitative; the constructive core sits exactly where the barriers say it must, on
+prime values of nonlinear polynomials (#1060) and on many independent relations at one prime (#1056).

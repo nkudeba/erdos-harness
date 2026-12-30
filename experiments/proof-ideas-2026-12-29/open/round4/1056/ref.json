@@ -1,0 +1,25 @@
+{
+  "1": {
+    "verdict": "sound",
+    "first_problem": "No error in anything marked proved. Lemmas A/B, Thm 1, Cor 2 and Thm 3 hold; the identities hold for all p<1e5, the examples p=631 (class(-1)={135,315,495,630}) and p=6043 (7-element class) are right, and so are the claims 'only chain hits below 40000' and '41 vs 39 signs'. Weak points: RESULT (2) does not repeat 'x even', which the proof needs and takes from Thm 1. Cor 2's hypotheses (4^x=1, T_{2^j x}=1 for j<r, x! = sigma) are never shown to hold for even one prime: below 1e5 there are only two chain hits with r=1, (631,180) and (6043,1908), and no merged case (x! = sigma). Also, when x! = -sigma the mirror chain joins class(sigma) rather than forming 'another class' (a harmless imprecision).",
+    "strongest_proved": "Conditional: let p=3 mod 4, x even and 2^r x<=p-5. If 4^x=1, T_{2^j x}=1 (j<r) and x! = sigma mod p, then class(sigma) contains h, h+-2^j x and 2^j x, so K(p)>=3r+4 (sigma=1) or 3r+3 (sigma=-1). This is the formal 3R-5 count, realized on any prime satisfying the hypotheses. Unconditional but implying no existence: K(p)>=2D(p)+2+[sigma=1], where D(p) counts even y with ord_p(4)|y and y! = (2y)!.",
+    "constructive": "no",
+    "beyond_brief": "no: Thm 1 and Cor 2 are the brief's formal duplication-chain construction ('sharp via duplication chains F_x=F_2x=...=1 with 4^x=1'), stated for actual primes but conditional on congruences never shown to hold. Thm 3 is weaker than the known midpoint identity (T_y=1 puts h+-y in the class of h!)."
+  },
+  "2": {
+    "verdict": "sound",
+    "first_problem": "No error in Theorem 1 (a)-(d). I checked (a), C_l(p)=#roots of g_l mod p, for all p<3000 and l<=8. g_l is irreducible and squarefree for l<=18, and the means 0.995/0.980/0.972/1.005/0.982 over the 615 primes in [1000,6000] reproduce. (d) uses only Chebotarev for complete splitting, with no hidden conjecture. The limitation is scope: it counts pairs at bounded gaps and says nothing about any class of size >=3 (K(p)>=2 is trivial via 1, p-2).",
+    "strongest_proved": "Unconditional (Chebotarev / prime ideal theorem): for every M, a set of primes of positive natural density has at least M pairs 1<=m<n<=p-1 with m! = n! mod p, and the mean of Pairs(p) over primes is unbounded. The proof goes through C_l(p) = number of roots of (x+1)...(x+l)-1 mod p.",
+    "constructive": "yes",
+    "beyond_brief": "yes, but only sideways: the brief lists gap-2 collisions and upper-bound averages, but no positive-density lower bound for coincident pairs. Still, this is a routine Chebotarev count that gives no class of size >=3 and does not improve the known K(p)>=4."
+  },
+  "3": {
+    "verdict": "sound",
+    "first_problem": "No error in anything marked proved. Lemma 1(b)/(c) (every prime factor of (2t-1)!!-2^t, t even, is >=2t+3) is checked exactly for t<=400 against all primes <1e5, and T_h is never 1 for p=1 mod 4 below 1e5. Thm 1/1' holds in all 708 instances below 1e5, and Thm 2 (same Gaussian prime) in all 256, with no failure. The limitation is that every theorem is conditional on a common-divisor hypothesis (gcd(N_s,N_t)>1, or a common Gaussian prime) that is never shown to hold infinitely often.",
+    "strongest_proved": "Conditional: any prime p dividing gcd((2s-1)!!-2^s,(2t-1)!!-2^t), with s<t even, satisfies p>=2t+3 and has h+-s, h+-t, h in the class of h!. So K(p)>=5, and K(p)>=6 if p=3 mod 4 and p>2t+3. r such shifts give K>=2r+1. For odd s<t with a common Gaussian prime factor of W+i2^d, K>=5.",
+    "constructive": "no",
+    "beyond_brief": "no: Thm 1/1' are the two-relation and many-relation midpoint reductions already in the brief (earlier rounds' conditional two-seed criteria, Puniru's 'one prime dividing E_b for many b', and the third round's 7/5-6/6 count, attained at p=971). The only new pieces are the trivial bound p>=2t+3 (so gcd>1 suffices) and the conditional Gaussian-orientation variant."
+  },
+  "best": "Answer 2 has the only correct new constructive result: for every M, a positive-density set of primes has at least M coincident factorial pairs (via Chebotarev on (x+1)...(x+l)-1). It concerns pairs, not class sizes, so no attempt advances K(p)>=5.",
+  "notes": "All three answers are correct in everything marked proved. My scripts covered all primes below 1e5: Wilson reflection, Legendre duplication and the half-way formulas, all claimed classes, worked examples, exact-integer and sympy checks. They found no counterexample, and no proved step hides Artin, Bateman-Horn, GRH, equidistribution or a prime dividing two values infinitely often. None proves K(p)>=5 or >=6 for infinitely many p. Answer 1's reduction (r+2 congruences give a class of 3r+2 points) is stated correctly, but its hypotheses hold for no prime below 1e5: there are only two r=1 chain hits and no merged case. Answer 3's gcd reductions are the brief's conditional two-relation route. Answer 2's unconditional positive-density theorem is about pairs at bounded gaps and leaves the class-size frontier (K(p)>=4 infinitely often) where it was."
+}
