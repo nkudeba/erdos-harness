@@ -72,3 +72,23 @@ on proofs with planted errors; how often it passes a subtly wrong proof that nob
    referee with no note on every answer; one repair round for a `gap` with the referee's report; a literature search by topic
    words on anything `sound`; and the Lean pipeline for a complete answer. A result counts only if it is sound, survives the
    search, and goes into the Atlas. Targets come first from problems with recent activity and no claim on the site.
+
+## Step 7, first pilot on "open" problems (2026-12-29/30)
+
+Ten recently active open problems were triaged from the site; #1131 (the sharp-order lower bound) and #911 got three direct
+attempts each (arm-A brief, no web), then hostile no-note referees.
+
+- **#1131:** attempt 1 proved min I ≥ 2 − C/n for all n, and two independent referees found it sound. Attempts 2 and 3 proved
+  conditional forms (referees sound). The prior-art search then found the bound already proved, by essentially the same duality
+  route, in Yi–Gill–Bu arXiv:2612.04889 (first public 2026-11-16), and also by Price and Jin (Oct 2026) and in Lean by Plasma AI.
+  The sharp constant Γ(1/4)⁴/(16π²) is claimed and Lean-checked too. So: a sound blind rediscovery of a result published after
+  the model's knowledge cutoff, not a new result. That makes it one more time-split-like data point for the direct attempt.
+- **#911:** attempts 1 and 3 gave partial YES answers of a standard counting kind (referee: sound, likely folklore); attempt 2
+  hit the output-token limit and wrote nothing. The question is settled by a kernel-checked Lean proof on the Palomar registry
+  (PALOMAR-2026-12-09-000058), formalizing a November 2026 preprint.
+- **The selection failed, not the attempts.** Five of the ten triaged problems link kernel-checked Lean proofs on Palomar, which
+  the site words as "This project claims ...". The triage read only the text, and the topic-word search ran after the attempts.
+  Fixed: `fetch_forum.py` reads the Palomar records, the ranker scores a registered Lean resolution as settled (6396cb2), and
+  CLAUDE.md now says to follow the links and to search before attempting. Every outcome is in the Atlas.
+- Next: re-pick targets from the full re-fetch (all 639 unsolved, links and Palomar records), keep only problems with no linked
+  claim of any kind, run the prior-art search FIRST, then the same direct-attempt loop.
