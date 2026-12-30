@@ -1,0 +1,53 @@
+{
+ "verdict": "sound",
+ "per_claim": {
+  "Lemma1_mixed_differences": {
+   "verdict": "sound",
+   "first_failing_step": null,
+   "notes": "a+b+c'=a'+b'+c and B_3 give {a,b,c'}={a',b',c}; c!=c' would force c in {a,b}. So each d is hit by <=2 ordered non-degenerate triples, and by <=1 in any family that never holds both (a,b,c),(b,a,c). Checked on Bose-Chowla B_3 sets p=5..101, greedy B_3 to 1e5, a block union: max multiplicity 2 (1 for a<=b). With degenerate triples allowed the multiplicity is 2|A|-1 (observed 9-33), and a non-B_3 union gives 10, so both hypotheses do real work."
+  },
+  "Theorem_A": {
+   "verdict": "sound",
+   "first_failing_step": null,
+   "notes": "Checked every step by hand. Admissible boxes (i,j<=k-1, R_ijk inside +-[delta p_k, eta p_k]) contain only non-degenerate triples (a,b<=p_k<c). Upper bound: Lemma 1 (2-to-1) plus Lemma 2 gives 4(log(eta/delta)+(N-m)log q+1/L1), with L1=delta*x>=1. Lower bound: on an admissible box |d|>=min_R|d|>=(1-3h/delta)max_R|d|, so n_i n_j n_k/max_R|d| >= (1-3h/delta) theta^3 times the integral of dnu^3/|d| over the box. Covering Omega_k: needs 1-q^-2<=vs, q^-m<=vs, delta1=delta+3h, eta=q*eta1+3h, all of which hold. Homogeneity: dnu^3/|d| = (1/27)(st)^-2/3|s+t-1|^-1 du/u is correct. J bound: the sigma-interval contains w[rho,1-rho], and the tail is <=3rho^(1/3)(1-rho)^-2/3, both correct. Constants recomputed: J/L>=0.3869866; 0.99*0.386987*11=4.214284 (the answer rounds this to 4.21429, harmless); 4/0.214284=18.6668 gives log M<=205.33/theta^3+32.86+2log q<=206/theta^3+33; h0<=delta/300 and 1-3h/delta>=0.990001 hold. Numerical checks: the covering claim held with 0 failures at 80-digit precision, including corner points, in 3 regimes, the author's L=11 regime among them (h=5.5e-14, m=2.5e14). A negative control with delta1=delta+h/2 fails 510/3000, so the test can detect errors. J by betainc quadrature: 4.268913 >= bound 4.256853 (L=11). Per-scale box sum for the exact model measure: s_k/(J log q)=1.05-1.28 >= 1-3h/delta in 4 parameter sets."
+  },
+  "Theorem_A_prime": {
+   "verdict": "sound",
+   "first_failing_step": null,
+   "notes": "Dilation invariance of w(i,j,k) (the cell index shifts by one, the measure dnu^3/|d| has degree 0) is correct. For fixed i, distinct k give distinct offsets, so the weight lost through i not in E is <=W; the total lost weight is <=3|E^c|W. The arithmetic ((1-3kappa)N-m) and the final constants were recomputed. The claimed 64.5(4.215/(1-3kappa)-4) is slightly larger than the exact 13.82(4.214284/(1-3kappa)-4)/0.214284, so it errs on the safe side."
+  },
+  "Theorem_B": {
+   "verdict": "sound",
+   "first_failing_step": null,
+   "notes": "Elements: |Bset|>=(c/2)(wp/4)^(1/3), using F0 with eta=wc^3/1152, so that (36 eta p)^(1/3)=(c/2)(wp/4)^(1/3); c<=18^(1/3) by F0 gives eta<=w/64. Non-degeneracy: c-a=b-d>=eta p>0 and b<p<c. Injectivity: Lemma 1 plus a,a' in the block and b,b'<p (no factor 2). Count: R-s>=wp/(2l), since 1/4+1/64+1/8<1/2. Sum over the v-progression >= (1/l)log(eta/(delta+3h)). Constant: 1/(18*4^(1/3))=0.034998. Upper bound 2(log(eta/delta)+log(p_K/p_1)+1/(delta p_1)). kappa-version: (R-s)-2kappa R>=(1-4kappa)(R-s), because R-s>=R/2. Numerical checks: model weights give direct/bound >= 1.98-2.65; random point sets (50k-61k points, R=25k-33k cells) give direct/bound >= 6.6, with 0 degenerate triples; on BC(53) and BC(101) with 5-13 disjoint blocks, 0 duplicate d-values over the union of the T_p families (up to 453 triples)."
+  },
+  "C1_singularity_at_almost_every_scale": {
+   "verdict": "sound (wording overstated)",
+   "first_failing_step": null,
+   "notes": "The mathematics follows from Theorem B with h=delta/3. Three wording issues. (i) The blocks must lie inside their lambda-adic scale, or one must use alternate scales, for the blocks to be disjoint. (ii) The upper density is <=2log(lambda)/((1-4kappa)P(delta)) for each fixed delta; it tends to 0 only as delta->0, so 'all but a vanishing proportion' means 'for every epsilon there is a delta'. (iii) 'More than a quarter of the cells are sparse' should read 'more than a kappa-fraction, for each kappa<1/4'; at kappa=1/4 the bound degenerates."
+  },
+  "C2_smooth_profiles": {
+   "verdict": "sound",
+   "first_failing_step": null,
+   "notes": "n_i>=theta*nu(I_i)-o(p_i^{1/3})>=(theta/2)nu(I_i) for large i at fixed h, then Theorem A applies with theta/2. Example: min(P+3P')=1/2-sqrt(10)/20=0.341886, confirmed numerically. Theorem B gives more: if A(t)=t^{1/3}P(log t)+o(t^{1/3}) with P>0 periodic and C^1, then P+3P'>0 somewhere (otherwise e^{u/3}P would be nonincreasing, impossible for periodic P>0). That yields a fine-dense block in every period, so B/C1 rules out every such profile; constant P is Helm's case."
+  },
+  "C3_explicit_oscillation": {
+   "verdict": "sound",
+   "first_failing_step": null,
+   "notes": "Continuity choice of c1<c<=C'<C1 with eps'<=eps0(c1)<=eps0(beta) is valid (eps0 increasing), then C4 is applied on windows of arbitrary length. The gap is explicit but not uniform: eps0(c)=5.4e-12 exp(-11.34/c^3) tends to 0 as c->0. So this is not the brief's 'ratio below an absolute constant implies liminf=0'."
+  },
+  "C4_band": {
+   "verdict": "sound (cosmetic constant slip)",
+   "first_failing_step": null,
+   "notes": "theta_i>=beta(1-eps(q^{1/3}+1)/(q^{1/3}-1)); the ratio times h equals 6.000. eps0=h0/601 and 11/0.99^3=11.3367 are correct. The displayed 206/0.9703=212.31 exceeds the stated 212, but the unrounded 205.33/0.9703=211.62<=212, so the stated bound holds."
+  },
+  "Section5_barrier_remarks": {
+   "verdict": "not claimed as proved (heuristic)",
+   "first_failing_step": null,
+   "notes": "The tangent-measure bounds mu*mu*mu~<=2Leb and mu*mu*mu<=6Leb are plausible (the degenerate triples are O(X^{2/3}) and vanish in the scaling limit), but they are not used anywhere."
+  }
+ },
+ "strongest_proved": "Unconditional, for every B_3 set A (Theorem A in contrapositive form). Let theta>0, 0<h<=3.3e-9*exp(-11/theta^3), q=1+h, nu(I)=difference of t^{1/3} over I. For every x>=1.01e6*exp(11/theta^3) and every M with log M>206/theta^3+33, some grid cell I=(xq^i,xq^{i+1}] inside [x,Mx] has |A cap I|<theta*nu(I). Hence liminf_{N->inf} (A((1+h)N)-A(N))/(((1+h)^{1/3}-1)N^{1/3}) <= (11/log(3.3e-9/h))^{1/3}, which tends to 0 as h->0. With Theorem A' a fraction kappa<1/3 of dense cells may fail. Consequences. No infinite B_3 set with liminf A(N)/N^{1/3}>0 has any of the following: A((1+h)N)/A(N)->(1+h)^{1/3} for a single small h, so in particular regular variation (Iro007) and A~alpha N^{1/3} (Helm) are excluded; A=F+o(N^{1/3}) with F' >= theta*(1/3)t^{-2/3} (C2); limsup/liminf<(1+eps0(c))/(1-eps0(c)) (C3). Theorem B (one fine-dense block per scale) gives two more. (1) If A(t)>=ct^{1/3}, the lambda-adic scales that contain a block whose (delta/3)-cells are theta-dense have upper density <=2log(lambda)/(0.0349c theta^2 (w/(1+w))^{4/3} log(eta/(2delta))), which tends to 0 as delta->0. (2) No infinite B_3 set has A(t)=t^{1/3}P(log t)+o(t^{1/3}) with P>0 periodic and C^1.",
+ "beyond_frontier": "Yes, but modestly. Theorem A strictly contains Iro007's regular-variation theorem and Helm's result. It needs only lower bounds on cell counts at a single fine ratio 1+h, on finite windows, and it has an unconditional short-increment form. C2, C3 and the periodic-profile corollary of B cover profiles that are not regularly varying (log-periodic), which the regular-variation hypothesis misses. None of this touches the real difficulty, the case where A(N)>=cN^{1/3} is concentrated on fine-scale singular (fractal) pieces; C1 only says that a counterexample must look like this. The mechanism is the classical one: distinct mixed differences a+b-c, weighted by 1/|d|, with logarithmic accumulation across scales. This is the brief's 'random-like' heuristic, made rigorous by measuring d at a relative resolution delta much coarser than the cell resolution h at which density is assumed, so no positivity of the cross-correlation is needed. Caveats: I could not compare with Iro007's 'pair-window bounds' or O'Bryant's unavailable Part III, which bounds liminf by limsup and may overlap C3. C3's gap is non-uniform in c.",
+ "checks": "All checks in Python on Windows, in C:/Users/nkude/AppData/Local/Temp/claude/s/760684620075/scratchpad/big/screen-ref/e41/; each run took under 75 s. (1) check_lemma1.py and check_lemma1_big.py: Bose-Chowla B_3 sets from GF(p^3) for p=5,7,11,13,17,31,53,101, greedy B_3 sets to 4000 and to 1e5 (33 elements), a truncated BC set and a BC block union, all verified B_3 by brute force. The non-degenerate mixed-difference multiplicity is exactly 2 (1 for a<=b). With degenerate triples it reaches 9-33. A non-B_3 union gives 10, so the test can detect failures. (2) check_constants.py: B(1/3,1/3)=5.2999162; J by mpmath betainc quadrature against the Step-6 bound in 5 regimes (all hold; L=11: 4.268913>=4.256853); all constants of Theorem A, A', C4, B and the C2 example recomputed. Only cosmetic rounding slips (4.21429 vs 4.214284; 212 vs 212.31 from the displayed 206, while the exact value 211.62 holds). (3) check_cover.py: covering claim at 80-digit precision with random and corner points, 0 failures in 7600 points across 3 regimes including the author's L=11 parameters; negative control (delta1=delta+h/2) gives 510/3000 failures. (4) check_chain.py: per-scale box sum for the exact model measure divided by J log q is 1.05-1.28 >= 1-3h/delta in 4 regimes. On genuine B_3 sets (BC(101), greedy, multiscale BC union) the direct admissible-box sum is <= 4(log(eta/delta)+(N-m)log q+1/L1), with d-multiplicity <=2; real sets are far from the contradiction regime, as expected. (5) check_thmB.py: per-b lower bound against direct sums (model weights: ratio >=1.98; random point sets with 50k-61k points: ratio >=6.6; 0 degenerate triples), and injectivity of d over the union of the T_p families on BC(53) and BC(101) (0 duplicates in up to 453 triples). I did not run the author's scripts; all checks are my own."
+}

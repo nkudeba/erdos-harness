@@ -110,11 +110,13 @@
   "41": {
     "rationale": [
       "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
-      "Prior art 2026-12-30: Iro007/erdos-41-b3-density (erdosproblemaday 8a6fz6, 29 Dec 2026, rated VERIFIED, Lean): regularly varying counting (A(λN)/A(N) -> λ^^{1/3}) implies liminf A(N)/N^^{1/3} = 0; pair-window and chain inequalities. Odd case still open."
+      "Prior art 2026-12-30: Iro007/erdos-41-b3-density (erdosproblemaday 8a6fz6, 29 Dec 2026, rated VERIFIED, Lean): regularly varying counting (A(λN)/A(N) -> λ^^{1/3}) implies liminf A(N)/N^^{1/3} = 0; pair-window and chain inequalities. Odd case still open.",
+      "2026-12-30 big-problems screen (direct attempt; hostile referee SOUND, own checks; informal): for every B_3 set, liminf_N [A((1+h)N)-A(N)] / [((1+h)^^{1/3}-1)N^^{1/3}] <= (11/log(3.3e-9/h))^^{1/3} -> 0 as h -> 0, with a finite-window form; strictly contains Iro007's regular-variation theorem (Lean, Dec 2026) and Helm's; excludes C^^1 log-periodic profiles A(t) = t^^{1/3}P(log t) + o(t^^{1/3}). Does not touch sets concentrated on fractal-like pieces at fine scales, which is the real difficulty."
     ],
     "sources": [
       "experiments/big-2026-12-30/triage/B-erdos.md",
-      "experiments/big-2026-12-30/screen/PRIOR-ART-2.md"
+      "experiments/big-2026-12-30/screen/PRIOR-ART-2.md",
+      "experiments/big-2026-12-30/results/e41/ref.json"
     ],
     "assessed": "2026-12-30"
   },

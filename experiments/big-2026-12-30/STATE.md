@@ -48,3 +48,6 @@ Log:
   sets; the attempt proved limits of its own method, read them first), e50 (decide whether some x has 0 < f' < inf;
   numerics did not exclude it), srin (beta > 2). Before any crux round: forward-citation prior-art check (PROTOCOL.md).
 - Pacing: 11% of the 5-hour window, 35% weekly at 23:05 UTC. At most 5 agents at once; no WSL.
+- ~23:15 UTC: e41-1 partial (no uniformly dense block profile; limsup/liminf >= 1 + 1e-11 e^{-11.34/c^3}); referee running (S/big/screen-ref/e41/). Running: srin, e120, turan, lac7, e41-referee.
+- ~23:30 UTC: lac7-1 partial, narrow (covering graphs of Δ<=6 plus fibre matchings; Δ<=5 plus fibre max-degree-2; K□H with Δ sum <= 7; some 7-regular Cayley graphs; 'twin absorption' lemma). Not refereed yet (low priority). aper resumed.
+- ~23:45 UTC: e41 referee SOUND (modest, beyond Iro007). Atlas #41. Crux for #41: B_3 sets with A(N) >= cN^{1/3} concentrated on singular fractal-like pieces at fine scales. trans resumed.
