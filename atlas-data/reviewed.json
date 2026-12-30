@@ -1847,15 +1847,19 @@
   },
   "911": {
     "rationale": [
-      "As of 2026-12-29: Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a proof that such an f exists; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Neither page nor thread gives a partial result; the thread (Oct 2025) only fixes the source, [Er82e, p.78]."
+      "As of 2026-12-29: Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a proof that such an f exists; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Neither page nor thread gives a partial result; the thread (Oct 2025) only fixes the source, [Er82e, p.78].",
+      "2026-12-29, this harness: a direct attempt (AI, no web) gave an informal partial YES with f(C) = 2^^{C/4}/(8C) for connected G with a spanning tree of maximum degree <= 2^^{C/4}, for disjoint copies tF, and for K_{s,N} with N > s^^2 + s log s + 1. One model referee found it sound but judged the argument standard (Beck-type first-moment colouring), very likely folklore. Not covered: many non-isomorphic small components, and hub-dominated connected G."
     ],
     "requirements": [
-      "Prove or refute that there is f with f(C)/C → ∞ such that every graph with n vertices and e ≥ Cn edges has size Ramsey number R̂(G) > f(C)e, or check the unverified project proof. The page gives no background to build on."
+      "Prove or refute that there is f with f(C)/C → ∞ such that every graph with n vertices and e ≥ Cn edges has size Ramsey number R̂(G) > f(C)e, or check the unverified project proof. The page gives no background to build on.",
+      "The general question needs the two cases the counting argument misses: G with many pairwise non-isomorphic small components, and connected G every spanning tree of which has very large maximum degree (hub-dominated); or check the unverified project's claimed proof."
     ],
     "sources": [
-      "atlas-data/forum/911.json"
+      "atlas-data/forum/911.json",
+      "experiments/proof-ideas-2026-12-29/open/911/README.md"
     ],
-    "assessed": "2026-12-29"
+    "assessed": "2026-12-29",
+    "score": 1
   },
   "929": {
     "rationale": [

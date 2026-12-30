@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "caf6d5f8efb7f38afadba830ba3b1ca39708571364e37f68ebb39e19a9983ed6",
-    "manual_reviews_sha256": "6ee6c114a70bc2fa2777f4d28387dfb0598da3a0074caa677a15a8369a3db555"
+    "manual_reviews_sha256": "413aea8b7668cb972bcf8e65dbd9b852822b9dfb17368a25a2a8d651e4acfa06"
   },
   "problems": [
     {
@@ -82904,6 +82904,7 @@
       "harness": "Untried",
       "rationale": [
         "As of 2026-12-29: Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a proof that such an f exists; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Neither page nor thread gives a partial result; the thread (Oct 2025) only fixes the source, [Er82e, p.78].",
+        "2026-12-29, this harness: a direct attempt (AI, no web) gave an informal partial YES with f(C) = 2^^{C/4}/(8C) for connected G with a spanning tree of maximum degree <= 2^^{C/4}, for disjoint copies tF, and for K_{s,N} with N > s^^2 + s log s + 1. One model referee found it sound but judged the argument standard (Beck-type first-moment colouring), very likely folklore. Not covered: many non-isomorphic small components, and hub-dominated connected G.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Ramsey statements often need nontrivial infinitary or extremal infrastructure.",
         "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
@@ -82911,6 +82912,7 @@
       ],
       "requirements": [
         "Prove or refute that there is f with f(C)/C → ∞ such that every graph with n vertices and e ≥ Cn edges has size Ramsey number R̂(G) > f(C)e, or check the unverified project proof. The page gives no background to build on.",
+        "The general question needs the two cases the counting argument misses: G with many pairwise non-isomorphic small components, and connected G every spanning tree of which has very large maximum degree (hub-dominated); or check the unverified project's claimed proof.",
         "Check for a matching Mathlib theorem before constructing a long combinatorial proof.",
         "Prove the asymptotic statement with its full quantifiers and error control.",
         "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
@@ -82937,6 +82939,10 @@
         {
           "label": "Score floor / ceiling",
           "points": 12
+        },
+        {
+          "label": "Problem-specific manual review adjustment",
+          "points": 0
         }
       ],
       "partial": {
@@ -82973,7 +82979,8 @@
       "assessed": {
         "on": "2026-12-29",
         "sources": [
-          "atlas-data/forum/911.json"
+          "atlas-data/forum/911.json",
+          "experiments/proof-ideas-2026-12-29/open/911/README.md"
         ],
         "searchFloor": null
       },
