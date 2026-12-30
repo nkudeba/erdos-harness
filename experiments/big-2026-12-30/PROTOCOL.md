@@ -49,3 +49,29 @@ Written before any attempt exists. What follows changes as the loop learns; each
 ## Predictions (written before the first attempt)
 
 Filled in after triage, before the screen: for each shortlisted problem, P(settled in this run).
+
+### Shortlist and predictions (2026-12-30, after triage, before any attempt)
+
+Every list is heavily mined: about 35 of Green's 100 headings were settled by AI work from September to December 2026,
+nearly every Erdős prize problem drew 5–40 agent repositories in December, and the famous Boolean-function conjectures
+were claimed in 2026. No triage rated any candidate above 3/10. Triage lesson (B-erdos.md): the reachable leftovers are
+yes/no statements where a known proof works in a neighbouring case and fails for a nameable reason.
+
+P(settled in this run), my estimate before attempts:
+
+| id | problem | source | P |
+|---|---|---|---|
+| e41 | B_3 sets: liminf A(N)/N^{1/3} = 0 ($500; even h proved) | Erdős #41 | 0.03 |
+| e50 | distribution of φ(n)/n has no point of finite positive derivative ($250) | Erdős #50 | 0.03 |
+| e120 | Erdős similarity problem, lacunary sequences (partial target) | Erdős #120 | 0.04 |
+| gs | Gopalan–Servedio: sum of degree-1 Fourier coefficients of a degree-d Boolean function is O(√d) | O'Donnell #20 | 0.02 |
+| trans | transitive Boolean functions have sensitivity Ω(n^{1/3}) | Chakraborty–Kayal–Paraashar | 0.02 |
+| lac7 | linear arboricity conjecture for Δ = 7 | West's list | 0.02 |
+| g27 | smallest A ⊂ Z/p with no unique sum: the log-log gap | Green P27 | 0.03 |
+| aper | strongly connected aperiodic synchronizing automata reset within n−1 | Volkov's list B2 | 0.03 |
+| srin | Srinivasan: PTFs for inner product mod 2 need 3^n monomials | O'Donnell #23 | 0.05 |
+| turan | Turán: graph properties have sensitivity ≥ n−1 | Turán 1984 | 0.04 |
+| peb | Graham pebbling, test case π(L□L) ≤ 64 | Open Problem Garden | 0.03 |
+| g16 | Zhao: A ⊂ [N] of size N^{1/3−o(1)} with no x+2y+3z coincidence | Green P16 | 0.03 |
+
+P(at least one settled) ≈ 0.3 if independent. Screen: one direct attempt each, then a hostile referee on every claim.
