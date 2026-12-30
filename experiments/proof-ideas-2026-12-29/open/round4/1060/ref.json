@@ -1,0 +1,25 @@
+{
+ "1": {
+  "verdict": "sound",
+  "first_problem": "No fatal problem. Minor points only: Theorem 2 is a tautology, because f(H) >= A(H) already holds, and the answer admits this; primality of the 25 Mersenne numbers with p >= 86243 is taken from published GIMPS verifications, which is an accepted unconditional fact and not a conjecture.",
+  "strongest_proved": "For every finite set M of r Mersenne primes 2^p-1 with p >= 5, f(2^(P-1)*196560*prod M) = 2r+1 exactly (P = sum of the exponents). The proof uses Bang-Zsigmondy and the exact fibres {315,351} of 196560 and {180} of 98280. I checked it by full divisor enumeration for 16 sets with r up to 7, re-verified all 51 solutions and the 318911-bit size for the 25 exponents <= 44497 (Lucas-Lehmer rerun), and with the 50 known Mersenne primes p >= 5 it gives an explicit n with f(n) = 101.",
+  "constructive": "no",
+  "beyond_brief": "yes, but only numerically: f = 101 and the exact 2r+1 count are not in the brief. They come from running the brief's own C3 construction (Mersenne star times the 315/351 gadget, listed there with r = 25 giving 51) on all 50 known Mersenne primes. There is no new idea and no infinite family; it is an explicit finite record, not sup f = infinity."
+ },
+ "2": {
+  "verdict": "sound",
+  "first_problem": "No fatal problem. One cosmetic slip: in Lemma 2 the finiteness sentence 'each child <= (u+1)/2 < u' fails at u = 2 when 2 is not in T (child 3). This is harmless, because such a forest is never clean, so the lemma's conclusion is unaffected. Theorem 1 is the same construction as ANSWER-1's, proved only as a lower bound.",
+  "strongest_proved": "1. f(n) >= 101 at n = 196560*2^(P-1)*prod(2^p-1) over the 50 known Mersenne exponents p >= 5 (exactly 7 for S = {5,7,13}, which I confirmed). 2. Descent-forest Lemma 2, with hub-switch and cycle-switch corollaries that turn clean configurations into T-near-gadgets. Lemma 2 holds on 1722 random clean forests, and the examples check out: (2^10, 23*89) has ratio 64/135, (13,61) has ratio 3^4/(5^2*7), and (13,17) yields a clean gadget with ratio 3^8/(2*5^3). 3. Prop 3, which is elementary and holds on 5454 pairs. 4. All census claims recompute correctly: 52 primitive exact gadgets <= 5e6, each with 2 or 3 dividing ab; odd pairs <= 4e7 all reduce to (315,351); no coprime-to-6 collision <= 6e7, with a unique primitive 2-power pair; 1 rough near pair at T = {2,3,5,7} and 0 at T = {primes <= 29}.",
+  "constructive": "no",
+  "beyond_brief": "yes, but only numerically: the same finite record f >= 101 as ANSWER-1, from the brief's own 2r+1 mechanism. The descent-forest and cycle/hub-switch lemmas are not in the brief, but they are elementary bookkeeping that yields only sporadic near-gadgets. They give no infinite family and no new bound."
+ },
+ "3": {
+  "verdict": "sound",
+  "first_problem": "No error in anything marked proved. Limitation: 39 of the 42 R1 near-gadgets sit in data files I was told not to read, so I checked only the 3 hand-listed ones and the brute-force census. All of those are exactly right. R3 and the 'one coincidence' model are elementary.",
+  "strongest_proved": "Three explicit {2,3,5,7}-near-gadgets with exact ratios 7/2^4, 3^3*7^2/(2^9*5^4) and 3^3/2^3. A census showing exactly one near-gadget among 7-rough k <= 2e6. The Vieta chain x_{n+1} = 5x_n - 1 - x_{n-1} with Phi_3(x_n) = x_{n-1}x_{n+1}, which gives infinitely many coprime integer mutual-Phi_3 pairs, though their primality is not guaranteed.",
+  "constructive": "no",
+  "beyond_brief": "no: the answer gives near-gadget data and an elementary Vieta-chain remark, and no bound or fibre that exceeds the records listed in the brief."
+ },
+ "best": "None reaches the target. The strongest correct new result is ANSWER-1's exact count f(2^(P-1)*196560*prod M) = 2|M|+1 for any set M of Mersenne primes with p >= 5; it gives an explicit n with f(n) = 101 (ANSWER-2 proves the same >= 101), but it is a finite record from the brief's own star-times-(315,351) mechanism, not an infinite construction.",
+ "notes": "I found no fatal error: every claim marked proved in all three answers survived exact checks, including the brute-force fibres, Lucas-Lehmer for p <= 44497, the big-integer check of the 318911-bit n, the random tests of Lemma 2 and Prop 3, and an exact numpy sigma-sieve rerun of every ANSWER-2/ANSWER-3 census. None proves sup f = infinity, an unconditional disproof, or a growing bound along an infinite sequence, and none hides a conjecture inside a proved step; each says plainly that infinitude needs Mersenne- or Bunyakovsky-type prime values. The only thing beyond the brief is numerical: 101 > 52 is the brief's own 2r+1 construction run with all 50 known Mersenne primes p >= 5, and the descent-forest lemmas and near-gadget data are new tools that so far produce only sporadic gadgets."
+}

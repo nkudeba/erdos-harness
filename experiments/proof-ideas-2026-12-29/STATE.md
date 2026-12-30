@@ -56,3 +56,6 @@
 - ~05:35 UTC 12-30: round 3 done and written up (5/6 sound and beyond the frontier; all barriers). Round-4 briefs
   written (scratchpad\open4\<n>-<k>\): constructive only, no barrier target; #1060 aims at unconditional sup f = infinity,
   #1056 at pentads/K >= 6 via duplication chains or counting. Launch after the 05:40 UTC usage reset.
+- ~07:00 UTC 12-30: round 4 #1060 refereed (sound x3, none constructive; f(n) = 101 record, exact 2r+1 count). #1056
+  round 4: answers 1 (duplication chains: r+2 congruences give a class of 3r+2) and 3 (unsure) in; answer 2 (counting)
+  still running; then one referee for the three, Atlas, RESULT.md round-4 section.
