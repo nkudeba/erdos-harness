@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "6957e30da992b340301586dd22f7a0a71be26be936a04a248ad494858f39bdb9"
+    "manual_reviews_sha256": "8ffefa5d5a9076d840cd228355814deee0025fbfcc7714cca6b9633a41a35197"
   },
   "problems": [
     {
@@ -43825,6 +43825,7 @@
       "rationale": [
         "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
         "2026-12-30 big-problems screen (direct attempt, hostile referee: sound, informal, novelty check pending): f'(x) is not in [0,inf) on an explicit Diophantine dense G_delta (if f'(x) in [0,inf) at x outside {phi(m)/m} then phi(n)|y-y_n|log(1/|y-y_n|) -> inf over squarefree n with |y-y_n| < 1/e); two-sided f'(x) = +inf at the continuum many explicit irrationals x = prod(1-1/q_k), primes q_k^^5 <= q_{k+1} <= 2q_k^^5. Problem not decided; numerics over 4.5 decades do not exclude points with 0 < f' < inf.",
+        "Prior art 2026-12-30: Rosales (erdosproblemaday nup4rk, 27 Dec, VERIFIED, informal): upper-right Dini derivative +inf on a Hausdorff-dimension-1 set of irrationals in every interval; Moreno Ruiz (daa4ll, 25 Dec): the set where f' in (0,inf) is null for the gauge r log(1/r)/(log log 1/r)^^γ, γ>1. Our screen's dense-G_delta and explicit-point results (refereed sound) are topological/explicit variants; problem open.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -43904,7 +43905,8 @@
         "on": "2026-12-30",
         "sources": [
           "experiments/big-2026-12-30/triage/B-erdos.md",
-          "experiments/big-2026-12-30/results/e50/ref.json"
+          "experiments/big-2026-12-30/results/e50/ref.json",
+          "experiments/big-2026-12-30/screen/PRIOR-ART-2.md"
         ],
         "searchFloor": null
       },
@@ -45993,6 +45995,7 @@
         "openai/math, released 2026-10-06, family 084 ('The geometric case of the Erdős similarity conjecture'), claims partial progress on this problem: the geometric case of the similarity conjecture: for every q ∈ (0,1), compact sets of measure close to 1 with no affine copy of {q^n}. The general case stays open. Step 3's #120 engine run was stopped on 2026-10-07 because its top target was this case. The repository's catalogue has a Lean formalization for this family. Unverified by us; the repository itself says unformalized results 'could have issues'. erdosproblems.com still listed the problem as open on 2026-10-07.",
         "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
         "Triage 2026-12-30: Jiang–Xi (arXiv 2610.11449) extend OpenAI's October 2026 geometric-sequence proof to every sequence with liminf a_{n+1}/a_n > 0 (claims, not verified by us). With Falconer/Eigen, the conjecture reduces to sequences decreasing to 0 with liminf a_{n+1}/a_n = 0.",
+        "Prior art 2026-12-30: Kawane (Zenodo 24993951, 9 Dec, erdosproblemaday farazx VERIFIED): strictly decreasing null sequences with limsup ratio < 1 and log-gaps o(ln ln n) are not universal (e.g. exp(-n (ln ln n)^^θ)); Y. Zhang (Zenodo 23305280) same regime. Not covered: 1/n!, 2^^{-n^^2}, 2^^{-2^^n}.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Finite combinatorics fits decomposition, but set/cardinality bookkeeping is substantial.",
@@ -46081,7 +46084,8 @@
           "https://github.com/openai/math",
           "https://github.com/openai/math/blob/main/lean/docs/084.md",
           "experiments/big-2026-12-30/triage/B-erdos.md",
-          "experiments/big-2026-12-30/screen/targets-1.json"
+          "experiments/big-2026-12-30/screen/targets-1.json",
+          "experiments/big-2026-12-30/screen/PRIOR-ART-2.md"
         ],
         "searchFloor": null
       },
@@ -60729,6 +60733,7 @@
       "harness": "Untried",
       "rationale": [
         "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
+        "Prior art 2026-12-30: Iro007/erdos-41-b3-density (erdosproblemaday 8a6fz6, 29 Dec 2026, rated VERIFIED, Lean): regularly varying counting (A(λN)/A(N) -> λ^^{1/3}) implies liminf A(N)/N^^{1/3} = 0; pair-window and chain inequalities. Odd case still open.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Finite set machinery is available; global additive structure can demand deep theorems.",
@@ -60817,7 +60822,8 @@
       "assessed": {
         "on": "2026-12-30",
         "sources": [
-          "experiments/big-2026-12-30/triage/B-erdos.md"
+          "experiments/big-2026-12-30/triage/B-erdos.md",
+          "experiments/big-2026-12-30/screen/PRIOR-ART-2.md"
         ],
         "searchFloor": null
       },

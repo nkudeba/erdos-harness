@@ -35,3 +35,4 @@ Log:
   (He; Boruszewski). A blind rediscovery, not a result. Open: exact s_3, beta in [2, 26^{1/3}]. srin-1 refocused on a
   lower bound beta > 2 (a proof idea), then exact s_3.
 - ~22:00 UTC: e50-1 partial, referee SOUND (modest, explicit point classes; T1 needs |y-y_n| < 1/e). Atlas #50 recorded. Not decided; numerics leave open points with 0 < f' < inf.
+- ~22:30 UTC: PRIOR-ART-2 (forward citations, OpenAlex): none settled; 7 frontiers missed items (see file). g16's 0.208 would be new (nothing above N^{1/5} known). Atlas #41 #50 #120 recorded. Resuming e120 and turan with corrected frontiers.
