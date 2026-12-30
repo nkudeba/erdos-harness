@@ -161,6 +161,10 @@ reads whatever is cached and derives its own penalties from it.
 - The ranker's text pattern also took the banner "cannot be resolved with a finite computation" for a claim on 559 of 650
   pages, and missed the current wording; fixed the same day (`has_claim`).
 - Run the topic-word search of "Before working on a fresh open question" BEFORE the attempts, not after them.
+- Two trackers carry December 2026 partial results that the site does not: erdosproblemaday.com (submissions, some marked
+  VERIFIED) and erdosproblems.ai (a status per problem). A triage of 30 unclaimed open problems on 2026-12-30 found every one
+  crowded with GitHub, Zenodo and arXiv work, much of it listed only there. `evidence.py` does not search them yet; a triage
+  must read their per-problem pages (`/problem/<n>`, `/problems/<n>`).
 
 ## Honesty rules that outrank convenience
 

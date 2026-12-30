@@ -4,7 +4,7 @@
     "snapshot": "2026-09-09",
     "preview": false,
     "method": "v1: evidence-aware heuristic; scores are NOT probabilities; ties ordered by problem number.",
-    "manually_reviewed": 180,
+    "manually_reviewed": 185,
     "sources": [
       {
         "url": "https://www.erdosproblems.com/range/1-1217",
@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "7cf216a2402d5277750ade698371928b0d5b990a255bd575eb863d3700f18af2"
+    "manual_reviews_sha256": "8b81b49f543be000460eed7b66f7a82e398a366efc763a5e354cfaa70590adbf"
   },
   "problems": [
     {
@@ -32537,6 +32537,7 @@
       "score": 20,
       "harness": "Untried",
       "rationale": [
+        "2026-12-30 triage: a GitHub repository claims a negation (Erdos-Lovasz Tihany setting); not read by us.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Graph encodings and extremal arguments are less represented in the harness’s verified corpus.",
@@ -32547,7 +32548,7 @@
         "Set an explicit search bound and prove that any found certificate resolves the exact target."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -32614,13 +32615,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/628",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+        ],
+        "searchFloor": null
       },
       "rank": 584,
       "tier": "Research"
@@ -39288,17 +39296,19 @@
       "score": 14,
       "harness": "Untried",
       "rationale": [
+        "2026-12-30 triage (topic-word search; details in TRIAGE.md): many December 2026 partial results: upper bounds exp((c+o(1)) log n/log log n) with c down to 0.249 (0.1528 for odd n, Koch, Zenodo); f(n) <= 7 for n <= 1e22 and f(n) <= 1 for odd n <= 1e32; a CONDITIONAL disproof by Brian Yu (2026-12-25, Lean-checked) assuming Bateman-Horn for 60 polynomials. No unconditional disproof found.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
         "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results."
       ],
       "requirements": [
+        "An unconditional disproof (replace Yu's Bateman-Horn tuple with unconditionally available primes), or f(n) <= 1 for all odd n.",
         "Use Mathlib arithmetic/factorization lemmas and exact certificates.",
         "Prove the asymptotic statement with its full quantifiers and error control."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -39355,13 +39365,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/1060",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+        ],
+        "searchFloor": null
       },
       "rank": 666,
       "tier": "Frontier"
@@ -41626,6 +41643,7 @@
       "harness": "Untried",
       "rationale": [
         "Reading (2026-10-08): the site's sentence omits 'for all large x'. The EVERYWHERE version is disproved on the forum (third-party, not verified by us): on 28 Jan 2026 Nat Sothanaphan with ChatGPT showed that 101/42, 367/103 and 113/24 generate a free multiplicative semigroup whose elements differ by at least 1 (Matveev's bound plus de Weger's LLL reduction). The Barreto-Leeham step extends this to an infinite sequence, so the count beats pi(x) just below 5; a later note does the same just below 7, 11, 13 and 17. formal-conjectures' main theorem is the EVENTUAL version (for all sufficiently large x), which the thread calls harder and which stays open.",
+        "2026-12-30 triage (TRIAGE.md): finite-x counterexamples exist (thread: ChatGPT, Sothanaphan, Tao/AlphaEvolve; exact m(3..6) on Zenodo); results for finite modifications of the primes (Zenodo). The large-x question is open in both directions as far as found.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -41633,13 +41651,13 @@
         "The discussion contains an ambiguity or correction signal; resolve the intended formulation before testing."
       ],
       "requirements": [
-        "Target the eventual version: a bound for all large x, or a sequence beating pi(x) for arbitrarily large x. Finite constructions at small x do not touch the formal statement. The resolution campaign's screen first scored this 0.575 by reading the informal sentence (REPORT 3.9).",
+        "An infinitely-often counterexample, or #{a_i <= x} <= (1+o(1)) pi(x).",
         "Use Mathlib arithmetic/factorization lemmas and exact certificates.",
         "Read and judge the existing claim before spending a run; if it stands, this is not an open target.",
         "Freeze the corrected statement and record the scope choice."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Reviewed on 2026-10-08 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -41714,10 +41732,11 @@
         "certifiedMax": 0
       },
       "assessed": {
-        "on": "2026-10-08",
+        "on": "2026-12-30",
         "sources": [
           "https://www.erdosproblems.com/forum/thread/951",
-          "experiments/idea-engine-2026-10-02/REPORT.md"
+          "experiments/idea-engine-2026-10-02/REPORT.md",
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
         ],
         "searchFloor": null
       },
@@ -45483,16 +45502,17 @@
       "harness": "Untried",
       "rationale": [
         "Assessed 2026-09-16 from the thread: YES for every 2 <= k <= 14 with explicit witnesses (OEIS A060427 and its b-file; KentaKitamura, 21 Jun 2026, lists the k=14 witness p=10428007 with fifteen factorials sharing residue 8978998, so fourteen adjacent intervals have product 1 mod p). Hernandez Santiago and octavioalberto (03 Jun 2026) give infinitely many primes with four equal factorial residues via Wilson reflection - q = 1 mod 6, p | q!-1, residues at 1, q, p-1-q, p-2 - with a Lean formalisation at github.com/octavioalberto/tetrads (third party, not verified here; the construction is Hardy-Subbarao's). Arbitrary k is the Noll-Simmons question; the site says it cannot be resolved by finite computation, and the reflection trick caps at four residues, so no route uniform in k is known.",
+        "2026-12-30 triage (TRIAGE.md): tetrads for infinitely many primes (June 2026, Lean); a class-number criterion for pentads (July 2026), infinitude only conditional; average-over-primes bounds (Dec 23) and a resultant obstruction (Zenodo, Dec 28); witnesses up to k = 14, OEIS to a(16), largest multiplicity 13 for p <= 1e6. Unboundedness and unconditional infinitude of pentads/hexads not found.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus."
       ],
       "requirements": [
-        "Full resolution needs k+1 equal factorial residues mod some prime for EVERY k, or a proof that some k has none - new mathematics either way; not a harness target. Certifiable partial value: the small-k witnesses (k <= 5 have primes small enough for a direct modular-product check) and the Wilson-reflection lemma k!(p-1-k)! = (-1)^(k+1) mod p.",
+        "Unboundedness in k, or unconditional infinitude of pentads or hexads.",
         "Use Mathlib arithmetic/factorization lemmas and exact certificates."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Reviewed on 2026-09-16 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -45557,10 +45577,11 @@
         "certifiedMax": 0
       },
       "assessed": {
-        "on": "2026-09-16",
+        "on": "2026-12-30",
         "sources": [
           "experiments/open-viability-2026-09-16/ASSESSMENT.md",
-          "https://www.erdosproblems.com/forum/thread/1056"
+          "https://www.erdosproblems.com/forum/thread/1056",
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
         ],
         "searchFloor": null
       },
@@ -53385,19 +53406,17 @@
         "Deductive-loop candidate, rank 3 (2026-09-16; fit 62): the k<=2 case is proved, d_k is periodic (certified), and for each fixed k the statement reduces to a Diophantine equation - k=3 is x^3-x = 2(y^3-y), swept to y<1e9 with only the allowed overlapping pair. The natural skeleton is '#677 <= (for every k>=3 the k-th equation has no admissible solution)', with the k<=2 lemmas discharged and, for k=3, an effective Thue bound (Baker-type) entering as a PUBLISHED premise. The residual is uniform-in-k finiteness, which is research-grade; the loop can make that explicit and certify the reductions.",
         "Resolution campaign ripeness screen 2026-10-15: SETTLE CHANCE 0.06, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: Statement to refute. Find an explicit triple (m, n, k) with k ≥ 3, m ≥ n + k and `lcmInterval m k = lcmInterval n k`. Then prove the negation of `erdos_677` in Lean by exhibiting the witness and evaluating both lcms. Fallback if the search is exhaustive and fi",
         "Resolution campaign ripeness screen 2026-10-16: SETTLE CHANCE 0.01, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: No settling line is plausible, so this line aims at the largest explicit range instead. The only known \"sufficiently large\" result is Erdős's finiteness for each fixed k. It comes from Siegel's theorem and is ineffective, so no threshold N0 can be extracted fr",
+        "2026-12-30 triage (TRIAGE.md): very crowded (about 40 repositories): Lean proofs for all k <= 4, adjacent blocks and a separation bound; k = 6 claimed; m - n > 9k; a Zenodo series claims uniform effective finiteness for k >= 7 and exclusion for ln k >= 30000. Open core: k small relative to n.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus."
       ],
       "requirements": [
-        "A disproof needs one explicit triple (n,k,m); a proof needs a general theorem - Thue-Siegel only gives finiteness for each fixed k, so an affirmative resolution must be uniform in k.",
-        "Certifiable now: the k<=2 cases, the periodicity of d_k, and the smoothness lemma. A resolution still needs either an effective Thue/elliptic argument uniform in k, or a counterexample outside the swept ranges.",
-        "Certified partial value is the realistic target: the k<=2 case is proved sorry-free (lcm{n+1}=n+1 injective; lcm{n+1,n+2}=(n+1)(n+2) strictly increasing). Anything at k>=3 needs the Thue-Siegel machinery, so do not spend a bounded search there.",
-        "Success for a deductive run is a certified reduction of the frozen target to per-k Diophantine hypotheses with k<=2 discharged, not a proof. Tag any Thue/Baker input as published with its citation; never as an axiom.",
+        "The case k small relative to n (k >= 7), beyond the claimed effective-finiteness series.",
         "Use Mathlib arithmetic/factorization lemmas and exact certificates."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Reviewed on 2026-10-16 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -53466,14 +53485,15 @@
         "certifiedMax": 0
       },
       "assessed": {
-        "on": "2026-10-16",
+        "on": "2026-12-30",
         "sources": [
           "scratchpad probes p677_big.py / p677_gaps.py",
           "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/main/FormalConjectures/ErdosProblems/677.lean",
           "experiments/open-atlas-top2/677-notes.md",
           "knowledge/partial/677/",
           "atlas-data/deductive-candidates.md",
-          "resolution/results.jsonl"
+          "resolution/results.jsonl",
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
         ],
         "searchFloor": 1000000000.0
       },
@@ -57982,6 +58002,7 @@
       "score": 3,
       "harness": "Untried",
       "rationale": [
+        "2026-12-30 triage: a Lean claim exists (found by topic-word search; not read by us).",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
         "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
@@ -57995,7 +58016,7 @@
         "Audit each clause and quantifier against the original before accepting a proof."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -58056,13 +58077,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/878",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+        ],
+        "searchFloor": null
       },
       "rank": 866,
       "tier": "Frontier"
@@ -58911,6 +58939,7 @@
       "score": 2,
       "harness": "Untried",
       "rationale": [
+        "2026-12-30 triage: current bounds reported as 8 <= k <= 32-42 (constructions, crowded).",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Geometric incidence and configuration reasoning needs substantial formal setup.",
@@ -58921,7 +58950,7 @@
         "Separate upper and lower bounds and check that they meet the requested precision."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -58978,13 +59007,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/188",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+        ],
+        "searchFloor": null
       },
       "rank": 876,
       "tier": "Frontier"
@@ -67923,6 +67959,7 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "2026-12-30 triage: the page's Recent developments note says the resolution of #935 settles #367.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -67936,7 +67973,7 @@
         "Read and judge the existing claim before spending a run; if it stands, this is not an open target."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -68005,13 +68042,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/367",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+        ],
+        "searchFloor": null
       },
       "rank": 968,
       "tier": "Frontier"
