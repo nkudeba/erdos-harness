@@ -21,3 +21,12 @@ Log:
   running (S/big/screen/<id>-1/ANSWER.md).
 - ~21:00 UTC: targets-3 in. peb dropped (Dec 2026 claims of both pi(L□L)=64 and a general disproof: crowded). lac7: Chen–Folz–Shan 2612.40224 claim large Δ only. Attempts lac7-1, aper-1, g16-1 launched.
 - ~21:10 UTC: targets-2 in. gs: OpenAI refuted Gopalan–Servedio (26 Sep 2026, Lean); retargeted to the monotone case / G(d)=o(d). trans: best known n^{1/8}. srin: brief builder computed s_2 = 9, s_n >= 2 s_{n-1}; s_3 decisive. turan: Alhamdan 19 Dec claim (2n-10)/3 for n >= 1952 (AI, unrefereed). Attempts gs-1 trans-1 srin-1 turan-1 launched.
+- ~16:05 local / 21:05 UTC: the app restarted and stopped all 10 attempts mid-work. Operator: "Continue but make sure you
+  moderate WSL so it doesn't blow up all my resources." ~/.wslconfig now caps WSL at 4 threads, 6 GB memory, 2 GB swap,
+  gradual memory reclaim, VM off after 2 idle minutes (backup .wslconfig.bak-2026-12-30). Attempts are now told: no WSL,
+  light computations, and at most 5 run at once.
+- **srin-1 found s_3 <= 26 < 27**: a 26-monomial integer PTF for IP on 6 bits (results/srin/ptf26.json). Checked
+  independently (results/srin/check_srin.py, own code, all 64 points, standard encoding, margin >= 1). With
+  multiplicativity, s_{3t} <= 26^t and beta <= 26^{1/3} < 3: Srinivasan's question (O'Donnell list #23) answered NO,
+  pending a novelty search and a referee. g16-1 claims N^{log 2/log 28} = N^{0.208} for Zhao's problem (beyond 1/5).
+  The other 8 had nothing yet.
