@@ -29,7 +29,8 @@
       "Our fibre/Fourier test (see #273, knowledge/reductions/273/) transfers to #7 verbatim - every divisor m>1 of odd L is admissible, the reciprocal screen becomes 'L is ODD ABUNDANT' (smallest 945), and the condition collapses to: max over n|L, n<L of (2n - sigma(n)) <= sigma(L) - 2L. It eliminates 191 of the 391 candidates below 200,000 (including 945: 58 > 30 at n=189) and gives a floor of 3,465. That is roughly 3,300x WEAKER than the floor already on the forum, so the transfer is superseded on arrival and banks nothing for #7.",
       "A full resolution claim on the thread (jinooklee, 02 May 2026: Erdos-Selfridge via sieve monotonicity, Lean 4 + three BBMST axioms) was REFUTED in-thread - a commenter gives decisive evidence that the assumed axiom bbmst_sf_lt_1 is false, and Thomas Bloom states he assumes the proof is flawed absent expert vouching or an axiom-free formalisation. #7 is open. Related published theorems: BBMST22 settles the odd SQUAREFREE case negatively; Hough-Nielsen prove some modulus is divisible by 2 or 3; BBMST prove the lcm must be divisible by 9 or 15. Prizes: Erdos $25 for nonexistence, Selfridge $2000 for an explicit example.",
       "Forum, 2026-10-06: three papers show that a distinct covering system with odd moduli greater than 1 needs omega(lcm) >= 7, then 8, then 9. A fourth proves noncoverage whenever every modulus has at most three prime divisors. Lean formalisations are reported with them, and the unrestricted conjecture stays open. Unverified by us.",
-      "v6 map-and-probe screen 2026-10-08 ($7.66, informal): no target both significant and reachable (the judges' one-week chance was at most 0.15 for every significance-2 target) and 4 probes found nothing new. A probe proved an obstruction, judged routine: fibered reweighting on the 3-adic tower charges level j at 2^-j, not 3^-j, so fibre-dependent distortion gains little once v_3(m) <= 2."
+      "v6 map-and-probe screen 2026-10-08 ($7.66, informal): no target both significant and reachable (the judges' one-week chance was at most 0.15 for every significance-2 target) and 4 probes found nothing new. A probe proved an obstruction, judged routine: fibered reweighting on the 3-adic tower charges level j at 2^-j, not 3^-j, so fibre-dependent distortion gains little once v_3(m) <= 2.",
+      "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report."
     ],
     "requirements": [
       "Develop a new construction or a general exclusion theorem; bounded searches and the squarefree special case do not solve it.",
@@ -42,11 +43,12 @@
       "atlas-data/forum/7.json",
       "knowledge/reductions/273/fourier_transfer_erdos7.py",
       "https://www.erdosproblems.com/forum/thread/7",
-      "experiments/idea-engine-2026-10-02/REPORT.md"
+      "experiments/idea-engine-2026-10-02/REPORT.md",
+      "experiments/big-2026-12-30/triage/B-erdos.md"
     ],
     "search_floor": 11486475.0,
     "search_floor_kind": "published",
-    "assessed": "2026-10-07"
+    "assessed": "2026-12-30"
   },
   "8": {
     "rationale": [
@@ -56,6 +58,15 @@
       "Provide a verified minimum-modulus bound first, then derive the colouring counterexample."
     ],
     "score": 35
+  },
+  "18": {
+    "rationale": [
+      "Triage 2026-12-30: a December 2026 claim gives h(n!) ≍ (log n)^^2, which would answer every part (claim not verified by us)."
+    ],
+    "sources": [
+      "experiments/big-2026-12-30/triage/B-erdos.md"
+    ],
+    "assessed": "2026-12-30"
   },
   "20": {
     "assessed": "2026-10-07",
@@ -95,6 +106,24 @@
       "Build and count an explicit permutation family; preserve the asymptotic quantifier."
     ],
     "score": 52
+  },
+  "41": {
+    "rationale": [
+      "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report."
+    ],
+    "sources": [
+      "experiments/big-2026-12-30/triage/B-erdos.md"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "50": {
+    "rationale": [
+      "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report."
+    ],
+    "sources": [
+      "experiments/big-2026-12-30/triage/B-erdos.md"
+    ],
+    "assessed": "2026-12-30"
   },
   "64": {
     "rationale": [
@@ -157,16 +186,18 @@
   },
   "120": {
     "rationale": [
-      "openai/math, released 2026-10-06, family 084 ('The geometric case of the Erdős similarity conjecture'), claims partial progress on this problem: the geometric case of the similarity conjecture: for every q ∈ (0,1), compact sets of measure close to 1 with no affine copy of {q^n}. The general case stays open. Step 3's #120 engine run was stopped on 2026-10-07 because its top target was this case. The repository's catalogue has a Lean formalization for this family. Unverified by us; the repository itself says unformalized results 'could have issues'. erdosproblems.com still listed the problem as open on 2026-10-07."
+      "openai/math, released 2026-10-06, family 084 ('The geometric case of the Erdős similarity conjecture'), claims partial progress on this problem: the geometric case of the similarity conjecture: for every q ∈ (0,1), compact sets of measure close to 1 with no affine copy of {q^n}. The general case stays open. Step 3's #120 engine run was stopped on 2026-10-07 because its top target was this case. The repository's catalogue has a Lean formalization for this family. Unverified by us; the repository itself says unformalized results 'could have issues'. erdosproblems.com still listed the problem as open on 2026-10-07.",
+      "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report."
     ],
     "requirements": [
       "Read the openai/math manuscript before attacking: the frontier moved, and targets inside the claimed case are no longer new."
     ],
     "sources": [
       "https://github.com/openai/math",
-      "https://github.com/openai/math/blob/main/lean/docs/084.md"
+      "https://github.com/openai/math/blob/main/lean/docs/084.md",
+      "experiments/big-2026-12-30/triage/B-erdos.md"
     ],
-    "assessed": "2026-10-07"
+    "assessed": "2026-12-30"
   },
   "138": {
     "rationale": [
@@ -246,6 +277,15 @@
     ],
     "assessed": "2026-10-18"
   },
+  "161": {
+    "rationale": [
+      "Triage 2026-12-30: reduces to the Erdős–Hajnal–Rado stepping-up conjecture and a hypergraph Nikiforov statement; walled."
+    ],
+    "sources": [
+      "experiments/big-2026-12-30/triage/B-erdos.md"
+    ],
+    "assessed": "2026-12-30"
+  },
   "164": {
     "rationale": [
       "The primitive-set maximum theorem is a substantial analytic result even though a simpler proof is now reported."
@@ -279,6 +319,18 @@
     ],
     "partial": 10,
     "assessed": "2026-10-07"
+  },
+  "173": {
+    "rationale": [
+      "2026-12-30: the site lists #173 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-10-19-000008 v1 ('Erdős Problem 173: monochromatic triangles in two-colorings of the plane'; theorem Erdos173.erdos_173; kernel-checked by nanoda, con-ron on 2026-10-19). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #173 as posed; if it does, #173 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/173.json"
+    ],
+    "assessed": "2026-12-30"
   },
   "174": {
     "rationale": [
@@ -351,6 +403,15 @@
       "Verify the reduction and provide the full density Hales–Jewett dependency."
     ],
     "score": 25
+  },
+  "188": {
+    "rationale": [
+      "2026-12-30 triage: current bounds reported as 8 <= k <= 32-42 (constructions, crowded)."
+    ],
+    "sources": [
+      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+    ],
+    "assessed": "2026-12-30"
   },
   "189": {
     "rationale": [
@@ -756,6 +817,15 @@
     "search_floor": 1e+22,
     "search_floor_kind": "published"
   },
+  "367": {
+    "rationale": [
+      "2026-12-30 triage: the page's Recent developments note says the resolution of #935 settles #367."
+    ],
+    "sources": [
+      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+    ],
+    "assessed": "2026-12-30"
+  },
   "370": {
     "rationale": [
       "A polynomial infinite family yielded a verified proof after repairing prime-factor bounds."
@@ -778,6 +848,18 @@
     ],
     "partial": 10,
     "assessed": "2026-10-07"
+  },
+  "373": {
+    "rationale": [
+      "2026-12-30: the site lists #373 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-15-000022 v1 ('Erdős Problem 373 (unconditional, via OpenAI's Lean proof of abc)'; theorem Erdos373.erdos_373; kernel-checked by con-ron, nanoda on 2026-12-12). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #373 as posed; if it does, #373 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/373.json"
+    ],
+    "assessed": "2026-12-30"
   },
   "375": {
     "rationale": [
@@ -1175,6 +1257,18 @@
     ],
     "assessed": "2026-10-07"
   },
+  "510": {
+    "rationale": [
+      "2026-12-30: the site lists #510 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-26-000032 v1 ('A counterexample to Chowla's cosine conjecture'; theorem Erdos510.erdos_510; kernel-checked by nanoda, con-ron on 2026-11-26). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #510 as posed; if it does, #510 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/510.json"
+    ],
+    "assessed": "2026-12-30"
+  },
   "517": {
     "rationale": [
       "Resolution campaign ripeness screen 2026-10-14: SETTLE CHANCE 0.11, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: Step 0 (the only settling route): audit the Lean definition `HasFabryGaps`. - If it does not force `n` injective (for example it is only `Tendsto (fun k => (n k:ℝ)/k) atTop atTop`), the formal statement is false. A disproof: - Set m_j = (j+1)², n(2j) = n(2j+1)",
@@ -1249,6 +1343,18 @@
     ],
     "assessed": "2026-10-20"
   },
+  "566": {
+    "rationale": [
+      "2026-12-30: the site lists #566 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-08-000004 v1 ('Erdős Problem 566 (Disproof of Sparse Ramsey Size Linearity)'; theorem Erdos566.erdos_566; kernel-checked by nanoda, con-ron on 2026-12-03). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #566 as posed; if it does, #566 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/566.json"
+    ],
+    "assessed": "2026-12-30"
+  },
   "573": {
     "rationale": [
       "Resolution campaign ripeness screen 2026-10-19: SETTLE CHANCE 0.01, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: No line can plausibly settle the statement within days. - Why no proof is in reach. Proving `erdos_573` requires lim e/n^{3/2} = 2^{−3/2}. That needs at least limsup < 1/2, which rules out asymptotic Moore graphs, a notorious open problem. - Why no disproof is",
@@ -1286,6 +1392,18 @@
     ],
     "assessed": "2026-10-19"
   },
+  "601": {
+    "rationale": [
+      "2026-12-30: the site lists #601 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-18-000054 v1 ('Ordinal graphs, singular remainders and finite words'; theorem Erdos601.erdos_601; kernel-checked by con-ron, nanoda on 2026-12-14). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #601 as posed; if it does, #601 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/601.json"
+    ],
+    "assessed": "2026-12-30"
+  },
   "617": {
     "assessed": "2026-09-11",
     "partial": 62,
@@ -1302,6 +1420,27 @@
     "sources": [
       "atlas-data/forum/617.json"
     ]
+  },
+  "620": {
+    "rationale": [
+      "2026-12-30: the site lists #620 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-10-000002 v1 ('Proof of Erdős Problem 620 (Erdős–Rogers Function f_{3,4}(n))'; theorem Erdos620.erdos_620; kernel-checked by con-ron, nanoda on 2026-12-09). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #620 as posed; if it does, #620 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/620.json"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "628": {
+    "rationale": [
+      "2026-12-30 triage: a GitHub repository claims a negation (Erdos-Lovasz Tihany setting); not read by us."
+    ],
+    "sources": [
+      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+    ],
+    "assessed": "2026-12-30"
   },
   "629": {
     "rationale": [
@@ -1393,6 +1532,18 @@
       "resolution/results.jsonl"
     ],
     "assessed": "2026-10-20"
+  },
+  "670": {
+    "rationale": [
+      "2026-12-30: the site lists #670 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-11-000002 v1 ('Separated distances in the fixed space R^29'; theorem Erdos670.erdos_670; kernel-checked by nanoda, con-ron on 2026-11-10). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #670 as posed; if it does, #670 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/670.json"
+    ],
+    "assessed": "2026-12-30"
   },
   "672": {
     "rationale": [
@@ -1487,6 +1638,15 @@
       "experiments/idea-engine-2026-10-02/REPORT.md"
     ],
     "assessed": "2026-10-08"
+  },
+  "687": {
+    "rationale": [
+      "Triage 2026-12-30: the o(x^^2) part follows from OpenAI's #970 Jacobsthal claim (h(k) << k^^2/(log log k)^^2, Oct 2026, unverified by us); x^^{1+o(1)} is behind the sieve/prime-gap wall."
+    ],
+    "sources": [
+      "experiments/big-2026-12-30/triage/B-erdos.md"
+    ],
+    "assessed": "2026-12-30"
   },
   "691": {
     "rationale": [
@@ -1593,6 +1753,15 @@
     "search_floor_kind": "published",
     "brief_updated": "2026-09-13"
   },
+  "711": {
+    "rationale": [
+      "Triage 2026-12-30: Tao argued on the forum (Sep 2025) that #711 morally implies the Kakeya conjecture in all dimensions; walled, not a target."
+    ],
+    "sources": [
+      "experiments/big-2026-12-30/triage/B-erdos.md"
+    ],
+    "assessed": "2026-12-30"
+  },
   "723": {
     "assessed": "2026-09-11",
     "partial": 47,
@@ -1608,6 +1777,18 @@
     "sources": [
       "atlas-data/forum/723.json"
     ]
+  },
+  "725": {
+    "rationale": [
+      "2026-12-30: the site lists #725 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-06-000074 v1 ('Erdős Problem 725: an asymptotic formula for the number of Latin rectangles'; theorem Erdos725Target.erdos_725; kernel-checked by con-ron, nanoda on 2026-12-06). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #725 as posed; if it does, #725 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/725.json"
+    ],
+    "assessed": "2026-12-30"
   },
   "738": {
     "rationale": [
@@ -1816,6 +1997,15 @@
     ],
     "assessed": "2026-10-21"
   },
+  "878": {
+    "rationale": [
+      "2026-12-30 triage: a Lean claim exists (found by topic-word search; not read by us)."
+    ],
+    "sources": [
+      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
+    ],
+    "assessed": "2026-12-30"
+  },
   "881": {
     "rationale": [
       "Resolution campaign ripeness screen 2026-10-15: SETTLE CHANCE 0.11, the mean of 2 draws of the research engine's team lead reading only its frontier map, before any work (an unvalidated model estimate; on step 2's dev items it ranked the problems the engine settled first without separating them). The line it would take: The line is a disproof. Find an explicit, base-b automatic set A ∋ 0 and some k ∈ {2, 3, 4} satisfying: (i) kA ⊇ [N₀, ∞), with kA the exact k-fold sumset k • A; (ii) the witness criterion: for every a ∈ A with a ≥ a₀ there is n ≥ a with n ∉ (k+1)(A∖{a}). (i) a",
@@ -1892,6 +2082,18 @@
     "sources": [
       "atlas-data/forum/942.json"
     ]
+  },
+  "943": {
+    "rationale": [
+      "2026-12-30: the site lists #943 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-18-000012 v1 ('Erdős Problem 943 on sums of two powerful numbers'; theorem Erdos943.erdos_943; kernel-checked by con-ron, nanoda on 2026-12-13). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #943 as posed; if it does, #943 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/943.json"
+    ],
+    "assessed": "2026-12-30"
   },
   "951": {
     "rationale": [
@@ -2031,6 +2233,18 @@
     ],
     "score": 15
   },
+  "1002": {
+    "rationale": [
+      "2026-12-30: the site lists #1002 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-03-000022 v1 ('Erdős Problem 1002: a Cauchy limit for a sawtooth sum'; theorem Erdos1002.erdos_1002; kernel-checked by nanoda, con-ron on 2026-12-02). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #1002 as posed; if it does, #1002 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/1002.json"
+    ],
+    "assessed": "2026-12-30"
+  },
   "1017": {
     "rationale": [
       "As of 2026-12-29: Recent developments (page edited 22 Dec 2026) lists a 'project' claiming f(n,k) ~ B(k/n²)n² with B an explicit piecewise algebraic function; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Known: Erdős–Goodman–Pósa's f(n,k) ≤ n²/4 (sharp at K_{n/2,n/2}) and Győri–Keszegh's complete answer in the K_4-free case; Erdős's question itself only asks vaguely whether the bound can be 'sharpened' for k > n²/4.",
@@ -2122,6 +2336,30 @@
       "experiments/proof-ideas-2026-12-29/open/round2/1056/NOVELTY.md",
       "experiments/proof-ideas-2026-12-29/open/round3/1056/",
       "experiments/proof-ideas-2026-12-29/open/round4/1056/"
+    ],
+    "assessed": "2026-12-30"
+  },
+  "1060": {
+    "rationale": [
+      "2026-12-30 triage (topic-word search; details in TRIAGE.md): many December 2026 partial results: upper bounds exp((c+o(1)) log n/log log n) with c down to 0.249 (0.1528 for odd n, Koch, Zenodo); f(n) <= 7 for n <= 1e22 and f(n) <= 1 for odd n <= 1e32; a CONDITIONAL disproof by Brian Yu (2026-12-25, Lean-checked) assuming Bateman-Horn for 60 polynomials. No unconditional disproof found.",
+      "2026-12-30 round-2 direct attempts (3, no web), one hostile referee (brute force to 3e6): attempts 1 and 2 SOUND, attempt 3 GAP (an overclaimed corollary). Best: a polynomial-family barrier: in any polynomial family of k sigma(k) collisions with one admissible prime point, the top differing node divides Phi_d(g_j), d >= 3, so it has degree >= 2 and no real zero; linear-pattern prime theorems (Green-Tao-Ziegler, Maynard-Tao) cannot by themselves make a construction of Yu's type unconditional. Records (re-checked by full divisor enumeration): f(n) = 9 exactly at n = 2^45 3^3 5 7 13 31 127 8191 131071 (1.827e30), f(n) = 11 exactly at n = 2^64 3^3 5 7 13 31 127 8191 131071 524287 (5.022e41); a Mersenne star gives f(n_U) >= |U| and an explicit f(n) >= 51. Novelty check pending.",
+      "2026-12-30 novelty check of the round-2 results. Top-prime/cyclotomic lemma: known (thread, repos). Mersenne star f(n_U) >= |U|: known (Kominers, Makowski). f(n) = 9 at n = 1826980530660612389572800675840: known (OEIS A212490, Suteu 2020). NOT FOUND, so beyond the record: (1) f(n) = 11 exactly at n = 2^64 3^3 5 7 13 31 127 8191 131071 524287 = 502195626431459092275897275742487094231040, so a(11) <= 5.03e41 (best public bound ~4.25e212 from the Mersenne product); (2) the general polynomial-family barrier (any exponents, any number of variables, one admissible prime point: the top differing node divides Phi_d(g_j), d >= 3, so degree >= 2 and no real zero; odd case: every differing node nonlinear; so Dirichlet/Green-Tao-Ziegler/Maynard-Tao cannot by themselves make Yu's construction unconditional). Partial precursor: cubres/erdos-1060-research, cubefree affine-template obstruction (2026-09-05).",
+      "2026-12-30 round-3 direct attempts (frontier ratchet: briefs carried round 2's results and the novelty report; 3 lenses), one hostile referee: all three SOUND and beyond the brief. A barrier theory for polynomial collision families (the class of Yu's conditional disproof): a top node P | Phi_d(g), d >= 3, is a norm from a field containing zeta_d, phi(d) | deg P, no zero over R or over Q_p for p not 1 mod d; with linear components P = H(lambda) is univariate, so a quadratic top node forces a one-variable Bunyakovsky/Landau statement; every differing node is positive definite of even degree; an odd family needs a differing node of degree >= 4. So a polynomial-family disproof of #1060 is at least as hard as a Landau-type prime-values problem. Novelty check pending.",
+      "2026-12-30 novelty check of the round-3 barrier theory: the structure of P | Phi_d(g) (norm form, phi(d) | deg P) is Capelli's theorem (1897; Schinzel 1982/2000), and the local insolubility is elementary; its APPLICATION to #1060 is not found anywhere (Yu's paper never explains why its polynomials are nonlinear norm forms): so the consequence that a polynomial-family disproof needs a one-variable Bunyakovsky/Landau statement is new. Positivity of every differing node for general exponents is new (cubres Prop 1: cubefree, affine only). The odd-case degree >= 4 and the Phi_3 two-cycle classification in C[t] are new; the integer analogue is Mills 1953 Thm 3, applied by cubres.",
+      "2026-12-30 round 4 (constructive only; barriers excluded), 3 attempts, one hostile referee: all SOUND, none constructive in the infinite sense: no unconditional sup f = infinity, disproof or growing bound. New finite record: f(2^(P-1) * 196560 * prod M) = 2|M|+1 EXACTLY for any set M of Mersenne primes 2^p-1 with p >= 5 (P = sum of exponents; Bang-Zsigmondy plus the exact fibres {315,351} of 196560 and {180} of 98280); with the 50 known Mersenne primes p >= 5 an explicit n has f(n) = 101 (Kominers had f >= 52). Primality of the larger Mersenne numbers is GIMPS's, re-checked here only for p <= 44497. Also near-gadget supply (42 {2,3,5,7}-near-gadgets from a descent search vs 1 among 7-rough k <= 2e6) and descent-forest lemmas. Every attempt says infinitude needs Mersenne- or Bunyakovsky-type input.",
+      "2026-12-30 published (operator's OK) as result 8 of the public results repo, commit 138dba4: exact count f(n_M) = 2|M|+1 for n_M = 2^(P-1)*196560*prod M (Mersenne primes p >= 5), proved by Bang's theorem plus two finite searches; f = 11 at 5.02e41 and f = 101 (50 known Mersenne p >= 5); the family appears to be Suteu's (his 2020 a(9) bound is the member {5,7,13,17}). Barrier for polynomial collision families: differing nodes positive on R^r of even degree, top node Capelli-structured with local test, linear components force a Bunyakovsky case, odd families need degree >= 4. Pre-publication prior-art check (30 Dec, 46 sources) found none of it; a write-up referee found no false statement and 16 wording/precision fixes, all made."
+    ],
+    "requirements": [
+      "An unconditional disproof (replace Yu's Bateman-Horn tuple with unconditionally available primes), or f(n) <= 1 for all odd n."
+    ],
+    "sources": [
+      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md",
+      "experiments/proof-ideas-2026-12-29/open/round2/1060/",
+      "experiments/proof-ideas-2026-12-29/open/round2/1060/NOVELTY.md",
+      "experiments/proof-ideas-2026-12-29/open/round3/1060/",
+      "experiments/proof-ideas-2026-12-29/open/round3/1060/NOVELTY.md",
+      "experiments/proof-ideas-2026-12-29/open/round4/1060/",
+      "https://github.com/nkudeba/christmas-2026-result/tree/main/erdos-1060"
     ],
     "assessed": "2026-12-30"
   },
@@ -2226,6 +2464,18 @@
     ],
     "score": 65
   },
+  "1139": {
+    "rationale": [
+      "2026-12-30: the site lists #1139 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-24-000011 v1 ('Erdős Problem 1139: unbounded gaps between integers with at most two prime factors'; theorem Erdos1139Proof.erdos_1139; kernel-checked by nanoda, con-ron on 2026-11-24). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
+    ],
+    "requirements": [
+      "Check that the registered theorem matches #1139 as posed; if it does, #1139 is settled and not a target."
+    ],
+    "sources": [
+      "atlas-data/forum/1139.json"
+    ],
+    "assessed": "2026-12-30"
+  },
   "1141": {
     "score": 10,
     "rationale": [
@@ -2300,6 +2550,15 @@
       "Track both subquestions. Certifying the easy colouring alone is only a partial result."
     ],
     "score": 24
+  },
+  "1191": {
+    "rationale": [
+      "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report."
+    ],
+    "sources": [
+      "experiments/big-2026-12-30/triage/B-erdos.md"
+    ],
+    "assessed": "2026-12-30"
   },
   "1192": {
     "rationale": [
@@ -2396,197 +2655,5 @@
       "benchmarks/timesplit/RESULTS.md#stop-signal-dev-1213-solved-by-discover-v2-84f21c5"
     ],
     "assessed": "2026-09-30"
-  },
-  "173": {
-    "rationale": [
-      "2026-12-30: the site lists #173 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-10-19-000008 v1 ('Erdős Problem 173: monochromatic triangles in two-colorings of the plane'; theorem Erdos173.erdos_173; kernel-checked by nanoda, con-ron on 2026-10-19). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #173 as posed; if it does, #173 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/173.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "373": {
-    "rationale": [
-      "2026-12-30: the site lists #373 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-15-000022 v1 ('Erdős Problem 373 (unconditional, via OpenAI's Lean proof of abc)'; theorem Erdos373.erdos_373; kernel-checked by con-ron, nanoda on 2026-12-12). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #373 as posed; if it does, #373 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/373.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "510": {
-    "rationale": [
-      "2026-12-30: the site lists #510 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-26-000032 v1 ('A counterexample to Chowla's cosine conjecture'; theorem Erdos510.erdos_510; kernel-checked by nanoda, con-ron on 2026-11-26). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #510 as posed; if it does, #510 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/510.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "566": {
-    "rationale": [
-      "2026-12-30: the site lists #566 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-08-000004 v1 ('Erdős Problem 566 (Disproof of Sparse Ramsey Size Linearity)'; theorem Erdos566.erdos_566; kernel-checked by nanoda, con-ron on 2026-12-03). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #566 as posed; if it does, #566 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/566.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "601": {
-    "rationale": [
-      "2026-12-30: the site lists #601 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-18-000054 v1 ('Ordinal graphs, singular remainders and finite words'; theorem Erdos601.erdos_601; kernel-checked by con-ron, nanoda on 2026-12-14). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #601 as posed; if it does, #601 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/601.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "620": {
-    "rationale": [
-      "2026-12-30: the site lists #620 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-10-000002 v1 ('Proof of Erdős Problem 620 (Erdős–Rogers Function f_{3,4}(n))'; theorem Erdos620.erdos_620; kernel-checked by con-ron, nanoda on 2026-12-09). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #620 as posed; if it does, #620 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/620.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "670": {
-    "rationale": [
-      "2026-12-30: the site lists #670 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-11-000002 v1 ('Separated distances in the fixed space R^29'; theorem Erdos670.erdos_670; kernel-checked by nanoda, con-ron on 2026-11-10). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #670 as posed; if it does, #670 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/670.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "725": {
-    "rationale": [
-      "2026-12-30: the site lists #725 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-06-000074 v1 ('Erdős Problem 725: an asymptotic formula for the number of Latin rectangles'; theorem Erdos725Target.erdos_725; kernel-checked by con-ron, nanoda on 2026-12-06). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #725 as posed; if it does, #725 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/725.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "943": {
-    "rationale": [
-      "2026-12-30: the site lists #943 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-18-000012 v1 ('Erdős Problem 943 on sums of two powerful numbers'; theorem Erdos943.erdos_943; kernel-checked by con-ron, nanoda on 2026-12-13). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #943 as posed; if it does, #943 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/943.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "1002": {
-    "rationale": [
-      "2026-12-30: the site lists #1002 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-12-03-000022 v1 ('Erdős Problem 1002: a Cauchy limit for a sawtooth sum'; theorem Erdos1002.erdos_1002; kernel-checked by nanoda, con-ron on 2026-12-02). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #1002 as posed; if it does, #1002 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/1002.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "1139": {
-    "rationale": [
-      "2026-12-30: the site lists #1139 as unsolved, but its claims page links a Lean proof of the formal statement on the Palomar registry: PALOMAR-2026-11-24-000011 v1 ('Erdős Problem 1139: unbounded gaps between integers with at most two prime factors'; theorem Erdos1139Proof.erdos_1139; kernel-checked by nanoda, con-ron on 2026-11-24). Not checked by us; trust the registry's kernel check only as far as the formal statement matches the problem."
-    ],
-    "requirements": [
-      "Check that the registered theorem matches #1139 as posed; if it does, #1139 is settled and not a target."
-    ],
-    "sources": [
-      "atlas-data/forum/1139.json"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "1060": {
-    "rationale": [
-      "2026-12-30 triage (topic-word search; details in TRIAGE.md): many December 2026 partial results: upper bounds exp((c+o(1)) log n/log log n) with c down to 0.249 (0.1528 for odd n, Koch, Zenodo); f(n) <= 7 for n <= 1e22 and f(n) <= 1 for odd n <= 1e32; a CONDITIONAL disproof by Brian Yu (2026-12-25, Lean-checked) assuming Bateman-Horn for 60 polynomials. No unconditional disproof found.",
-      "2026-12-30 round-2 direct attempts (3, no web), one hostile referee (brute force to 3e6): attempts 1 and 2 SOUND, attempt 3 GAP (an overclaimed corollary). Best: a polynomial-family barrier: in any polynomial family of k sigma(k) collisions with one admissible prime point, the top differing node divides Phi_d(g_j), d >= 3, so it has degree >= 2 and no real zero; linear-pattern prime theorems (Green-Tao-Ziegler, Maynard-Tao) cannot by themselves make a construction of Yu's type unconditional. Records (re-checked by full divisor enumeration): f(n) = 9 exactly at n = 2^45 3^3 5 7 13 31 127 8191 131071 (1.827e30), f(n) = 11 exactly at n = 2^64 3^3 5 7 13 31 127 8191 131071 524287 (5.022e41); a Mersenne star gives f(n_U) >= |U| and an explicit f(n) >= 51. Novelty check pending.",
-      "2026-12-30 novelty check of the round-2 results. Top-prime/cyclotomic lemma: known (thread, repos). Mersenne star f(n_U) >= |U|: known (Kominers, Makowski). f(n) = 9 at n = 1826980530660612389572800675840: known (OEIS A212490, Suteu 2020). NOT FOUND, so beyond the record: (1) f(n) = 11 exactly at n = 2^64 3^3 5 7 13 31 127 8191 131071 524287 = 502195626431459092275897275742487094231040, so a(11) <= 5.03e41 (best public bound ~4.25e212 from the Mersenne product); (2) the general polynomial-family barrier (any exponents, any number of variables, one admissible prime point: the top differing node divides Phi_d(g_j), d >= 3, so degree >= 2 and no real zero; odd case: every differing node nonlinear; so Dirichlet/Green-Tao-Ziegler/Maynard-Tao cannot by themselves make Yu's construction unconditional). Partial precursor: cubres/erdos-1060-research, cubefree affine-template obstruction (2026-09-05).",
-      "2026-12-30 round-3 direct attempts (frontier ratchet: briefs carried round 2's results and the novelty report; 3 lenses), one hostile referee: all three SOUND and beyond the brief. A barrier theory for polynomial collision families (the class of Yu's conditional disproof): a top node P | Phi_d(g), d >= 3, is a norm from a field containing zeta_d, phi(d) | deg P, no zero over R or over Q_p for p not 1 mod d; with linear components P = H(lambda) is univariate, so a quadratic top node forces a one-variable Bunyakovsky/Landau statement; every differing node is positive definite of even degree; an odd family needs a differing node of degree >= 4. So a polynomial-family disproof of #1060 is at least as hard as a Landau-type prime-values problem. Novelty check pending.",
-      "2026-12-30 novelty check of the round-3 barrier theory: the structure of P | Phi_d(g) (norm form, phi(d) | deg P) is Capelli's theorem (1897; Schinzel 1982/2000), and the local insolubility is elementary; its APPLICATION to #1060 is not found anywhere (Yu's paper never explains why its polynomials are nonlinear norm forms): so the consequence that a polynomial-family disproof needs a one-variable Bunyakovsky/Landau statement is new. Positivity of every differing node for general exponents is new (cubres Prop 1: cubefree, affine only). The odd-case degree >= 4 and the Phi_3 two-cycle classification in C[t] are new; the integer analogue is Mills 1953 Thm 3, applied by cubres.",
-      "2026-12-30 round 4 (constructive only; barriers excluded), 3 attempts, one hostile referee: all SOUND, none constructive in the infinite sense: no unconditional sup f = infinity, disproof or growing bound. New finite record: f(2^(P-1) * 196560 * prod M) = 2|M|+1 EXACTLY for any set M of Mersenne primes 2^p-1 with p >= 5 (P = sum of exponents; Bang-Zsigmondy plus the exact fibres {315,351} of 196560 and {180} of 98280); with the 50 known Mersenne primes p >= 5 an explicit n has f(n) = 101 (Kominers had f >= 52). Primality of the larger Mersenne numbers is GIMPS's, re-checked here only for p <= 44497. Also near-gadget supply (42 {2,3,5,7}-near-gadgets from a descent search vs 1 among 7-rough k <= 2e6) and descent-forest lemmas. Every attempt says infinitude needs Mersenne- or Bunyakovsky-type input.",
-      "2026-12-30 published (operator's OK) as result 8 of the public results repo, commit 138dba4: exact count f(n_M) = 2|M|+1 for n_M = 2^(P-1)*196560*prod M (Mersenne primes p >= 5), proved by Bang's theorem plus two finite searches; f = 11 at 5.02e41 and f = 101 (50 known Mersenne p >= 5); the family appears to be Suteu's (his 2020 a(9) bound is the member {5,7,13,17}). Barrier for polynomial collision families: differing nodes positive on R^r of even degree, top node Capelli-structured with local test, linear components force a Bunyakovsky case, odd families need degree >= 4. Pre-publication prior-art check (30 Dec, 46 sources) found none of it; a write-up referee found no false statement and 16 wording/precision fixes, all made."
-    ],
-    "requirements": [
-      "An unconditional disproof (replace Yu's Bateman-Horn tuple with unconditionally available primes), or f(n) <= 1 for all odd n."
-    ],
-    "sources": [
-      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md",
-      "experiments/proof-ideas-2026-12-29/open/round2/1060/",
-      "experiments/proof-ideas-2026-12-29/open/round2/1060/NOVELTY.md",
-      "experiments/proof-ideas-2026-12-29/open/round3/1060/",
-      "experiments/proof-ideas-2026-12-29/open/round3/1060/NOVELTY.md",
-      "experiments/proof-ideas-2026-12-29/open/round4/1060/",
-      "https://github.com/nkudeba/christmas-2026-result/tree/main/erdos-1060"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "367": {
-    "rationale": [
-      "2026-12-30 triage: the page's Recent developments note says the resolution of #935 settles #367."
-    ],
-    "sources": [
-      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "628": {
-    "rationale": [
-      "2026-12-30 triage: a GitHub repository claims a negation (Erdos-Lovasz Tihany setting); not read by us."
-    ],
-    "sources": [
-      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "878": {
-    "rationale": [
-      "2026-12-30 triage: a Lean claim exists (found by topic-word search; not read by us)."
-    ],
-    "sources": [
-      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
-    ],
-    "assessed": "2026-12-30"
-  },
-  "188": {
-    "rationale": [
-      "2026-12-30 triage: current bounds reported as 8 <= k <= 32-42 (constructions, crowded)."
-    ],
-    "sources": [
-      "experiments/proof-ideas-2026-12-29/open/round2/TRIAGE.md"
-    ],
-    "assessed": "2026-12-30"
   }
 }

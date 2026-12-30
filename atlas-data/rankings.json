@@ -4,7 +4,7 @@
     "snapshot": "2026-09-09",
     "preview": false,
     "method": "v1: evidence-aware heuristic; scores are NOT probabilities; ties ordered by problem number.",
-    "manually_reviewed": 185,
+    "manually_reviewed": 192,
     "sources": [
       {
         "url": "https://www.erdosproblems.com/range/1-1217",
@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "e3afa7659db5c6142c2e9f4943a5ee287ad81b77cd0f06c0942cde2f8c01394e"
+    "manual_reviews_sha256": "038401c6e4799b9855d640765434f8cb49b0025dfabda03d4849016936c89d8c"
   },
   "problems": [
     {
@@ -43823,6 +43823,7 @@
       "score": 10,
       "harness": "Untried",
       "rationale": [
+        "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -43834,7 +43835,7 @@
         "Prove the asymptotic statement with its full quantifiers and error control."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -43890,13 +43891,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/50",
-      "manual": false,
+      "manual": true,
       "prize": "$250",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/big-2026-12-30/triage/B-erdos.md"
+        ],
+        "searchFloor": null
       },
       "rank": 716,
       "tier": "Frontier"
@@ -45981,6 +45989,7 @@
       "harness": "Untried",
       "rationale": [
         "openai/math, released 2026-10-06, family 084 ('The geometric case of the Erdős similarity conjecture'), claims partial progress on this problem: the geometric case of the similarity conjecture: for every q ∈ (0,1), compact sets of measure close to 1 with no affine copy of {q^n}. The general case stays open. Step 3's #120 engine run was stopped on 2026-10-07 because its top target was this case. The repository's catalogue has a Lean formalization for this family. Unverified by us; the repository itself says unformalized results 'could have issues'. erdosproblems.com still listed the problem as open on 2026-10-07.",
+        "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Finite combinatorics fits decomposition, but set/cardinality bookkeeping is substantial.",
@@ -45993,7 +46002,7 @@
         "Construct and verify a uniform argument or an infinite family."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Reviewed on 2026-10-07 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -46063,10 +46072,11 @@
         "certifiedMax": 0
       },
       "assessed": {
-        "on": "2026-10-07",
+        "on": "2026-12-30",
         "sources": [
           "https://github.com/openai/math",
-          "https://github.com/openai/math/blob/main/lean/docs/084.md"
+          "https://github.com/openai/math/blob/main/lean/docs/084.md",
+          "experiments/big-2026-12-30/triage/B-erdos.md"
         ],
         "searchFloor": null
       },
@@ -49027,6 +49037,7 @@
         "A full resolution claim on the thread (jinooklee, 02 May 2026: Erdos-Selfridge via sieve monotonicity, Lean 4 + three BBMST axioms) was REFUTED in-thread - a commenter gives decisive evidence that the assumed axiom bbmst_sf_lt_1 is false, and Thomas Bloom states he assumes the proof is flawed absent expert vouching or an axiom-free formalisation. #7 is open. Related published theorems: BBMST22 settles the odd SQUAREFREE case negatively; Hough-Nielsen prove some modulus is divisible by 2 or 3; BBMST prove the lcm must be divisible by 9 or 15. Prizes: Erdos $25 for nonexistence, Selfridge $2000 for an explicit example.",
         "Forum, 2026-10-06: three papers show that a distinct covering system with odd moduli greater than 1 needs omega(lcm) >= 7, then 8, then 9. A fourth proves noncoverage whenever every modulus has at most three prime divisors. Lean formalisations are reported with them, and the unrestricted conjecture stays open. Unverified by us.",
         "v6 map-and-probe screen 2026-10-08 ($7.66, informal): no target both significant and reachable (the judges' one-week chance was at most 0.15 for every significance-2 target) and 4 probes found nothing new. A probe proved an obstruction, judged routine: fibered reweighting on the 3-adic tower charges level j at 2^-j, not 3^-j, so fibre-dependent distortion gains little once v_3(m) <= 2.",
+        "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -49041,7 +49052,7 @@
         "Set an explicit search bound and prove that any found certificate resolves the exact target."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Reviewed on 2026-10-07 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -49120,12 +49131,13 @@
         "certifiedMax": 0
       },
       "assessed": {
-        "on": "2026-10-07",
+        "on": "2026-12-30",
         "sources": [
           "atlas-data/forum/7.json",
           "knowledge/reductions/273/fourier_transfer_erdos7.py",
           "https://www.erdosproblems.com/forum/thread/7",
-          "experiments/idea-engine-2026-10-02/REPORT.md"
+          "experiments/idea-engine-2026-10-02/REPORT.md",
+          "experiments/big-2026-12-30/triage/B-erdos.md"
         ],
         "searchFloor": 11486475.0
       },
@@ -50072,6 +50084,7 @@
       "score": 7,
       "harness": "Untried",
       "rationale": [
+        "Triage 2026-12-30: Tao argued on the forum (Sep 2025) that #711 morally implies the Kakeya conjecture in all dimensions; walled, not a target.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
         "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
@@ -50082,7 +50095,7 @@
         "Prove the asymptotic statement with its full quantifiers and error control."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -50129,13 +50142,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/711",
-      "manual": false,
+      "manual": true,
       "prize": "₹1000",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/big-2026-12-30/triage/B-erdos.md"
+        ],
+        "searchFloor": null
       },
       "rank": 781,
       "tier": "Frontier"
@@ -60125,6 +60145,7 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "Triage 2026-12-30: a December 2026 claim gives h(n!) ≍ (log n)^^2, which would answer every part (claim not verified by us).",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Divisor and prime-factor APIs are represented in previous successful runs.",
@@ -60141,7 +60162,7 @@
         "Freeze the corrected statement and record the scope choice."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -60214,13 +60235,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/18",
-      "manual": false,
+      "manual": true,
       "prize": "no",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/big-2026-12-30/triage/B-erdos.md"
+        ],
+        "searchFloor": null
       },
       "rank": 888,
       "tier": "Frontier"
@@ -60695,6 +60723,7 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Finite set machinery is available; global additive structure can demand deep theorems.",
@@ -60708,7 +60737,7 @@
         "Prove the asymptotic statement with its full quantifiers and error control."
       ],
       "formal": "External formal statement reported; no completed external Lean resolution recorded.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -60772,13 +60801,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/41",
-      "manual": false,
+      "manual": true,
       "prize": "$500",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/big-2026-12-30/triage/B-erdos.md"
+        ],
+        "searchFloor": null
       },
       "rank": 893,
       "tier": "Frontier"
@@ -64493,6 +64529,7 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "Triage 2026-12-30: reduces to the Erdős–Hajnal–Rado stepping-up conjecture and a hypergraph Nikiforov statement; walled.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Ramsey statements often need nontrivial infinitary or extremal infrastructure.",
         "An optimal bound or classification is requested; a single construction may cover only one direction.",
@@ -64505,7 +64542,7 @@
         "Freeze the corrected statement and record the scope choice."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -64555,13 +64592,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/161",
-      "manual": false,
+      "manual": true,
       "prize": "$500",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/big-2026-12-30/triage/B-erdos.md"
+        ],
+        "searchFloor": null
       },
       "rank": 932,
       "tier": "Frontier"
@@ -76782,6 +76826,7 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "Triage 2026-12-30: the o(x^^2) part follows from OpenAI's #970 Jacobsthal claim (h(k) << k^^2/(log log k)^^2, Oct 2026, unverified by us); x^^{1+o(1)} is behind the sieve/prime-gap wall.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
         "The target is an asymptotic/density claim; isolated examples or improved finite bounds are only partial results.",
@@ -76796,7 +76841,7 @@
         "Freeze the corrected statement and record the scope choice."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -76855,13 +76900,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/687",
-      "manual": false,
+      "manual": true,
       "prize": "$1000",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/big-2026-12-30/triage/B-erdos.md"
+        ],
+        "searchFloor": null
       },
       "rank": 1061,
       "tier": "Frontier"
@@ -91183,6 +91235,7 @@
       "score": 1,
       "harness": "Untried",
       "rationale": [
+        "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "Finite set machinery is available; global additive structure can demand deep theorems.",
         "The statement involves an unbounded family or eventual behavior; finitely many checks cannot settle it.",
@@ -91195,7 +91248,7 @@
         "Prove the asymptotic statement with its full quantifiers and error control."
       ],
       "formal": "No external Lean statement recorded in this metadata snapshot.",
-      "review": "Automated assessment from the complete statement, solution-context signals, catalogue metadata and available local results. Confidence is low for untested problems.",
+      "review": "Reviewed on 2026-12-30 against the problem statement, source discussion and recorded evidence; this remains a tractability estimate, not a solve attempt.",
       "signals": [
         {
           "label": "Base: unresolved target",
@@ -91250,13 +91303,20 @@
         ]
       },
       "url": "https://www.erdosproblems.com/1191",
-      "manual": false,
+      "manual": true,
       "prize": "$1000",
       "evidence": {
         "best": "untried",
         "runs": 0,
         "benchmarkRuns": 0,
         "certifiedMax": 0
+      },
+      "assessed": {
+        "on": "2026-12-30",
+        "sources": [
+          "experiments/big-2026-12-30/triage/B-erdos.md"
+        ],
+        "searchFloor": null
       },
       "rank": 1213,
       "tier": "Frontier"
