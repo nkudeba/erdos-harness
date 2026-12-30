@@ -19,3 +19,5 @@ Log:
 - ~20:45 UTC: targets-1 in. g27 dropped: Green P27 claimed solved (Li, Zenodo 20 Dec; Hou–Yang 2612.42742). e120 retargeted:
   Jiang–Xi 2610.11449 covers liminf a_{n+1}/a_n > 0, so only liminf = 0 sequences remain. Attempts e41-1, e50-1, e120-1
   running (S/big/screen/<id>-1/ANSWER.md).
+- ~21:00 UTC: targets-3 in. peb dropped (Dec 2026 claims of both pi(L□L)=64 and a general disproof: crowded). lac7: Chen–Folz–Shan 2612.40224 claim large Δ only. Attempts lac7-1, aper-1, g16-1 launched.
+- ~21:10 UTC: targets-2 in. gs: OpenAI refuted Gopalan–Servedio (26 Sep 2026, Lean); retargeted to the monotone case / G(d)=o(d). trans: best known n^{1/8}. srin: brief builder computed s_2 = 9, s_n >= 2 s_{n-1}; s_3 decisive. turan: Alhamdan 19 Dec claim (2n-10)/3 for n >= 1952 (AI, unrefereed). Attempts gs-1 trans-1 srin-1 turan-1 launched.
