@@ -118,10 +118,12 @@
   },
   "50": {
     "rationale": [
-      "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report."
+      "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
+      "2026-12-30 big-problems screen (direct attempt, hostile referee: sound, informal, novelty check pending): f'(x) is not in [0,inf) on an explicit Diophantine dense G_delta (if f'(x) in [0,inf) at x outside {phi(m)/m} then phi(n)|y-y_n|log(1/|y-y_n|) -> inf over squarefree n with |y-y_n| < 1/e); two-sided f'(x) = +inf at the continuum many explicit irrationals x = prod(1-1/q_k), primes q_k^^5 <= q_{k+1} <= 2q_k^^5. Problem not decided; numerics over 4.5 decades do not exclude points with 0 < f' < inf."
     ],
     "sources": [
-      "experiments/big-2026-12-30/triage/B-erdos.md"
+      "experiments/big-2026-12-30/triage/B-erdos.md",
+      "experiments/big-2026-12-30/results/e50/ref.json"
     ],
     "assessed": "2026-12-30"
   },

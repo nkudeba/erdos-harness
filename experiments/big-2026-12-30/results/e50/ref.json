@@ -1,0 +1,48 @@
+{
+ "verdict": "sound",
+ "per_claim": {
+  "T1": {
+   "verdict": "sound",
+   "first_failing_step": "No step of the proof fails. The statement of (ii) is wrong as written: for |y-y_n|>=1, log(1/|y-y_n|)<=0, and infinitely many squarefree n have y_n>y+1, so 'phi(n)|y-y_n|log(1/|y-y_n|) -> inf over all squarefree n' is false at every point. The proof only treats d_j<1/e.",
+   "notes": "Corrected statement (this is what the proof gives): if F'(y)=c in [0,inf), then y is not an atom, and for every A only finitely many squarefree n have 0<|y-y_n|<1/e and phi(n)|y-y_n|log(1/|y-y_n|)<=A. Equivalently, replace log by log max(1/d,e). I checked every step: E_n and P(E_n)=prod_{p<=P+(n)}(1-1/p)/phi(n); independence of T_{P+(n)}; P(T=0)=0; P+(n)<=phi(n)+1; max(l(P+),log(3/(eps d)))=log(1/d)+O(1); the contradiction kappa_3/A<=c*eps. Part (i) re-proves the known left cusp at V (Toulmonde/Erdos). Part (ii) is new relative to the brief, but elementary. Toulmonde's uniform estimate cannot give it: it needs n<=eps^{-1/8} and has error L^{-1/5}."
+  },
+  "LemmaB": {
+   "verdict": "sound",
+   "first_failing_step": "none",
+   "notes": "Markov on E T_P<=1/P, plus Mertens on (P,Q]. Numerically G_P(s)/min(1,l(P)/log(3/s)) >= 0.516 over P in [1,1e6], s in [1e-7,1/3]."
+  },
+  "LemmaC": {
+   "verdict": "sound",
+   "first_failing_step": "none",
+   "notes": "Q2>=Q1^1.9 holds for small t; P(B)>=1-1/1.9-o(1); and P(B∩C)>=P(B)-P(C^c). Numerically the ratio is >= 0.275 (about e^-gamma/2 at P=1, about 1/2 otherwise)."
+  },
+  "T2_LemmaD": {
+   "verdict": "sound",
+   "first_failing_step": "none in the inequality (**). Wording slip in the criterion: 'RHS >> h' must read 'RHS/h -> inf'. If RHS only exceeds C*h, you get lower Dini derivatives >= C, not F'=+inf.",
+   "notes": "Disjointness of E_n along prefix-antichains is correct. Exact finite-model test (primes<=47, 2^15 configurations): 4000 random antichain/interval pairs, 0 violations, no overlapping events, and the P(E_n) formula matches exactly. Control: E_2 and E_14 (14 extends 2) do overlap."
+  },
+  "C1a": {
+   "verdict": "sound",
+   "first_failing_step": "none",
+   "notes": "U_N is open and dense, because atoms with phi(n)>=N are dense (greedy sums of a_p, p>N+1). u log(1/u) is monotone; log(1/r_n)/log phi(n)<=2. The example q_{k+1}>=m_k^2 gives |y-y_{m_k}|<=2/m_k^2<<r_{m_k}. Meagerness of {f' finite} already follows from general theory, so only the explicit Diophantine description is new."
+  },
+  "C1b": {
+   "verdict": "sound",
+   "first_failing_step": "none",
+   "notes": "Rigorous from corrected T1 with c=0 at the Lebesgue-a.e. points where F'=0 (F is singular). Equivalently, limsup mu(B(y,r))/r=0 Lebesgue-a.e. while mu([y_n,y_n+r_n])>>r_n. The limsup set of these balls is Lebesgue-null even though the sum of radii diverges."
+  },
+  "T3": {
+   "verdict": "sound",
+   "first_failing_step": "none substantive. Cosmetic: in (R3) near h~6d_k the prime interval has H up to 3X, which exceeds the stated (SI) range H<=X; apply (SI) to a subinterval of length min(H,X)>=H/3. All constants are asymptotic ('large k'). The overlap inequality q_k^{5/12}>=31(25L_k+5)^2 needs q_k of order 1e18 or more, which holds for k>=4.",
+   "notes": "Re-derived every step. Event inclusions L1, L2a, L2b, R1, R2, R3; antichains {m_k p}, p>q_k; the alpha-beta prime windows and their lengths (H>=h/(4d_k^2) and H>=h/(16d_k^2), each >=X^{2/3} for h>=12d_k^{4/3} resp. 32d_k^{4/3}); Lemma C hypotheses in R1 (h<=r_k<=1/q_k, d_k<=h^2/8); and the overlaps l_{k+1}>=l'_k and r_{k+1}>=rho'_k. The overlaps are where q_{k+1}<=2q_k^5 (L_{k+2}<=25L_k+5) and Ingham's exponent 2/3 (>5/8) enter. Irrationality and the continuum of such x are correct. The ANSWER's comparison is overstated: a one-sided covering argument (de la Vallee Poussin) gives a genuine two-sided F'=+inf at mu-a.e. point, not only a symmetric one. So T3's novelty is the explicitness of the points, not the two-sidedness."
+  },
+  "Remarks_and_heuristics": {
+   "verdict": "sound (not claimed as theorems)",
+   "first_failing_step": "none",
+   "notes": "Remark (1): n->n/phi(n) is injective on squarefree n (largest prime of the symmetric difference), which gives the protection bound. The steering heuristic suggesting a 'No' answer is explicitly labelled unproven. 4.5 decades of scale carry no asymptotic weight. Their numbers for the protected side of x=1/2 reproduce independently."
+  }
+ },
+ "strongest_proved": "Erdos #50 remains undecided. Write a_p=log(p/(p-1)), y=-log x, y_n=log(n/phi(n)) (n squarefree), r_n=1/(phi(n)log phi(n)). (1) If f'(x) exists and lies in [0,inf), then x is not in V, and for every A>0 only finitely many squarefree n have |x-phi(n)/n|<=A/(phi(n)log phi(n)). Equivalently, phi(n)|y-y_n|log(1/|y-y_n|)->inf over squarefree n with |y-y_n|<1/e. (2) So f'(x) is +inf or does not exist on the explicit dense G_delta of x with infinitely many such n. For Lebesgue-a.e. x only finitely many n qualify, although sum r_n=inf. (3) If q_1<q_2<... are primes with q_k^5<=q_{k+1}<=2q_k^5, then x=prod_k(1-1/q_k) is irrational and f'(x)=+inf as a genuine two-sided derivative. There are continuum many such x. (4) The antichain inequality mu(I)>=sum_{n in A}P(E_n)P(y_n+T_{P+(n)} in I) holds for prefix-antichains A.",
+ "beyond_frontier": "Yes, modestly, relative to the brief's listed frontier. Toulmonde treats only V (left side), and general measure theory gives only non-explicit sets: F'=+inf mu-a.e. and {F' finite} meager. T1/C1a give an explicit Diophantine class outside V where f' is not in [0,inf). T3 gives explicit continuum-many irrational points with two-sided f'=+inf. The brief names exactly this ('f' not in (0,inf) on an explicit uncountable class outside V') as progress. Caveats: the main question is untouched. The key tool (the cusp bound P(E_n)G_{P+(n)}(s)>=kappa/(phi(n)log(3/s))) is elementary. The claimed contrast with 'symmetric derivative only' is inaccurate. Novelty against the unread Tenenbaum-Toulmonde (2006) and the unverified Dec-2026 repos ('dense non-differentiability', 'two-interval criterion') cannot be confirmed.",
+ "checks": "All in screen-ref/e50, Windows Python+numpy, own sieve of primes<=1e8 (pi=5761455). (a) r_lemmaBC.py: exact identity G_P(s)=prod_{P<p<=Q(s)}(1-1/p)*P(T_Q<=s), with Markov bounds; min Lemma B ratio 0.516, min Lemma C ratio 0.275; Erdos constant G_1(s)log(1/s)/e^-g in [0.94,1.0] at s=1e-7. (b) r_antichain.py: exact 2^15-configuration model, 4000 tests of (**), 0 violations, event disjointness confirmed. (c) r_mc.py: exact inverse-hazard Monte Carlo of Y over all primes<=1e8, 1.2e8 samples (mean 0.58002-0.58021 vs exact 0.580058). (d) r_t3.py: atom cusps for n in {1,2,6,30,210,15,74,77}. MC>=rigorous lower bound P(E_n)G(s) everywhere (ratio 1.07 at s=1e-6). phi(n)log(1/s)mu([y_n,y_n+s])/e^-g -> 0.995-0.998. T3 point q=(2,37,69343979), y=0.72054616917: Left(h)/h = 1.47, 9.2, 87, 865, 8652 and Right(h)/h = 1.85, 8.6, 49, 263, 1107 at h=1e-3..1e-7. This exceeds the proof's event lower bounds at all 12 scales, against a Lebesgue-typical median of 0.12-0.21 and a 99.9% quantile of 21-40 at h=1e-3..1e-5. (e) r_side_log2.py: mu([log2-h,log2))/h = 0.290, 0.147, 0.076, 0.063, 0.052 (h=1e-1..1e-5), which matches the author's t_check2 numbers. (I first included the truncation atom at log 2, which inflated the values. Corrected.) Checks on finite scales cannot test the asymptotic T3 ranges (q_4~1e39). The proof review is what carries the verdict."
+}

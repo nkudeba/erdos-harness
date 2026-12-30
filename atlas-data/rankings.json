@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "de6393a54b392b34880dbabe1aea2ab4ba14c5b8a677bffd76b33395d3df2b8f"
+    "manual_reviews_sha256": "6957e30da992b340301586dd22f7a0a71be26be936a04a248ad494858f39bdb9"
   },
   "problems": [
     {
@@ -43824,6 +43824,7 @@
       "harness": "Untried",
       "rationale": [
         "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
+        "2026-12-30 big-problems screen (direct attempt, hostile referee: sound, informal, novelty check pending): f'(x) is not in [0,inf) on an explicit Diophantine dense G_delta (if f'(x) in [0,inf) at x outside {phi(m)/m} then phi(n)|y-y_n|log(1/|y-y_n|) -> inf over squarefree n with |y-y_n| < 1/e); two-sided f'(x) = +inf at the continuum many explicit irrationals x = prod(1-1/q_k), primes q_k^^5 <= q_{k+1} <= 2q_k^^5. Problem not decided; numerics over 4.5 decades do not exclude points with 0 < f' < inf.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Arithmetic and divisibility match the existing successful proof corpus.",
@@ -43902,7 +43903,8 @@
       "assessed": {
         "on": "2026-12-30",
         "sources": [
-          "experiments/big-2026-12-30/triage/B-erdos.md"
+          "experiments/big-2026-12-30/triage/B-erdos.md",
+          "experiments/big-2026-12-30/results/e50/ref.json"
         ],
         "searchFloor": null
       },

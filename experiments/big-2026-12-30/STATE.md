@@ -34,3 +34,4 @@ Log:
   (k,n >= 2 except 2,2), so s_3 < 27 since 2019; the exact 26-monomial PTF and 26^{1/3} were on Zenodo 1–2 Dec 2026
   (He; Boruszewski). A blind rediscovery, not a result. Open: exact s_3, beta in [2, 26^{1/3}]. srin-1 refocused on a
   lower bound beta > 2 (a proof idea), then exact s_3.
+- ~22:00 UTC: e50-1 partial, referee SOUND (modest, explicit point classes; T1 needs |y-y_n| < 1/e). Atlas #50 recorded. Not decided; numerics leave open points with 0 < f' < inf.
