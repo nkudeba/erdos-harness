@@ -1603,7 +1603,8 @@
   },
   "738": {
     "rationale": [
-      "As of 2026-12-29: this is the triangle-free case of the Gyárfás–Sumner conjecture (the infinite form follows from the finite one by compactness), a major open conjecture. Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a proof of the full Gyárfás–Sumner conjecture; the cached page names no author, AI use or verification, so the claim is unverified, and the claims page lists nothing."
+      "As of 2026-12-29: this is the triangle-free case of the Gyárfás–Sumner conjecture (the infinite form follows from the finite one by compactness), a major open conjecture. Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a proof of the full Gyárfás–Sumner conjecture; the cached page names no author, AI use or verification, so the claim is unverified, and the claims page lists nothing.",
+      "2026-12-30: the page's 'project' links a Lean file, github.com/RaphaelSteiner21/gyarfas-sumner Challenge.lean (commit 403d60e), claiming the Gyarfas-Sumner conjecture; not on the Palomar registry as linked, and not read by us."
     ],
     "requirements": [
       "Prove Gyárfás–Sumner for triangle-free graphs (for every finite tree T, finite K_3-free graphs with no induced T have chromatic number bounded in terms of T), or check the unverified project claim. Not a one-day target."
@@ -1611,7 +1612,7 @@
     "sources": [
       "atlas-data/forum/738.json"
     ],
-    "assessed": "2026-12-29",
+    "assessed": "2026-12-30",
     "score": 1
   },
   "743": {
@@ -1822,19 +1823,19 @@
       "Forum, 2026-10-06: a Lean proof of the k = 4 case from an explicit witness is in formal-conjectures PR #6509 (not merged). Two further partial constructions on the square-sum side come with rerunnable certificates, and neither resolves k = 5.",
       "v6 screen 2026-10-08 ($9.75, informal): validated new at significance 1: an explicit near-configuration R = {0, 2062016, 14170112, 24040016, 78094016}, C = {872^2, 4328^2, 5003^2, 11672^2, -1496512} with r+c a perfect square for 24 of the 25 pairs (all but (0, -1496512)).",
       "As of 2026-12-29: k = 2, 3, 4 are proved (Erdős–Rosenfeld, Jiménez-Urroz, Bremner), and the latest thread post (yichengpan, 29 Sep 2026: one new 5×4 square-sum pair among about 4.9×10^8 specializations of Choudhry's family; Chabauty fails because the Jacobian ranks exceed the genus) says k = 5 is open; earlier AI-assisted searches (sammausberg, Aleksanndr_NFA; the latter's 8410 primitive triples with d_j ≤ 40 gave no 5 numbers sharing 4 differences) gave only partial results.",
-      "Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a negative answer; the cached page names no author or verification, so it is unverified, and it would need nonexistence for some k."
+      "Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a negative answer; the cached page names no author or verification, so it is unverified, and it would need nonexistence for some k.",
+      "Correction 2026-12-30: the page's 'project' is a Lean proof on the Palomar registry, PALOMAR-2026-12-09-000014 v2, of the NEGATIVE answer (Erdos885.not_erdos_885): a nonzero polynomial in ten variables vanishes on every 5x5 grid of the square-difference kind, then the Combinatorial Nullstellensatz bounds k; its arithmetic input is the integer Jacobian bound of the openai/math Vojta development (commit 0a7d702). Kernel-checked by con-ron and nanoda on 2026-12-16, trust level high. Not checked by us; the record also lists a statements-only file of announced results as a source, so inspect its axioms and hypotheses before relying on it. The k = 5 grid search is not a target."
     ],
     "requirements": [
-      "The open frontier is k = 5. A witness for it would be a certifiable partial result; the full problem needs a construction for every k.",
-      "Complete such a configuration, or prove the obstruction the probes' genus-5 curve (Jacobian a product of elliptic curves) points to.",
-      "The case k = 5: a 6×5 rational square-sum grid (equivalently N_1 < … < N_5 with |∩ D(N_i)| ≥ 5), which careful searches have not found, or an obstruction for some k that would back the unverified negative claim."
+      "Check Erdos885.not_erdos_885's statement, axioms and any announced-result hypotheses (the record cites a statements_only UniformBombieriLang.lean); if it stands, nothing is left."
     ],
     "sources": [
       "atlas-data/forum/885.json",
       "https://www.erdosproblems.com/forum/thread/885",
-      "experiments/idea-engine-2026-10-02/REPORT.md"
+      "experiments/idea-engine-2026-10-02/REPORT.md",
+      "experiments/proof-ideas-2026-12-29/palomar/PALOMAR-2026-12-09-000014-v2.json"
     ],
-    "assessed": "2026-12-29"
+    "assessed": "2026-12-30"
   },
   "902": {
     "rationale": [
@@ -1848,17 +1849,18 @@
   "911": {
     "rationale": [
       "As of 2026-12-29: Recent developments (page edited 21 Dec 2026) lists a 'project' claiming a proof that such an f exists; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Neither page nor thread gives a partial result; the thread (Oct 2025) only fixes the source, [Er82e, p.78].",
-      "2026-12-29, this harness: a direct attempt (AI, no web) gave an informal partial YES with f(C) = 2^^{C/4}/(8C) for connected G with a spanning tree of maximum degree <= 2^^{C/4}, for disjoint copies tF, and for K_{s,N} with N > s^^2 + s log s + 1. One model referee found it sound but judged the argument standard (Beck-type first-moment colouring), very likely folklore. Not covered: many non-isomorphic small components, and hub-dominated connected G."
+      "2026-12-29, this harness: a direct attempt (AI, no web) gave an informal partial YES with f(C) = 2^^{C/4}/(8C) for connected G with a spanning tree of maximum degree <= 2^^{C/4}, for disjoint copies tF, and for K_{s,N} with N > s^^2 + s log s + 1. One model referee found it sound but judged the argument standard (Beck-type first-moment colouring), very likely folklore. Not covered: many non-isomorphic small components, and hub-dominated connected G.",
+      "Correction 2026-12-30: the page's 'project' is a Lean proof on the Palomar registry, PALOMAR-2026-12-09-000058 (Mira Leung), proving formal-conjectures' Erdos911.erdos_911 (YES, such f exists); kernel-checked by con-ron and nanoda on 2026-12-08, trust level high. It formalizes the preprint 'Size Ramsey Numbers at High Average Degree' (Howe, Huffman, Kohlmeyer, Kruer; hexagonmath 2611.00762v1). Not checked by us. Our 2026-12-29 direct attempts gave only a partial, folklore-type YES."
     ],
     "requirements": [
-      "Prove or refute that there is f with f(C)/C → ∞ such that every graph with n vertices and e ≥ Cn edges has size Ramsey number R̂(G) > f(C)e, or check the unverified project proof. The page gives no background to build on.",
-      "The general question needs the two cases the counting argument misses: G with many pairwise non-isomorphic small components, and connected G every spanning tree of which has very large maximum degree (hub-dominated); or check the unverified project's claimed proof."
+      "Nothing left for an attack: check that Erdos911.erdos_911 matches the problem and whether the site moves #911 to solved."
     ],
     "sources": [
       "atlas-data/forum/911.json",
-      "experiments/proof-ideas-2026-12-29/open/911/README.md"
+      "experiments/proof-ideas-2026-12-29/open/911/README.md",
+      "experiments/proof-ideas-2026-12-29/palomar/PALOMAR-2026-12-09-000058-v1.json"
     ],
-    "assessed": "2026-12-29",
+    "assessed": "2026-12-30",
     "score": 1
   },
   "929": {
@@ -2017,15 +2019,17 @@
   },
   "1017": {
     "rationale": [
-      "As of 2026-12-29: Recent developments (page edited 22 Dec 2026) lists a 'project' claiming f(n,k) ~ B(k/n²)n² with B an explicit piecewise algebraic function; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Known: Erdős–Goodman–Pósa's f(n,k) ≤ n²/4 (sharp at K_{n/2,n/2}) and Győri–Keszegh's complete answer in the K_4-free case; Erdős's question itself only asks vaguely whether the bound can be 'sharpened' for k > n²/4."
+      "As of 2026-12-29: Recent developments (page edited 22 Dec 2026) lists a 'project' claiming f(n,k) ~ B(k/n²)n² with B an explicit piecewise algebraic function; the cached page names no author, AI use or verification, so it is unverified, and the claims page lists nothing. Known: Erdős–Goodman–Pósa's f(n,k) ≤ n²/4 (sharp at K_{n/2,n/2}) and Győri–Keszegh's complete answer in the K_4-free case; Erdős's question itself only asks vaguely whether the bound can be 'sharpened' for k > n²/4.",
+      "Correction 2026-12-30: the page's 'project' is a Lean proof on the Palomar registry, PALOMAR-2026-11-11-000003: f(n,k) = n^2 B(k/n^2) + o(n^2) uniformly in k, for an explicit piecewise-algebraic B (B(d) = d for d <= 1/4), theorem Erdos1017.uniform_asymptotic; kernel-checked by nanoda on 2026-11-11, trust level high. Not checked by us."
     ],
     "requirements": [
-      "Fix a sharp form first. The natural one, first-order asymptotics f(n,k) ~ B(k/n²)n² for k > n²/4, is what the unverified project claims, so an attempt would check that B or prove the asymptotic independently."
+      "Nothing left for an attack: check Erdos1017.uniform_asymptotic against the (vague) problem statement."
     ],
     "sources": [
-      "atlas-data/forum/1017.json"
+      "atlas-data/forum/1017.json",
+      "experiments/proof-ideas-2026-12-29/palomar/PALOMAR-2026-11-11-000003-v1.json"
     ],
-    "assessed": "2026-12-29",
+    "assessed": "2026-12-30",
     "score": 1
   },
   "1037": {
@@ -2099,7 +2103,8 @@
   },
   "1062": {
     "rationale": [
-      "As of 2026-12-29: damekdavis (19 Apr 2026, AI-assisted, initial solution by GPT 5.4 pro) claims f(n) = c_2 n + o(n) with c_2 effectively computable, which passed Nat Sothanaphan's standard check. Irrationality is claimed by a conjectures.io Lean formalisation (claims page, posted 27 Sep 2026 by Thomas Bloom, who has not verified the proof or the formalisation), and DavidTurturean (23 Sep 2026, AI-assisted, GPT-6-Astra Pro) claims the limit is transcendental; both are unverified, and the problem is still marked open pending review."
+      "As of 2026-12-29: damekdavis (19 Apr 2026, AI-assisted, initial solution by GPT 5.4 pro) claims f(n) = c_2 n + o(n) with c_2 effectively computable, which passed Nat Sothanaphan's standard check. Irrationality is claimed by a conjectures.io Lean formalisation (claims page, posted 27 Sep 2026 by Thomas Bloom, who has not verified the proof or the formalisation), and DavidTurturean (23 Sep 2026, AI-assisted, GPT-6-Astra Pro) claims the limit is transcendental; both are unverified, and the problem is still marked open pending review.",
+      "2026-12-30: the irrationality claim links a conjectures.io result page (not read by us)."
     ],
     "requirements": [
       "Both questions carry claims: verify the conjectures.io Lean irrationality proof (including that its statement is faithful) or the transcendence argument, or compute digits of c_2 (Lebensold: 0.6725 ≤ c_2 ≤ 0.6736), which is a checkable object rather than a proof."
@@ -2107,7 +2112,7 @@
     "sources": [
       "atlas-data/forum/1062.json"
     ],
-    "assessed": "2026-12-29",
+    "assessed": "2026-12-30",
     "score": 1
   },
   "1068": {
@@ -2213,7 +2218,8 @@
   "1143": {
     "rationale": [
       "As of 2026-12-29: Recent developments lists two claims with no author, AI use or verification given: a 'project' claiming G_α(u) = ⌈2√u⌉ for all u when α ∈ (2,3), and a 'paper' claiming G_α(u) = ⌊α⌋u − C(u,2) when ⌊α⌋ ≥ 2u − 3 plus a more complicated description for all α and u (the page notes that formula is a lower bound for all α ≥ 3); both are unverified and the claims page lists nothing. Thomas Bloom (29 Apr 2026) confirms the problem is one of Green–Ruzsa's equivalent forms of the arithmetic Kakeya conjecture; Przemek Chojecki's AI-assisted (GPT-5.5 Pro) note gets F ≫ u^{6/11} for α ≥ 3 from that link; Nat Sothanaphan's standard check found minor issues and judged the connection not new, which Bloom confirmed.",
-      "The statement is ambiguous (multiples of the union of the p_i, or s multiples of a single p_i; unanswered in the thread), and the α ≥ 3, u → ∞ regime is equivalent to arithmetic Kakeya, so it is much harder than it looks."
+      "The statement is ambiguous (multiples of the union of the p_i, or s multiples of a single p_i; unanswered in the thread), and the α ≥ 3, u → ∞ regime is equivalent to arithmetic Kakeya, so it is much harder than it looks.",
+      "2026-12-30: the page's two claims link an erdosproblems.ai wiki claim by Plasma AI (2026-10-19) and a preprint PDF in github.com/adkn-ox/erdos-number-theory-preprints; not read by us."
     ],
     "requirements": [
       "Fix the reading of the statement first. Then check the claimed α ∈ (2,3) answer G_α(u) = ⌈2√u⌉ (Erdős–Selfridge had it for square u), or work in the α ≥ 3 regime, which is equivalent to arithmetic Kakeya (Chojecki's unconditional F ≫ u^{6/11} via that link is the stated bound there). Small-u exact values are computable but already covered by the paper's claim."
@@ -2221,21 +2227,23 @@
     "sources": [
       "atlas-data/forum/1143.json"
     ],
-    "assessed": "2026-12-29",
+    "assessed": "2026-12-30",
     "score": 7
   },
   "1144": {
     "rationale": [
       "As of 2026-12-29: the claims page has one claim, by Sigurd William Rachlew Høystad (AI-assisted: GPT 6 Astra, GPT 5.6 Sol Pro, Fable 5; submitted 2026-09-06), of a full affirmative proof that transfers squarefree Gaussian lower bounds to the complete model by covariance comparisons and then applies a fresh-prime Gaussian approximation; its notes say a standalone Lean build and an axiom audit passed. Recent developments lists it ('This project claims an affirmative proof'); its 6 comments are not in the cache, so whether it is verified or disputed is unknown: treat it as unverified.",
-      "Before the claim: Atherfold (2025) gives the almost-sure upper bound N^{1/2}(log N)^{1+o(1)}; Harper's infinitely-often lower bound and Durkan–Pearce-Crump's matching upper bound cover only Steinhaus and squarefree-Rademacher f, and a 5 Sep 2026 literature search found no published 'not O(√N)' for this completely multiplicative model."
+      "Before the claim: Atherfold (2025) gives the almost-sure upper bound N^{1/2}(log N)^{1+o(1)}; Harper's infinitely-often lower bound and Durkan–Pearce-Crump's matching upper bound cover only Steinhaus and squarefree-Rademacher f, and a 5 Sep 2026 literature search found no published 'not O(√N)' for this completely multiplicative model.",
+      "Correction 2026-12-30: the page links a Lean proof on the Palomar registry, PALOMAR-2026-12-19-000057 (Erdos1144.erdos_1144: almost surely limsup of the signed partial sums over sqrt N is +infinity, for completely multiplicative random signs); kernel-checked by con-ron and nanoda on 2026-12-15, trust level high. Not checked by us."
     ],
     "requirements": [
-      "If the claim holds, little new mathematics is left: check that its Lean statement is faithful to the completely multiplicative ±1 model and that the proof is sound. An independent attempt needs an almost-sure lower bound beyond √N for the complete (not squarefree) Rademacher model."
+      "Nothing left for an attack: check Erdos1144.erdos_1144 against the problem."
     ],
     "sources": [
-      "atlas-data/forum/1144.json"
+      "atlas-data/forum/1144.json",
+      "experiments/proof-ideas-2026-12-29/palomar/PALOMAR-2026-12-19-000057-v1.json"
     ],
-    "assessed": "2026-12-29"
+    "assessed": "2026-12-30"
   },
   "1148": {
     "rationale": [
