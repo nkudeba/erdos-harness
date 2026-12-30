@@ -210,6 +210,24 @@ def has_claim(claims):
     return bool(claims.strip()) and bool(CLAIM_RE.search(CLAIM_BOILERPLATE.sub('',claims)))
 
 
+def lean_registered(pid, entries):
+    """('resolution'|'partial'|None, entry ids) from the Palomar records cached beside the forum thread. A record counts only if
+    it was read, is registered and names a kernel; it is a resolution when a theorem is the formal statement itself,
+    Erdos<n>.erdos_<n> or Erdos<n>.not_erdos_<n>, and a partial result otherwise."""
+    checked=[e for e in entries or [] if isinstance(e,dict) and e.get('read') and e.get('status')=='registered' and e.get('kernels')]
+    whole=[e['id'] for e in checked if any(re.search(rf'(?:^|\.)(?:not_)?erdos_{pid}$',str(n)) for n in e.get('theorems') or [])]
+    if whole:return 'resolution',whole
+    return ('partial',[e['id'] for e in checked]) if checked else (None,[])
+
+
+def forum_palomar(pid):
+    try:
+        record=json.loads((DATA/'forum'/f'{pid}.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError):
+        return []
+    return record.get('palomar') or [] if isinstance(record,dict) else []
+
+
 def forum_text(pid):
     """Cached forum thread + proof-claims text for one problem, or ('','') when nothing was fetched."""
     try:
@@ -272,6 +290,15 @@ def assess(p,m,e,verified):
     if not resolved and m.get('prize','no')!='no':add('Prize-bearing unresolved problem',-4,'An unresolved prize problem receives a conservative difficulty prior.')
     if state in {'independent','not provable','not disprovable'}:
         add('Foundational limit',-25,'The catalogue reports an independence or one-sided provability obstruction; the intended axioms are decisive.','Clarify the foundational setting. Do not claim a Lean proof of the original direction by adding an unapproved axiom.')
+    kind,ids=lean_registered(p['id'],forum_palomar(p['id']))
+    if kind=='resolution':
+        add('Kernel-checked Lean resolution registered',-20,
+            'A Lean proof of the formal statement itself is registered on the Palomar registry and was kernel-checked there ('+', '.join(ids)+'). The site may still list the problem as open.',
+            'Check that the registered theorem matches the problem as posed; if it does, this is not an open target.')
+    elif kind=='partial':
+        add('Kernel-checked Lean partial result registered',-4,
+            'A Lean result about this problem is registered on the Palomar registry and was kernel-checked there ('+', '.join(ids)+').',
+            'Read what it proves before choosing a target; it may cover the obvious partial results.')
     if has_claim(claims):
         add('Unverified resolution claim on the site',-8,
             'The problem carries a proof claim on its site claims page. The catalogue has not accepted it, but the target may already be settled, and the site warns that appearing there is no guarantee of correctness.',

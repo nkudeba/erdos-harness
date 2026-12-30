@@ -149,6 +149,19 @@ main page is not the whole record. #488's claimed counterexample and #287's "no 
 certificates exist only there, and either one changes whether the problem is worth a run at all. The ranker
 reads whatever is cached and derives its own penalties from it.
 
+**Follow the claim links; a "project" may be a kernel-checked Lean proof** (2026-12-30).
+- The site words every claim alike, "This project claims ...". On 2026-12-29 five of ten recently active open problems
+  (#911, #885, #1017, #1144, #1131) linked Palomar registry entries: Lean proofs checked by nanoda and con-ron, two of them
+  of the formal statement itself. A triage that read only the text called all of them unverified.
+- Direct attempts were then spent on #1131 and #911. #1131's attempt was sound, and it was a blind rediscovery of
+  arXiv:2612.04889 (`experiments/proof-ideas-2026-12-29/open/`).
+- `fetch_forum.py` now keeps the claims page's links (`links`) and reads each Palomar entry's JSON record (`palomar`). The
+  ranker takes 20 points off when a registered, kernel-checked theorem is `Erdos<n>.erdos_<n>` or `not_erdos_<n>`, and 4 for
+  any other checked result (`lean_registered`, `tests/test_rank_claims.py`, `tests/test_fetch_forum.py`).
+- The ranker's text pattern also took the banner "cannot be resolved with a finite computation" for a claim on 559 of 650
+  pages, and missed the current wording; fixed the same day (`has_claim`).
+- Run the topic-word search of "Before working on a fresh open question" BEFORE the attempts, not after them.
+
 ## Honesty rules that outrank convenience
 
 - A compiling Lean proof is **mechanically verified**, never a resolved problem by itself. Whether it can be

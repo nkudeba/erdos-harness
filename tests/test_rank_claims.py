@@ -32,5 +32,27 @@ class ClaimSignal(unittest.TestCase):
         self.assertFalse(rank.has_claim("   "))
 
 
+def entry(theorems, status="registered", kernels=("nanoda",), read=True, eid="PALOMAR-2026-12-09-000058"):
+    return {"id": eid, "read": read, "status": status, "kernels": list(kernels), "theorems": list(theorems)}
+
+
+class LeanRegistered(unittest.TestCase):
+    """2026-12-30: five of ten triaged open problems had kernel-checked Lean proofs on the Palomar registry."""
+
+    def test_the_formal_statement_itself_is_a_resolution(self):
+        self.assertEqual(rank.lean_registered(911, [entry(["Erdos911.erdos_911"])])[0], "resolution")
+        self.assertEqual(rank.lean_registered(885, [entry(["Erdos885.not_erdos_885"])])[0], "resolution")
+
+    def test_another_theorem_is_a_partial_result(self):
+        self.assertEqual(rank.lean_registered(1017, [entry(["Erdos1017.uniform_asymptotic"])])[0], "partial")
+        self.assertEqual(rank.lean_registered(91, [entry(["Erdos911.erdos_911"])])[0], "partial")   # another problem's number
+
+    def test_unread_unregistered_or_unchecked_records_count_for_nothing(self):
+        for e in (entry(["Erdos911.erdos_911"], read=False), entry(["Erdos911.erdos_911"], status="withdrawn"),
+                  entry(["Erdos911.erdos_911"], kernels=())):
+            self.assertEqual(rank.lean_registered(911, [e]), (None, []))
+        self.assertEqual(rank.lean_registered(911, None), (None, []))
+
+
 if __name__ == "__main__":
     unittest.main()
