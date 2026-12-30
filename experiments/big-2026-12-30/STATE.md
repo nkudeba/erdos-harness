@@ -30,3 +30,7 @@ Log:
   multiplicativity, s_{3t} <= 26^t and beta <= 26^{1/3} < 3: Srinivasan's question (O'Donnell list #23) answered NO,
   pending a novelty search and a referee. g16-1 claims N^{log 2/log 28} = N^{0.208} for Zhao's problem (beyond 1/5).
   The other 8 had nothing yet.
+- ~21:40 UTC: srin novelty: KNOWN. Amano–Tate 2019 (Inf. Comput. 269) give PTFs shorter than 3^k for XOR of k ANDs
+  (k,n >= 2 except 2,2), so s_3 < 27 since 2019; the exact 26-monomial PTF and 26^{1/3} were on Zenodo 1–2 Dec 2026
+  (He; Boruszewski). A blind rediscovery, not a result. Open: exact s_3, beta in [2, 26^{1/3}]. srin-1 refocused on a
+  lower bound beta > 2 (a proof idea), then exact s_3.

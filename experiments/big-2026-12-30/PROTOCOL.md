@@ -83,3 +83,8 @@ P(at least one settled) ≈ 0.3 if independent. Screen: one direct attempt each,
   idle minutes). Briefs now forbid WSL and long or heavy computations, and at most 5 agents run at once.
 - **2026-12-30, resume, don't restart.** Stopped attempts are resumed from their transcripts (SendMessage), which keeps
   their partial work; srin-1 had already found its certificate when it was stopped.
+- **2026-12-30, the brief's prior-art check missed a 2019 paper.** The srin brief said "no paper since 2010 addresses the
+  question"; Amano–Tate 2019 had answered it, under the name "XOR lemma for PTF length". The novelty search found it
+  through Semantic Scholar's list of papers CITING a source the brief named (Sezener–Oztop 2015). Fix: before any
+  attempt, a FORWARD-CITATION search on the problem's source and on every paper the frontier names, plus a search under
+  the generalized names of the object (here: XOR of ANDs, THR of parities), not only the problem's own name.
