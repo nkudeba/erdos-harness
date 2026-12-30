@@ -49,3 +49,7 @@
   picked #1060, #1056, #951, #677; 12 direct attempts running in scratchpad\open\<n>-<k>\ (briefs list known claims, ask for
   progress beyond them). Next: no-note hostile referee per answer that claims something new; a topic-word novelty check on any
   sound claim against TRIAGE.md's sources plus erdosproblemaday.com/erdosproblems.ai; Atlas; commit.
+- ~04:00 UTC 12-30: round 2 done and written up (RESULT.md): 11/12 sound; main results of #1056, #677, #951 already
+  public; #1060's general barrier and a(11) <= 5.03e41 beyond the record. Round 3 (frontier ratchet) running: 6 attempts
+  on #1060 and #1056 in scratchpad\open3\<n>-<lens>\, briefs = round-2 brief + refereed results + novelty report + a lens
+  (1 avoid the crowd, 2 import a tool, 3 build the missing ingredient). Next: referee per problem, novelty check, Atlas.

@@ -165,6 +165,15 @@ reads whatever is cached and derives its own penalties from it.
   VERIFIED) and erdosproblems.ai (a status per problem). A triage of 30 unclaimed open problems on 2026-12-30 found every one
   crowded with GitHub, Zenodo and arXiv work, much of it listed only there. `evidence.py` does not search them yet; a triage
   must read their per-problem pages (`/problem/<n>`, `/problems/<n>`).
+- **Read every source a triage lists, and give the attempts the frontier itself, not a summary** (round 2, 2026-12-30;
+  `experiments/proof-ideas-2026-12-29/RESULT.md`). 11 of 12 direct attempts were sound, yet three of four problems' main
+  results were already public:
+  - #1056: in a repository the triage had listed under another description and never opened (Puniru01, 12 Dec);
+  - #677: in a hexagonmath paper that a domain-restricted web search did not find (Kapre, 2612.05245). Search that site
+    itself;
+  - #951: in a refereed 2024 paper from before the model's cutoff (Ruzsa, arXiv:2311.11127), which no attempt recalled.
+  - Independent attempts converge on the crowd's first idea, so run the novelty check after each round and hand its report
+    to the next round as the known frontier.
 
 ## Honesty rules that outrank convenience
 
