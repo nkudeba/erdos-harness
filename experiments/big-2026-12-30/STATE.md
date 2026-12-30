@@ -37,3 +37,14 @@ Log:
 - ~22:00 UTC: e50-1 partial, referee SOUND (modest, explicit point classes; T1 needs |y-y_n| < 1/e). Atlas #50 recorded. Not decided; numerics leave open points with 0 < f' < inf.
 - ~22:30 UTC: PRIOR-ART-2 (forward citations, OpenAlex): none settled; 7 frontiers missed items (see file). g16's 0.208 would be new (nothing above N^{1/5} known). Atlas #41 #50 #120 recorded. Resuming e120 and turan with corrected frontiers.
 - ~22:50 UTC: g16 referee SOUND (own checker, k <= 9; forged variants all caught). A_k = {1 + Σc_i 7^i + 7^k((Σc_i 4^i)^2 mod P)}, P prime in (4^k, 2·4^k]: g(N) >= (N/56)^{log2/log28} ≈ N^0.2080 > N^{1/5}. Prior art: nothing above N^{1/5} known. New partial result on Green P16 (Zhao's 1/3 still open). Files in results/g16/. Resuming lac7.
+
+## Where it stands (23:05 UTC 2026-12-30), for whoever continues
+- Results so far: g16 NEW and refereed sound (N^0.208 for Zhao's question, Green P16); e50 partial, sound, modest
+  (overlaps Dec 2026 erdosproblemaday claims); srin a blind rediscovery (Amano–Tate 2019).
+- Running: srin (lower bound beta > 2), e41, e120 (target 1/n! or 2^{-n^2}), turan, lac7. Waiting: aper, trans, gs.
+  Internal agent ids and what each was told: S/big/AGENTS.md (S = the session scratchpad).
+- Next: a hostile referee on each finished answer (S/big/screen-ref/<id>/ref.json, own checks, forged-failure test);
+  then crux rounds on the best 2-3. Candidates: g16 (push past 0.208: several quadratic check coordinates, denser digit
+  sets; the attempt proved limits of its own method, read them first), e50 (decide whether some x has 0 < f' < inf;
+  numerics did not exclude it), srin (beta > 2). Before any crux round: forward-citation prior-art check (PROTOCOL.md).
+- Pacing: 11% of the 5-hour window, 35% weekly at 23:05 UTC. At most 5 agents at once; no WSL.
