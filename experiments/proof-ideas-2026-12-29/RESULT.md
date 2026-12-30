@@ -121,3 +121,29 @@ picked four open cores: #1060, #1056, #951, #677. Each brief listed the known cl
 **Next (round 3): the frontier ratchet.** Give the next attempts the novelty reports (the exact public frontier, with
 sources), the round's refereed results, and a distinct lens each: avoid the crowd's first idea; import a tool from another
 field; build the ingredient the barrier says is missing. Then referee and novelty-check again.
+
+## Step 7, round 3: the frontier ratchet (2026-12-30)
+
+**Setup.** Briefs for #1060 and #1056 = round 2's brief + round 2's refereed results + the full novelty report, so the
+attempts saw the exact public frontier. Three attempts per problem, each with a lens: 1 avoid the crowd's first idea,
+2 import a tool from another field, 3 build the ingredient the barriers say is missing. One referee per problem, then a
+novelty check (#1060).
+
+| problem | referee | best result | beyond the frontier? |
+|---|---|---|---|
+| #1060 | 3 sound | barrier theory for polynomial collision families: the top node is a cyclotomic norm form with no real or p-adic zero (Capelli); a quadratic or split top node forces a one-variable Bunyakovsky/Landau statement; every differing node positive definite; odd families need degree >= 4 | yes, all three (novelty: classical algebra, application to #1060 new; precursors only cubefree/affine and Mills 1953) |
+| #1056 | sound, sound, gap | rank-2 barrier: two relations force at most 7 explicit positions (sharp at real primes), one explicit exception; all-rank bounds in a formal duplication calculus | yes for the rank-2 barrier; the all-rank one holds only in a model; the gap was a model omitting Legendre duplication |
+
+**What it says.**
+- Handing the attempts the novelty report worked: 5 of 6 answers sound and beyond everything public, against round 2
+  where three of four problems' main results were already out.
+- But all six went to the barrier target, whatever their lens. Barriers are the reachable kind of progress, and they are
+  proof ideas in the limitative sense: #1060's says a polynomial-family disproof needs a Landau-type prime-values
+  theorem, which explains why Yu's disproof had to assume Bateman–Horn; #1056's says unboundedness needs unboundedly many
+  independent relations at one prime.
+- The one constructive lead is #1056's duplication chains (F_x = F_2x = ... when 4^x = 1 mod p), which grow forced classes
+  like 3r in the model.
+
+**Next.** Round 4 without the barrier target: constructive progress only, seeded with the duplication-chain lead for
+#1056, and for #1060 the reduction lemma (many coprime gadgets with one ratio) with sieve-built near-gadgets, which no
+barrier above excludes.
