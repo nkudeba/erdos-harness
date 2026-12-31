@@ -86,3 +86,17 @@ Log:
 - ~08:30 UTC 12-31: cgs-2 claims limsup G(d)/d <= 0.71328 (Fourier granularity => |P(z)| <= 2^{d−1} on the unit disk => local exponential type of P(s/d) at most τ0 = 0.85571; a positive-weight quadrature identity with H2 solves the type-τ problem); asymptotic, d0 not explicit; numerically about 0.70 with an optimized majorant. gs referee resumed on it.
 - ~08:50 UTC 12-31: cg16x-1 unsure: nothing beats 0.2627; four barriers (unrefereed): no birational curve map into a 3-dim group, the swap pairs form a 3-dim component defined over F_p (~p^3 solutions) unless twisted, the component satisfies no 3-, 4- or 5-term linear relation (Behrend fails), and any check appended to the base-14 scheme caps at log2/log(28/3) ≈ 0.310. turan resumed to finish n = 11.
 - ~09:05 UTC 12-31: cgs-1 unsure: no explicit γ0 > 1/2; exact searches over symmetric and block-symmetric functions stay below log Σ/log deg = 0.44; proved (A) degree <= n−1 cells keep at most n−1 of Var(S), (T) a cyclic-tournament rule on 3 sparse letters doubles degree and keeps 3p(1−p) > 2p; reduces explicit γ0 to a sparse-cell gadget nobody has. srin resumed for s_4 <= 76 / s_5 <= 227.
+
+## Where it stands (09:10 UTC 2026-12-31), for whoever continues
+- Refereed and NOT found in the literature (checked: NOVELTY-2/3/4 plus evidence.py registry searches):
+  - gs: G(d) <= ((√17−1)/4)d + 0.63 + 2.5/d ≈ 0.7808d (Theorem C; first bound below d); H1, H2, H_k proved.
+  - trans: s >= Ω(n^{1/5}) and deg >= Ω(n^{1/3}) for transitive f (Chaubal–Gál had n^{1/6}); routine, maybe folklore.
+  - ctrans: equivariant Huang s(f)^2 >= wdeg(f_σ) and s >= √n for cyclic f with f(0) != f(1) (prime-power case known); packing n/(k^2 − c0^2) (n/k^2 known); conjecture <=> s^3 >= n for all transitive f.
+  - srin: s_3 = 26 exactly, s_4 <= 77 (β <= 77^{1/4}), s_n > 4.91·2^n (Amano–Tate full text unread).
+  - turan: Turán for n <= 10, s >= min(n−1, 9) for all n.
+  - e41, e50: modest partial results (Atlas). e120: barrier (referee running).
+- Blind rediscoveries: srin's 26 < 27 (Amano–Tate 2019); Zhao N^{1/4} (agent Lean proof, 19 Dec); our Zhao N^0.208 is beaten by the external N^0.263 claim.
+- Unrefereed: gs multivariate limsup G(d)/d <= 0.71328 (referee a6bde25fd8713cf2d running); cg16-1/cg16x-1 barriers for Zhao 1/3; aper reduction; lac7 classes.
+- Running: cg16x-2 (Zhao upper bound), e120 referee, gs referee on 0.71328, turan (n = 11), srin (β below 77^{1/4}). Agent ids: S/big/AGENTS.md.
+- Pacing at 09:10: 14% of the 5-hour window, 47% weekly (resets 5 Jan 13:00 UTC). At most 5 agents; no WSL.
+- Next: when results land, referee, novelty (web + evidence.py), save under results/, STATE, commit. Then a short write-up of the run for the user (what is new, what was rediscovered, the protocol lessons).
