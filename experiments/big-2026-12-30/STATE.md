@@ -59,3 +59,4 @@ Log:
   I re-derived deg·FC(f,x) >= n myself (a maxonomial M meets a sensitive block at every x: fix the variables outside M, the top coefficient survives; transitivity averages over images of M), so deg^3 = Ω(n) with Kulkarni–Tal. Sound; routine, possibly folklore.
   The cached PDF from the search was deleted. gs resumed (last queued attempt).
 - ~01:15 UTC 12-31: crux round for trans prepared (crux/targets-trans.json; briefs S/big/crux/ctrans-1..3: fixed-point route, spectral/degree, certificate packing). Launch as slots free (5 running: e120, turan, aper, gs, srin-referee).
+- ~01:40 UTC 12-31: turan-1 partial (computer-assisted): Turán holds for 2 <= n <= 10 (s >= n-1), and s >= 9 for all n >= 10; beats explicit bounds for 11 <= n <= 22. NOT refereed yet (next free slot). ctrans-1 (crux, fixed-point route) launched.
