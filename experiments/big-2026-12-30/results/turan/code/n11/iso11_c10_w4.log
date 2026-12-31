@@ -1,0 +1,31 @@
+n=11 c=10 (s<=9): class counts by level [1, 1, 2, 5, 11, 26, 67, 172, 467, 1305] (4s)
+ m=6: base zeros 112, isolated-free candidates 1, propagated 251 (4s)
+ m=6: open candidates 0
+ m=7: base zeros 278, isolated-free candidates 7, propagated 497 (4s)
+   K degs=[4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 128) infos 21912 t=4s
+   K degs=[3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 116) infos 21912 t=4s
+   K degs=[2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]: ok (trail 39) infos 21912 t=4s
+ m=7: open candidates 1
+ m=8: base zeros 713, isolated-free candidates 39, propagated 1011 (4s)
+   K degs=[6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 189) infos 21914 t=4s
+   K degs=[4, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 308) infos 21914 t=4s
+   K degs=[3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 119) infos 21914 t=4s
+   K degs=[4, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 414) infos 21914 t=4s
+   K degs=[3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 58) infos 21914 t=4s
+   K degs=[3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 206) infos 21914 t=4s
+   K degs=[3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 81) infos 21914 t=4s
+   K degs=[3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 439) infos 21914 t=4s
+   K degs=[4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 214) infos 21914 t=4s
+   K degs=[3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 109) infos 21914 t=4s
+   K degs=[2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1]: conflict (trail 159) infos 21914 t=4s
+   K degs=[3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 142) infos 21914 t=4s
+   K degs=[4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 469) infos 21914 t=4s
+   K degs=[2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1]: conflict (trail 1287) infos 21914 t=4s
+   K degs=[3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1]: ok (trail 237) infos 21914 t=4s
+   K degs=[3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 82) infos 21914 t=4s
+   K degs=[2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1]: ok (trail 73) infos 21914 t=4s
+ m=8: open candidates 2
+ m=9: base zeros 1855, isolated-free candidates 202, propagated 118410 (387s)
+   K degs=[4, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1]: conflict (trail 4904) infos 119678 t=390s
+ m=9: open candidates 0
+RESULT H(n=11, c=10): not established (391s)

@@ -1,0 +1,7 @@
+V(T=1; N=9, S=9): classes 274668, blocks 273684, isolated-free 262322, bounds 9/4/3 (24s)
+  m=5: 1 candidates refuted (nodes 0, 24s)
+  m=6: 7 candidates refuted (nodes 0, 24s)
+  m=7: 33 candidates refuted (nodes 20, 85s)
+  m=8: 124 candidates refuted (nodes 67, 136s)
+  m=9: 369 candidates refuted (nodes 114, 207s)
+RESULT V(T=1; N=9, S=9) EMPTY (207s, nodes 114) mem (1547, 1537)

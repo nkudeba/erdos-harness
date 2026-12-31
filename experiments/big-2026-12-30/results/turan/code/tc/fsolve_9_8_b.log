@@ -1,0 +1,6 @@
+n=9 S=8: blocks 273264; scenarios to decide: [('c', 1, 'pos', 9), ('c', 1, 'pos', 10), ('c', 1, 'pos', 11), ('c', 1, 'pos', 12)] (21s) mem (1561, 903)
+  ('c', 1, 'pos', 9): refuted; 364 candidates {'forced': 208, 'refuted': 156} (nodes 78, 80s) mem 1561MB
+  ('c', 1, 'pos', 10): refuted; 795 candidates {'forced': 795} (nodes 78, 34s) mem 1561MB
+  ('c', 1, 'pos', 11): refuted; 547 candidates {'forced': 547} (nodes 78, 33s) mem 1561MB
+  ('c', 1, 'pos', 12): refuted; 39 candidates {'forced': 39} (nodes 78, 32s) mem 1561MB
+done (201s)

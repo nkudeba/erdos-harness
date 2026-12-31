@@ -1,0 +1,52 @@
+n=9 S=8: blocks 273264; scenarios to decide: [('a', 1, 4), ('a', 1, 5), ('a', 1, 6), ('a', 1, 7), ('a', 1, 8), ('a', 2, 4), ('a', 2, 5), ('a', 2, 6), ('a', 2, 7), ('a', 2, 8), ('a', 3, 3), ('a', 3, 4), ('a', 3, 5), ('a', 3, 6), ('a', 3, 7), ('a', 3, 8), ('a', 4, 3), ('a', 4, 4), ('a', 4, 5), ('a', 4, 6), ('a', 4, 7), ('a', 4, 8), ('a', 5, 2), ('a', 5, 3), ('a', 5, 4), ('a', 5, 5), ('a', 5, 6), ('a', 6, 2), ('a', 6, 3), ('a', 7, 1), ('c', 0, 'neg', 6), ('c', 0, 'neg', 7), ('c', 0, 'neg', 8), ('c', 0, 'pos', 6), ('c', 0, 'pos', 7), ('c', 0, 'pos', 8), ('c', 0, 'pos', 9), ('c', 0, 'pos', 10), ('c', 0, 'pos', 11), ('c', 0, 'pos', 12), ('c', 1, 'neg', 6), ('c', 1, 'neg', 7), ('c', 1, 'neg', 8), ('c', 1, 'pos', 6), ('c', 1, 'pos', 7), ('c', 1, 'pos', 8), ('c', 1, 'pos', 9), ('c', 1, 'pos', 10), ('c', 1, 'pos', 11), ('c', 1, 'pos', 12)] (21s) mem (1560, 901)
+  ('a', 1, 4): refuted; 1 candidates {'refuted': 1} (nodes 0, 0s) mem 1560MB
+  ('a', 1, 5): refuted; 3 candidates {'refuted': 1, 'forced': 2} (nodes 0, 0s) mem 1560MB
+  ('a', 1, 6): refuted; 15 candidates {'refuted': 14, 'forced': 1} (nodes 5, 1s) mem 1560MB
+  ('a', 1, 7): refuted; 50 candidates {'refuted': 40, 'forced': 10} (nodes 22, 3s) mem 1560MB
+  ('a', 1, 8): refuted; 124 candidates {'forced': 52, 'refuted': 72} (nodes 34, 2s) mem 1560MB
+  ('a', 2, 4): refuted; 1 candidates {'forced': 1} (nodes 34, 0s) mem 1560MB
+  ('a', 2, 5): refuted; 6 candidates {'refuted': 4, 'forced': 2} (nodes 34, 0s) mem 1560MB
+  ('a', 2, 6): refuted; 20 candidates {'refuted': 9, 'forced': 11} (nodes 38, 21s) mem 1560MB
+  ('a', 2, 7): refuted; 41 candidates {'forced': 20, 'refuted': 21} (nodes 41, 0s) mem 1560MB
+  ('a', 2, 8): refuted; 73 candidates {'refuted': 14, 'forced': 59} (nodes 44, 0s) mem 1560MB
+  ('a', 3, 3): refuted; 1 candidates {'forced': 1} (nodes 44, 0s) mem 1560MB
+  ('a', 3, 4): refuted; 3 candidates {'forced': 2, 'refuted': 1} (nodes 44, 0s) mem 1560MB
+  ('a', 3, 5): refuted; 9 candidates {'refuted': 4, 'forced': 5} (nodes 45, 0s) mem 1560MB
+  ('a', 3, 6): refuted; 15 candidates {'forced': 5, 'refuted': 10} (nodes 53, 11s) mem 1560MB
+  ('a', 3, 7): refuted; 20 candidates {'refuted': 15, 'forced': 5} (nodes 61, 1s) mem 1560MB
+  ('a', 3, 8): refuted; 22 candidates {'refuted': 14, 'forced': 8} (nodes 69, 1s) mem 1560MB
+  ('a', 4, 3): refuted; 1 candidates {'forced': 1} (nodes 69, 0s) mem 1560MB
+  ('a', 4, 4): refuted; 4 candidates {'refuted': 1, 'forced': 3} (nodes 69, 0s) mem 1560MB
+  ('a', 4, 5): refuted; 5 candidates {'forced': 3, 'refuted': 2} (nodes 70, 0s) mem 1560MB
+  ('a', 4, 6): refuted; 5 candidates {'forced': 2, 'refuted': 3} (nodes 73, 1s) mem 1560MB
+  ('a', 4, 7): refuted; 4 candidates {'forced': 1, 'refuted': 3} (nodes 75, 0s) mem 1560MB
+  ('a', 4, 8): refuted; 2 candidates {'refuted': 2} (nodes 94, 12s) mem 1560MB
+  ('a', 5, 2): refuted; 1 candidates {'forced': 1} (nodes 94, 0s) mem 1560MB
+  ('a', 5, 3): refuted; 2 candidates {'forced': 2} (nodes 94, 0s) mem 1560MB
+  ('a', 5, 4): refuted; 2 candidates {'forced': 1, 'refuted': 1} (nodes 95, 0s) mem 1560MB
+  ('a', 5, 5): refuted; 1 candidates {'refuted': 1} (nodes 96, 0s) mem 1560MB
+  ('a', 5, 6): refuted; 1 candidates {'refuted': 1} (nodes 119, 41s) mem 1560MB
+  ('a', 6, 2): refuted; 1 candidates {'forced': 1} (nodes 119, 0s) mem 1560MB
+  ('a', 6, 3): refuted; 1 candidates {'refuted': 1} (nodes 120, 0s) mem 1560MB
+  ('a', 7, 1): refuted; 1 candidates {'forced': 1} (nodes 120, 0s) mem 1560MB
+  ('c', 0, 'neg', 6): refuted; 7 candidates {'refuted': 5, 'forced': 2} (nodes 122, 3s) mem 1560MB
+  ('c', 0, 'neg', 7): refuted; 33 candidates {'refuted': 20, 'forced': 13} (nodes 126, 9s) mem 1560MB
+  ('c', 0, 'neg', 8): refuted; 122 candidates {'forced': 109, 'refuted': 13} (nodes 128, 29s) mem 1560MB
+  ('c', 0, 'pos', 6): refuted; 7 candidates {'refuted': 2, 'forced': 5} (nodes 129, 2s) mem 1560MB
+  ('c', 0, 'pos', 7): refuted; 33 candidates {'refuted': 6, 'forced': 27} (nodes 132, 2s) mem 1560MB
+  ('c', 0, 'pos', 8): refuted; 123 candidates {'forced': 84, 'refuted': 39} (nodes 148, 13s) mem 1560MB
+  ('c', 0, 'pos', 9): refuted; 364 candidates {'forced': 208, 'refuted': 156} (nodes 226, 74s) mem 1560MB
+  ('c', 0, 'pos', 10): refuted; 795 candidates {'forced': 795} (nodes 226, 29s) mem 1560MB
+  ('c', 0, 'pos', 11): refuted; 558 candidates {'forced': 558} (nodes 226, 28s) mem 1560MB
+  ('c', 0, 'pos', 12): refuted; 45 candidates {'forced': 45} (nodes 226, 26s) mem 1560MB
+  ('c', 1, 'neg', 6): refuted; 7 candidates {'refuted': 5, 'forced': 2} (nodes 228, 3s) mem 1560MB
+  ('c', 1, 'neg', 7): refuted; 33 candidates {'refuted': 22, 'forced': 11} (nodes 234, 10s) mem 1560MB
+  ('c', 1, 'neg', 8): refuted; 123 candidates {'refuted': 15, 'forced': 108} (nodes 238, 31s) mem 1560MB
+  ('c', 1, 'pos', 6): refuted; 7 candidates {'refuted': 2, 'forced': 5} (nodes 239, 2s) mem 1560MB
+  ('c', 1, 'pos', 7): refuted; 33 candidates {'refuted': 6, 'forced': 27} (nodes 242, 2s) mem 1560MB
+  ('c', 1, 'pos', 8): refuted; 123 candidates {'forced': 84, 'refuted': 39} (nodes 256, 10s) mem 1560MB
+  ('c', 1, 'pos', 9): refuted; 364 candidates {'forced': 208, 'refuted': 156} (nodes 334, 65s) mem 1560MB
+  ('c', 1, 'pos', 10): refuted; 795 candidates {'forced': 795} (nodes 334, 29s) mem 1560MB
+  ('c', 1, 'pos', 11): refuted; 547 candidates {'forced': 547} (nodes 334, 28s) mem 1560MB
+  ('c', 1, 'pos', 12): refuted; 39 candidates {'forced': 39} (nodes 334, 26s) mem 1560MB
+done (539s)

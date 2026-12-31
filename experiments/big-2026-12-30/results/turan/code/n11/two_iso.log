@@ -1,0 +1,9 @@
+ m=5: permanent 260, candidates 1 (6s)
+ m=5: candidates 1, open 0 (6s)
+ m=6: permanent 630, candidates 4 (6s)
+ m=6: candidates 4, open 0 (6s)
+ m=7: permanent 1445, candidates 24 (6s)
+   K=282583212490759 degs=[2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]: ok via prop; infos 530242, t=545s
+ m=7: candidates 24, open 1 (545s)
+ timeout
+RESULT n=11 under Z2: not established (547s)

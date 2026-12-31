@@ -1,0 +1,3 @@
+n=9 s<=7: classes=274668 blocks=270640  (32.2s)
+probing: consistent=True, assigned 270640/270640, ones=0 (91.5s)
+RESULT n=9: every f with f(empty)=0 and s(f)<=7 is constant  => UNSAT

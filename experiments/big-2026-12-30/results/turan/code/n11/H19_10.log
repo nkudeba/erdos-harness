@@ -1,0 +1,1 @@
+RESULT H(n=19, c=10): HOLDS automatically (ceil(n/2) = 10 > s = 9)

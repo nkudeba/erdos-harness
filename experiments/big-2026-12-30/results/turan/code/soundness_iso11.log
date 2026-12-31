@@ -1,0 +1,3 @@
+n=11: base 4826 zeros, derived 62100, errors so far 0 (244s)
+  probe K_(1,10) = 1: ok (trail 97)
+n=11: derived values checked 62197, errors 0 (246s)

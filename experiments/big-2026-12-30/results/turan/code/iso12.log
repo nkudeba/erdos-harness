@@ -1,0 +1,11 @@
+n=12 c=9 (s<=8): class counts by level [1, 1, 2, 5, 11, 26, 68, 175, 485] (3s)
+ m=6: base zeros 113, isolated-free candidates 1, propagated 586 (8s)
+   K degs=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 138) infos 663 t=9s
+ m=6: open candidates 0
+ m=7: base zeros 286, isolated-free candidates 3, propagated 3940 (31s)
+   K degs=[3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 196) infos 4118 t=33s
+ m=7: open candidates 0
+ m=8: base zeros 756, isolated-free candidates 18, propagated 19004 (127s)
+   K degs=[2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]: conflict (trail 893) infos 19145 t=128s
+ m=8: open candidates 0
+RESULT H(n=12, c=9): HOLDS (129s)

@@ -1,0 +1,42 @@
+region problem k=11 S=9 r=2: 274668 classes, 12346 with extra pendant-join weights (12s) mem (1164, 738)
+  blocks 272539 (30s) mem (1415, 884)
+  scenario T=2 m=5: 1 candidates: refuted (nodes 0, 1s) mem 1415MB
+  scenario T=2 m=6: 7 candidates: refuted (nodes 0, 1s) mem 1415MB
+  scenario T=2 m=7: 33 candidates: refuted (nodes 1, 2s) mem 1415MB
+  scenario T=2 m=8: 124 candidates: refuted (nodes 3, 8s) mem 1415MB
+  scenario T=2 m=9: 369 candidates: refuted (nodes 4, 31s) mem 1415MB
+  scenario T=3 m=4: 1 candidates: refuted (nodes 4, 0s) mem 1415MB
+  scenario T=3 m=5: 3 candidates: refuted (nodes 4, 0s) mem 1415MB
+  scenario T=3 m=6: 15 candidates: refuted (nodes 4, 0s) mem 1415MB
+  scenario T=3 m=7: 50 candidates: refuted (nodes 6, 1s) mem 1415MB
+  scenario T=3 m=8: 124 candidates: refuted (nodes 11, 10s) mem 1415MB
+  scenario T=3 m=9: 271 candidates: refuted (nodes 13, 4s) mem 1415MB
+  scenario T=4 m=4: 1 candidates: refuted (nodes 13, 0s) mem 1415MB
+  scenario T=4 m=5: 6 candidates: refuted (nodes 13, 0s) mem 1415MB
+  scenario T=4 m=6: 20 candidates: refuted (nodes 13, 0s) mem 1415MB
+  scenario T=4 m=7: 41 candidates: refuted (nodes 17, 14s) mem 1415MB
+  scenario T=4 m=8: 73 candidates: refuted (nodes 21, 1s) mem 1415MB
+  scenario T=4 m=9: 110 candidates: refuted (nodes 31, 10s) mem 1415MB
+  scenario T=5 m=3: 1 candidates: refuted (nodes 31, 0s) mem 1415MB
+  scenario T=5 m=4: 3 candidates: refuted (nodes 31, 0s) mem 1415MB
+  scenario T=5 m=5: 9 candidates: refuted (nodes 31, 0s) mem 1415MB
+  scenario T=5 m=6: 15 candidates: refuted (nodes 33, 3s) mem 1415MB
+  scenario T=5 m=7: 20 candidates: refuted (nodes 38, 1s) mem 1415MB
+  scenario T=5 m=8: 22 candidates: refuted (nodes 46, 15s) mem 1415MB
+  scenario T=5 m=9: 20 candidates: refuted (nodes 54, 24s) mem 1415MB
+  scenario T=6 m=3: 1 candidates: refuted (nodes 54, 0s) mem 1415MB
+  scenario T=6 m=4: 4 candidates: refuted (nodes 54, 0s) mem 1415MB
+  scenario T=6 m=5: 5 candidates: refuted (nodes 55, 0s) mem 1415MB
+  scenario T=6 m=6: 5 candidates: refuted (nodes 59, 15s) mem 1415MB
+  scenario T=6 m=7: 4 candidates: refuted (nodes 60, 4s) mem 1415MB
+  scenario T=6 m=8: 2 candidates: refuted (nodes 63, 7s) mem 1415MB
+  scenario T=6 m=9: 1 candidates: refuted (nodes 66, 9s) mem 1415MB
+  scenario T=7 m=2: 1 candidates: refuted (nodes 66, 0s) mem 1415MB
+  scenario T=7 m=3: 2 candidates: refuted (nodes 66, 0s) mem 1415MB
+  scenario T=7 m=4: 2 candidates: refuted (nodes 67, 0s) mem 1415MB
+  scenario T=7 m=5: 1 candidates: refuted (nodes 67, 0s) mem 1415MB
+  scenario T=7 m=6: 1 candidates: refuted (nodes 74, 52s) mem 1415MB
+  scenario T=8 m=2: 1 candidates: refuted (nodes 74, 0s) mem 1415MB
+  scenario T=8 m=3: 1 candidates: refuted (nodes 74, 0s) mem 1415MB
+  scenario T=9 m=1: 1 candidates: refuted (nodes 74, 0s) mem 1415MB
+RESULT region k=11 S=9 T in [2, 3, 4, 5, 6, 7, 8, 9]: ALL REFUTED (242s) mem (1415, 889)

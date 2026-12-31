@@ -1,0 +1,9 @@
+loaded 192466 infos, 381 decisions (1s)
+(a) recomputed 1500 random cached infos: 0 mismatches (5s)
+(b) identity w(g,h)|Aut h| = w(h,g)|Aut g| on 4057758 cached pairs: 0 failures (11s)
+(c) all 381 probes re-refuted; permanent facts 11279; classes with <= n-2 edges: 705, forced 0: 703, unresolved: 2 (17s)
+    case [(8, 0), (8, 1)]: conflict (trail 27)
+    case [(8, 1), (8, 0)]: conflict (trail 68637)
+    case [(8, 1), (8, 1)]: conflict (trail 77467)
+new infos computed during replay: 213
+VERDICT n=10: every property with f(empty)=0 and s(f) <= n-2 is constant (Lemma R)  (22s)

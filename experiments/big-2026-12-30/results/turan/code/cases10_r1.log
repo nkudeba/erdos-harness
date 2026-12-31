@@ -1,0 +1,5 @@
+replayed 381 decisions, permanent 11279; unresolved low classes [270566475, 68990043212] (2s)
+case {270566475: 0, 68990043212: 1}: conflict (trail 27, new infos 0, t=2s)
+case {270566475: 1, 68990043212: 0}: conflict (trail 68212, new infos 19822, t=55s)
+case {270566475: 1, 68990043212: 1}: conflict (trail 77467, new infos 500, t=60s)
+ALL CASES REFUTED

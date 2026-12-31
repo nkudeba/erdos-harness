@@ -1,0 +1,4 @@
+n=5: all solutions with f(empty)=0, s<=n-1: ['B(s=4)', 'C(s=4)', 'A(s=4)', '0']; sensitivities of A,B,C: 4,4,4 (0.0s)
+n=6: all solutions with f(empty)=0, s<=n-1: ['B(s=5)', 'C(s=5)', 'A(s=5)', '0']; sensitivities of A,B,C: 5,5,5 (0.0s)
+n=7: all solutions with f(empty)=0, s<=n-1: ['B(s=6)', 'C(s=6)', 'A(s=6)', '0']; sensitivities of A,B,C: 6,6,6 (0.4s)
+n=8: all solutions with f(empty)=0, s<=n-1: ['B(s=7)', 'C(s=7)', 'A(s=7)', '0']; sensitivities of A,B,C: 7,7,7 (11.6s)

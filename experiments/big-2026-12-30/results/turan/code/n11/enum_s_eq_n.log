@@ -1,0 +1,3 @@
+n=5 s<=5: free blocks after probing 23; 231 non-constant solutions; max #isolated vertices of a positive graph: {1: 74, 2: 77, 0: 80} (0.0s)
+n=6 s<=6: free blocks after probing 133; 143 non-constant solutions; max #isolated vertices of a positive graph: {2: 43, 3: 17, 1: 23, 0: 60} (1.2s)
+n=7 s<=7: free blocks after probing 955; 3 non-constant solutions; max #isolated vertices of a positive graph: {0: 3} (77.4s)

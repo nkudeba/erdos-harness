@@ -1,0 +1,2 @@
+  ('a', 1, 7) cand 270566476: restrict to n'=9 (Y on 1 vertices incl. 1 isolated, e(Y)=0): timeout (68s) mem 1559MB
+  ('a', 1, 7) cand 270566476: restrict to n'=8 (Y on 2 vertices incl. 0 isolated, e(Y)=1): timeout (60s) mem 1559MB

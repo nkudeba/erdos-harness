@@ -1,0 +1,9 @@
+n=11 s=9: levels [1, 1, 2, 5, 11, 26, 67, 172, 467, 1305], cache 21912 (4s)
+ m=6: candidates 1, open 0 (4s)
+   K=282583212490759 degs=[2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]: conflict via lookahead (tree 1); infos 21973, t=4s
+ m=7: candidates 7, open 0 (4s)
+   K=35323993128967 degs=[3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1]: conflict via lookahead (tree 1); infos 21975, t=5s
+   K=1130332313092332 degs=[2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1]: conflict via lookahead (tree 1); infos 21989, t=5s
+ m=8: candidates 39, open 0 (5s)
+ m=9: candidates 202, open 0 (104s)
+RESULT n=11 isolated-free scenarios: ALL IMPOSSIBLE (new infos 24808, 104s)

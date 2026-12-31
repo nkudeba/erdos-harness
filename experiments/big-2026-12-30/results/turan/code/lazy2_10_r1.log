@@ -1,0 +1,911 @@
+n=10 W=11: loaded 0 infos, 0 decisions (0s)
+classes with <= n-2 edges: 705 [1, 1, 2, 5, 11, 26, 66, 165, 428]
+replayed; permanent 21 (1s)
+budget 3000 level 3 K=7: refuted K=1 -> 0 (trail 384) | new infos 305, cache 326, permanent 48, t=2s
+budget 3000 level 4 K=30: refuted K=1 -> 0 (trail 316) | new infos 84, cache 410, permanent 53, t=2s
+budget 3000 level 4 K=2167296: refuted K=1 -> 0 (trail 12) | new infos 0, cache 410, permanent 58, t=2s
+budget 3000 level 5 K=31: refuted K=1 -> 0 (trail 342) | new infos 91, cache 501, permanent 74, t=3s
+budget 3000 level 5 K=236: refuted K=1 -> 0 (trail 531) | new infos 164, cache 665, permanent 80, t=3s
+budget 3000 level 5 K=1099: refuted K=1 -> 0 (trail 186) | new infos 11, cache 676, permanent 85, t=3s
+budget 3000 level 5 K=33876: refuted K=1 -> 0 (trail 27) | new infos 0, cache 676, permanent 87, t=3s
+budget 3000 level 5 K=69265014784: stuck (trail 7) | new infos 12, cache 688, permanent 87, t=3s
+budget 3000 level 6 K=63: stuck (trail 6) | new infos 32, cache 720, permanent 87, t=4s
+budget 3000 level 6 K=222: stuck (trail 6) | new infos 40, cache 760, permanent 87, t=4s
+budget 3000 level 6 K=235: refuted K=1 -> 0 (trail 102) | new infos 18, cache 778, permanent 91, t=4s
+budget 3000 level 6 K=237: refuted K=1 -> 0 (trail 431) | new infos 59, cache 837, permanent 99, t=4s
+budget 3000 level 6 K=2409: refuted K=1 -> 0 (trail 16) | new infos 0, cache 837, permanent 100, t=4s
+budget 3000 level 6 K=3440: stuck (trail 3) | new infos 38, cache 875, permanent 100, t=4s
+budget 3000 level 6 K=3873: stuck (trail 17) | new infos 28, cache 903, permanent 100, t=4s
+budget 3000 level 6 K=33867: stuck (trail 5) | new infos 76, cache 979, permanent 100, t=4s
+budget 3000 level 6 K=33877: refuted K=1 -> 0 (trail 78) | new infos 0, cache 979, permanent 104, t=4s
+budget 3000 level 6 K=33878: refuted K=1 -> 0 (trail 15) | new infos 0, cache 979, permanent 106, t=4s
+budget 3000 level 6 K=33908: refuted K=1 -> 0 (trail 140) | new infos 22, cache 1001, permanent 118, t=5s
+budget 3000 level 6 K=33942: refuted K=1 -> 0 (trail 117) | new infos 0, cache 1001, permanent 120, t=5s
+budget 3000 level 6 K=34224: refuted K=1 -> 0 (trail 20) | new infos 0, cache 1001, permanent 122, t=5s
+budget 3000 level 6 K=35184: refuted K=1 -> 0 (trail 41) | new infos 0, cache 1001, permanent 123, t=5s
+budget 3000 level 6 K=2131020: refuted K=1 -> 0 (trail 782) | new infos 257, cache 1258, permanent 130, t=5s
+budget 3000 level 6 K=2131028: refuted K=1 -> 0 (trail 62) | new infos 0, cache 1258, permanent 131, t=5s
+budget 3000 level 6 K=34603038: refuted K=1 -> 0 (trail 19) | new infos 0, cache 1258, permanent 133, t=5s
+budget 3000 level 6 K=270600480: refuted K=1 -> 0 (trail 102) | new infos 9, cache 1267, permanent 136, t=5s
+budget 3000 level 6 K=270602753: refuted K=1 -> 0 (trail 31) | new infos 1, cache 1268, permanent 137, t=5s
+budget 3000 level 6 K=2182086663: refuted K=1 -> 0 (trail 224) | new infos 62, cache 1330, permanent 140, t=5s
+budget 3000 level 6 K=68990079488: refuted K=1 -> 0 (trail 136) | new infos 22, cache 1352, permanent 145, t=6s
+budget 3000 level 6 K=69265014785: refuted K=1 -> 0 (trail 99) | new infos 14, cache 1366, permanent 150, t=6s
+budget 3000 level 7 K=127: stuck (trail 6) | new infos 0, cache 1366, permanent 150, t=6s
+budget 3000 level 7 K=223: stuck (trail 8) | new infos 13, cache 1379, permanent 150, t=6s
+budget 3000 level 7 K=239: stuck (trail 10) | new infos 6, cache 1385, permanent 150, t=6s
+budget 3000 level 7 K=254: stuck (trail 16) | new infos 9, cache 1394, permanent 150, t=6s
+budget 3000 level 7 K=1119: refuted K=1 -> 0 (trail 55) | new infos 0, cache 1394, permanent 151, t=6s
+budget 3000 level 7 K=1143: refuted K=1 -> 0 (trail 31) | new infos 0, cache 1394, permanent 152, t=6s
+budget 3000 level 7 K=1183: refuted K=1 -> 0 (trail 95) | new infos 0, cache 1394, permanent 153, t=6s
+budget 3000 level 7 K=1214: refuted K=1 -> 0 (trail 76) | new infos 1, cache 1395, permanent 154, t=6s
+budget 3000 level 7 K=1246: stuck (trail 9) | new infos 11, cache 1406, permanent 154, t=6s
+budget 3000 level 7 K=1259: refuted K=1 -> 0 (trail 87) | new infos 0, cache 1406, permanent 161, t=6s
+budget 3000 level 7 K=1459: stuck (trail 9) | new infos 0, cache 1406, permanent 161, t=6s
+budget 3000 level 7 K=1703: refuted K=1 -> 0 (trail 96) | new infos 2, cache 1408, permanent 162, t=6s
+budget 3000 level 7 K=3306: stuck (trail 1) | new infos 2, cache 1410, permanent 162, t=6s
+budget 3000 level 7 K=3308: stuck (trail 1) | new infos 13, cache 1423, permanent 162, t=6s
+budget 3000 level 7 K=3441: stuck (trail 3) | new infos 10, cache 1433, permanent 162, t=6s
+budget 3000 level 7 K=4315: refuted K=1 -> 0 (trail 48) | new infos 0, cache 1433, permanent 163, t=6s
+budget 3000 level 7 K=5717: stuck (trail 9) | new infos 8, cache 1441, permanent 163, t=6s
+budget 3000 level 7 K=5779: stuck (trail 5) | new infos 27, cache 1468, permanent 163, t=6s
+budget 3000 level 7 K=8423: refuted K=1 -> 0 (trail 40) | new infos 0, cache 1468, permanent 164, t=6s
+budget 3000 level 7 K=16447: stuck (trail 6) | new infos 23, cache 1491, permanent 164, t=6s
+budget 3000 level 7 K=33871: stuck (trail 5) | new infos 11, cache 1502, permanent 164, t=6s
+budget 3000 level 7 K=33886: refuted K=1 -> 0 (trail 98) | new infos 2, cache 1504, permanent 168, t=6s
+budget 3000 level 7 K=33909: refuted K=1 -> 0 (trail 181) | new infos 26, cache 1530, permanent 171, t=6s
+budget 3000 level 7 K=33943: refuted K=1 -> 0 (trail 90) | new infos 0, cache 1530, permanent 175, t=6s
+budget 3000 level 7 K=33950: refuted K=1 -> 0 (trail 219) | new infos 10, cache 1540, permanent 176, t=6s
+budget 3000 level 7 K=33965: refuted K=1 -> 0 (trail 57) | new infos 0, cache 1540, permanent 177, t=6s
+budget 3000 level 7 K=33974: refuted K=1 -> 0 (trail 127) | new infos 0, cache 1540, permanent 178, t=6s
+budget 3000 level 7 K=34028: refuted K=1 -> 0 (trail 196) | new infos 0, cache 1540, permanent 179, t=6s
+budget 3000 level 7 K=34225: refuted K=1 -> 0 (trail 222) | new infos 24, cache 1564, permanent 180, t=6s
+budget 3000 level 7 K=35050: refuted K=1 -> 0 (trail 292) | new infos 6, cache 1570, permanent 181, t=6s
+budget 3000 level 7 K=35052: refuted K=1 -> 0 (trail 31) | new infos 0, cache 1570, permanent 182, t=6s
+budget 3000 level 7 K=35102: refuted K=1 -> 0 (trail 53) | new infos 0, cache 1570, permanent 183, t=6s
+budget 3000 level 7 K=35185: refuted K=1 -> 0 (trail 29) | new infos 0, cache 1570, permanent 184, t=6s
+budget 3000 level 7 K=36208: refuted K=1 -> 0 (trail 428) | new infos 101, cache 1671, permanent 186, t=7s
+budget 3000 level 7 K=37084: refuted K=1 -> 0 (trail 36) | new infos 0, cache 1671, permanent 187, t=7s
+budget 3000 level 7 K=37105: refuted K=1 -> 0 (trail 79) | new infos 0, cache 1671, permanent 188, t=7s
+budget 3000 level 7 K=37461: refuted K=1 -> 0 (trail 59) | new infos 0, cache 1671, permanent 189, t=7s
+budget 3000 level 7 K=50292: stuck (trail 5) | new infos 1, cache 1672, permanent 189, t=7s
+budget 3000 level 7 K=68968: refuted K=1 -> 0 (trail 36) | new infos 0, cache 1672, permanent 190, t=7s
+budget 3000 level 7 K=70219: refuted K=1 -> 0 (trail 174) | new infos 7, cache 1679, permanent 191, t=7s
+budget 3000 level 7 K=71244: refuted K=1 -> 0 (trail 24) | new infos 0, cache 1679, permanent 192, t=7s
+budget 3000 level 7 K=104096: stuck (trail 4) | new infos 12, cache 1691, permanent 192, t=7s
+budget 3000 level 7 K=111361: stuck (trail 8) | new infos 9, cache 1700, permanent 192, t=7s
+budget 3000 level 7 K=135385: refuted K=1 -> 0 (trail 18) | new infos 0, cache 1700, permanent 193, t=7s
+budget 3000 level 7 K=139469: refuted K=1 -> 0 (trail 126) | new infos 0, cache 1700, permanent 194, t=7s
+budget 3000 level 7 K=1048798: stuck (trail 7) | new infos 23, cache 1723, permanent 194, t=7s
+budget 3000 level 7 K=2131019: stuck (trail 48) | new infos 0, cache 1723, permanent 194, t=7s
+budget 3000 level 7 K=2131021: stuck (trail 5) | new infos 0, cache 1723, permanent 194, t=7s
+budget 3000 level 7 K=2131029: refuted K=1 -> 0 (trail 88) | new infos 1, cache 1724, permanent 195, t=7s
+budget 3000 level 7 K=2131060: stuck (trail 2) | new infos 18, cache 1742, permanent 195, t=7s
+budget 3000 level 7 K=2131093: refuted K=1 -> 0 (trail 334) | new infos 41, cache 1783, permanent 199, t=7s
+budget 3000 level 7 K=2131094: refuted K=1 -> 0 (trail 227) | new infos 4, cache 1787, permanent 200, t=7s
+budget 3000 level 7 K=2131116: refuted K=1 -> 0 (trail 44) | new infos 0, cache 1787, permanent 201, t=7s
+budget 3000 level 7 K=2131376: refuted K=1 -> 0 (trail 740) | new infos 286, cache 2073, permanent 203, t=8s
+budget 3000 level 7 K=2132134: refuted K=1 -> 0 (trail 135) | new infos 1, cache 2074, permanent 204, t=8s
+budget 3000 level 7 K=2132138: refuted K=1 -> 0 (trail 84) | new infos 0, cache 2074, permanent 205, t=8s
+budget 3000 level 7 K=2132273: refuted K=1 -> 0 (trail 66) | new infos 0, cache 2074, permanent 206, t=8s
+budget 3000 level 7 K=2132336: refuted K=1 -> 0 (trail 74) | new infos 0, cache 2074, permanent 207, t=8s
+budget 3000 level 7 K=2136736: refuted K=1 -> 0 (trail 122) | new infos 7, cache 2081, permanent 212, t=8s
+budget 3000 level 7 K=2166560: refuted K=1 -> 0 (trail 44) | new infos 0, cache 2081, permanent 213, t=8s
+budget 3000 level 7 K=2167065: refuted K=1 -> 0 (trail 69) | new infos 0, cache 2081, permanent 214, t=8s
+budget 3000 level 7 K=2167303: refuted K=1 -> 0 (trail 46) | new infos 0, cache 2081, permanent 215, t=8s
+budget 3000 level 7 K=2167307: refuted K=1 -> 0 (trail 43) | new infos 0, cache 2081, permanent 216, t=8s
+budget 3000 level 7 K=2167309: refuted K=1 -> 0 (trail 100) | new infos 0, cache 2081, permanent 217, t=8s
+budget 3000 level 7 K=2167378: refuted K=1 -> 0 (trail 43) | new infos 0, cache 2081, permanent 218, t=8s
+budget 3000 level 7 K=2175745: refuted K=1 -> 0 (trail 38) | new infos 0, cache 2081, permanent 219, t=8s
+budget 3000 level 7 K=2179102: refuted K=1 -> 0 (trail 67) | new infos 0, cache 2081, permanent 220, t=8s
+budget 3000 level 7 K=2179115: refuted K=1 -> 0 (trail 35) | new infos 0, cache 2081, permanent 221, t=8s
+budget 3000 level 7 K=2179117: refuted K=1 -> 0 (trail 78) | new infos 0, cache 2081, permanent 222, t=8s
+budget 3000 level 7 K=2244637: refuted K=1 -> 0 (trail 33) | new infos 0, cache 2081, permanent 223, t=8s
+budget 3000 level 7 K=4264522: refuted K=1 -> 0 (trail 23) | new infos 0, cache 2081, permanent 224, t=8s
+budget 3000 level 7 K=5243114: refuted K=1 -> 0 (trail 33) | new infos 0, cache 2081, permanent 225, t=8s
+budget 3000 level 7 K=34603039: refuted K=1 -> 0 (trail 28) | new infos 0, cache 2081, permanent 226, t=8s
+budget 3000 level 7 K=134221168: refuted K=1 -> 0 (trail 372) | new infos 62, cache 2143, permanent 231, t=8s
+budget 3000 level 7 K=134221601: stuck (trail 13) | new infos 1, cache 2144, permanent 231, t=8s
+budget 3000 level 7 K=270566476: stuck (trail 14) | new infos 0, cache 2144, permanent 231, t=8s
+budget 3000 level 7 K=270566484: stuck (trail 4) | new infos 477, cache 2621, permanent 231, t=9s
+budget 3000 level 7 K=270566548: stuck (trail 2) | new infos 10, cache 2631, permanent 231, t=10s
+budget 3000 level 7 K=270566564: refuted K=1 -> 0 (trail 254) | new infos 4, cache 2635, permanent 232, t=10s
+budget 3000 level 7 K=270567586: refuted K=1 -> 0 (trail 60) | new infos 0, cache 2635, permanent 233, t=10s
+budget 3000 level 7 K=270567728: refuted K=1 -> 0 (trail 229) | new infos 3, cache 2638, permanent 234, t=10s
+budget 3000 level 7 K=270581812: refuted K=1 -> 0 (trail 296) | new infos 40, cache 2678, permanent 237, t=10s
+budget 3000 level 7 K=270600481: refuted K=1 -> 0 (trail 125) | new infos 6, cache 2684, permanent 238, t=10s
+budget 3000 level 7 K=270600992: refuted K=1 -> 0 (trail 103) | new infos 1, cache 2685, permanent 241, t=10s
+budget 3000 level 7 K=270602755: refuted K=1 -> 0 (trail 42) | new infos 0, cache 2685, permanent 242, t=10s
+budget 3000 level 7 K=270602757: refuted K=1 -> 0 (trail 71) | new infos 0, cache 2685, permanent 243, t=10s
+budget 3000 level 7 K=270602764: refuted K=1 -> 0 (trail 40) | new infos 0, cache 2685, permanent 244, t=10s
+budget 3000 level 7 K=270811143: refuted K=1 -> 0 (trail 134) | new infos 3, cache 2688, permanent 245, t=10s
+budget 3000 level 7 K=271581616: refuted K=1 -> 0 (trail 23) | new infos 0, cache 2688, permanent 246, t=10s
+budget 3000 level 7 K=272699914: refuted K=1 -> 0 (trail 201) | new infos 0, cache 2688, permanent 247, t=10s
+budget 3000 level 7 K=272769248: refuted K=1 -> 0 (trail 84) | new infos 0, cache 2688, permanent 248, t=10s
+budget 3000 level 7 K=272777242: refuted K=1 -> 0 (trail 51) | new infos 0, cache 2688, permanent 249, t=10s
+budget 3000 level 7 K=272908295: refuted K=1 -> 0 (trail 105) | new infos 2, cache 2690, permanent 250, t=10s
+budget 3000 level 7 K=303038494: refuted K=1 -> 0 (trail 30) | new infos 0, cache 2690, permanent 251, t=10s
+budget 3000 level 7 K=545538059: refuted K=1 -> 0 (trail 120) | new infos 1, cache 2691, permanent 252, t=10s
+budget 3000 level 7 K=8724152556: refuted K=1 -> 0 (trail 193) | new infos 25, cache 2716, permanent 254, t=10s
+budget 3000 level 7 K=68990043296: stuck (trail 8) | new infos 2, cache 2718, permanent 254, t=10s
+budget 3000 level 7 K=68990044320: refuted K=1 -> 0 (trail 151) | new infos 17, cache 2735, permanent 255, t=10s
+budget 3000 level 7 K=68990077088: refuted K=1 -> 0 (trail 236) | new infos 53, cache 2788, permanent 262, t=10s
+budget 3000 level 7 K=68990079489: refuted K=1 -> 0 (trail 147) | new infos 1, cache 2789, permanent 264, t=10s
+budget 3000 level 7 K=68992176641: refuted K=1 -> 0 (trail 290) | new infos 74, cache 2863, permanent 266, t=10s
+budget 3000 level 7 K=69022515252: refuted K=1 -> 0 (trail 234) | new infos 39, cache 2902, permanent 268, t=10s
+budget 3000 level 7 K=70901563399: refuted K=1 -> 0 (trail 64) | new infos 1, cache 2903, permanent 271, t=10s
+budget 3000 level 7 K=1108235780126: stuck (trail 3) | new infos 34, cache 2937, permanent 271, t=11s
+budget 3000 level 8 K=255: stuck (trail 34) | new infos 0, cache 2937, permanent 271, t=11s
+budget 3000 level 8 K=507: stuck (trail 4) | new infos 4, cache 2941, permanent 271, t=11s
+budget 3000 level 8 K=1151: stuck (trail 15) | new infos 7, cache 2948, permanent 271, t=11s
+budget 3000 level 8 K=1215: stuck (trail 9) | new infos 0, cache 2948, permanent 271, t=11s
+budget 3000 level 8 K=1247: stuck (trail 12) | new infos 25, cache 2973, permanent 271, t=11s
+budget 3000 level 8 K=1263: stuck (trail 5) | new infos 0, cache 2973, permanent 271, t=11s
+budget 3000 level 8 K=1271: refuted K=1 -> 0 (trail 689) | new infos 69, cache 3042, permanent 275, t=11s
+budget 3000 level 8 K=1278: stuck (trail 10) | new infos 0, cache 3042, permanent 275, t=11s
+budget 3000 level 8 K=1467: stuck (trail 10) | new infos 0, cache 3042, permanent 275, t=11s
+budget 3000 level 8 K=1532: stuck (trail 11) | new infos 0, cache 3042, permanent 275, t=11s
+budget 3000 level 8 K=3294: stuck (trail 3) | new infos 3, cache 3045, permanent 275, t=11s
+budget 3000 level 8 K=3307: stuck (trail 1) | new infos 0, cache 3045, permanent 275, t=11s
+budget 3000 level 8 K=3309: stuck (trail 1) | new infos 6, cache 3051, permanent 275, t=11s
+budget 3000 level 8 K=3310: stuck (trail 9) | new infos 0, cache 3051, permanent 275, t=11s
+budget 3000 level 8 K=3443: stuck (trail 5) | new infos 0, cache 3051, permanent 275, t=11s
+budget 3000 level 8 K=3452: stuck (trail 4) | new infos 0, cache 3051, permanent 275, t=11s
+budget 3000 level 8 K=3687: stuck (trail 5) | new infos 0, cache 3051, permanent 275, t=11s
+budget 3000 level 8 K=3870: stuck (trail 16) | new infos 0, cache 3051, permanent 275, t=11s
+budget 3000 level 8 K=3885: stuck (trail 12) | new infos 0, cache 3051, permanent 275, t=11s
+budget 3000 level 8 K=4319: stuck (trail 12) | new infos 2, cache 3053, permanent 275, t=11s
+budget 3000 level 8 K=6735: stuck (trail 6) | new infos 3, cache 3056, permanent 275, t=11s
+budget 3000 level 8 K=16511: stuck (trail 15) | new infos 0, cache 3056, permanent 275, t=11s
+budget 3000 level 8 K=17598: stuck (trail 2) | new infos 2, cache 3058, permanent 275, t=11s
+budget 3000 level 8 K=33887: stuck (trail 9) | new infos 0, cache 3058, permanent 275, t=11s
+budget 3000 level 8 K=33911: stuck (trail 4) | new infos 8, cache 3066, permanent 275, t=11s
+budget 3000 level 8 K=33951: refuted K=1 -> 0 (trail 193) | new infos 1, cache 3067, permanent 276, t=11s
+budget 3000 level 8 K=33967: refuted K=1 -> 0 (trail 61) | new infos 0, cache 3067, permanent 277, t=11s
+budget 3000 level 8 K=33975: refuted K=1 -> 0 (trail 80) | new infos 0, cache 3067, permanent 278, t=11s
+budget 3000 level 8 K=33982: refuted K=1 -> 0 (trail 182) | new infos 5, cache 3072, permanent 279, t=11s
+budget 3000 level 8 K=34014: stuck (trail 11) | new infos 0, cache 3072, permanent 279, t=11s
+budget 3000 level 8 K=34027: stuck (trail 10) | new infos 1, cache 3073, permanent 279, t=11s
+budget 3000 level 8 K=34029: refuted K=1 -> 0 (trail 63) | new infos 0, cache 3073, permanent 280, t=11s
+budget 3000 level 8 K=34037: refuted K=1 -> 0 (trail 154) | new infos 4, cache 3077, permanent 281, t=11s
+budget 3000 level 8 K=34038: refuted K=1 -> 0 (trail 146) | new infos 1, cache 3078, permanent 282, t=11s
+budget 3000 level 8 K=34227: stuck (trail 7) | new infos 0, cache 3078, permanent 282, t=11s
+budget 3000 level 8 K=34236: stuck (trail 1) | new infos 4, cache 3082, permanent 282, t=11s
+budget 3000 level 8 K=34471: stuck (trail 1) | new infos 1, cache 3083, permanent 282, t=11s
+budget 3000 level 8 K=35038: stuck (trail 10) | new infos 0, cache 3083, permanent 282, t=11s
+budget 3000 level 8 K=35053: refuted K=1 -> 0 (trail 253) | new infos 11, cache 3094, permanent 283, t=11s
+budget 3000 level 8 K=35054: refuted K=1 -> 0 (trail 42) | new infos 0, cache 3094, permanent 284, t=11s
+budget 3000 level 8 K=35103: refuted K=1 -> 0 (trail 72) | new infos 0, cache 3094, permanent 285, t=11s
+budget 3000 level 8 K=35131: refuted K=1 -> 0 (trail 51) | new infos 0, cache 3094, permanent 286, t=11s
+budget 3000 level 8 K=35181: stuck (trail 6) | new infos 21, cache 3115, permanent 286, t=11s
+budget 3000 level 8 K=35187: refuted K=1 -> 0 (trail 62) | new infos 0, cache 3115, permanent 287, t=11s
+budget 3000 level 8 K=35196: refuted K=1 -> 0 (trail 69) | new infos 0, cache 3115, permanent 288, t=11s
+budget 3000 level 8 K=35431: refuted K=1 -> 0 (trail 77) | new infos 0, cache 3115, permanent 289, t=11s
+budget 3000 level 8 K=35614: stuck (trail 7) | new infos 0, cache 3115, permanent 289, t=11s
+budget 3000 level 8 K=35629: stuck (trail 1) | new infos 17, cache 3132, permanent 289, t=11s
+budget 3000 level 8 K=36074: stuck (trail 2) | new infos 1, cache 3133, permanent 289, t=11s
+budget 3000 level 8 K=36076: stuck (trail 2) | new infos 0, cache 3133, permanent 289, t=11s
+budget 3000 level 8 K=36209: stuck (trail 2) | new infos 0, cache 3133, permanent 289, t=11s
+budget 3000 level 8 K=36212: stuck (trail 2) | new infos 2, cache 3135, permanent 289, t=11s
+budget 3000 level 8 K=36274: stuck (trail 2) | new infos 0, cache 3135, permanent 289, t=11s
+budget 3000 level 8 K=36518: stuck (trail 2) | new infos 0, cache 3135, permanent 289, t=11s
+budget 3000 level 8 K=37083: refuted K=1 -> 0 (trail 50) | new infos 0, cache 3135, permanent 290, t=11s
+budget 3000 level 8 K=37085: refuted K=1 -> 0 (trail 41) | new infos 0, cache 3135, permanent 291, t=11s
+budget 3000 level 8 K=38485: stuck (trail 3) | new infos 0, cache 3135, permanent 291, t=11s
+budget 3000 level 8 K=38550: stuck (trail 5) | new infos 2, cache 3137, permanent 291, t=11s
+budget 3000 level 8 K=39510: stuck (trail 2) | new infos 0, cache 3137, permanent 291, t=11s
+budget 3000 level 8 K=39587: stuck (trail 2) | new infos 0, cache 3137, permanent 291, t=11s
+budget 3000 level 8 K=41191: refuted K=1 -> 0 (trail 99) | new infos 0, cache 3137, permanent 292, t=11s
+budget 3000 level 8 K=41359: refuted K=1 -> 0 (trail 45) | new infos 0, cache 3137, permanent 293, t=11s
+budget 3000 level 8 K=43783: stuck (trail 2) | new infos 0, cache 3137, permanent 293, t=11s
+budget 3000 level 8 K=49215: stuck (trail 22) | new infos 0, cache 3137, permanent 293, t=11s
+budget 3000 level 8 K=49342: refuted K=1 -> 0 (trail 39) | new infos 0, cache 3137, permanent 294, t=11s
+budget 3000 level 8 K=50293: stuck (trail 6) | new infos 0, cache 3137, permanent 294, t=11s
+budget 3000 level 8 K=67947: stuck (trail 1) | new infos 1, cache 3138, permanent 294, t=11s
+budget 3000 level 8 K=68842: stuck (trail 2) | new infos 0, cache 3138, permanent 294, t=11s
+budget 3000 level 8 K=68969: stuck (trail 2) | new infos 1, cache 3139, permanent 294, t=11s
+budget 3000 level 8 K=69867: refuted K=1 -> 0 (trail 63) | new infos 0, cache 3139, permanent 297, t=11s
+budget 3000 level 8 K=70223: refuted K=1 -> 0 (trail 279) | new infos 7, cache 3146, permanent 298, t=11s
+budget 3000 level 8 K=71243: refuted K=1 -> 0 (trail 208) | new infos 10, cache 3156, permanent 304, t=11s
+budget 3000 level 8 K=71245: stuck (trail 2) | new infos 1, cache 3157, permanent 304, t=11s
+budget 3000 level 8 K=74063: refuted K=1 -> 0 (trail 90) | new infos 0, cache 3157, permanent 306, t=11s
+budget 3000 level 8 K=101736: stuck (trail 8) | new infos 6, cache 3163, permanent 306, t=11s
+budget 3000 level 8 K=101744: stuck (trail 1) | new infos 0, cache 3163, permanent 306, t=11s
+budget 3000 level 8 K=102177: stuck (trail 13) | new infos 0, cache 3163, permanent 306, t=11s
+budget 3000 level 8 K=104012: stuck (trail 1) | new infos 0, cache 3163, permanent 306, t=11s
+budget 3000 level 8 K=104020: stuck (trail 8) | new infos 4, cache 3167, permanent 306, t=11s
+budget 3000 level 8 K=104082: stuck (trail 13) | new infos 0, cache 3167, permanent 306, t=11s
+budget 3000 level 8 K=104097: stuck (trail 3) | new infos 0, cache 3167, permanent 306, t=11s
+budget 3000 level 8 K=134362: stuck (trail 12) | new infos 0, cache 3167, permanent 306, t=11s
+budget 3000 level 8 K=134377: refuted K=1 -> 0 (trail 260) | new infos 1, cache 3168, permanent 307, t=11s
+budget 3000 level 8 K=134733: refuted K=1 -> 0 (trail 20) | new infos 0, cache 3168, permanent 308, t=11s
+budget 3000 level 8 K=134739: refuted K=1 -> 0 (trail 265) | new infos 1, cache 3169, permanent 309, t=11s
+budget 3000 level 8 K=169617: stuck (trail 4) | new infos 0, cache 3169, permanent 309, t=11s
+budget 3000 level 8 K=170577: stuck (trail 3) | new infos 1, cache 3170, permanent 309, t=11s
+budget 3000 level 8 K=265446: stuck (trail 7) | new infos 0, cache 3170, permanent 309, t=11s
+budget 3000 level 8 K=265558: refuted K=1 -> 0 (trail 127) | new infos 0, cache 3170, permanent 311, t=11s
+budget 3000 level 8 K=265991: refuted K=1 -> 0 (trail 173) | new infos 1, cache 3171, permanent 312, t=11s
+budget 3000 level 8 K=279719: refuted K=1 -> 0 (trail 108) | new infos 8, cache 3179, permanent 314, t=11s
+budget 3000 level 8 K=540735: stuck (trail 26) | new infos 6, cache 3185, permanent 314, t=11s
+budget 3000 level 8 K=1048799: stuck (trail 8) | new infos 3, cache 3188, permanent 314, t=11s
+budget 3000 level 8 K=1048830: stuck (trail 11) | new infos 5, cache 3193, permanent 314, t=11s
+budget 3000 level 8 K=2131023: stuck (trail 81) | new infos 0, cache 3193, permanent 314, t=11s
+budget 3000 level 8 K=2131031: stuck (trail 6) | new infos 0, cache 3193, permanent 314, t=11s
+budget 3000 level 8 K=2131038: stuck (trail 6) | new infos 0, cache 3193, permanent 314, t=12s
+budget 3000 level 8 K=2131061: stuck (trail 3) | new infos 0, cache 3193, permanent 314, t=12s
+budget 3000 level 8 K=2131095: refuted K=1 -> 0 (trail 266) | new infos 10, cache 3203, permanent 315, t=12s
+budget 3000 level 8 K=2131102: stuck (trail 1) | new infos 0, cache 3203, permanent 315, t=12s
+budget 3000 level 8 K=2131111: refuted K=1 -> 0 (trail 145) | new infos 0, cache 3203, permanent 316, t=12s
+budget 3000 level 8 K=2131115: stuck (trail 5) | new infos 4, cache 3207, permanent 316, t=12s
+budget 3000 level 8 K=2131117: refuted K=1 -> 0 (trail 72) | new infos 0, cache 3207, permanent 317, t=12s
+budget 3000 level 8 K=2131125: refuted K=1 -> 0 (trail 32) | new infos 1, cache 3208, permanent 318, t=12s
+budget 3000 level 8 K=2131126: refuted K=1 -> 0 (trail 49) | new infos 0, cache 3208, permanent 319, t=12s
+budget 3000 level 8 K=2131180: stuck (trail 1) | new infos 0, cache 3208, permanent 319, t=12s
+budget 3000 level 8 K=2131188: stuck (trail 2) | new infos 5, cache 3213, permanent 319, t=12s
+budget 3000 level 8 K=2131229: refuted K=1 -> 0 (trail 130) | new infos 0, cache 3213, permanent 320, t=12s
+budget 3000 level 8 K=2131377: stuck (trail 1) | new infos 1, cache 3214, permanent 320, t=12s
+budget 3000 level 8 K=2131380: stuck (trail 1) | new infos 18, cache 3232, permanent 320, t=12s
+budget 3000 level 8 K=2132126: stuck (trail 2) | new infos 11, cache 3243, permanent 320, t=12s
+budget 3000 level 8 K=2132135: refuted K=1 -> 0 (trail 57) | new infos 0, cache 3243, permanent 321, t=12s
+budget 3000 level 8 K=2132139: refuted K=1 -> 0 (trail 245) | new infos 2, cache 3245, permanent 322, t=12s
+budget 3000 level 8 K=2132142: refuted K=1 -> 0 (trail 411) | new infos 2, cache 3247, permanent 324, t=12s
+budget 3000 level 8 K=2132202: refuted K=1 -> 0 (trail 42) | new infos 0, cache 3247, permanent 325, t=12s
+budget 3000 level 8 K=2132204: refuted K=1 -> 0 (trail 80) | new infos 0, cache 3247, permanent 327, t=12s
+budget 3000 level 8 K=2132254: refuted K=1 -> 0 (trail 53) | new infos 1, cache 3248, permanent 329, t=12s
+budget 3000 level 8 K=2132275: refuted K=1 -> 0 (trail 116) | new infos 0, cache 3248, permanent 330, t=12s
+budget 3000 level 8 K=2132284: refuted K=1 -> 0 (trail 259) | new infos 0, cache 3248, permanent 331, t=12s
+budget 3000 level 8 K=2132337: refuted K=1 -> 0 (trail 59) | new infos 0, cache 3248, permanent 332, t=12s
+budget 3000 level 8 K=2132340: refuted K=1 -> 0 (trail 38) | new infos 0, cache 3248, permanent 333, t=12s
+budget 3000 level 8 K=2132402: stuck (trail 1) | new infos 0, cache 3248, permanent 333, t=12s
+budget 3000 level 8 K=2132519: refuted K=1 -> 0 (trail 53) | new infos 0, cache 3248, permanent 335, t=12s
+budget 3000 level 8 K=2132646: refuted K=1 -> 0 (trail 40) | new infos 0, cache 3248, permanent 336, t=12s
+budget 3000 level 8 K=2132773: refuted K=1 -> 0 (trail 307) | new infos 13, cache 3261, permanent 338, t=12s
+budget 3000 level 8 K=2133360: refuted K=1 -> 0 (trail 228) | new infos 14, cache 3275, permanent 339, t=12s
+budget 3000 level 8 K=2134236: refuted K=1 -> 0 (trail 160) | new infos 4, cache 3279, permanent 340, t=12s
+budget 3000 level 8 K=2134257: refuted K=1 -> 0 (trail 100) | new infos 0, cache 3279, permanent 342, t=12s
+budget 3000 level 8 K=2134613: refuted K=1 -> 0 (trail 44) | new infos 0, cache 3279, permanent 345, t=12s
+budget 3000 level 8 K=2135700: refuted K=1 -> 0 (trail 104) | new infos 2, cache 3281, permanent 346, t=12s
+budget 3000 level 8 K=2136737: refuted K=1 -> 0 (trail 20) | new infos 0, cache 3281, permanent 347, t=12s
+budget 3000 level 8 K=2138518: refuted K=1 -> 0 (trail 70) | new infos 0, cache 3281, permanent 348, t=12s
+budget 3000 level 8 K=2146335: refuted K=1 -> 0 (trail 101) | new infos 0, cache 3281, permanent 351, t=12s
+budget 3000 level 8 K=2146359: refuted K=1 -> 0 (trail 83) | new infos 0, cache 3281, permanent 354, t=12s
+budget 3000 level 8 K=2147444: stuck (trail 9) | new infos 1, cache 3282, permanent 354, t=12s
+budget 3000 level 8 K=2164970: refuted K=1 -> 0 (trail 277) | new infos 11, cache 3293, permanent 356, t=12s
+budget 3000 level 8 K=2165035: refuted K=1 -> 0 (trail 89) | new infos 0, cache 3293, permanent 361, t=12s
+budget 3000 level 8 K=2165097: refuted K=1 -> 0 (trail 121) | new infos 13, cache 3306, permanent 362, t=12s
+budget 3000 level 8 K=2166120: refuted K=1 -> 0 (trail 119) | new infos 0, cache 3306, permanent 363, t=12s
+budget 3000 level 8 K=2166128: refuted K=1 -> 0 (trail 42) | new infos 0, cache 3306, permanent 364, t=12s
+budget 3000 level 8 K=2166561: stuck (trail 6) | new infos 5, cache 3311, permanent 364, t=12s
+budget 3000 level 8 K=2167002: refuted K=1 -> 0 (trail 57) | new infos 0, cache 3311, permanent 365, t=12s
+budget 3000 level 8 K=2167017: refuted K=1 -> 0 (trail 65) | new infos 0, cache 3311, permanent 367, t=12s
+budget 3000 level 8 K=2167020: refuted K=1 -> 0 (trail 149) | new infos 0, cache 3311, permanent 369, t=12s
+budget 3000 level 8 K=2167311: refuted K=1 -> 0 (trail 49) | new infos 0, cache 3311, permanent 370, t=12s
+budget 3000 level 8 K=2167326: stuck (trail 2) | new infos 0, cache 3311, permanent 370, t=12s
+budget 3000 level 8 K=2167373: refuted K=1 -> 0 (trail 61) | new infos 0, cache 3311, permanent 372, t=12s
+budget 3000 level 8 K=2167379: refuted K=1 -> 0 (trail 61) | new infos 1, cache 3312, permanent 373, t=12s
+budget 3000 level 8 K=2167382: refuted K=1 -> 0 (trail 120) | new infos 1, cache 3313, permanent 375, t=12s
+budget 3000 level 8 K=2168396: refuted K=1 -> 0 (trail 56) | new infos 0, cache 3313, permanent 376, t=12s
+budget 3000 level 8 K=2168404: refuted K=1 -> 0 (trail 334) | new infos 33, cache 3346, permanent 379, t=12s
+budget 3000 level 8 K=2168417: refuted K=1 -> 0 (trail 54) | new infos 0, cache 3346, permanent 380, t=12s
+budget 3000 level 8 K=2168481: refuted K=1 -> 0 (trail 53) | new infos 0, cache 3346, permanent 381, t=12s
+budget 3000 level 8 K=2171110: refuted K=1 -> 0 (trail 150) | new infos 13, cache 3359, permanent 383, t=12s
+budget 3000 level 8 K=2171222: refuted K=1 -> 0 (trail 111) | new infos 0, cache 3359, permanent 384, t=12s
+budget 3000 level 8 K=2171237: refuted K=1 -> 0 (trail 57) | new infos 0, cache 3359, permanent 385, t=12s
+budget 3000 level 8 K=2171655: refuted K=1 -> 0 (trail 42) | new infos 1, cache 3360, permanent 388, t=12s
+budget 3000 level 8 K=2179103: refuted K=1 -> 0 (trail 69) | new infos 0, cache 3360, permanent 391, t=12s
+budget 3000 level 8 K=2179119: refuted K=1 -> 0 (trail 33) | new infos 0, cache 3360, permanent 393, t=12s
+budget 3000 level 8 K=2179134: refuted K=1 -> 0 (trail 32) | new infos 0, cache 3360, permanent 394, t=12s
+budget 3000 level 8 K=2180212: stuck (trail 5) | new infos 4, cache 3364, permanent 394, t=12s
+budget 3000 level 8 K=2199328: stuck (trail 4) | new infos 3, cache 3367, permanent 394, t=12s
+budget 3000 level 8 K=2201248: refuted K=1 -> 0 (trail 112) | new infos 7, cache 3374, permanent 396, t=12s
+budget 3000 level 8 K=2231536: refuted K=1 -> 0 (trail 181) | new infos 15, cache 3389, permanent 397, t=12s
+budget 3000 level 8 K=2231892: refuted K=1 -> 0 (trail 34) | new infos 0, cache 3389, permanent 399, t=12s
+budget 3000 level 8 K=2231954: refuted K=1 -> 0 (trail 32) | new infos 0, cache 3389, permanent 400, t=12s
+budget 3000 level 8 K=2231969: refuted K=1 -> 0 (trail 52) | new infos 0, cache 3389, permanent 401, t=12s
+budget 3000 level 8 K=2232537: refuted K=1 -> 0 (trail 69) | new infos 0, cache 3389, permanent 404, t=12s
+budget 3000 level 8 K=2234001: refuted K=1 -> 0 (trail 31) | new infos 0, cache 3389, permanent 405, t=12s
+budget 3000 level 8 K=2234961: refuted K=1 -> 0 (trail 53) | new infos 0, cache 3389, permanent 407, t=12s
+budget 3000 level 8 K=2236621: refuted K=1 -> 0 (trail 130) | new infos 0, cache 3389, permanent 412, t=12s
+budget 3000 level 8 K=2238085: refuted K=1 -> 0 (trail 32) | new infos 0, cache 3389, permanent 413, t=12s
+budget 3000 level 8 K=2239107: refuted K=1 -> 0 (trail 48) | new infos 0, cache 3389, permanent 414, t=12s
+budget 3000 level 8 K=2367879: refuted K=1 -> 0 (trail 63) | new infos 0, cache 3389, permanent 416, t=12s
+budget 3000 level 8 K=2375847: refuted K=1 -> 0 (trail 20) | new infos 0, cache 3389, permanent 419, t=12s
+budget 3000 level 8 K=3145950: stuck (trail 7) | new infos 0, cache 3389, permanent 419, t=12s
+budget 3000 level 8 K=3145963: refuted K=1 -> 0 (trail 61) | new infos 0, cache 3389, permanent 421, t=12s
+budget 3000 level 8 K=3145965: refuted K=1 -> 0 (trail 28) | new infos 0, cache 3389, permanent 427, t=12s
+budget 3000 level 8 K=3145974: refuted K=1 -> 0 (trail 28) | new infos 0, cache 3389, permanent 431, t=12s
+budget 3000 level 8 K=3146163: stuck (trail 6) | new infos 26, cache 3415, permanent 431, t=12s
+budget 3000 level 8 K=3146407: refuted K=1 -> 0 (trail 46) | new infos 0, cache 3415, permanent 432, t=12s
+budget 3000 level 8 K=3179952: stuck (trail 5) | new infos 4, cache 3419, permanent 432, t=12s
+budget 3000 level 8 K=4265546: refuted K=1 -> 0 (trail 276) | new infos 29, cache 3448, permanent 436, t=12s
+budget 3000 level 8 K=4335171: refuted K=1 -> 0 (trail 98) | new infos 15, cache 3463, permanent 437, t=12s
+budget 3000 level 8 K=4363856: refuted K=1 -> 0 (trail 49) | new infos 0, cache 3463, permanent 439, t=12s
+budget 3000 level 8 K=4375664: refuted K=1 -> 0 (trail 30) | new infos 0, cache 3463, permanent 441, t=12s
+budget 3000 level 8 K=5277473: stuck (trail 11) | new infos 0, cache 3463, permanent 441, t=12s
+budget 3000 level 8 K=6402816: stuck (trail 6) | new infos 0, cache 3463, permanent 441, t=12s
+budget 3000 level 8 K=6466304: stuck (trail 31) | new infos 33, cache 3496, permanent 441, t=13s
+budget 3000 level 8 K=7375648: stuck (trail 8) | new infos 12, cache 3508, permanent 441, t=13s
+budget 3000 level 8 K=8522968: stuck (trail 7) | new infos 2, cache 3510, permanent 441, t=13s
+budget 3000 level 8 K=8523345: refuted K=1 -> 0 (trail 198) | new infos 11, cache 3521, permanent 446, t=13s
+budget 3000 level 8 K=8654028: refuted K=1 -> 0 (trail 240) | new infos 19, cache 3540, permanent 448, t=13s
+budget 3000 level 8 K=8654049: refuted K=1 -> 0 (trail 50) | new infos 0, cache 3540, permanent 449, t=13s
+budget 3000 level 8 K=8654161: refuted K=1 -> 0 (trail 32) | new infos 0, cache 3540, permanent 461, t=13s
+budget 3000 level 8 K=8668245: refuted K=1 -> 0 (trail 96) | new infos 3, cache 3543, permanent 463, t=13s
+budget 3000 level 8 K=8668301: refuted K=1 -> 0 (trail 245) | new infos 8, cache 3551, permanent 466, t=13s
+budget 3000 level 8 K=9437403: refuted K=1 -> 0 (trail 28) | new infos 0, cache 3551, permanent 470, t=13s
+budget 3000 level 8 K=17826023: refuted K=1 -> 0 (trail 27) | new infos 0, cache 3551, permanent 479, t=13s
+budget 3000 level 8 K=34603071: stuck (trail 21) | new infos 31, cache 3582, permanent 479, t=13s
+budget 3000 level 8 K=134221034: stuck (trail 2) | new infos 14, cache 3596, permanent 479, t=13s
+budget 3000 level 8 K=134221036: stuck (trail 2) | new infos 14, cache 3610, permanent 479, t=13s
+budget 3000 level 8 K=134221169: stuck (trail 2) | new infos 30, cache 3640, permanent 479, t=13s
+budget 3000 level 8 K=134223445: stuck (trail 5) | new infos 6, cache 3646, permanent 479, t=13s
+budget 3000 level 8 K=134223507: stuck (trail 12) | new infos 6, cache 3652, permanent 479, t=13s
+budget 3000 level 8 K=270566475: stuck (trail 20) | new infos 20, cache 3672, permanent 479, t=13s
+budget 3000 level 8 K=270566477: stuck (trail 96) | new infos 1, cache 3673, permanent 479, t=13s
+budget 3000 level 8 K=270566485: stuck (trail 11) | new infos 0, cache 3673, permanent 479, t=13s
+budget 3000 level 8 K=270566486: stuck (trail 13) | new infos 0, cache 3673, permanent 479, t=13s
+budget 3000 level 8 K=270566516: stuck (trail 11) | new infos 0, cache 3673, permanent 479, t=13s
+budget 3000 level 8 K=270566549: stuck (trail 3) | new infos 19, cache 3692, permanent 479, t=13s
+budget 3000 level 8 K=270566550: stuck (trail 6) | new infos 0, cache 3692, permanent 479, t=13s
+budget 3000 level 8 K=270566563: stuck (trail 5) | new infos 0, cache 3692, permanent 479, t=13s
+budget 3000 level 8 K=270566565: refuted K=1 -> 0 (trail 212) | new infos 12, cache 3704, permanent 480, t=13s
+budget 3000 level 8 K=270566572: abort (trail 3001) | new infos 1034, cache 4738, permanent 480, t=16s
+budget 3000 level 8 K=270566580: stuck (trail 5) | new infos 0, cache 4738, permanent 480, t=16s
+budget 3000 level 8 K=270566832: stuck (trail 5) | new infos 19, cache 4757, permanent 480, t=16s
+budget 3000 level 8 K=270566919: stuck (trail 13) | new infos 0, cache 4757, permanent 480, t=16s
+budget 3000 level 8 K=270567574: stuck (trail 5) | new infos 0, cache 4757, permanent 480, t=16s
+budget 3000 level 8 K=270567587: refuted K=1 -> 0 (trail 40) | new infos 2, cache 4759, permanent 481, t=16s
+budget 3000 level 8 K=270567590: refuted K=1 -> 0 (trail 474) | new infos 40, cache 4799, permanent 483, t=16s
+budget 3000 level 8 K=270567594: abort (trail 3001) | new infos 0, cache 4799, permanent 483, t=16s
+budget 3000 level 8 K=270567596: refuted K=1 -> 0 (trail 826) | new infos 94, cache 4893, permanent 485, t=17s
+budget 3000 level 8 K=270567706: refuted K=1 -> 0 (trail 61) | new infos 0, cache 4893, permanent 486, t=17s
+budget 3000 level 8 K=270567708: refuted K=1 -> 0 (trail 40) | new infos 0, cache 4893, permanent 487, t=17s
+budget 3000 level 8 K=270567729: refuted K=1 -> 0 (trail 262) | new infos 7, cache 4900, permanent 489, t=17s
+budget 3000 level 8 K=270567732: refuted K=1 -> 0 (trail 102) | new infos 8, cache 4908, permanent 491, t=17s
+budget 3000 level 8 K=270567792: refuted K=1 -> 0 (trail 50) | new infos 0, cache 4908, permanent 492, t=17s
+budget 3000 level 8 K=270567856: refuted K=1 -> 0 (trail 74) | new infos 2, cache 4910, permanent 493, t=17s
+budget 3000 level 8 K=270567943: refuted K=1 -> 0 (trail 102) | new infos 0, cache 4910, permanent 495, t=17s
+budget 3000 level 8 K=270568225: stuck (trail 7) | new infos 3, cache 4913, permanent 495, t=17s
+budget 3000 level 8 K=270570005: refuted K=1 -> 0 (trail 264) | new infos 21, cache 4934, permanent 498, t=17s
+budget 3000 level 8 K=270570132: refuted K=1 -> 0 (trail 303) | new infos 20, cache 4954, permanent 499, t=17s
+budget 3000 level 8 K=270572192: stuck (trail 8) | new infos 10, cache 4964, permanent 499, t=17s
+budget 3000 level 8 K=270581790: refuted K=1 -> 0 (trail 302) | new infos 10, cache 4974, permanent 501, t=17s
+budget 3000 level 8 K=270581813: refuted K=1 -> 0 (trail 218) | new infos 16, cache 4990, permanent 504, t=17s
+budget 3000 level 8 K=270600362: refuted K=1 -> 0 (trail 59) | new infos 2, cache 4992, permanent 507, t=17s
+budget 3000 level 8 K=270600474: refuted K=1 -> 0 (trail 54) | new infos 0, cache 4992, permanent 508, t=17s
+budget 3000 level 8 K=270600483: stuck (trail 7) | new infos 6, cache 4998, permanent 508, t=17s
+budget 3000 level 8 K=270600489: refuted K=1 -> 0 (trail 62) | new infos 0, cache 4998, permanent 509, t=17s
+budget 3000 level 8 K=270600492: refuted K=1 -> 0 (trail 234) | new infos 0, cache 4998, permanent 510, t=17s
+budget 3000 level 8 K=270600552: refuted K=1 -> 0 (trail 608) | new infos 17, cache 5015, permanent 512, t=17s
+budget 3000 level 8 K=270600560: refuted K=1 -> 0 (trail 109) | new infos 0, cache 5015, permanent 516, t=17s
+budget 3000 level 8 K=270600711: refuted K=1 -> 0 (trail 144) | new infos 1, cache 5016, permanent 518, t=17s
+budget 3000 level 8 K=270600742: refuted K=1 -> 0 (trail 420) | new infos 10, cache 5026, permanent 522, t=17s
+budget 3000 level 8 K=270600993: stuck (trail 4) | new infos 4, cache 5030, permanent 522, t=17s
+budget 3000 level 8 K=270602016: refuted K=1 -> 0 (trail 149) | new infos 3, cache 5033, permanent 523, t=17s
+budget 3000 level 8 K=270602472: refuted K=1 -> 0 (trail 83) | new infos 0, cache 5033, permanent 527, t=17s
+budget 3000 level 8 K=270602480: refuted K=1 -> 0 (trail 79) | new infos 0, cache 5033, permanent 539, t=17s
+budget 3000 level 8 K=270602759: refuted K=1 -> 0 (trail 27) | new infos 0, cache 5033, permanent 540, t=17s
+budget 3000 level 8 K=270602763: refuted K=1 -> 0 (trail 35) | new infos 0, cache 5033, permanent 541, t=17s
+budget 3000 level 8 K=270602765: refuted K=1 -> 0 (trail 32) | new infos 0, cache 5033, permanent 543, t=17s
+budget 3000 level 8 K=270602774: refuted K=1 -> 0 (trail 42) | new infos 0, cache 5033, permanent 544, t=17s
+budget 3000 level 8 K=270602828: refuted K=1 -> 0 (trail 364) | new infos 3, cache 5036, permanent 545, t=17s
+budget 3000 level 8 K=270602834: refuted K=1 -> 0 (trail 45) | new infos 0, cache 5036, permanent 546, t=17s
+budget 3000 level 8 K=270602836: refuted K=1 -> 0 (trail 57) | new infos 0, cache 5036, permanent 549, t=17s
+budget 3000 level 8 K=270602898: refuted K=1 -> 0 (trail 32) | new infos 0, cache 5036, permanent 553, t=17s
+budget 3000 level 8 K=270602913: refuted K=1 -> 0 (trail 62) | new infos 0, cache 5036, permanent 554, t=17s
+budget 3000 level 8 K=270603936: refuted K=1 -> 0 (trail 62) | new infos 0, cache 5036, permanent 563, t=17s
+budget 3000 level 8 K=270611201: refuted K=1 -> 0 (trail 123) | new infos 3, cache 5039, permanent 564, t=17s
+budget 3000 level 8 K=270614558: refuted K=1 -> 0 (trail 125) | new infos 0, cache 5039, permanent 569, t=17s
+budget 3000 level 8 K=270614571: refuted K=1 -> 0 (trail 27) | new infos 0, cache 5039, permanent 571, t=17s
+budget 3000 level 8 K=270614573: refuted K=1 -> 0 (trail 92) | new infos 0, cache 5039, permanent 573, t=17s
+budget 3000 level 8 K=270614582: refuted K=1 -> 0 (trail 176) | new infos 7, cache 5046, permanent 578, t=17s
+budget 3000 level 8 K=270672084: refuted K=1 -> 0 (trail 282) | new infos 9, cache 5055, permanent 581, t=17s
+budget 3000 level 8 K=270672273: refuted K=1 -> 0 (trail 105) | new infos 0, cache 5055, permanent 636, t=17s
+budget 3000 level 8 K=270680093: refuted K=1 -> 0 (trail 58) | new infos 0, cache 5055, permanent 645, t=17s
+budget 3000 level 8 K=270754308: stuck (trail 45) | new infos 9, cache 5064, permanent 645, t=17s
+budget 3000 level 8 K=271581420: refuted K=1 -> 0 (trail 251) | new infos 0, cache 5064, permanent 653, t=17s
+budget 3000 level 8 K=271581617: refuted K=1 -> 0 (trail 187) | new infos 2, cache 5066, permanent 654, t=17s
+budget 3000 level 8 K=272699915: refuted K=1 -> 0 (trail 91) | new infos 0, cache 5066, permanent 667, t=17s
+budget 3000 level 8 K=272711723: refuted K=1 -> 0 (trail 408) | new infos 15, cache 5081, permanent 682, t=17s
+budget 3000 level 8 K=272741120: refuted K=1 -> 0 (trail 68) | new infos 0, cache 5081, permanent 707, t=17s
+budget 3000 level 8 K=272765144: refuted K=1 -> 0 (trail 297) | new infos 15, cache 5096, permanent 717, t=17s
+budget 3000 level 8 K=272769226: refuted K=1 -> 0 (trail 82) | new infos 0, cache 5096, permanent 724, t=17s
+budget 3000 level 8 K=272769249: refuted K=1 -> 0 (trail 185) | new infos 0, cache 5096, permanent 725, t=17s
+budget 3000 level 8 K=272769543: refuted K=1 -> 0 (trail 228) | new infos 12, cache 5108, permanent 735, t=17s
+budget 3000 level 8 K=272777243: refuted K=1 -> 0 (trail 69) | new infos 0, cache 5108, permanent 741, t=17s
+budget 3000 level 8 K=272777246: refuted K=1 -> 0 (trail 267) | new infos 2, cache 5110, permanent 752, t=17s
+budget 3000 level 8 K=272778352: refuted K=1 -> 0 (trail 43) | new infos 0, cache 5110, permanent 780, t=17s
+budget 3000 level 8 K=272785923: refuted K=1 -> 0 (trail 124) | new infos 5, cache 5115, permanent 781, t=17s
+budget 3000 level 8 K=272908327: refuted K=1 -> 0 (trail 81) | new infos 0, cache 5115, permanent 794, t=17s
+budget 3000 level 8 K=273678570: refuted K=1 -> 0 (trail 49) | new infos 0, cache 5115, permanent 812, t=17s
+budget 3000 level 8 K=273678572: refuted K=1 -> 0 (trail 284) | new infos 0, cache 5115, permanent 831, t=17s
+budget 3000 level 8 K=273678697: refuted K=1 -> 0 (trail 383) | new infos 6, cache 5121, permanent 846, t=17s
+budget 3000 level 8 K=273713952: refuted K=1 -> 0 (trail 69) | new infos 0, cache 5121, permanent 865, t=17s
+budget 3000 level 8 K=277872860: refuted K=1 -> 0 (trail 163) | new infos 0, cache 5121, permanent 881, t=17s
+budget 3000 level 8 K=303038495: refuted K=1 -> 0 (trail 226) | new infos 7, cache 5128, permanent 896, t=17s
+budget 3000 level 8 K=303038519: refuted K=1 -> 0 (trail 190) | new infos 9, cache 5137, permanent 904, t=17s
+budget 3000 level 8 K=402670708: stuck (trail 15) | new infos 993, cache 6130, permanent 904, t=20s
+budget 3000 level 8 K=545538123: refuted K=1 -> 0 (trail 499) | new infos 100, cache 6230, permanent 914, t=21s
+budget 3000 level 8 K=546308683: refuted K=1 -> 0 (trail 377) | new infos 8, cache 6238, permanent 935, t=21s
+budget 3000 level 8 K=1083179225: refuted K=1 -> 0 (trail 26) | new infos 0, cache 6238, permanent 956, t=21s
+budget 3000 level 8 K=8724152542: stuck (trail 9) | new infos 16, cache 6254, permanent 956, t=21s
+budget 3000 level 8 K=8724152555: refuted K=1 -> 0 (trail 1249) | new infos 298, cache 6552, permanent 968, t=22s
+budget 3000 level 8 K=8724152557: refuted K=1 -> 0 (trail 565) | new infos 51, cache 6603, permanent 997, t=22s
+budget 3000 level 8 K=34359849729: abort (trail 3001) | new infos 962, cache 7565, permanent 997, t=25s
+budget 3000 level 8 K=68990043212: stuck (trail 7) | new infos 7, cache 7572, permanent 997, t=25s
+budget 3000 level 8 K=68990043220: stuck (trail 4) | new infos 4, cache 7576, permanent 997, t=25s
+budget 3000 level 8 K=68990043284: stuck (trail 14) | new infos 9, cache 7585, permanent 997, t=25s
+budget 3000 level 8 K=68990043297: stuck (trail 58) | new infos 0, cache 7585, permanent 997, t=25s
+budget 3000 level 8 K=68990043300: stuck (trail 36) | new infos 0, cache 7585, permanent 997, t=25s
+budget 3000 level 8 K=68990044308: stuck (trail 11) | new infos 9, cache 7594, permanent 997, t=25s
+budget 3000 level 8 K=68990044321: stuck (trail 1) | new infos 14, cache 7608, permanent 997, t=25s
+budget 3000 level 8 K=68990044322: stuck (trail 16) | new infos 0, cache 7608, permanent 997, t=25s
+budget 3000 level 8 K=68990044324: refuted K=1 -> 0 (trail 266) | new infos 11, cache 7619, permanent 998, t=25s
+budget 3000 level 8 K=68990044464: refuted K=1 -> 0 (trail 598) | new infos 46, cache 7665, permanent 999, t=25s
+budget 3000 level 8 K=68990044678: stuck (trail 7) | new infos 148, cache 7813, permanent 999, t=25s
+budget 3000 level 8 K=68990058548: stuck (trail 5) | new infos 19, cache 7832, permanent 999, t=25s
+budget 3000 level 8 K=68990077089: stuck (trail 6) | new infos 15, cache 7847, permanent 999, t=25s
+budget 3000 level 8 K=68990077090: refuted K=1 -> 0 (trail 177) | new infos 1, cache 7848, permanent 1005, t=25s
+budget 3000 level 8 K=68990077217: refuted K=1 -> 0 (trail 113) | new infos 8, cache 7856, permanent 1007, t=25s
+budget 3000 level 8 K=68990077220: refuted K=1 -> 0 (trail 410) | new infos 51, cache 7907, permanent 1017, t=26s
+budget 3000 level 8 K=68990077224: refuted K=1 -> 0 (trail 98) | new infos 0, cache 7907, permanent 1022, t=26s
+budget 3000 level 8 K=68990077446: refuted K=1 -> 0 (trail 190) | new infos 0, cache 7907, permanent 1025, t=26s
+budget 3000 level 8 K=68990077728: abort (trail 3001) | new infos 612, cache 8519, permanent 1025, t=27s
+budget 3000 level 8 K=68990079491: refuted K=1 -> 0 (trail 184) | new infos 1, cache 8520, permanent 1027, t=27s
+budget 3000 level 8 K=68990079493: refuted K=1 -> 0 (trail 114) | new infos 2, cache 8522, permanent 1029, t=27s
+budget 3000 level 8 K=68990079500: refuted K=1 -> 0 (trail 135) | new infos 0, cache 8522, permanent 1031, t=27s
+budget 3000 level 8 K=68990079508: refuted K=1 -> 0 (trail 165) | new infos 0, cache 8522, permanent 1039, t=27s
+budget 3000 level 8 K=68990079648: refuted K=1 -> 0 (trail 177) | new infos 0, cache 8522, permanent 1044, t=27s
+budget 3000 level 8 K=68990091308: refuted K=1 -> 0 (trail 98) | new infos 0, cache 8522, permanent 1050, t=27s
+budget 3000 level 8 K=68990091316: refuted K=1 -> 0 (trail 210) | new infos 1, cache 8523, permanent 1056, t=27s
+budget 3000 level 8 K=68990287879: stuck (trail 15) | new infos 554, cache 9077, permanent 1056, t=29s
+budget 3000 level 8 K=68991058352: refuted K=1 -> 0 (trail 2392) | new infos 474, cache 9551, permanent 2041, t=30s
+budget 3000 level 8 K=68992188458: refuted K=1 -> 0 (trail 447) | new infos 1, cache 9552, permanent 2146, t=30s
+budget 3000 level 8 K=69022515230: refuted K=1 -> 0 (trail 1897) | new infos 188, cache 9740, permanent 2247, t=31s
+budget 3000 level 8 K=69265014791: refuted K=1 -> 0 (trail 597) | new infos 25, cache 9765, permanent 2350, t=31s
+budget 3000 level 8 K=69290950686: refuted K=1 -> 0 (trail 1042) | new infos 22, cache 9787, permanent 2458, t=31s
+budget 3000 level 8 K=1108235780127: refuted K=1 -> 0 (trail 1150) | new infos 474, cache 10261, permanent 2503, t=32s
+budget 3000 level 8 K=4432406252912: refuted K=1 -> 0 (trail 455) | new infos 7, cache 10268, permanent 2548, t=32s
+budget 3000 level 8 K=4432406253345: abort (trail 3001) | new infos 1040, cache 11308, permanent 2548, t=35s
+budget 3000 level 6 K=63: stuck (trail 22) | new infos 112, cache 11420, permanent 2548, t=35s
+budget 3000 level 6 K=222: stuck (trail 6) | new infos 193, cache 11613, permanent 2548, t=36s
+budget 3000 level 6 K=3873: abort (trail 3001) | new infos 77, cache 11690, permanent 2548, t=36s
+budget 3000 level 6 K=33867: stuck (trail 16) | new infos 273, cache 11963, permanent 2548, t=37s
+budget 3000 level 7 K=127: stuck (trail 22) | new infos 0, cache 11963, permanent 2548, t=37s
+budget 3000 level 7 K=223: stuck (trail 6) | new infos 102, cache 12065, permanent 2548, t=37s
+budget 3000 level 7 K=254: stuck (trail 12) | new infos 0, cache 12065, permanent 2548, t=37s
+budget 3000 level 7 K=1246: stuck (trail 6) | new infos 0, cache 12065, permanent 2548, t=37s
+budget 3000 level 7 K=1459: stuck (trail 6) | new infos 0, cache 12065, permanent 2548, t=37s
+budget 3000 level 7 K=3306: refuted K=1 -> 0 (trail 680) | new infos 85, cache 12150, permanent 2549, t=38s
+budget 3000 level 7 K=5717: refuted K=1 -> 0 (trail 461) | new infos 2, cache 12152, permanent 2553, t=38s
+budget 3000 level 7 K=5779: abort (trail 3001) | new infos 152, cache 12304, permanent 2553, t=38s
+budget 3000 level 7 K=16447: stuck (trail 22) | new infos 0, cache 12304, permanent 2553, t=38s
+budget 3000 level 7 K=33871: stuck (trail 16) | new infos 27, cache 12331, permanent 2553, t=38s
+budget 3000 level 7 K=50292: abort (trail 3001) | new infos 7, cache 12338, permanent 2553, t=38s
+budget 3000 level 7 K=111361: refuted K=1 -> 0 (trail 1696) | new infos 135, cache 12473, permanent 2630, t=39s
+budget 3000 level 7 K=1048798: stuck (trail 6) | new infos 34, cache 12507, permanent 2630, t=39s
+budget 3000 level 7 K=2131019: stuck (trail 410) | new infos 17, cache 12524, permanent 2630, t=39s
+budget 3000 level 7 K=2131021: stuck (trail 16) | new infos 66, cache 12590, permanent 2630, t=39s
+budget 3000 level 7 K=2131060: refuted K=1 -> 0 (trail 1226) | new infos 304, cache 12894, permanent 2633, t=40s
+budget 3000 level 7 K=134221601: abort (trail 3001) | new infos 31, cache 12925, permanent 2633, t=40s
+budget 3000 level 7 K=270566476: stuck (trail 36) | new infos 0, cache 12925, permanent 2633, t=40s
+budget 3000 level 7 K=270566484: abort (trail 3001) | new infos 399, cache 13324, permanent 2633, t=41s
+budget 3000 level 7 K=68990043296: stuck (trail 31) | new infos 5, cache 13329, permanent 2633, t=41s
+budget 3000 level 8 K=255: stuck (trail 89) | new infos 0, cache 13329, permanent 2633, t=41s
+budget 3000 level 8 K=507: stuck (trail 4) | new infos 7, cache 13336, permanent 2633, t=41s
+budget 3000 level 8 K=1151: stuck (trail 22) | new infos 0, cache 13336, permanent 2633, t=41s
+budget 3000 level 8 K=1215: stuck (trail 22) | new infos 0, cache 13336, permanent 2633, t=41s
+budget 3000 level 8 K=1247: stuck (trail 6) | new infos 2, cache 13338, permanent 2633, t=41s
+budget 3000 level 8 K=1263: refuted K=1 -> 0 (trail 265) | new infos 3, cache 13341, permanent 2673, t=41s
+budget 3000 level 8 K=1278: stuck (trail 12) | new infos 0, cache 13341, permanent 2673, t=41s
+budget 3000 level 8 K=1467: stuck (trail 12) | new infos 0, cache 13341, permanent 2673, t=41s
+budget 3000 level 8 K=1532: stuck (trail 14) | new infos 0, cache 13341, permanent 2673, t=41s
+budget 3000 level 8 K=3294: stuck (trail 3) | new infos 0, cache 13341, permanent 2673, t=41s
+budget 3000 level 8 K=3307: abort (trail 3001) | new infos 539, cache 13880, permanent 2673, t=43s
+budget 3000 level 8 K=3309: refuted K=1 -> 0 (trail 1210) | new infos 475, cache 14355, permanent 2684, t=44s
+budget 3000 level 8 K=3310: stuck (trail 7) | new infos 0, cache 14355, permanent 2684, t=44s
+budget 3000 level 8 K=3443: refuted K=1 -> 0 (trail 1355) | new infos 78, cache 14433, permanent 2822, t=44s
+budget 3000 level 8 K=3452: abort (trail 3001) | new infos 522, cache 14955, permanent 2822, t=46s
+budget 3000 level 8 K=3687: refuted K=1 -> 0 (trail 406) | new infos 4, cache 14959, permanent 2823, t=46s
+budget 3000 level 8 K=3870: stuck (trail 190) | new infos 3, cache 14962, permanent 2823, t=46s
+budget 3000 level 8 K=3885: stuck (trail 14) | new infos 0, cache 14962, permanent 2823, t=46s
+budget 3000 level 8 K=4319: stuck (trail 6) | new infos 2, cache 14964, permanent 2823, t=46s
+budget 3000 level 8 K=6735: stuck (trail 7) | new infos 6, cache 14970, permanent 2823, t=46s
+budget 3000 level 8 K=16511: stuck (trail 22) | new infos 6, cache 14976, permanent 2823, t=46s
+budget 3000 level 8 K=17598: stuck (trail 14) | new infos 488, cache 15464, permanent 2823, t=47s
+budget 3000 level 8 K=33887: stuck (trail 25) | new infos 61, cache 15525, permanent 2823, t=47s
+budget 3000 level 8 K=34014: stuck (trail 8) | new infos 2, cache 15527, permanent 2823, t=47s
+budget 3000 level 8 K=34027: stuck (trail 34) | new infos 0, cache 15527, permanent 2823, t=47s
+budget 3000 level 8 K=34227: stuck (trail 10) | new infos 96, cache 15623, permanent 2823, t=47s
+budget 3000 level 8 K=35038: stuck (trail 8) | new infos 0, cache 15623, permanent 2823, t=47s
+budget 3000 level 8 K=35181: stuck (trail 6) | new infos 0, cache 15623, permanent 2823, t=48s
+budget 3000 level 8 K=35614: stuck (trail 10) | new infos 0, cache 15623, permanent 2823, t=48s
+budget 3000 level 8 K=36074: refuted K=1 -> 0 (trail 661) | new infos 4, cache 15627, permanent 2824, t=48s
+budget 3000 level 8 K=38485: refuted K=1 -> 0 (trail 121) | new infos 0, cache 15627, permanent 2840, t=48s
+budget 3000 level 8 K=38550: abort (trail 3001) | new infos 110, cache 15737, permanent 2840, t=48s
+budget 3000 level 8 K=49215: stuck (trail 22) | new infos 0, cache 15737, permanent 2840, t=48s
+budget 3000 level 8 K=50293: abort (trail 3001) | new infos 6, cache 15743, permanent 2840, t=48s
+budget 3000 level 8 K=68842: refuted K=1 -> 0 (trail 1835) | new infos 474, cache 16217, permanent 2842, t=49s
+budget 3000 level 8 K=68969: refuted K=1 -> 0 (trail 984) | new infos 1, cache 16218, permanent 2864, t=49s
+budget 3000 level 8 K=71245: refuted K=1 -> 0 (trail 776) | new infos 1, cache 16219, permanent 2910, t=49s
+budget 3000 level 8 K=101736: refuted K=1 -> 0 (trail 1218) | new infos 246, cache 16465, permanent 3116, t=50s
+budget 3000 level 8 K=101744: refuted K=1 -> 0 (trail 1223) | new infos 25, cache 16490, permanent 3482, t=50s
+budget 3000 level 8 K=102177: stuck (trail 121) | new infos 1, cache 16491, permanent 3482, t=50s
+budget 3000 level 8 K=104012: refuted K=1 -> 0 (trail 1197) | new infos 22, cache 16513, permanent 3554, t=50s
+budget 3000 level 8 K=104020: refuted K=1 -> 0 (trail 1302) | new infos 30, cache 16543, permanent 3938, t=50s
+budget 3000 level 8 K=104082: stuck (trail 42) | new infos 4, cache 16547, permanent 3938, t=50s
+budget 3000 level 8 K=104097: refuted K=1 -> 0 (trail 619) | new infos 0, cache 16547, permanent 4124, t=50s
+budget 3000 level 8 K=134362: stuck (trail 8) | new infos 0, cache 16547, permanent 4124, t=50s
+budget 3000 level 8 K=170577: refuted K=1 -> 0 (trail 651) | new infos 18, cache 16565, permanent 4497, t=50s
+budget 3000 level 8 K=265446: refuted K=1 -> 0 (trail 2897) | new infos 556, cache 17121, permanent 4504, t=52s
+budget 3000 level 8 K=540735: abort (trail 3001) | new infos 812, cache 17933, permanent 4504, t=54s
+budget 3000 level 8 K=1048799: stuck (trail 7) | new infos 20, cache 17953, permanent 4504, t=54s
+budget 3000 level 8 K=1048830: abort (trail 3001) | new infos 717, cache 18670, permanent 4504, t=56s
+budget 3000 level 8 K=2131023: abort (trail 3001) | new infos 384, cache 19054, permanent 4504, t=57s
+budget 3000 level 8 K=2131031: abort (trail 3001) | new infos 187, cache 19241, permanent 4504, t=58s
+budget 3000 level 8 K=2131038: abort (trail 3001) | new infos 4, cache 19245, permanent 4504, t=58s
+budget 3000 level 8 K=2131061: abort (trail 3001) | new infos 556, cache 19801, permanent 4504, t=59s
+budget 3000 level 8 K=2131102: refuted K=1 -> 0 (trail 1015) | new infos 11, cache 19812, permanent 4567, t=59s
+budget 3000 level 8 K=2131115: abort (trail 3001) | new infos 23, cache 19835, permanent 4567, t=60s
+budget 3000 level 8 K=2131180: refuted K=1 -> 0 (trail 585) | new infos 2, cache 19837, permanent 4681, t=60s
+budget 3000 level 8 K=2131380: refuted K=1 -> 0 (trail 751) | new infos 6, cache 19843, permanent 4796, t=60s
+budget 3000 level 8 K=2132126: refuted K=1 -> 0 (trail 1961) | new infos 52, cache 19895, permanent 4957, t=60s
+budget 3000 level 8 K=2147444: abort (trail 3001) | new infos 850, cache 20745, permanent 4957, t=62s
+budget 3000 level 8 K=2166561: abort (trail 3001) | new infos 89, cache 20834, permanent 4957, t=62s
+budget 3000 level 8 K=2180212: abort (trail 3001) | new infos 7, cache 20841, permanent 4957, t=62s
+budget 3000 level 8 K=3145950: refuted K=1 -> 0 (trail 37) | new infos 0, cache 20841, permanent 4960, t=62s
+budget 3000 level 8 K=5277473: abort (trail 3001) | new infos 233, cache 21074, permanent 4960, t=63s
+budget 3000 level 8 K=6402816: refuted K=1 -> 0 (trail 288) | new infos 11, cache 21085, permanent 5026, t=63s
+budget 3000 level 8 K=8522968: refuted K=1 -> 0 (trail 928) | new infos 25, cache 21110, permanent 5041, t=63s
+budget 3000 level 8 K=34603071: abort (trail 3001) | new infos 455, cache 21565, permanent 5041, t=65s
+budget 3000 level 8 K=134221034: refuted K=1 -> 0 (trail 854) | new infos 1, cache 21566, permanent 5389, t=65s
+budget 3000 level 8 K=134223507: abort (trail 3001) | new infos 324, cache 21890, permanent 5389, t=66s
+budget 3000 level 8 K=270566475: stuck (trail 20) | new infos 0, cache 21890, permanent 5389, t=66s
+budget 3000 level 8 K=270566477: stuck (trail 1169) | new infos 49, cache 21939, permanent 5389, t=66s
+budget 3000 level 8 K=270566485: stuck (trail 52) | new infos 0, cache 21939, permanent 5389, t=66s
+budget 3000 level 8 K=270566486: stuck (trail 122) | new infos 0, cache 21939, permanent 5389, t=66s
+budget 3000 level 8 K=270566516: stuck (trail 137) | new infos 5, cache 21944, permanent 5389, t=66s
+budget 3000 level 8 K=270566549: refuted K=1 -> 0 (trail 2764) | new infos 698, cache 22642, permanent 5405, t=68s
+budget 3000 level 8 K=270566550: abort (trail 3001) | new infos 352, cache 22994, permanent 5405, t=69s
+budget 3000 level 8 K=270566563: abort (trail 3001) | new infos 298, cache 23292, permanent 5405, t=70s
+budget 3000 level 8 K=270566572: abort (trail 3001) | new infos 374, cache 23666, permanent 5405, t=71s
+budget 3000 level 8 K=270566580: refuted K=1 -> 0 (trail 2173) | new infos 158, cache 23824, permanent 5415, t=71s
+budget 3000 level 8 K=270566832: abort (trail 3001) | new infos 714, cache 24538, permanent 5415, t=73s
+budget 3000 level 8 K=270566919: stuck (trail 122) | new infos 0, cache 24538, permanent 5415, t=73s
+budget 3000 level 8 K=270567574: refuted K=1 -> 0 (trail 807) | new infos 8, cache 24546, permanent 5494, t=73s
+budget 3000 level 8 K=270567594: abort (trail 3001) | new infos 140, cache 24686, permanent 5494, t=73s
+budget 3000 level 8 K=270568225: refuted K=1 -> 0 (trail 57) | new infos 0, cache 24686, permanent 5587, t=73s
+budget 3000 level 8 K=270600993: refuted K=1 -> 0 (trail 396) | new infos 1, cache 24687, permanent 5737, t=73s
+budget 3000 level 8 K=270754308: abort (trail 3001) | new infos 253, cache 24940, permanent 5737, t=74s
+budget 3000 level 8 K=402670708: abort (trail 3001) | new infos 5, cache 24945, permanent 5737, t=74s
+budget 3000 level 8 K=8724152542: refuted K=1 -> 0 (trail 1957) | new infos 442, cache 25387, permanent 5771, t=76s
+budget 3000 level 8 K=34359849729: refuted K=1 -> 0 (trail 639) | new infos 1, cache 25388, permanent 5939, t=76s
+budget 3000 level 8 K=68990043212: stuck (trail 7) | new infos 0, cache 25388, permanent 5939, t=76s
+budget 3000 level 8 K=68990043220: stuck (trail 4) | new infos 0, cache 25388, permanent 5939, t=76s
+budget 3000 level 8 K=68990043284: stuck (trail 4) | new infos 9, cache 25397, permanent 5939, t=76s
+budget 3000 level 8 K=68990043297: abort (trail 3001) | new infos 497, cache 25894, permanent 5939, t=77s
+budget 3000 level 8 K=68990043300: abort (trail 3001) | new infos 180, cache 26074, permanent 5939, t=78s
+budget 3000 level 8 K=68990044308: abort (trail 3001) | new infos 950, cache 27024, permanent 5939, t=80s
+budget 3000 level 8 K=68990044321: refuted K=1 -> 0 (trail 995) | new infos 31, cache 27055, permanent 5995, t=80s
+budget 3000 level 8 K=68990044322: abort (trail 3001) | new infos 173, cache 27228, permanent 5995, t=81s
+budget 3000 level 8 K=68990044678: abort (trail 3001) | new infos 454, cache 27682, permanent 5995, t=82s
+budget 3000 level 8 K=68990058548: abort (trail 3001) | new infos 605, cache 28287, permanent 5995, t=84s
+budget 3000 level 8 K=68990077089: refuted K=1 -> 0 (trail 1083) | new infos 11, cache 28298, permanent 6115, t=84s
+budget 3000 level 8 K=68990077728: refuted K=1 -> 0 (trail 1618) | new infos 22, cache 28320, permanent 6304, t=84s
+budget 3000 level 8 K=68990287879: abort (trail 3001) | new infos 35, cache 28355, permanent 6304, t=84s
+budget 3000 level 8 K=4432406253345: stuck (trail 4) | new infos 15, cache 28370, permanent 6304, t=84s
+budget 3000 level 6 K=63: stuck (trail 648) | new infos 87, cache 28457, permanent 6304, t=85s
+budget 3000 level 6 K=3873: abort (trail 3001) | new infos 193, cache 28650, permanent 6304, t=85s
+budget 3000 level 6 K=33867: abort (trail 3001) | new infos 93, cache 28743, permanent 6304, t=85s
+budget 3000 level 7 K=127: stuck (trail 648) | new infos 0, cache 28743, permanent 6304, t=85s
+budget 3000 level 7 K=223: abort (trail 3001) | new infos 758, cache 29501, permanent 6304, t=88s
+budget 3000 level 7 K=254: abort (trail 3001) | new infos 410, cache 29911, permanent 6304, t=89s
+budget 3000 level 7 K=5779: abort (trail 3001) | new infos 6, cache 29917, permanent 6304, t=89s
+budget 3000 level 7 K=16447: stuck (trail 648) | new infos 0, cache 29917, permanent 6304, t=89s
+budget 3000 level 7 K=33871: abort (trail 3001) | new infos 3, cache 29920, permanent 6304, t=89s
+budget 3000 level 7 K=50292: abort (trail 3001) | new infos 0, cache 29920, permanent 6304, t=89s
+budget 3000 level 7 K=2131019: abort (trail 3001) | new infos 287, cache 30207, permanent 6304, t=90s
+budget 3000 level 7 K=2131021: abort (trail 3001) | new infos 0, cache 30207, permanent 6304, t=90s
+budget 3000 level 7 K=134221601: abort (trail 3001) | new infos 0, cache 30207, permanent 6304, t=90s
+budget 3000 level 7 K=270566476: stuck (trail 845) | new infos 0, cache 30207, permanent 6304, t=90s
+budget 3000 level 7 K=270566484: abort (trail 3001) | new infos 33, cache 30240, permanent 6304, t=90s
+budget 3000 level 7 K=68990043296: abort (trail 3001) | new infos 0, cache 30240, permanent 6304, t=90s
+budget 3000 level 8 K=255: stuck (trail 648) | new infos 0, cache 30240, permanent 6304, t=90s
+budget 3000 level 8 K=507: abort (trail 3001) | new infos 539, cache 30779, permanent 6304, t=92s
+budget 3000 level 8 K=1151: stuck (trail 648) | new infos 0, cache 30779, permanent 6304, t=92s
+budget 3000 level 8 K=1215: stuck (trail 648) | new infos 0, cache 30779, permanent 6304, t=92s
+budget 3000 level 8 K=1247: abort (trail 3001) | new infos 0, cache 30779, permanent 6304, t=92s
+budget 3000 level 8 K=1278: abort (trail 3001) | new infos 14, cache 30793, permanent 6304, t=92s
+budget 3000 level 8 K=1467: abort (trail 3001) | new infos 220, cache 31013, permanent 6304, t=93s
+budget 3000 level 8 K=1532: abort (trail 3001) | new infos 226, cache 31239, permanent 6304, t=93s
+budget 3000 level 8 K=3294: abort (trail 3001) | new infos 702, cache 31941, permanent 6304, t=95s
+budget 3000 level 8 K=3307: abort (trail 3001) | new infos 212, cache 32153, permanent 6304, t=96s
+budget 3000 level 8 K=3310: refuted K=1 -> 0 (trail 847) | new infos 7, cache 32160, permanent 6310, t=96s
+budget 3000 level 8 K=3452: abort (trail 3001) | new infos 51, cache 32211, permanent 6310, t=96s
+budget 3000 level 8 K=3870: abort (trail 3001) | new infos 449, cache 32660, permanent 6310, t=98s
+budget 3000 level 8 K=3885: stuck (trail 16) | new infos 0, cache 32660, permanent 6310, t=98s
+budget 3000 level 8 K=4319: abort (trail 3001) | new infos 31, cache 32691, permanent 6310, t=98s
+budget 3000 level 8 K=6735: stuck (trail 10) | new infos 0, cache 32691, permanent 6310, t=98s
+budget 3000 level 8 K=16511: stuck (trail 668) | new infos 0, cache 32691, permanent 6310, t=98s
+budget 3000 level 8 K=17598: refuted K=1 -> 0 (trail 1050) | new infos 13, cache 32704, permanent 6416, t=98s
+budget 3000 level 8 K=33887: abort (trail 3001) | new infos 86, cache 32790, permanent 6416, t=98s
+budget 3000 level 8 K=34014: refuted K=1 -> 0 (trail 1919) | new infos 379, cache 33169, permanent 6423, t=99s
+budget 3000 level 8 K=34027: abort (trail 3001) | new infos 135, cache 33304, permanent 6423, t=100s
+budget 3000 level 8 K=34227: refuted K=1 -> 0 (trail 445) | new infos 0, cache 33304, permanent 6496, t=100s
+budget 3000 level 8 K=35038: refuted K=1 -> 0 (trail 2010) | new infos 213, cache 33517, permanent 6524, t=100s
+budget 3000 level 8 K=35614: refuted K=1 -> 0 (trail 94) | new infos 0, cache 33517, permanent 6677, t=100s
+budget 3000 level 8 K=38550: abort (trail 3001) | new infos 50, cache 33567, permanent 6677, t=100s
+budget 3000 level 8 K=49215: stuck (trail 259) | new infos 23, cache 33590, permanent 6677, t=101s
+budget 3000 level 8 K=50293: abort (trail 3001) | new infos 0, cache 33590, permanent 6677, t=101s
+budget 3000 level 8 K=102177: stuck (trail 9) | new infos 0, cache 33590, permanent 6677, t=101s
+budget 3000 level 8 K=104082: abort (trail 3001) | new infos 739, cache 34329, permanent 6677, t=103s
+budget 3000 level 8 K=134362: refuted K=1 -> 0 (trail 181) | new infos 10, cache 34339, permanent 6956, t=103s
+budget 3000 level 8 K=540735: stuck (trail 435) | new infos 18, cache 34357, permanent 6956, t=103s
+budget 3000 level 8 K=1048799: abort (trail 3001) | new infos 373, cache 34730, permanent 6956, t=104s
+budget 3000 level 8 K=1048830: abort (trail 3001) | new infos 91, cache 34821, permanent 6956, t=104s
+budget 3000 level 8 K=2131023: abort (trail 3001) | new infos 115, cache 34936, permanent 6956, t=104s
+budget 3000 level 8 K=2131031: abort (trail 3001) | new infos 93, cache 35029, permanent 6956, t=105s
+budget 3000 level 8 K=2131038: abort (trail 3001) | new infos 0, cache 35029, permanent 6956, t=105s
+budget 3000 level 8 K=2131061: refuted K=1 -> 0 (trail 2512) | new infos 194, cache 35223, permanent 7012, t=105s
+budget 3000 level 8 K=2131115: abort (trail 3001) | new infos 22, cache 35245, permanent 7012, t=105s
+budget 3000 level 8 K=2147444: abort (trail 3001) | new infos 86, cache 35331, permanent 7012, t=106s
+budget 3000 level 8 K=2166561: abort (trail 3001) | new infos 1, cache 35332, permanent 7012, t=106s
+budget 3000 level 8 K=2180212: abort (trail 3001) | new infos 0, cache 35332, permanent 7012, t=106s
+budget 3000 level 8 K=5277473: abort (trail 3001) | new infos 0, cache 35332, permanent 7012, t=106s
+budget 3000 level 8 K=34603071: abort (trail 3001) | new infos 345, cache 35677, permanent 7012, t=107s
+budget 3000 level 8 K=134223507: abort (trail 3001) | new infos 0, cache 35677, permanent 7012, t=107s
+budget 3000 level 8 K=270566475: stuck (trail 20) | new infos 0, cache 35677, permanent 7012, t=107s
+budget 3000 level 8 K=270566477: abort (trail 3001) | new infos 2, cache 35679, permanent 7012, t=107s
+budget 3000 level 8 K=270566485: stuck (trail 124) | new infos 0, cache 35679, permanent 7012, t=107s
+budget 3000 level 8 K=270566486: abort (trail 3001) | new infos 36, cache 35715, permanent 7012, t=107s
+budget 3000 level 8 K=270566516: stuck (trail 4) | new infos 2, cache 35717, permanent 7012, t=107s
+budget 3000 level 8 K=270566550: abort (trail 3001) | new infos 161, cache 35878, permanent 7012, t=108s
+budget 3000 level 8 K=270566563: abort (trail 3001) | new infos 0, cache 35878, permanent 7012, t=108s
+budget 3000 level 8 K=270566572: abort (trail 3001) | new infos 51, cache 35929, permanent 7012, t=108s
+budget 3000 level 8 K=270566832: abort (trail 3001) | new infos 58, cache 35987, permanent 7012, t=108s
+budget 3000 level 8 K=270566919: abort (trail 3001) | new infos 0, cache 35987, permanent 7012, t=108s
+budget 3000 level 8 K=270567594: abort (trail 3001) | new infos 23, cache 36010, permanent 7012, t=109s
+budget 3000 level 8 K=270754308: abort (trail 3001) | new infos 530, cache 36540, permanent 7012, t=110s
+budget 3000 level 8 K=402670708: abort (trail 3001) | new infos 0, cache 36540, permanent 7012, t=110s
+budget 3000 level 8 K=68990043212: stuck (trail 7) | new infos 0, cache 36540, permanent 7012, t=110s
+budget 3000 level 8 K=68990043220: stuck (trail 4) | new infos 0, cache 36540, permanent 7012, t=110s
+budget 3000 level 8 K=68990043284: stuck (trail 4) | new infos 0, cache 36540, permanent 7012, t=110s
+budget 3000 level 8 K=68990043297: abort (trail 3001) | new infos 81, cache 36621, permanent 7012, t=110s
+budget 3000 level 8 K=68990043300: abort (trail 3001) | new infos 93, cache 36714, permanent 7012, t=111s
+budget 3000 level 8 K=68990044308: abort (trail 3001) | new infos 673, cache 37387, permanent 7012, t=113s
+budget 3000 level 8 K=68990044322: abort (trail 3001) | new infos 7, cache 37394, permanent 7012, t=113s
+budget 3000 level 8 K=68990044678: abort (trail 3001) | new infos 61, cache 37455, permanent 7012, t=113s
+budget 3000 level 8 K=68990058548: abort (trail 3001) | new infos 341, cache 37796, permanent 7012, t=114s
+budget 3000 level 8 K=68990287879: abort (trail 3001) | new infos 1, cache 37797, permanent 7012, t=114s
+budget 3000 level 8 K=4432406253345: stuck (trail 4) | new infos 0, cache 37797, permanent 7012, t=114s
+budget 3000 level 6 K=63: stuck (trail 351) | new infos 0, cache 37797, permanent 7012, t=114s
+budget 3000 level 6 K=3873: abort (trail 3001) | new infos 0, cache 37797, permanent 7012, t=114s
+budget 3000 level 6 K=33867: abort (trail 3001) | new infos 0, cache 37797, permanent 7012, t=114s
+budget 3000 level 7 K=127: stuck (trail 351) | new infos 0, cache 37797, permanent 7012, t=114s
+budget 3000 level 7 K=223: abort (trail 3001) | new infos 16, cache 37813, permanent 7012, t=114s
+budget 3000 level 7 K=254: abort (trail 3001) | new infos 41, cache 37854, permanent 7012, t=114s
+budget 3000 level 7 K=5779: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=16447: stuck (trail 351) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=33871: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=50292: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=2131019: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=2131021: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=134221601: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=270566476: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=270566484: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 7 K=68990043296: abort (trail 3001) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 8 K=255: stuck (trail 351) | new infos 0, cache 37854, permanent 7012, t=115s
+budget 3000 level 8 K=507: stuck (trail 1314) | new infos 134, cache 37988, permanent 7012, t=116s
+budget 3000 level 8 K=1151: stuck (trail 351) | new infos 0, cache 37988, permanent 7012, t=116s
+budget 3000 level 8 K=1215: stuck (trail 351) | new infos 0, cache 37988, permanent 7012, t=116s
+budget 3000 level 8 K=1247: abort (trail 3001) | new infos 150, cache 38138, permanent 7012, t=116s
+budget 3000 level 8 K=1278: abort (trail 3001) | new infos 179, cache 38317, permanent 7012, t=117s
+budget 3000 level 8 K=1467: abort (trail 3001) | new infos 58, cache 38375, permanent 7012, t=117s
+budget 3000 level 8 K=1532: abort (trail 3001) | new infos 148, cache 38523, permanent 7012, t=117s
+budget 3000 level 8 K=3294: abort (trail 3001) | new infos 647, cache 39170, permanent 7012, t=119s
+budget 3000 level 8 K=3307: abort (trail 3001) | new infos 7, cache 39177, permanent 7012, t=119s
+budget 3000 level 8 K=3452: refuted K=1 -> 0 (trail 1640) | new infos 2, cache 39179, permanent 7221, t=119s
+budget 3000 level 8 K=3870: abort (trail 3001) | new infos 74, cache 39253, permanent 7221, t=119s
+budget 3000 level 8 K=3885: stuck (trail 20) | new infos 0, cache 39253, permanent 7221, t=119s
+budget 3000 level 8 K=4319: abort (trail 3001) | new infos 13, cache 39266, permanent 7221, t=120s
+budget 3000 level 8 K=6735: stuck (trail 10) | new infos 0, cache 39266, permanent 7221, t=120s
+budget 3000 level 8 K=16511: stuck (trail 353) | new infos 10, cache 39276, permanent 7221, t=120s
+budget 3000 level 8 K=33887: abort (trail 3001) | new infos 162, cache 39438, permanent 7221, t=120s
+budget 3000 level 8 K=34027: abort (trail 3001) | new infos 2, cache 39440, permanent 7221, t=120s
+budget 3000 level 8 K=38550: stuck (trail 6) | new infos 0, cache 39440, permanent 7221, t=120s
+budget 3000 level 8 K=49215: stuck (trail 353) | new infos 0, cache 39440, permanent 7221, t=120s
+budget 3000 level 8 K=50293: stuck (trail 9) | new infos 0, cache 39440, permanent 7221, t=120s
+budget 3000 level 8 K=102177: stuck (trail 9) | new infos 0, cache 39440, permanent 7221, t=120s
+budget 3000 level 8 K=104082: abort (trail 3001) | new infos 34, cache 39474, permanent 7221, t=121s
+budget 3000 level 8 K=540735: stuck (trail 442) | new infos 0, cache 39474, permanent 7221, t=121s
+budget 3000 level 8 K=1048799: abort (trail 3001) | new infos 6, cache 39480, permanent 7221, t=121s
+budget 3000 level 8 K=1048830: abort (trail 3001) | new infos 3, cache 39483, permanent 7221, t=121s
+budget 3000 level 8 K=2131023: abort (trail 3001) | new infos 124, cache 39607, permanent 7221, t=121s
+budget 3000 level 8 K=2131031: abort (trail 3001) | new infos 0, cache 39607, permanent 7221, t=121s
+budget 3000 level 8 K=2131038: abort (trail 3001) | new infos 5, cache 39612, permanent 7221, t=121s
+budget 3000 level 8 K=2131115: abort (trail 3001) | new infos 4, cache 39616, permanent 7221, t=121s
+budget 3000 level 8 K=2147444: stuck (trail 10) | new infos 0, cache 39616, permanent 7221, t=121s
+budget 3000 level 8 K=2166561: abort (trail 3001) | new infos 0, cache 39616, permanent 7221, t=122s
+budget 3000 level 8 K=2180212: stuck (trail 6) | new infos 0, cache 39616, permanent 7221, t=122s
+budget 3000 level 8 K=5277473: stuck (trail 18) | new infos 0, cache 39616, permanent 7221, t=122s
+budget 3000 level 8 K=34603071: abort (trail 3001) | new infos 0, cache 39616, permanent 7221, t=122s
+budget 3000 level 8 K=134223507: stuck (trail 18) | new infos 0, cache 39616, permanent 7221, t=122s
+budget 3000 level 8 K=270566475: stuck (trail 20) | new infos 0, cache 39616, permanent 7221, t=122s
+budget 3000 level 8 K=270566477: abort (trail 3001) | new infos 14, cache 39630, permanent 7221, t=122s
+budget 3000 level 8 K=270566485: stuck (trail 127) | new infos 0, cache 39630, permanent 7221, t=122s
+budget 3000 level 8 K=270566486: stuck (trail 1363) | new infos 3, cache 39633, permanent 7221, t=122s
+budget 3000 level 8 K=270566516: stuck (trail 4) | new infos 0, cache 39633, permanent 7221, t=122s
+budget 3000 level 8 K=270566550: abort (trail 3001) | new infos 15, cache 39648, permanent 7221, t=122s
+budget 3000 level 8 K=270566563: abort (trail 3001) | new infos 0, cache 39648, permanent 7221, t=122s
+budget 3000 level 8 K=270566572: abort (trail 3001) | new infos 4, cache 39652, permanent 7221, t=122s
+budget 3000 level 8 K=270566832: abort (trail 3001) | new infos 0, cache 39652, permanent 7221, t=122s
+budget 3000 level 8 K=270566919: stuck (trail 1363) | new infos 0, cache 39652, permanent 7221, t=122s
+budget 3000 level 8 K=270567594: abort (trail 3001) | new infos 0, cache 39652, permanent 7221, t=122s
+budget 3000 level 8 K=270754308: abort (trail 3001) | new infos 13, cache 39665, permanent 7221, t=122s
+budget 3000 level 8 K=402670708: stuck (trail 18) | new infos 0, cache 39665, permanent 7221, t=122s
+budget 3000 level 8 K=68990043212: stuck (trail 7) | new infos 0, cache 39665, permanent 7221, t=122s
+budget 3000 level 8 K=68990043220: stuck (trail 4) | new infos 0, cache 39665, permanent 7221, t=122s
+budget 3000 level 8 K=68990043284: stuck (trail 4) | new infos 0, cache 39665, permanent 7221, t=122s
+budget 3000 level 8 K=68990043297: abort (trail 3001) | new infos 149, cache 39814, permanent 7221, t=123s
+budget 3000 level 8 K=68990043300: abort (trail 3001) | new infos 114, cache 39928, permanent 7221, t=123s
+budget 3000 level 8 K=68990044308: abort (trail 3001) | new infos 56, cache 39984, permanent 7221, t=124s
+budget 3000 level 8 K=68990044322: abort (trail 3001) | new infos 0, cache 39984, permanent 7221, t=124s
+budget 3000 level 8 K=68990044678: abort (trail 3001) | new infos 5, cache 39989, permanent 7221, t=124s
+budget 3000 level 8 K=68990058548: abort (trail 3001) | new infos 0, cache 39989, permanent 7221, t=124s
+budget 3000 level 8 K=68990287879: abort (trail 3001) | new infos 0, cache 39989, permanent 7221, t=124s
+budget 3000 level 8 K=4432406253345: stuck (trail 4) | new infos 0, cache 39989, permanent 7221, t=124s
+budget 3000 level 6 K=63: stuck (trail 353) | new infos 0, cache 39989, permanent 7221, t=124s
+budget 3000 level 6 K=3873: stuck (trail 6) | new infos 0, cache 39989, permanent 7221, t=124s
+budget 3000 level 6 K=33867: abort (trail 3001) | new infos 0, cache 39989, permanent 7221, t=124s
+budget 3000 level 7 K=127: stuck (trail 353) | new infos 0, cache 39989, permanent 7221, t=124s
+budget 3000 level 7 K=223: abort (trail 3001) | new infos 0, cache 39989, permanent 7221, t=124s
+budget 3000 level 7 K=254: abort (trail 3001) | new infos 8, cache 39997, permanent 7221, t=124s
+budget 3000 level 7 K=5779: stuck (trail 6) | new infos 0, cache 39997, permanent 7221, t=124s
+budget 3000 level 7 K=16447: stuck (trail 353) | new infos 0, cache 39997, permanent 7221, t=124s
+budget 3000 level 7 K=33871: abort (trail 3001) | new infos 0, cache 39997, permanent 7221, t=124s
+budget 3000 level 7 K=50292: stuck (trail 6) | new infos 0, cache 39997, permanent 7221, t=124s
+budget 3000 level 7 K=2131019: abort (trail 3001) | new infos 0, cache 39997, permanent 7221, t=124s
+budget 3000 level 7 K=2131021: abort (trail 3001) | new infos 0, cache 39997, permanent 7221, t=124s
+budget 3000 level 7 K=134221601: stuck (trail 18) | new infos 0, cache 39997, permanent 7221, t=124s
+budget 3000 level 7 K=270566476: stuck (trail 1363) | new infos 0, cache 39997, permanent 7221, t=125s
+budget 3000 level 7 K=270566484: abort (trail 3001) | new infos 0, cache 39997, permanent 7221, t=125s
+budget 3000 level 7 K=68990043296: abort (trail 3001) | new infos 0, cache 39997, permanent 7221, t=125s
+budget 3000 level 8 K=255: stuck (trail 353) | new infos 0, cache 39997, permanent 7221, t=125s
+budget 3000 level 8 K=507: abort (trail 3001) | new infos 220, cache 40217, permanent 7221, t=125s
+budget 3000 level 8 K=1151: stuck (trail 353) | new infos 0, cache 40217, permanent 7221, t=125s
+budget 3000 level 8 K=1215: stuck (trail 353) | new infos 0, cache 40217, permanent 7221, t=125s
+budget 3000 level 8 K=1247: abort (trail 3001) | new infos 1, cache 40218, permanent 7221, t=125s
+budget 3000 level 8 K=1278: abort (trail 3001) | new infos 9, cache 40227, permanent 7221, t=125s
+budget 3000 level 8 K=1467: abort (trail 3001) | new infos 5, cache 40232, permanent 7221, t=126s
+budget 3000 level 8 K=1532: abort (trail 3001) | new infos 2, cache 40234, permanent 7221, t=126s
+budget 3000 level 8 K=3294: abort (trail 3001) | new infos 15, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=3307: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=3870: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=3885: stuck (trail 20) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=4319: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=6735: stuck (trail 10) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=16511: stuck (trail 353) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=33887: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=34027: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=38550: stuck (trail 6) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=49215: stuck (trail 353) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=50293: stuck (trail 9) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=102177: stuck (trail 9) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=104082: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=540735: stuck (trail 442) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=1048799: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=1048830: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=2131023: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=2131031: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=126s
+budget 3000 level 8 K=2131038: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=2131115: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=2147444: stuck (trail 10) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=2166561: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=2180212: stuck (trail 6) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=5277473: stuck (trail 18) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=34603071: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=134223507: stuck (trail 18) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=270566475: stuck (trail 20) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=270566477: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=270566485: stuck (trail 127) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=270566486: stuck (trail 1363) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=270566516: stuck (trail 4) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=270566550: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=270566563: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=127s
+budget 3000 level 8 K=270566572: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=270566832: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=270566919: stuck (trail 1363) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=270567594: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=270754308: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=402670708: stuck (trail 18) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990043212: stuck (trail 7) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990043220: stuck (trail 4) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990043284: stuck (trail 4) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990043297: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990043300: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990044308: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990044322: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990044678: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990058548: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=68990287879: abort (trail 3001) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 3000 level 8 K=4432406253345: stuck (trail 4) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 30000 level 6 K=63: stuck (trail 353) | new infos 0, cache 40249, permanent 7221, t=128s
+budget 30000 level 6 K=3873: stuck (trail 6) | new infos 0, cache 40249, permanent 7221, t=129s
+budget 30000 level 6 K=33867: refuted K=1 -> 0 (trail 3977) | new infos 163, cache 40412, permanent 7267, t=129s
+budget 30000 level 7 K=127: stuck (trail 353) | new infos 0, cache 40412, permanent 7267, t=129s
+budget 30000 level 7 K=223: refuted K=1 -> 0 (trail 18537) | new infos 3140, cache 43552, permanent 7380, t=138s
+budget 30000 level 7 K=254: refuted K=1 -> 0 (trail 7578) | new infos 322, cache 43874, permanent 7554, t=139s
+budget 30000 level 7 K=5779: abort (trail 30001) | new infos 9868, cache 53742, permanent 7554, t=164s
+   [saved cache 53742 infos]
+budget 30000 level 7 K=16447: abort (trail 30001) | new infos 4268, cache 58010, permanent 7554, t=176s
+budget 30000 level 7 K=50292: abort (trail 30001) | new infos 258, cache 58268, permanent 7554, t=178s
+budget 30000 level 7 K=2131019: abort (trail 30001) | new infos 3015, cache 61283, permanent 7554, t=186s
+budget 30000 level 7 K=134221601: abort (trail 30001) | new infos 0, cache 61283, permanent 7554, t=187s
+budget 30000 level 7 K=270566476: refuted K=1 -> 0 (trail 2891) | new infos 99, cache 61382, permanent 7616, t=187s
+budget 30000 level 7 K=68990043296: refuted K=1 -> 0 (trail 909) | new infos 21, cache 61403, permanent 7725, t=187s
+budget 30000 level 8 K=255: abort (trail 30001) | new infos 623, cache 62026, permanent 7725, t=190s
+budget 30000 level 8 K=507: abort (trail 30001) | new infos 5134, cache 67160, permanent 7725, t=204s
+budget 30000 level 8 K=1151: abort (trail 30001) | new infos 104, cache 67264, permanent 7725, t=205s
+budget 30000 level 8 K=1215: abort (trail 30001) | new infos 41, cache 67305, permanent 7725, t=206s
+budget 30000 level 8 K=1532: refuted K=1 -> 0 (trail 1444) | new infos 6, cache 67311, permanent 7847, t=207s
+budget 30000 level 8 K=3294: abort (trail 30001) | new infos 9125, cache 76436, permanent 7847, t=231s
+budget 30000 level 8 K=3307: refuted K=1 -> 0 (trail 1256) | new infos 5, cache 76441, permanent 7989, t=231s
+budget 30000 level 8 K=3870: refuted K=1 -> 0 (trail 4504) | new infos 37, cache 76478, permanent 8166, t=231s
+budget 30000 level 8 K=3885: stuck (trail 20) | new infos 27, cache 76505, permanent 8166, t=231s
+budget 30000 level 8 K=6735: abort (trail 30001) | new infos 4321, cache 80826, permanent 8166, t=242s
+budget 30000 level 8 K=16511: abort (trail 30001) | new infos 1399, cache 82225, permanent 8166, t=246s
+budget 30000 level 8 K=33887: refuted K=1 -> 0 (trail 67) | new infos 0, cache 82225, permanent 8229, t=246s
+budget 30000 level 8 K=34027: refuted K=1 -> 0 (trail 41) | new infos 0, cache 82225, permanent 8341, t=246s
+budget 30000 level 8 K=38550: refuted K=1 -> 0 (trail 2693) | new infos 16, cache 82241, permanent 8347, t=246s
+budget 30000 level 8 K=49215: abort (trail 30001) | new infos 69, cache 82310, permanent 8347, t=248s
+budget 30000 level 8 K=50293: refuted K=1 -> 0 (trail 94) | new infos 0, cache 82310, permanent 8350, t=248s
+budget 30000 level 8 K=102177: refuted K=1 -> 0 (trail 1448) | new infos 94, cache 82404, permanent 8357, t=248s
+budget 30000 level 8 K=104082: refuted K=1 -> 0 (trail 99) | new infos 0, cache 82404, permanent 8415, t=248s
+budget 30000 level 8 K=540735: abort (trail 30001) | new infos 1008, cache 83412, permanent 8415, t=251s
+budget 30000 level 8 K=2131023: abort (trail 30001) | new infos 4451, cache 87863, permanent 8415, t=264s
+budget 30000 level 8 K=2147444: refuted K=1 -> 0 (trail 153) | new infos 0, cache 87863, permanent 8523, t=264s
+budget 30000 level 8 K=5277473: refuted K=1 -> 0 (trail 162) | new infos 0, cache 87863, permanent 8767, t=264s
+budget 30000 level 8 K=34603071: abort (trail 30001) | new infos 4809, cache 92672, permanent 8767, t=276s
+budget 30000 level 8 K=270566475: abort (trail 30001) | new infos 3434, cache 96106, permanent 8767, t=285s
+budget 30000 level 8 K=270566477: abort (trail 30001) | new infos 687, cache 96793, permanent 8767, t=288s
+budget 30000 level 8 K=270566485: refuted K=1 -> 0 (trail 301) | new infos 0, cache 96793, permanent 8791, t=288s
+budget 30000 level 8 K=270566516: abort (trail 30001) | new infos 6288, cache 103081, permanent 8791, t=305s
+budget 30000 level 8 K=270566550: refuted K=1 -> 0 (trail 472) | new infos 0, cache 103081, permanent 8936, t=305s
+budget 30000 level 8 K=270566832: refuted K=1 -> 0 (trail 4107) | new infos 29, cache 103110, permanent 9109, t=305s
+budget 30000 level 8 K=270754308: refuted K=1 -> 0 (trail 895) | new infos 1, cache 103111, permanent 9319, t=305s
+budget 30000 level 8 K=68990043212: abort (trail 30001) | new infos 2261, cache 105372, permanent 9319, t=311s
+budget 30000 level 8 K=68990043220: abort (trail 30001) | new infos 4321, cache 109693, permanent 9319, t=323s
+   [saved cache 109693 infos]
+budget 30000 level 8 K=68990043284: abort (trail 30001) | new infos 3361, cache 113054, permanent 9319, t=333s
+budget 30000 level 8 K=68990043297: refuted K=1 -> 0 (trail 151) | new infos 0, cache 113054, permanent 9656, t=333s
+budget 30000 level 8 K=68990043300: refuted K=1 -> 0 (trail 3568) | new infos 13, cache 113067, permanent 9773, t=333s
+budget 30000 level 8 K=68990044308: abort (trail 30001) | new infos 2675, cache 115742, permanent 9773, t=341s
+budget 30000 level 8 K=68990058548: refuted K=1 -> 0 (trail 1351) | new infos 30, cache 115772, permanent 9931, t=341s
+budget 30000 level 6 K=63: abort (trail 30001) | new infos 856, cache 116628, permanent 9931, t=344s
+budget 30000 level 7 K=127: abort (trail 30001) | new infos 829, cache 117457, permanent 9931, t=347s
+budget 30000 level 7 K=16447: abort (trail 30001) | new infos 137, cache 117594, permanent 9931, t=348s
+budget 30000 level 7 K=2131019: abort (trail 30001) | new infos 3703, cache 121297, permanent 9931, t=358s
+budget 30000 level 8 K=255: abort (trail 30001) | new infos 252, cache 121549, permanent 9931, t=359s
+budget 30000 level 8 K=507: refuted K=1 -> 0 (trail 26519) | new infos 5595, cache 127144, permanent 9990, t=375s
+budget 30000 level 8 K=1151: abort (trail 30001) | new infos 245, cache 127389, permanent 9990, t=376s
+budget 30000 level 8 K=1215: abort (trail 30001) | new infos 28, cache 127417, permanent 9990, t=377s
+budget 30000 level 8 K=3294: refuted K=1 -> 0 (trail 26309) | new infos 2647, cache 130064, permanent 10110, t=385s
+budget 30000 level 8 K=3885: refuted K=1 -> 0 (trail 963) | new infos 0, cache 130064, permanent 10236, t=385s
+budget 30000 level 8 K=6735: refuted K=1 -> 0 (trail 1179) | new infos 0, cache 130064, permanent 10506, t=385s
+budget 30000 level 8 K=16511: abort (trail 30001) | new infos 1056, cache 131120, permanent 10506, t=388s
+budget 30000 level 8 K=49215: abort (trail 30001) | new infos 50, cache 131170, permanent 10506, t=389s
+budget 30000 level 8 K=540735: abort (trail 30001) | new infos 479, cache 131649, permanent 10506, t=391s
+budget 30000 level 8 K=2131023: refuted K=1 -> 0 (trail 15115) | new infos 692, cache 132341, permanent 10576, t=393s
+budget 30000 level 8 K=34603071: refuted K=1 -> 0 (trail 8978) | new infos 13, cache 132354, permanent 10949, t=393s
+budget 30000 level 8 K=270566475: abort (trail 30001) | new infos 10412, cache 142766, permanent 10949, t=423s
+budget 30000 level 8 K=270566516: refuted K=1 -> 0 (trail 7857) | new infos 234, cache 143000, permanent 11040, t=423s
+budget 30000 level 8 K=68990043212: abort (trail 30001) | new infos 4275, cache 147275, permanent 11040, t=436s
+budget 30000 level 8 K=68990043220: refuted K=1 -> 0 (trail 14234) | new infos 283, cache 147558, permanent 11279, t=437s
+budget 30000 level 8 K=270566475: stuck (trail 841) | new infos 263, cache 147821, permanent 11279, t=438s
+budget 30000 level 8 K=68990043212: abort (trail 30001) | new infos 3480, cache 151301, permanent 11279, t=448s
+budget 1000000000 level 8 K=270566475: stuck (trail 841) | new infos 0, cache 151301, permanent 11279, t=448s
+budget 1000000000 level 8 K=68990043212: abort (trail 90278) | new infos 20843, cache 172144, permanent 11279, t=501s
+   [saved cache 172144 infos]
+RESULT n=10 W=11: low classes not forced 0: 2 / 705; timeout=True; cache 172144; decisions 381; t=503s
+  unresolved: 8 270566475 None
+  unresolved: 8 68990043212 None

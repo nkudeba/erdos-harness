@@ -1,0 +1,47 @@
+n=9 W=10: loaded 0 cached infos (0s)
+classes with <= n-2 edges: 256 [1, 1, 2, 5, 11, 25, 63, 148]
+pass 1 level 3 K=7: K=1 refuted (trail 335) -> K=0 | new infos 267, cache 289, permanent 40, t=1s
+pass 1 level 4 K=30: K=1 refuted (trail 82) -> K=0 | new infos 4, cache 293, permanent 46, t=1s
+pass 1 level 4 K=2167296: K=1 refuted (trail 19) -> K=0 | new infos 0, cache 293, permanent 58, t=1s
+pass 1 level 5 K=31: K=1 refuted (trail 123) -> K=0 | new infos 12, cache 305, permanent 69, t=1s
+pass 1 level 5 K=236: K=1 refuted (trail 228) -> K=0 | new infos 47, cache 352, permanent 71, t=1s
+pass 1 level 5 K=1099: K=1 refuted (trail 313) -> K=0 | new infos 110, cache 462, permanent 76, t=1s
+pass 1 level 5 K=33868: K=1 refuted (trail 156) -> K=0 | new infos 5, cache 467, permanent 80, t=1s
+pass 1 level 5 K=278535: K=1 refuted (trail 16) -> K=0 | new infos 0, cache 467, permanent 83, t=1s
+pass 1 level 6 K=63: stuck (trail 10) | new infos 15, cache 482, permanent 83, t=1s
+pass 1 level 6 K=222: stuck (trail 10) | new infos 73, cache 555, permanent 83, t=1s
+pass 1 level 6 K=235: K=1 refuted (trail 51) -> K=0 | new infos 0, cache 555, permanent 86, t=1s
+pass 1 level 6 K=237: K=1 refuted (trail 310) -> K=0 | new infos 31, cache 586, permanent 92, t=2s
+pass 1 level 6 K=3440: K=1 refuted (trail 155) -> K=0 | new infos 48, cache 634, permanent 96, t=2s
+pass 1 level 6 K=3873: stuck (trail 21) | new infos 31, cache 665, permanent 96, t=2s
+pass 1 level 6 K=33867: stuck (trail 15) | new infos 45, cache 710, permanent 96, t=2s
+pass 1 level 6 K=33877: K=1 refuted (trail 104) -> K=0 | new infos 0, cache 710, permanent 97, t=2s
+pass 1 level 6 K=33908: K=1 refuted (trail 411) -> K=0 | new infos 131, cache 841, permanent 103, t=2s
+pass 1 level 6 K=34224: K=1 refuted (trail 82) -> K=0 | new infos 9, cache 850, permanent 106, t=2s
+pass 1 level 6 K=35617: K=1 refuted (trail 45) -> K=0 | new infos 0, cache 850, permanent 107, t=2s
+pass 1 level 6 K=1048812: K=1 refuted (trail 66) -> K=0 | new infos 4, cache 854, permanent 110, t=2s
+pass 1 level 6 K=2131020: K=1 refuted (trail 305) -> K=0 | new infos 27, cache 881, permanent 115, t=2s
+pass 1 level 6 K=2131092: K=1 refuted (trail 207) -> K=0 | new infos 26, cache 907, permanent 117, t=2s
+pass 1 level 6 K=2132129: K=1 refuted (trail 103) -> K=0 | new infos 6, cache 913, permanent 119, t=2s
+pass 1 level 6 K=2167308: K=1 refuted (trail 52) -> K=0 | new infos 0, cache 913, permanent 122, t=2s
+pass 1 level 6 K=2375687: K=1 refuted (trail 25) -> K=0 | new infos 0, cache 913, permanent 124, t=2s
+pass 1 level 6 K=34603038: K=1 refuted (trail 129) -> K=0 | new infos 37, cache 950, permanent 126, t=2s
+pass 1 level 6 K=270566560: K=1 refuted (trail 99) -> K=0 | new infos 15, cache 965, permanent 129, t=2s
+pass 1 level 6 K=270600480: K=1 refuted (trail 48) -> K=0 | new infos 3, cache 968, permanent 132, t=2s
+pass 1 level 6 K=2182086663: stuck (trail 5) | new infos 9, cache 977, permanent 132, t=2s
+pass 1 level 7 K=127: stuck (trail 13) | new infos 0, cache 977, permanent 132, t=2s
+pass 1 level 7 K=223: stuck (trail 9) | new infos 2, cache 979, permanent 132, t=2s
+pass 1 level 7 K=239: K=1 refuted (trail 369) -> K=0 | new infos 31, cache 1010, permanent 141, t=3s
+pass 1 level 7 K=254: K=1 refuted (trail 2774) -> K=0 | new infos 1618, cache 2628, permanent 164, t=6s
+pass 1 level 7 K=1119: K=1 refuted (trail 38) -> K=0 | new infos 0, cache 2628, permanent 165, t=6s
+pass 1 level 7 K=1259: K=1 refuted (trail 65) -> K=0 | new infos 0, cache 2628, permanent 176, t=6s
+pass 1 level 7 K=3306: K=1 refuted (trail 144) -> K=0 | new infos 10, cache 2638, permanent 178, t=6s
+pass 1 level 7 K=3308: K=1 refuted (trail 627) -> K=0 | new infos 33, cache 2671, permanent 182, t=6s
+pass 1 level 7 K=3441: K=1 refuted (trail 244) -> K=0 | new infos 2, cache 2673, permanent 188, t=6s
+pass 1 level 7 K=5717: K=1 refuted (trail 284) -> K=0 | new infos 9, cache 2682, permanent 218, t=6s
+pass 1 level 7 K=5779: K=1 refuted (trail 2574) -> K=0 | new infos 820, cache 3502, permanent 1413, t=7s
+pass 1 level 7 K=16447: K=1 refuted (trail 6806) -> K=0 | new infos 4353, cache 7855, permanent 1458, t=15s
+pass 1 level 7 K=33871: K=1 refuted (trail 5077) -> K=0 | new infos 1712, cache 9567, permanent 1588, t=18s
+pass 1 level 7 K=111361: K=1 refuted (trail 840) -> K=0 | new infos 80, cache 9647, permanent 1751, t=18s
+pass 1 level 7 K=2131019: K=1 refuted (trail 5092) -> K=0 | new infos 2033, cache 11680, permanent 3009, t=22s
+RESULT n=9 W=10: low classes not forced 0: 0 / 256; timeout=False; cache 11680; t=22s

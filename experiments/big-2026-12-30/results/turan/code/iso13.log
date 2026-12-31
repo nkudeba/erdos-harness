@@ -1,0 +1,6 @@
+n=13 c=9 (s<=8): class counts by level [1, 1, 2, 5, 11, 26, 68, 176, 492] (4s)
+ m=7: base zeros 289, isolated-free candidates 1, propagated 5335 (61s)
+ m=7: open candidates 0
+ m=8: base zeros 775, isolated-free candidates 7, propagated 20803 (203s)
+ m=8: open candidates 0
+RESULT H(n=13, c=9): HOLDS (203s)

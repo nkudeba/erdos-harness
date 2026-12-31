@@ -1,0 +1,4 @@
+T=1 at (11,9): N=10, bounds 9/4/3; infos 673900 (2s) mem (802, 768)
+  m=9: 332 candidates, refuted 56, open 1 (562s, infos 868861) mem (1526, 1366)
+    open: [(68990043211, [9, 1, 1, 1, 1, 1, 1, 1, 1, 1])]
+RESULT T=1 (11,9) m in [9]: not finished (564s) mem (1526, 1366)

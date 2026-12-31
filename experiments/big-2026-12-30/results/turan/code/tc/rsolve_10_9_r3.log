@@ -1,0 +1,2 @@
+region problem k=10 S=9: 274668 classes, 12346 with extra pendant-join weights (5s) mem (1165, 741)
+  blocks 273468 (18s) mem (1420, 887)

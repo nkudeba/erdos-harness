@@ -1,0 +1,8 @@
+n=14 c=10 s=9: levels [1, 1, 2, 5, 11, 26, 68, 177, 495, 1464], cache 2308 (19s)
+ m=7: base 290 zeros, permanent 1444, candidates 1 (19s)
+ m=7: candidates 1, open 0 (22s)
+ m=8: base 783 zeros, permanent 4768, candidates 3 (77s)
+ m=8: candidates 3, open 0 (79s)
+ m=9: base 2232 zeros, permanent 21454, candidates 18 (326s)
+ m=9: candidates 18, open 0 (334s)
+RESULT H(n=14, c=10): HOLDS (new infos 19412, 334s)

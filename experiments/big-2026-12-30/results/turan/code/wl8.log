@@ -1,0 +1,62 @@
+after f(empty)=0: zeros 9
+refuted m=3 E=[(5, 6), (5, 7), (6, 7)] trail=98 maxlev=7
+    permanent zeros now 15  t=0s
+refuted m=3 E=[(2, 7), (3, 6), (4, 5)] trail=8 maxlev=5
+    permanent zeros now 19  t=0s
+refuted m=4 E=[(4, 6), (4, 7), (5, 6), (5, 7)] trail=108 maxlev=8
+    permanent zeros now 21  t=0s
+refuted m=4 E=[(3, 7), (4, 7), (5, 7), (6, 7)] trail=47 maxlev=7
+    permanent zeros now 23  t=0s
+refuted m=4 E=[(2, 7), (3, 7), (4, 6), (5, 6)] trail=11 maxlev=6
+    permanent zeros now 25  t=0s
+refuted m=4 E=[(0, 7), (1, 6), (2, 5), (3, 4)] trail=72 maxlev=10
+    permanent zeros now 32  t=0s
+refuted m=5 E=[(4, 6), (4, 7), (5, 6), (5, 7), (6, 7)] trail=69 maxlev=8
+    permanent zeros now 37  t=0s
+refuted m=5 E=[(3, 6), (3, 7), (4, 5), (4, 7), (5, 6)] trail=143 maxlev=10
+    permanent zeros now 42  t=0s
+STUCK  m=5 E=[(2, 7), (3, 7), (4, 7), (5, 7), (6, 7)] trail=72 maxlev=12
+refuted m=5 E=[(2, 7), (3, 7), (4, 6), (5, 6), (6, 7)] trail=83 maxlev=8
+    permanent zeros now 44  t=0s
+refuted m=5 E=[(2, 7), (3, 7), (4, 5), (4, 6), (5, 6)] trail=46 maxlev=8
+    permanent zeros now 45  t=0s
+refuted m=5 E=[(2, 3), (4, 6), (4, 7), (5, 6), (5, 7)] trail=108 maxlev=8
+    permanent zeros now 48  t=0s
+refuted m=5 E=[(1, 7), (2, 7), (3, 7), (4, 7), (5, 6)] trail=119 maxlev=9
+    permanent zeros now 51  t=0s
+refuted m=5 E=[(1, 4), (2, 3), (5, 6), (5, 7), (6, 7)] trail=157 maxlev=9
+    permanent zeros now 53  t=0s
+refuted m=5 E=[(0, 7), (1, 7), (2, 7), (3, 6), (4, 5)] trail=70 maxlev=8
+    permanent zeros now 55  t=0s
+STUCK  m=6 E=[(4, 5), (4, 6), (4, 7), (5, 6), (5, 7), (6, 7)] trail=24 maxlev=9
+STUCK  m=6 E=[(3, 6), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)] trail=42 maxlev=10
+STUCK  m=6 E=[(3, 6), (3, 7), (4, 5), (4, 7), (5, 7), (6, 7)] trail=20 maxlev=8
+refuted m=6 E=[(3, 6), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7)] trail=226 maxlev=10
+    permanent zeros now 56  t=0s
+refuted m=6 E=[(2, 7), (3, 7), (4, 7), (5, 6), (5, 7), (6, 7)] trail=325 maxlev=15
+    permanent zeros now 59  t=0s
+refuted m=6 E=[(2, 7), (3, 7), (4, 6), (5, 6), (5, 7), (6, 7)] trail=42 maxlev=8
+    permanent zeros now 60  t=0s
+refuted m=6 E=[(2, 7), (3, 7), (4, 6), (4, 7), (5, 6), (5, 7)] trail=153 maxlev=9
+    permanent zeros now 63  t=0s
+refuted m=6 E=[(2, 7), (3, 7), (4, 5), (4, 6), (5, 6), (6, 7)] trail=56 maxlev=9
+    permanent zeros now 65  t=0s
+refuted m=6 E=[(2, 7), (3, 6), (4, 6), (4, 7), (5, 6), (5, 7)] trail=101 maxlev=9
+    permanent zeros now 69  t=0s
+refuted m=6 E=[(2, 7), (3, 6), (4, 5), (5, 6), (5, 7), (6, 7)] trail=57 maxlev=9
+    permanent zeros now 70  t=0s
+refuted m=6 E=[(2, 7), (3, 6), (4, 5), (4, 7), (5, 7), (6, 7)] trail=24 maxlev=8
+    permanent zeros now 71  t=0s
+refuted m=6 E=[(2, 7), (3, 6), (4, 5), (4, 7), (5, 6), (6, 7)] trail=48 maxlev=8
+    permanent zeros now 72  t=0s
+refuted m=6 E=[(2, 7), (3, 5), (4, 6), (4, 7), (5, 6), (6, 7)] trail=73 maxlev=8
+    permanent zeros now 77  t=0s
+refuted m=6 E=[(2, 6), (3, 6), (3, 7), (4, 5), (4, 7), (5, 7)] trail=65 maxlev=8
+    permanent zeros now 80  t=0s
+refuted m=6 E=[(2, 6), (2, 7), (3, 5), (3, 7), (4, 5), (4, 6)] trail=294 maxlev=11
+    permanent zeros now 2007  t=0s
+refuted m=6 E=[(2, 6), (2, 7), (3, 4), (3, 5), (4, 5), (6, 7)] trail=1140 maxlev=13
+    permanent zeros now 2628  t=0s
+refuted m=6 E=[(1, 7), (2, 7), (3, 7), (4, 7), (5, 7), (6, 7)] trail=2446 maxlev=16
+    permanent zeros now 3793  t=0s
+low classes not zero: 0/100; ever 5786

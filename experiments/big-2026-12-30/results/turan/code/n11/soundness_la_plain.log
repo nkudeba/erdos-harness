@@ -1,0 +1,3 @@
+plain: base permanent 4882, errors 0 (11s)
+plain: refute(K_1,10 = 1) returned False (must be False); errors in permanent values 0 (12s)
+plain: K=1 propagation: ok, trail 84, disagreements with f*: 0

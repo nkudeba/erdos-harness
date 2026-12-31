@@ -1,0 +1,3 @@
+T=1 at (11,9): N=10, bounds 9/4/3; infos 476822 (1s) mem (588, 554)
+  m=9: 332 candidates, refuted 24, open 28 (time limit) (541s, infos 673900) mem (1118, 1115)
+RESULT T=1 (11,9) m in [9]: not finished (545s) mem (1386, 1214)

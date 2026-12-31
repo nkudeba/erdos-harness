@@ -1,0 +1,40 @@
+budget 1000000000 level 8 K=68990043212: abort (trail 90278) | new infos 20843, cache 172144, permanent 11279, t=501s
+budget 30000 level 6 K=63: abort (trail 30001) | new infos 856, cache 116628, permanent 9931, t=344s
+budget 30000 level 7 K=127: abort (trail 30001) | new infos 829, cache 117457, permanent 9931, t=347s
+budget 30000 level 7 K=134221601: abort (trail 30001) | new infos 0, cache 61283, permanent 7554, t=187s
+budget 30000 level 7 K=16447: abort (trail 30001) | new infos 137, cache 117594, permanent 9931, t=348s
+budget 30000 level 7 K=16447: abort (trail 30001) | new infos 4268, cache 58010, permanent 7554, t=176s
+budget 30000 level 7 K=2131019: abort (trail 30001) | new infos 3015, cache 61283, permanent 7554, t=186s
+budget 30000 level 7 K=2131019: abort (trail 30001) | new infos 3703, cache 121297, permanent 9931, t=358s
+budget 30000 level 7 K=223: refuted K=1 -> 0 (trail 18537) | new infos 3140, cache 43552, permanent 7380, t=138s
+budget 30000 level 7 K=254: refuted K=1 -> 0 (trail 7578) | new infos 322, cache 43874, permanent 7554, t=139s
+budget 30000 level 7 K=50292: abort (trail 30001) | new infos 258, cache 58268, permanent 7554, t=178s
+budget 30000 level 7 K=5779: abort (trail 30001) | new infos 9868, cache 53742, permanent 7554, t=164s
+budget 30000 level 8 K=1151: abort (trail 30001) | new infos 104, cache 67264, permanent 7725, t=205s
+budget 30000 level 8 K=1151: abort (trail 30001) | new infos 245, cache 127389, permanent 9990, t=376s
+budget 30000 level 8 K=1215: abort (trail 30001) | new infos 28, cache 127417, permanent 9990, t=377s
+budget 30000 level 8 K=1215: abort (trail 30001) | new infos 41, cache 67305, permanent 7725, t=206s
+budget 30000 level 8 K=16511: abort (trail 30001) | new infos 1056, cache 131120, permanent 10506, t=388s
+budget 30000 level 8 K=16511: abort (trail 30001) | new infos 1399, cache 82225, permanent 8166, t=246s
+budget 30000 level 8 K=2131023: abort (trail 30001) | new infos 4451, cache 87863, permanent 8415, t=264s
+budget 30000 level 8 K=2131023: refuted K=1 -> 0 (trail 15115) | new infos 692, cache 132341, permanent 10576, t=393s
+budget 30000 level 8 K=255: abort (trail 30001) | new infos 252, cache 121549, permanent 9931, t=359s
+budget 30000 level 8 K=255: abort (trail 30001) | new infos 623, cache 62026, permanent 7725, t=190s
+budget 30000 level 8 K=270566475: abort (trail 30001) | new infos 10412, cache 142766, permanent 10949, t=423s
+budget 30000 level 8 K=270566475: abort (trail 30001) | new infos 3434, cache 96106, permanent 8767, t=285s
+budget 30000 level 8 K=270566477: abort (trail 30001) | new infos 687, cache 96793, permanent 8767, t=288s
+budget 30000 level 8 K=270566516: abort (trail 30001) | new infos 6288, cache 103081, permanent 8791, t=305s
+budget 30000 level 8 K=270566516: refuted K=1 -> 0 (trail 7857) | new infos 234, cache 143000, permanent 11040, t=423s
+budget 30000 level 8 K=3294: abort (trail 30001) | new infos 9125, cache 76436, permanent 7847, t=231s
+budget 30000 level 8 K=3294: refuted K=1 -> 0 (trail 26309) | new infos 2647, cache 130064, permanent 10110, t=385s
+budget 30000 level 8 K=34603071: abort (trail 30001) | new infos 4809, cache 92672, permanent 8767, t=276s
+budget 30000 level 8 K=34603071: refuted K=1 -> 0 (trail 8978) | new infos 13, cache 132354, permanent 10949, t=393s
+budget 30000 level 8 K=49215: abort (trail 30001) | new infos 50, cache 131170, permanent 10506, t=389s
+budget 30000 level 8 K=49215: abort (trail 30001) | new infos 69, cache 82310, permanent 8347, t=248s
+budget 30000 level 8 K=507: abort (trail 30001) | new infos 5134, cache 67160, permanent 7725, t=204s
+budget 30000 level 8 K=507: refuted K=1 -> 0 (trail 26519) | new infos 5595, cache 127144, permanent 9990, t=375s
+budget 30000 level 8 K=540735: abort (trail 30001) | new infos 1008, cache 83412, permanent 8415, t=251s
+budget 30000 level 8 K=540735: abort (trail 30001) | new infos 479, cache 131649, permanent 10506, t=391s
+budget 30000 level 8 K=6735: abort (trail 30001) | new infos 4321, cache 80826, permanent 8166, t=242s
+budget 30000 level 8 K=68990043212: abort (trail 30001) | new infos 2261, cache 105372, permanent 9319, t=311s
+budget 30000 level 8 K=68990043212: abort (trail 30001) | new infos 3480, cache 151301, permanent 11279, t=448s

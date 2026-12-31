@@ -1,0 +1,7 @@
+n=12: 20865 infos; (a) 200 recomputed, failures 0; (b) 322422 pairs, failures 0; (c) failures 0 (2s)
+n=13: 21425 infos; (a) 200 recomputed, failures 0; (b) 322468 pairs, failures 0; (c) failures 0 (3s)
+n=14: 21720 infos; (a) 200 recomputed, failures 0; (b) 323436 pairs, failures 0; (c) failures 0 (5s)
+n=15: 21884 infos; (a) 200 recomputed, failures 0; (b) 324674 pairs, failures 0; (c) failures 0 (6s)
+n=16: 2512 infos; (a) 200 recomputed, failures 0; (b) 25950 pairs, failures 0; (c) failures 0 (17s)
+n=17: 2263 infos; (a) 200 recomputed, failures 0; (b) 23748 pairs, failures 0; (c) failures 0 (11s)
+n=18: 2568 infos; (a) 200 recomputed, failures 0; (b) 26222 pairs, failures 0; (c) failures 0 (97s)

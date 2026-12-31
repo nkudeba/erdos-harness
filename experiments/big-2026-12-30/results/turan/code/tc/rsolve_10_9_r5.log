@@ -1,0 +1,4 @@
+region problem k=10 S=9: 274668 classes, 12346 with extra pendant-join weights (5s) mem (1165, 740)
+  blocks 273468 (17s) mem (1420, 891)
+  TIMEOUT (resumable)
+RESULT region k=10 S=9 T in [4, 5, 6, 7, 8]: INCOMPLETE (560s) mem (1420, 893)

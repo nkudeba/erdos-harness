@@ -1,0 +1,8 @@
+region problem k=10 S=9: 274668 classes, 12346 with extra pendant-join weights (5s) mem (1165, 740)
+  blocks 273468 (17s) mem (1420, 891)
+  scenario T=6 m=2: 1 candidates: refuted (nodes 0, 0s) mem 1420MB
+  scenario T=6 m=3: 2 candidates: refuted (nodes 0, 0s) mem 1420MB
+  scenario T=6 m=4: 2 candidates: refuted (nodes 1, 0s) mem 1420MB
+  scenario T=6 m=5: 1 candidates: refuted (nodes 2, 0s) mem 1420MB
+  TIMEOUT (resumable)
+RESULT region k=10 S=9 T in [6, 7, 8]: INCOMPLETE (561s) mem (1420, 893)
