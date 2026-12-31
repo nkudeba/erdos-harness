@@ -60,3 +60,4 @@ Log:
   The cached PDF from the search was deleted. gs resumed (last queued attempt).
 - ~01:15 UTC 12-31: crux round for trans prepared (crux/targets-trans.json; briefs S/big/crux/ctrans-1..3: fixed-point route, spectral/degree, certificate packing). Launch as slots free (5 running: e120, turan, aper, gs, srin-referee).
 - ~01:40 UTC 12-31: turan-1 partial (computer-assisted): Turán holds for 2 <= n <= 10 (s >= n-1), and s >= 9 for all n >= 10; beats explicit bounds for 11 <= n <= 22. NOT refereed yet (next free slot). ctrans-1 (crux, fixed-point route) launched.
+- ~02:00 UTC 12-31: srin referee SOUND: s_3 = 26 exactly (own search twice, 294 Farkas certificates rechecked exactly, controls) and the second-moment bounds (s_3 >= 23 by hand; s_14 >= 80607; 4.91·2^n needs the computer value, 4.49 by hand). With the checked s_4 <= 77: new on Srinivasan's PTF-sparsity question (novelty: not found; Amano–Tate full text unread). Turán referee launched.
