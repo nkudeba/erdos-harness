@@ -248,3 +248,53 @@ The m = 4 run was stopped to respect the one-heavy-job rule.
 - Decide whether product ternary D-codes reach rate 2.4934. The entropy bound leaves room up to 2.6431; data from m ≤ 6 says about 2.11.
 - A D-host with σ < θ and a structured check (1e).
 - Base < 7 with carries.
+
+## FINAL STEP (coordinator request): large ternary D-codes vs the 2.4934 threshold
+Question: does some block C_0 ⊂ {0,1,2}^{m_0} with C_0 − C_0 pattern-free (a D-code) have rate |C_0|^{1/m_0} > 2.4934? Only then can route (1) beat 0.2627 with tensor products.
+
+The threshold also covers every subset of a product of a fixed block. For T ⊂ C_0^k, the projection argument inside the product goes through because the differences of C_0 number at most 5^{m_0} < 13^{m_0}. The exponent is still ≤ log c/log(13c).
+
+**Answer: not decided asymptotically, but excluded for every block of dimension ≤ 7.** No search found a block above rate 2.13.
+
+### Exact and best-found sizes
+Best codes are saved as JSON in this folder, `tern_best_m{m}.json`. Each file holds the code, its size and how it was verified.
+
+| m | Best size | Rate | How | Target 2.4934^m | Proved upper bound on f(m) |
+|---|---|---|---|---|---|
+| 3 | 8 | 2.000 | exact (`ternary_dhost.py`) | 15.5 | 8 |
+| 4 | **20** | 2.115 | **exact** (`tern_exact4.py`) | 38.7 | **20** |
+| 5 | 43 | 2.122 | iterated greedy, 4 unseeded runs (40, 43, 41, 42) plus 1 seeded run | 96.4 | 60 |
+| 6 | 86 | 2.101 | product 43 × 2; a 400 s seeded search (1,614 rounds) found no improvement | 240.3 | 180 |
+| 7 | 172 | 2.086 | product 43 × 4; a 420 s seeded search (141 rounds) found no improvement | 599.2 | 540 |
+| 8 | 400 | 2.115 | product 20 × 20 (D-codes multiply; factors verified), not re-verified directly | 1494 | 1620 |
+
+**f(4) = 20 exactly.**
+- If some code had ≥ 21 points, a last-coordinate slice would have ≥ 7 points. Up to the reflection x_4 → 2 − x_4, that slice is slice 0 or slice 1. Up to the 48 symmetries of the other three coordinates, it contains one of 168 orbit representatives, out of 6,028 three-dimensional D-codes with ≥ 7 points.
+- Branch and bound then uses two facts: every axis slice is a 3-dimensional D-code, so it has ≤ 8 points; and the code stays a D-code when points are removed. The search found no 21-point code: 94,690 nodes, 168 s.
+- Sanity run: with target 20 the same search finds a 20-point code at once.
+
+**Finite exclusion (proved).**
+- Slicing along one coordinate gives f(m) ≤ 3·f(m−1). With f(4) = 20 this gives f(5) ≤ 60, f(6) ≤ 180 and f(7) ≤ 540, which are below 2.4934^m (96.4, 240.3, 599.2).
+- So **no D-code block of dimension ≤ 7 has rate > 2.4934**, and no product of such blocks, or subset of one, beats 0.2627 in route (1).
+- Dimension 8 would also be excluded by f(5) ≤ 55, since 27·55 = 1485 < 1494. This is not proven.
+
+**Verification.**
+- The m = 4, 5 and 6 codes: brute force over all pairs in C − C.
+- The m = 7 code: every nontrivial coordinate pattern, 9^m − 5^m of them, is tested against a freshly recomputed C − C. This checker agrees with brute force on the m = 4 and m = 5 codes, and rejects corrupted copies of both.
+
+### Upper bound: tightened from 2.6431^m to 2.5774^m (proved)
+- **(1,2)-Sidon lemma.** Put w = 0 in the D-condition. Then x + 2y = x' + 2y' with x, y, x', y' ∈ C forces x = x' and y = y'. Equivalently, (C−C) ∩ 2(C−C) = {0}. This property also forbids 3-point lines.
+- **Entropy step.** For X, Y independent and uniform on C:
+  2·log|C| = H(X + 2Y) ≤ Σ_i H(X_i + 2Y_i) ≤ m·max_p H(p ∗ 2p) = 2.731804·m bits,
+  with the maximum near p = (0.314, 0.372, 0.314) (`tern_entropy3.py`). Hence **|C| ≤ 2.5774^m**.
+- **What did not help.**
+  - The four sign variants X ± 2Y ± 3Z of the three-variable bound, alone or in any convex combination, all give 2.6431 (`tern_entropy2.py`).
+  - Block versions of either bound can only be weaker, because the projection of a D-code is unconstrained.
+  - Density (slice) arguments cannot give a rate below 3.
+- **Where the slack is.** The remaining gap, 2.122 ≤ sup rate ≤ 2.5774, lies in the per-coordinate subadditivity step. It treats coordinates as independent, while a D-code needs the other coordinates to resolve each coordinate's ambiguity.
+- **Not attempted.** A Delsarte-type linear programme does not apply directly: no single difference is forbidden, and the constraints involve pairs and triples of differences.
+
+### Verdict on the last opening
+- Rate > 2.4934 is **not proven impossible**: the proved bound is 2.5774.
+- It **is** impossible for blocks of dimension ≤ 7, and exact or heuristic data for m ≤ 8 gives rates 2.10–2.12.
+- So route (1) through product ternary D-codes needs a block of dimension ≥ 8 with rate > 2.4934, far above the observed 2.10–2.12. No evidence of one was found.
