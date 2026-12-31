@@ -199,12 +199,14 @@
       "Triage 2026-12-30: Jiang–Xi (arXiv 2610.11449) extend OpenAI's October 2026 geometric-sequence proof to every sequence with liminf a_{n+1}/a_n > 0 (claims, not verified by us). With Falconer/Eigen, the conjecture reduces to sequences decreasing to 0 with liminf a_{n+1}/a_n = 0.",
       "Prior art 2026-12-30: Kawane (Zenodo 24993951, 9 Dec, erdosproblemaday farazx VERIFIED): strictly decreasing null sequences with limsup ratio < 1 and log-gaps o(ln ln n) are not universal (e.g. exp(-n (ln ln n)^^θ)); Y. Zhang (Zenodo 23305280) same regime. Not covered: 1/n!, 2^^{-n^^2}, 2^^{-2^^n}.",
       "2026-12-30 big-problems screen (direct attempt, NOT refereed): no construction for 1/n!, 2^^{-n^^2} or 2^^{-2^^n}. A barrier inside a stated model (assumptions A1-A6): proofs built from independent t-homogeneous random tests plus a union bound over t certify at most 57.1·η of the centres for 1/n! (η = density of the removed set), and fail likewise for any log-gaps >= θ ln n; this scope covers the OpenAI, Jiang–Xi and Kawane proofs. With roughly constant gaps g such proofs need about exp(g/(6η)) consecutive scales.",
-      "Novelty check 2026-12-31 (results/NOVELTY-3.md): the screen's random-test/union-bound barrier at log-gaps >= θ ln n was not found in the literature; nearest is Kawane's routing-tree barrier (Zenodo, Dec 2026), a different method at a lower threshold (gaps of order ln ln n). Barrier still unrefereed."
+      "Novelty check 2026-12-31 (results/NOVELTY-3.md): the screen's random-test/union-bound barrier at log-gaps >= θ ln n was not found in the literature; nearest is Kawane's routing-tree barrier (Zenodo, Dec 2026), a different method at a lower threshold (gaps of order ln ln n). Barrier still unrefereed.",
+      "Barrier for the 1/n! case (refereed 2026-12-31, verdict GAP on the scope): proofs built from independent, t-homogeneous union-bound random tests certify at most 57.1·η of centres for 1/n! (sup K = 5.796), and O(η) whenever log-gaps >= θ ln n, under a regularity hypothesis. The claim that such proofs cannot be repaired FAILS in general (a positive-measure exceptional set suffices and 57η > 2η leaves room); the barrier holds only for block-separated designs with p_k -> 0, as in the OpenAI-style proof. Informal, not Lean-checked."
     ],
     "requirements": [
       "Read the openai/math manuscript before attacking: the frontier moved, and targets inside the claimed case are no longer new.",
       "Non-universality of one sequence with a_{n+1}/a_n -> 0 (e.g. 2^^{-n^^2}) is beyond every published result.",
-      "A non-universality proof for 1/n! or faster-decaying sequences must leave the independent-random-test plus union-bound framework (e.g. correlated or adaptive constructions)."
+      "A non-universality proof for 1/n! or faster-decaying sequences must leave the independent-random-test plus union-bound framework (e.g. correlated or adaptive constructions).",
+      "A proof for 1/n!-type sequences must either use dependent tests across scales or a design that is not block-separated with p_k -> 0."
     ],
     "sources": [
       "https://github.com/openai/math",
@@ -213,7 +215,8 @@
       "experiments/big-2026-12-30/screen/targets-1.json",
       "experiments/big-2026-12-30/screen/PRIOR-ART-2.md",
       "experiments/big-2026-12-30/results/e120/ANSWER.md",
-      "experiments/big-2026-12-30/results/NOVELTY-3.md"
+      "experiments/big-2026-12-30/results/NOVELTY-3.md",
+      "experiments/big-2026-12-30/results/e120/ref.json"
     ],
     "assessed": "2026-12-30"
   },
