@@ -53,11 +53,13 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-# Public registries of machine-made claims, searched through their GitHub issues. EVIDENCE_REGISTRIES (comma-separated)
+# Public registries of machine-made claims, searched through their GitHub issues (search/issues returns pull requests too).
+# 1337isnot1337/solved-conjectures added 2026-12-31: it held an N^0.263 claim for Green 16 that our prior-art check missed.
+# EVIDENCE_REGISTRIES (comma-separated)
 # replaces the list.
 REGISTRIES = tuple(r.strip() for r in (os.environ.get("EVIDENCE_REGISTRIES") or "OpenRSI-Foundation/physics-commons,"
                                        "lefttosolve2/open-math-agents,elder-plinius/V3R1T4S,the-omega-institute/trureturing-research,"
-                                       "the-omega-institute/trureturing-requests").split(",") if r.strip())
+                                       "the-omega-institute/trureturing-requests,1337isnot1337/solved-conjectures").split(",") if r.strip())
 ROOT = Path(__file__).resolve().parent
 STATE = Path(os.environ.get("EVIDENCE_DIR") or ROOT / "tmp" / "evidence")     # cache, host clocks, control results
 UA = "Mozilla/5.0 (compatible; literature-lookup/1.0)"
