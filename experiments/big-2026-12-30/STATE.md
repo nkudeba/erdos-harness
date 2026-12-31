@@ -100,3 +100,4 @@ Log:
 - Running: cg16x-2 (Zhao upper bound), e120 referee, gs referee on 0.71328, turan (n = 11), srin (β below 77^{1/4}). Agent ids: S/big/AGENTS.md.
 - Pacing at 09:10: 14% of the 5-hour window, 47% weekly (resets 5 Jan 13:00 UTC). At most 5 agents; no WSL.
 - Next: when results land, referee, novelty (web + evidence.py), save under results/, STATE, commit. Then a short write-up of the run for the user (what is new, what was rediscovered, the protocol lessons).
+- ~09:30 UTC 12-31: gs multivariate limsup G(d)/d <= 0.71328 refereed SOUND (granularity, τ0 = 0.8557063872, compactness limit, quadrature identity with c_k > 0 margin 0.025, value 0.7132816; forges caught; finite-d LP reaches 0.699 at d = 61). d0 non-effective. Second independent referee launched (screen-ref/gs-multi-b).
