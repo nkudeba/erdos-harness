@@ -1,7 +1,7 @@
 # cg16x-4: Zhao's question (Green OP 16), g(N) for x+2y+3z = x'+2y'+3z'
 
 ## VERDICT
-partial. No construction with exponent > log2/log14 ≈ 0.2627 was found. Proved instead:
+partial. No construction with exponent > log2/log14 ≈ 0.2627 was found, including in the follow-up on the two open routes (see FOLLOW-UP at the end: route (2) is closed by a proof; route (1) is open only if product ternary D-codes reach rate 2.4934). Proved instead:
 
 - **(A)** The base-14 scheme is correct, with a short complete proof, so g(N) ≥ N^{log2/log14 − o(1)}. It is checked exhaustively for m ≤ 11.
 - **(B)** A sharp barrier: no scheme of the form "binary digits in base 7 plus any appended check" can exceed log2/log14. So the scheme is optimal in its class. This improves ANSWER-x1's B4 cap of 0.3101 to 0.2627.
@@ -122,3 +122,129 @@ All runs are in Python on Windows, each under 10 minutes. Files are in this fold
 - **A counting bound σ ≥ φ(θ)** that would cap the general D-host framework below 1/3. I could only re-derive σ ≥ 3θ − 1, which allows 1/3.
 - **The Cohen–Litsyn–Zémor value 0.5753** for binary Sidon codes is recalled from memory and was not checked.
 - Nothing was written to the harness or the Atlas: the task confined writing to this folder.
+
+## FOLLOW-UP (coordinator request): the two open routes
+Short answer: **neither route gives an exponent above log2/log14 in any form I could build.**
+
+- **Route (2), interleaved checks:** closed by a proof. Spreading check digits never beats appending the check, and spreading them over Θ(m) positions strictly loses.
+- **Route (1), alphabet {0,1,2} in base 13:**
+  - The digit-level condition that forces the one-parameter family is a global "ternary D-code" condition, not a digit-by-digit one. No Behrend-type (3^{m−o(m)}) set satisfies it.
+  - After the check, the exponent is log c/log(13c) for any tensor-product host, where c is the code's rate per coordinate.
+  - Beating 0.2627 needs c > 2.4934. I found codes with c = 2.115 and proved c ≤ 2.6431, so the case is not excluded but not supported either.
+
+### Route (1): alphabet {0,1,2}, base 13
+
+**(1a) Digit-level patterns.** Take digits in {0,1,2} and base 13. Then x+2y+3z = x'+2y'+3z' has no carries and holds coordinate by coordinate. Write (u_i, v_i, w_i) = (x_i − x'_i, y_i − y'_i, z'_i − z_i). Each coordinate's triple satisfies u_i + 2v_i = 3w_i with entries in {−2,…,2}, and there are exactly 9 such triples (enumerated):
+
+- 5 one-parameter triples, u_i = v_i = w_i = δ_i ∈ {−2,…,2};
+- 4 others: ±(2,−1,0) and ±(−1,2,1).
+
+Each of the 4 others has a digit difference of ±2 in u or v. Two consequences:
+
+- **Per-digit forcing reduces to binary digits.** A coordinate forces the one-parameter family on its own iff its digit set has a pattern-free difference set, which within {0,1,2} means at most 2 digits. A 3-letter digit set needs span ≥ 7 ({0,1,7}, exhaustive block search), hence base 43, and caps the exponent at log3/log129 = 0.226.
+- **The global condition is a ternary D-code.** Every collision is one-parameter, (x', y', z') = (x − δ, y − δ, z + δ) with δ a vector, iff T − T has no nontrivial u + 2v = 3w in Z^m. Call such T a ternary D-code. Products of D-codes are D-codes, so the best rate is a supremum over block sizes.
+
+**(1b) Size of ternary D-codes.**
+
+*Upper bound (proved, `tern_entropy.py`).*
+- Let X, Y, Z be independent and uniform on a D-code C. Then S = X+2Y+3Z determines (Q, P) = (X−Y, X+Z), and given (Q, P), X determines Y and Z.
+- Hence 3·log|C| = H(S) + H(X | Q, P) ≤ Σ_i [H(S_i) + H(X_i | Q_i, P_i)], where (X_i, Y_i, Z_i) are i.i.d. with the marginal p_i of coordinate i.
+- Maximising the bracket over p numerically gives 4.20675 bits at p = (0.316, 0.368, 0.316). So |C| ≤ 2^{1.40225m} = 2.6431^m.
+- The same computation for binary digits gives exactly 2^m, which is tight (the cube).
+
+*Lower bound (computed).* The largest D-codes found are:
+
+| m | Size | Rate per coordinate | How found |
+|---|---|---|---|
+| 1 | 2 | 2 | — |
+| 2 | 4 | 2 | — |
+| 3 | 8 | 2 | exact search |
+| 4 | **20** | 2.115 | iterated greedy, two seeds |
+| 5 | 42 | 2.112 | iterated greedy |
+| 6 | 80 | 2.075 | product of the 20-point and 4-point codes (iterated greedy alone found 75) |
+
+Each code was re-verified by brute force over its difference set (`tern_ls.py`). New: ternary D-codes beat the binary cube, 20 > 2^4. One 20-point code, used below:
+{0001, 0102, 0110, 0121, 0211, 0222, 1001, 1012, 1100, 1102, 1121, 1201, 1220, 1222, 2012, 2100, 2111, 2201, 2212, 2220}.
+Its largest fiber has 8 points, and 104 of its 162 nonzero differences occur at least twice.
+
+**(1c) The check kills the one-parameter family (proved).**
+
+*Construction.*
+- C_0 is a D-code block in {0,1,2}^{m_0}, and φ : C_0 → [0, ℓ_0) is an injective linear map.
+- The host is C = C_0^k, with Φ(t) = Σ_j φ(t^{(j)})·ℓ_0^j, a Freiman 2-homomorphism that is injective with range ℓ_0^k.
+- T = {t ∈ C : Φ(t) ∈ B + s}, where B is a Behrend set avoiding u+2v=3w and the translate s is chosen so that |T| ≥ |C|·ℓ_0^{−o(k)}.
+- p is a prime in (3ℓ_0^k, 6ℓ_0^k), K = 13^{m_0 k}, and A = { h(t) + K·(Φ(t)² mod p) : t ∈ T }, where h(t) reads the digits of t in base 13.
+
+*Proof of validity.*
+1. The host part h(x) + 2h(y) + 3h(z) is less than K, so the equation splits into a host part and a check part.
+2. By the D-condition, the host collision is one-parameter with a vector δ.
+3. Because Φ is a Freiman 2-homomorphism, the check difference is ≡ 2Φ(δ)·(Φ(x) + 2Φ(y) − 3Φ(z')) (mod p).
+4. Φ(δ) ≢ 0, because Φ is injective and 0 < |Φ(δ)| < p. And |Φ(x) + 2Φ(y) − 3Φ(z')| < p. So Φ(x) + 2Φ(y) = 3Φ(z').
+5. Behrend then gives Φ(x) = Φ(y) = Φ(z'), and injectivity gives x = y = z'. This is the permitted swap.
+
+*Exponent.* The construction gives |A| = N^{e − o(1)} with
+e = log|C_0| / log(13^{m_0}·ℓ_0).
+- For the 20-point block, the best linear φ has λ = (−2, −5, 0, 6) and ℓ_0 = 25, so e = log20/log(13^4·25) = **0.2223**.
+- With an ideal ℓ_0 = 20 it would be 0.2260. Both are below 0.2627.
+
+*Exhaustive verification* (`tern_construct.py`; distinct-sum count, plus a literal check for k = 1):
+
+| k | |T| | N | Valid? | Measured exponent |
+|---|---|---|---|---|
+| 1 | 9 | 1,861,056 | yes | 0.152 |
+| 2 | 55 | 1.49·10^{12} | yes | 0.143 |
+
+The same T without the check is invalid.
+
+**(1d) Obstruction for every tensor-product host, with any appended check.**
+- For C = C_0^k, some difference supported on one block has fiber ≥ |C_0|^{k−1}.
+- The Sidon half of Theorem R forces Q ≥ |C_0|^{k−1}/2, as in Section 3, Step 1.
+- So e ≤ log c / log(13c), where c = |C_0|^{1/m_0}.
+- This exceeds log2/log14 iff c > 13^{log2/log7} = 2.4934.
+
+Known: 2.115 ≤ sup c ≤ 2.6431. A product ternary D-code of rate > 2.4934 would give an exponent above 0.2627 at once. No data supports one: the rate is flat at about 2.11 for m = 4, 5, and m = 6 gives 80 = 20·4, so its own search found nothing better than products. Such a code would also contradict the block conjecture of RESULT 3, since a code in base 13 is an integer D-block with 6s+1 = 13^m.
+
+**(1e) Non-product ternary codes.**
+- The projection bound alone only needs c > 3^{0.648} = 2.038, which the codes above already exceed.
+- To use that room, the check range must be about the largest fiber, which is far below |T|. The quadratic check needs Φ(a) ≢ Φ(b) (mod p) whenever a − b occurs at least twice in T.
+- A random Φ followed by deleting bad elements brings p back to about |T|. Taking subsets of products does not help, because the exponent is increasing in the outer rate.
+- Open: a D-code with largest fiber M^σ, σ well below θ, together with a structured Φ. I have no candidate.
+
+### Route (2): interleaved checks
+
+**Lemma (interleaving, proved).**
+
+*Setting.*
+- Each element is written in mixed radix with m data positions, each holding a bit and having radix ≥ 7.
+- There are J check positions. Position j holds a digit in [0, q_j] (q_j ≥ 1) and has radix ≥ 6q_j + 1, so x+2y+3z never carries.
+- A is a set of such numbers with data part t ∈ T ⊂ {0,1}^m and check part c(t). The positions may be in any order, e.g. interleaved.
+
+*Claim.* If A is merely Sidon, then:
+- (i) its largest fiber satisfies F ≤ Π_j (2q_j + 1);
+- (ii) N ≥ 7^{m−1}·Π_j (6q_j + 1) ≥ 7^{m−1}·(7/3)^J·F;
+- (iii) log|A|/log N ≤ R·log2 / (log7 + (J/m)·log(7/3) + R·log2 − (1−R)·log3) + o(1) ≤ log2/log14, where |T| = 2^{Rm}, with strict loss whenever J ≥ εm.
+
+*Proof.*
+1. Differences decode position by position, because each digit difference is smaller in absolute value than half its radix.
+2. So the Sidon property makes the check-difference vectors c(t) − c(t−δ) distinct over the fiber S_δ. These vectors lie in Π_j [−q_j, q_j], which gives (i).
+3. For (ii), look at the top position: some element has a nonzero digit there. If it is a check position, N ≥ q_top·Π(lower radices) and q_top ≥ (6q_top + 1)/7. If it is a data position, N ≥ Π(lower radices).
+4. Also 6q + 1 ≥ (7/3)(2q + 1) for q ≥ 1.
+5. For (iii), combine with the projection bound F ≥ |T|/3^{(1−R)m+1} and optimise over R exactly as in Section 3. ∎
+
+So any carry-free placement of check digits is at best equivalent to one appended check digit. Many small interleaved check digits strictly lose, because each pays radix 6q + 1 for only 2q + 1 distinct differences.
+
+**Exhaustive check** (`route2_exhaustive.py`): least check on the full binary cube in base 7, every result re-verified by distinct-sum count.
+
+| m | Appended: least Q | Appended: N | Interleaved check bits: least J | Interleaved: N |
+|---|---|---|---|---|
+| 2 | 2 | 57 | 1 | 57 (the two schemes coincide) |
+| 3 | 5 (barrier: Q ≥ 3) | 1428 | 2 (barrier: 3^J ≥ 4) | 2752 |
+
+The m = 4 run was stopped to respect the one-heavy-job rule.
+
+**If carries are allowed in the data digits (base < 7) instead:** collisions are no longer one-parameter. For example, in base 6 the binary cube's difference set contains (u, v, w) = (−7, 5, 1), with balanced digits (−1,−1), (−1,1), (1,0) and −7 + 10 = 3. The check then faces a multi-parameter family of linear relations, the same obstacle as in (1e).
+
+### Still missing (routes 1 and 2)
+- Decide whether product ternary D-codes reach rate 2.4934. The entropy bound leaves room up to 2.6431; data from m ≤ 6 says about 2.11.
+- A D-host with σ < θ and a structured check (1e).
+- Base < 7 with carries.
