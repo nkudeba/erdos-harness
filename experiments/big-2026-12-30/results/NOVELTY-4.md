@@ -80,3 +80,78 @@ Our bound n/(c₁(c₁+2c₀)) = n/(k² − c₀²) sharpens this by the c₀² 
 Related tools:
 - Sun's lemma: if wt(x)·wt(y) < n, some shift of x has no 1s in common with y.
 - Chaubal–Gál Lemma 8: C(f,0ⁿ)·s(f) ≥ n.
+
+## ADDENDUM (31 Dec 2026): issue #1715, the OMA statement, higher claims
+
+### A1. The N^{log2/log14} construction
+
+Source: `1337isnot1337/solved-conjectures`, issue #1715, comments of 12 Dec at 14:13 and 14:18 UTC, and `research/zhao-weighted-sums/orthogonal/README.md` at commit b47ad45.
+
+**Setup.**
+- **The set T.** Let M = 2^m. T ⊂ [0, M) is a Behrend sphere set: base B = ⌊M^{1/d}⌋ with d = ⌊√log M⌋, digits below ⌊B/3⌋, and one fixed squared norm of the digit vector.
+  - So u + 2v = 3w has no carries, and strict convexity forces u = v = w.
+  - |T| ≥ M·exp(−O(√log M)).
+- **The digit block.** Write t in binary, t = Σ t_j 2^j, and read the same digits in base 7: P(t) = Σ_{j<m} t_j 7^j.
+- **The check coordinate.** Take a prime p with 3M < p < 6M (Bertrand's postulate). Set E(t) = 1 + P(t) + 7^m·(t² mod p).
+- **Scaling.** E(T) ⊂ [1, 7^m·p] ⊂ [1, 6·14^m]. Take m = ⌊log(N/6)/log 14⌋.
+
+**The argument.**
+1. **No carries.** Each digit x_j + 2y_j + 3z_j lies in [0, 6], and 6 < 7. So an equal weighted sum of E-values means two things: equal weighted digit sums, digit by digit, and equal weighted residues as integers.
+2. **Digit kernel.** If d₁ + 2d₂ = 3d₃ with every d_i ∈ {−1, 0, 1}, then 3 divides d₁ − d₂, and |d₁ − d₂| ≤ 2, so d₁ = d₂ = d₃. Summing over the digits gives x − x′ = y − y′ = z′ − z = D.
+3. **Quadratic check.** Modulo p, the residue equation reduces to 2D(x′ + 2y′ − 3z) ≡ 0.
+4. **Conclusion.** Suppose D ≠ 0. Since |D| < p and p is odd, x′ + 2y′ − 3z ≡ 0 (mod p). Its absolute value is at most 3(M − 1) < p, so x′ + 2y′ = 3z, and T then forces x′ = y′ = z. What remains is the trivial pair (v+D, v+D, v) | (v, v, v+D).
+
+**Result:** g(N) ≥ N^{log2/log14}·exp(−C√log N), with log2/log14 ≈ 0.2627 and C absolute. I re-derived each step by hand and found no gap. Nobody has machine-checked it.
+
+**The thread.**
+- All 18 comments are by the issue's owner. Nobody else replied, and nobody rebutted it.
+- `audit.md` is the author's own check: no independent review, no Lean proof. `check.py` tested six small cases exhaustively; for weights 1,2,3 that was base 2, length 18, and 2,000,376 triples.
+- The owner also posted obstructions to their own method, not to the problem:
+  - README §3: within this binary, base-7 model, no added label block beats the exponent.
+  - Comment of 12 Dec 16:18: bounds on first-block labels (6M ≥ k^{7/3}, ceilings 3/10 and 3/11).
+  - Comments of 27 Dec 08:55 and 08:59: a sharp first-block cost and a prefix-counting bound.
+
+### A2. OMA `quarter_lower_bound`
+
+The theorem is in `proofs/Green16.zhao_question.R1.H2.R2.H1.lean`, namespace `OMA.ZhaoQuarterBound`:
+
+```lean
+theorem quarter_lower_bound (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, (N : ℝ) ^ (1/4 - ε) ≤ (Green16.g N : ℝ)
+```
+
+The file then closes its goal with `OMA.solution : OMA.R_Green16_zhao_question_R1_H2_R2.H1`. It contains no `sorry`, `axiom` or `native_decide`.
+
+**Not marked kernel-checked.**
+- The CI (`tools/check.sh`) runs `lake build` and `lake env lean --json`, then `#print axioms` against the allowlist {propext, Classical.choice, Quot.sound}.
+- It runs no leanchecker, lean4checker or nanoda replay, and nothing in the repository says "kernel-checked". The README says only "lint, compile, axiom audit", and that Lean cannot verify that a statement matches its source.
+- The file was merged automatically in PR #194558 (merged 19 Dec 2026).
+- The parent reduction uses H1 only with ε = 1/132, which gives exponent 8/33.
+
+### A3. Claims above 0.263, of 1/3 − o(1), or upper bounds below N^{1/3}
+
+**None found.**
+
+**OMA:**
+- R1 reduces the question to integer bounds g(N)^{3(j+1)}·N³ ≥ N^{j+1} for every j.
+- R1.H2.R2 reduces that to H3: weighted-rigid sets A ⊂ (ℤ/2^m)³ with |A|^{k+1} ≥ (2^m)^{k−2} for every k ≥ 11. H3 is still open. It was only split at k = 311 (PR #401670, 29 Dec), and there is no proof file for it.
+- R3 (#324459) gives 1/3 conditional on hypothesis H2. R2 (#191082) is a conditional reduction on the cubic moment curve.
+
+**solved-conjectures:**
+- #1715 calls 1/3 open.
+- #1447 is a candidate N^{1/3−o(1)} for the Deng–Tidor–Zhao binomial weights (1,5,10). That is a different equation, and its construction receipts were never posted.
+
+**formal-conjectures** (#1825, #4524/#4527, #5005, #5446, #5679/#5724, #5840, #8585, #9545):
+- No bound on g beyond the question itself.
+- #4524 was an encoding that asserted the negative answer; #4527 fixed it.
+
+**Zenodo:**
+- "x+2y+3z": 1 hit, about Problem 24.
+- "weighted Sidon", "Zhao AND solution-free", "Zhao AND Green AND Sidon": 0 hits.
+- "Zhao's question": 1 hit, unrelated.
+
+**Hexagon, ProofAtlas and Erdős trackers:**
+- hexagonmath search "Green problem 16": 0 hits.
+- erdosproblemaday.com and erdosproblems.ai list Erdős problems only.
+
+**Upper bound:** the only one cited anywhere is Ruzsa's genus-3 bound, O(N^{1/3}).
