@@ -88,3 +88,4 @@ P(at least one settled) ≈ 0.3 if independent. Screen: one direct attempt each,
   through Semantic Scholar's list of papers CITING a source the brief named (Sezener–Oztop 2015). Fix: before any
   attempt, a FORWARD-CITATION search on the problem's source and on every paper the frontier names, plus a search under
   the generalized names of the object (here: XOR of ANDs, THR of parities), not only the problem's own name.
+- **A forward-citation search misses the frontier of a heavily cited source** (31 Dec). The trans brief said n^{1/8}; Chaubal–Gál (ECCC 2020, TCS 2023) had n^{1/6}, and the forward-citation check of Huang 2019 (thousands of citing papers) did not surface it. For such sources, also search the exact quantity and class ("transitive" + "sensitivity" + an exponent) on ECCC and DBLP, and read the newest survey table critically: CKP 2025's table still said n^{1/8}.
