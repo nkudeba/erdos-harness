@@ -1,0 +1,42 @@
+{
+  "verdict": {
+    "Theorem A (G(d) <= c_a d + 1.39 all d>=1; +1.0016 d>=12; +1 d>=13; +0.7756 d>=2001; 0.75d for d>=38)": "sound",
+    "Theorem B (G(d) <= c0 d + 0.2 d^{1/3}(ln d)^{2/3} for d>=25; +0.964 for all d>=1; 0.72d/0.715d/0.714d from 1144/11769/50281)": "sound"
+  },
+  "first_failing_step": "none found. Every analytic step was re-derived by hand and every numerical constant was recomputed with independent interval-arithmetic code (mpmath.iv, 30-60 digits, exact rationals for a_n).",
+  "strongest_proved": "For every Boolean f of degree <= d: sum_i f^(i) <= c_a d + 1.39 for all d >= 1, where c_a = (4ln2/pi) A(4ln2/pi) = 0.72726907..., and <= c_a d + 1.0016 for d >= 12, <= c_a d + 1 for d >= 13, <= 0.75 d for d >= 38. Also sum_i f^(i) <= c0 d + 0.2 d^{1/3}(ln d)^{2/3} for every d >= 25, and with +0.964 for every d >= 1, where c0 = tau0 A(tau0) = 0.71328155..., tau0 = (16 arcsin(3/4) + 3 sqrt7)/(8 pi). Hence <= 0.72d for d >= 1144, <= 0.715d for d >= 11769, <= 0.714d for d >= 50281. The inputs H1, H2, granularity, the harmonic majorant (e) and Theorem C come from the earlier refereed files and were only spot-checked here.",
+  "checks": {
+    "analytic": [
+      "F1/F2: F''=[(1-t^2)^2P''-2t(1-t^2)P']/d^2; H1+H2 give |F''| <= 2(1-(1-|t|)/d)(1-F^2). Correct.",
+      "F3: tanh maps the strip 0<Im w<pi/4 onto the upper half-disk and Im w=pi/4 onto the unit arc (tanh(x+i pi/4)=(sinh2x+i)/cosh2x). Theorem A uses eta=Y=pi d/4, so W=(d-1)ln2 comes directly from |P|<=2^{d-1} on |z|=1; the three-lines step is not even needed. Full majorant: the strip Poisson kernel (2/pi) sin4y/(cosh4x+cos4y) is correct (normalisation checked: harmonic measure of the top line = 4y/pi). Kernel and boundary data are even and nonincreasing in |x|, so the sup over sigma is at sigma=0, giving W=d V(i tan(eta/d)). Correct.",
+      "F4: V(iy)=sum_{n odd}(-1)^{(n-1)/2} a_n y^n; |a_n| <= (2/(n pi)) TV(b) = 4ln2/(n pi); tail <= (4ln2/(43pi)) y^43/(1-y^2). I re-derived the closed form a_n=(4/(n pi)) int_0^{phi1} cos^2(phi) Q_n(1-sin^4 phi) dphi and computed alpha_n, beta_n exactly myself. It matches direct quadrature of (2/pi) int b sin(n theta) to 1e-31 for all odd n <= 41.",
+      "Quadrature: Gamma is the 2tau-antiperiodic extension of iu; c_k = Fourier coefficients; sum c_k = u(tau); c_{-1-k}=c_k. Lemma 2.1: I redid the three integrations by parts, u''=2w(w^2-3a)/(a+w^2)^3, and its minimum at r^2=a(3-2sqrt2) (from u'''=0 <=> w^4-6aw^2+a^2=0). TV <= u''(tau)-2u''(r) holds also when r>tau. Lemma 2.2: max_y(4Ay+2-2y^2)=2+2A^2=A(4A+tau^2), and sum c_k=tau/(a+tau^2). Correct.",
+      "Lemma E: M=0 on [-tau,tau] and M(tau)=0; slope mu=2(a-tau^2)/(a+tau^2); jump of m~' at (2j+1)tau = 2(a+w^2)(a-tau^2)/(a+tau^2)^2 (re-derived); (a+(2j+1)^2tau^2) <= (a+9tau^2)j^2; sum j^2x^j = x(1+x)/(1-x)^3. Kink transform L1 = mu pi e^{-tau eta}/eta exactly; int min(A,B/s^2) = 4sqrt(AB). The bounds p0,p1,p2 on [3tau,inf) are valid: |phi|<=tau/a, 0<=phi'<=1/a, |phi''|<=6tau/a^2, and p0 also covers mu>1 because w>=3tau and mu<2. The [tau,3tau] contributions K2/eta^3 and 4K2/eta are correct. The epsilon-regularisation, contour shift, Fubini and dominated convergence are all fine.",
+      "Assembly: monotonicity of eta^3 N0s and N2s/eta for eta>=1/tau checked term by term, e.g. d/deta[E(s eta^2+eta)] ~ 1+4x-6x^2<0 and 3x+1-9x^2<0 for x=tau eta>=1. (tauA)''=(1/4)[(6t^7+160t^3)/(t^4+16)^{3/2}-6t]<0 on (0,1.2] (re-derived). mu is decreasing in tau, as used in the d>=2001 tail and in Part 3. f=d^{1/3}L^{2/3} is concave (f''/f re-derived). Part 2 reduction: concave slack, error at the left end. Part 3: W-tau eta <= (kappa gamma^3 - beta gamma) L."
+    ],
+    "interval_arithmetic_my_code": [
+      "constants: tau0, c0, c_a, tau_a*, s_a=0.50905478, s0=0.53336729 all match the stated digits.",
+      "positivity margin u'(tau)-2tau M3/(3pi) > 0 on [0.70,1.10] (400 bins): min 0.021379 (claim 0.02124). It is negative at tau=1.15, so the check is not vacuous.",
+      "Theorem A, d=10..2000, my own float lambda search and my own K2 enclosures: max excess 1.02959 (d=10); 0.99872 for d>=12 (claim <=1.001595); 0.98574 for d>=13; bound <= 0.75d for 38<=d<=2000 and > 0.75d exactly for d=10..37. Tail d>=2001 (lambda=9/8): 0.1234242+0.6501510+0.0020158 = 0.775591 <= 0.7756. d<=9 via min(d, Theorem C): 1.3894 at d=9.",
+      "K2 tightness matters: with a coarse K2 enclosure (96 pieces) d=12 gave 1.0039 > 1.0016. With 1600 pieces it gives 0.9987. Their tabulated K2 values are valid upper bounds: each is at least the densely sampled sup over its bin, by at least 0.0216.",
+      "Theorem B Part 1 (25<=d<150): min slack 0.02648 at d=25. Part 2 (their 342 cell parameters, my evaluation): contiguous cover of [150,1e5], phi_i>0 everywhere, 0 failures, min slack 0.02385 at cell [150,152]. Part 3: sup_{0<r<=1/2}(V+(tan r)-tau0 r)/r^3 <= 0.0620200 (the r->0 limit is tau0/3 - a3 = 0.0620195), so kappa=0.0621 is valid; beta gamma - kappa gamma^3 - 1/3 = +1.17e-5 exactly; ratio at d=1e5 = 0.193630 <= 0.2. All d<=24: max excess 0.963911 (d=5). Thresholds 1144, 11769 and 50281 hold, and fail at d-1."
+    ],
+    "numerical_tests": [
+      "E(sin w0 s) by direct summation of the quadrature equals m~(w0) to 1e-9 in 8 cases. Lemma E holds with ratio actual/bound up to 0.63, so the bound is tight but valid.",
+      "Direct FFT computation of (1/pi)||g^||_1 e^{tau eta} versus the Lemma E bracket, tau in {0.8557,0.8825,1}, eta in {1.5,3,8,30}: always below it, ratio 0.22-0.88.",
+      "Boolean functions (Maj_n for n<=41, Maj3^2, Maj3^3, NAE^2..NAE^4, compositions, 8 random functions on 4-10 variables): F2 holds on a grid; the Lemma E bound holds at eta=Y and eta=Y/2 with the actual Phi; log Phi(Y/2) <= d V(i tan(pi/8)) in every case.",
+      "Convex relaxation used by both proofs (|P|<=1, H1, H2, |P|<=2^{d-1} on |z|=1, maximize P'(0); log-barrier, grid-discretised so slightly over-estimated): 0.6715d (d=10), 0.6726d (12), 0.6922d (13), 0.6937d (20), 0.6920d (25), 0.6900d (30), 0.6953d (38), 0.6982d (45), 0.7011d (61, versus the reported LP 0.699d). It is always below both theorems' bounds, e.g. at d=61: 42.77 < 45.2 (A) and < 45.53 (B)."
+    ],
+    "forgeries_fail_as_required": [
+      "c_a -> 0.72 (G<=0.72d+1.39): fails from d=79",
+      "drop the error term (G<=c_a d): fails at all 1991 d (min excess 0.7755)",
+      "1.0016 -> 0.99 for d>=12: fails (0.99872)",
+      "0.75d from d=37: fails (bound exceeds 0.75*37 by 0.0214)",
+      "coefficient 0.2 -> 0.19 in Theorem B: 76 Part-2 cell endpoints fail and Part 3 ratio 0.19363 > 0.19",
+      "kappa=0.062: fails (limit 0.0620195)",
+      "gamma=1.38: beta gamma - kappa gamma^3 - 1/3 = -1.26e-5 < 0",
+      "c0 -> 0.712: Part 3 needs 0.735 <= 0.2, fails"
+    ],
+    "caveats": "Not re-refereed here: H1 (ANSWER.md Thm H), H2 and the granularity/majorant (e) of cgs2, and Theorem C. They were spot-checked only: majorant inequality on test polynomials, Theorem C arithmetic for d<=9. Their scripts were not run; my code was written from the write-up. Scripts: chk1_constants.py, chk2_thmA.py (log chk2_thmA.log, my_thmA.json), chk3_thmB.py (chk3_thmB.log), test_bool.py, relax.py, l1_test.py, forge.py, k2_theirs.py in this folder."
+  }
+}
