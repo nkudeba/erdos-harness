@@ -17,7 +17,7 @@
     ],
     "harness_sha256": "03a9cd6ac79446579ebaf72149dfccb662d6e5c6081aee62e4272b606a65784d",
     "scorer_sha256": "eba45b59b5368c24abbbe88cb119be853a0f8c3262d9749a58b223c3534052ad",
-    "manual_reviews_sha256": "b4e9d287f0db89f44d35e71c99b7af043ee1670a30b4115a3865c913872a80f7"
+    "manual_reviews_sha256": "7b68f1b6d0d265e12ceeb8ca134deb564081f6425a9ee9696e0cb58b3b5dac28"
   },
   "problems": [
     {
@@ -45996,6 +45996,7 @@
         "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
         "Triage 2026-12-30: Jiang–Xi (arXiv 2610.11449) extend OpenAI's October 2026 geometric-sequence proof to every sequence with liminf a_{n+1}/a_n > 0 (claims, not verified by us). With Falconer/Eigen, the conjecture reduces to sequences decreasing to 0 with liminf a_{n+1}/a_n = 0.",
         "Prior art 2026-12-30: Kawane (Zenodo 24993951, 9 Dec, erdosproblemaday farazx VERIFIED): strictly decreasing null sequences with limsup ratio < 1 and log-gaps o(ln ln n) are not universal (e.g. exp(-n (ln ln n)^^θ)); Y. Zhang (Zenodo 23305280) same regime. Not covered: 1/n!, 2^^{-n^^2}, 2^^{-2^^n}.",
+        "2026-12-30 big-problems screen (direct attempt, NOT refereed): no construction for 1/n!, 2^^{-n^^2} or 2^^{-2^^n}. A barrier inside a stated model (assumptions A1-A6): proofs built from independent t-homogeneous random tests plus a union bound over t certify at most 57.1·η of the centres for 1/n! (η = density of the removed set), and fail likewise for any log-gaps >= θ ln n; this scope covers the OpenAI, Jiang–Xi and Kawane proofs. With roughly constant gaps g such proofs need about exp(g/(6η)) consecutive scales.",
         "The full target remains unresolved in the catalogue; solving it requires new mathematics, not just translation.",
         "An external formal statement is available; this does not establish a formal solution.",
         "Finite combinatorics fits decomposition, but set/cardinality bookkeeping is substantial.",
@@ -46005,6 +46006,7 @@
       "requirements": [
         "Read the openai/math manuscript before attacking: the frontier moved, and targets inside the claimed case are no longer new.",
         "Non-universality of one sequence with a_{n+1}/a_n -> 0 (e.g. 2^^{-n^^2}) is beyond every published result.",
+        "A non-universality proof for 1/n! or faster-decaying sequences must leave the independent-random-test plus union-bound framework (e.g. correlated or adaptive constructions).",
         "Separate the combinatorial invariant from the final counting argument.",
         "Construct and verify a uniform argument or an infinite family."
       ],
@@ -46085,7 +46087,8 @@
           "https://github.com/openai/math/blob/main/lean/docs/084.md",
           "experiments/big-2026-12-30/triage/B-erdos.md",
           "experiments/big-2026-12-30/screen/targets-1.json",
-          "experiments/big-2026-12-30/screen/PRIOR-ART-2.md"
+          "experiments/big-2026-12-30/screen/PRIOR-ART-2.md",
+          "experiments/big-2026-12-30/results/e120/ANSWER.md"
         ],
         "searchFloor": null
       },

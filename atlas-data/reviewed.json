@@ -197,18 +197,21 @@
       "openai/math, released 2026-10-06, family 084 ('The geometric case of the Erdős similarity conjecture'), claims partial progress on this problem: the geometric case of the similarity conjecture: for every q ∈ (0,1), compact sets of measure close to 1 with no affine copy of {q^n}. The general case stays open. Step 3's #120 engine run was stopped on 2026-10-07 because its top target was this case. The repository's catalogue has a Lean formalization for this family. Unverified by us; the repository itself says unformalized results 'could have issues'. erdosproblems.com still listed the problem as open on 2026-10-07.",
       "Triage 2026-12-30 (big-problems run): prize problem still open, no named wall found; shortlisted for a direct-attempt screen. December 2026 crowding and the gap are in the triage report.",
       "Triage 2026-12-30: Jiang–Xi (arXiv 2610.11449) extend OpenAI's October 2026 geometric-sequence proof to every sequence with liminf a_{n+1}/a_n > 0 (claims, not verified by us). With Falconer/Eigen, the conjecture reduces to sequences decreasing to 0 with liminf a_{n+1}/a_n = 0.",
-      "Prior art 2026-12-30: Kawane (Zenodo 24993951, 9 Dec, erdosproblemaday farazx VERIFIED): strictly decreasing null sequences with limsup ratio < 1 and log-gaps o(ln ln n) are not universal (e.g. exp(-n (ln ln n)^^θ)); Y. Zhang (Zenodo 23305280) same regime. Not covered: 1/n!, 2^^{-n^^2}, 2^^{-2^^n}."
+      "Prior art 2026-12-30: Kawane (Zenodo 24993951, 9 Dec, erdosproblemaday farazx VERIFIED): strictly decreasing null sequences with limsup ratio < 1 and log-gaps o(ln ln n) are not universal (e.g. exp(-n (ln ln n)^^θ)); Y. Zhang (Zenodo 23305280) same regime. Not covered: 1/n!, 2^^{-n^^2}, 2^^{-2^^n}.",
+      "2026-12-30 big-problems screen (direct attempt, NOT refereed): no construction for 1/n!, 2^^{-n^^2} or 2^^{-2^^n}. A barrier inside a stated model (assumptions A1-A6): proofs built from independent t-homogeneous random tests plus a union bound over t certify at most 57.1·η of the centres for 1/n! (η = density of the removed set), and fail likewise for any log-gaps >= θ ln n; this scope covers the OpenAI, Jiang–Xi and Kawane proofs. With roughly constant gaps g such proofs need about exp(g/(6η)) consecutive scales."
     ],
     "requirements": [
       "Read the openai/math manuscript before attacking: the frontier moved, and targets inside the claimed case are no longer new.",
-      "Non-universality of one sequence with a_{n+1}/a_n -> 0 (e.g. 2^^{-n^^2}) is beyond every published result."
+      "Non-universality of one sequence with a_{n+1}/a_n -> 0 (e.g. 2^^{-n^^2}) is beyond every published result.",
+      "A non-universality proof for 1/n! or faster-decaying sequences must leave the independent-random-test plus union-bound framework (e.g. correlated or adaptive constructions)."
     ],
     "sources": [
       "https://github.com/openai/math",
       "https://github.com/openai/math/blob/main/lean/docs/084.md",
       "experiments/big-2026-12-30/triage/B-erdos.md",
       "experiments/big-2026-12-30/screen/targets-1.json",
-      "experiments/big-2026-12-30/screen/PRIOR-ART-2.md"
+      "experiments/big-2026-12-30/screen/PRIOR-ART-2.md",
+      "experiments/big-2026-12-30/results/e120/ANSWER.md"
     ],
     "assessed": "2026-12-30"
   },
