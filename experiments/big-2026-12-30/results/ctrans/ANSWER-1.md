@@ -42,6 +42,14 @@ How this compares with what is known: the listed results give s >= m0 and n <= C
     case needs.
   - (C) and (A) are new as far as I know.
   - The general exponent 1/5 is NOT improved, and the route question (fbs(f,0^n) = O(s^2)?) is NOT decided.
+(E) Follow-up (see the ADDENDUM at the end). Computationally, s(f) <= 3 occurs only at n <= 7 and n = 9 for
+    Z_n with n <= 55 and for all regular groups of order <= 28. So N_G(3) = 9 is far below 27. The
+    extremal functions are block compositions such as OR3∘AND3 and AND3∘NAE3, and they have exponent
+    log n / log s <= 2. Proved:
+      - Lemma P: the partition case forces OR∘AND;
+      - Lemma L: the structure of the class s1 = m0;
+      - N(3) = 9 whenever f or its dual has m0 = 3 without an exceptional fan, or has m0 = 2 with degree >= 2.
+    Two cases remain open, so no explicit N(3) <= C better than Simon's (about 200) is obtained.
 
 KEY IDEA: Composition multiplies n, m0 and fbs(·,0) exactly, while sensitivity is at most multiplicative (and is
 controlled by the 2×2 profile matrix). So every statement of the form "fbs(f,0)=O(s^2)" or "s = Ω(n^α)" over
@@ -192,3 +200,144 @@ STILL MISSING:
   profile with P0, Q1, Q0·P1 all << n/m0. By the m0 = 2 lemma this forces P0·P1 >~ n/8, which pushes such a
   profile towards Q0 << P0, and no candidate construction was found.
 - The general exponent remains 1/5. The extremal regime for that bound (s ≈ m0 ≈ n^{1/5}) is not excluded.
+
+==========================================================================================================
+ADDENDUM (follow-up task): small sensitivity. N_G(s) = the largest n such that some non-constant f invariant
+under the transitive group G on n points has s(f) <= s. By (A2), the n^{1/3} conjecture is equivalent to
+"N_G(s) <= s^3 for every transitive G and every s", so one f with n > s(f)^3 would refute it.
+
+RESULT (follow-up):
+(F1) Computation, s <= 3. A non-constant f with s(f) <= 3 exists only for n <= 7 and n = 9, for every group in
+     the following list:
+       - Z_n for every n <= 55. For prime n this covers every transitive group, because a transitive
+         group of prime degree p contains a p-cycle;
+       - all regular groups of order 4, 6, 8, 9, 10, 12, 14, 15, 16 (all 14), 18 (all 5), 20 (all 5), 21, 22,
+         24 (all 15), 25, 26, 27 (all 5) and 28 (all 4);
+       - A4 acting on 6 points (minimal transitive, not regular).
+     So N_G(3) = 9 and N_G(2) = 4 on all of these groups. This is not a theorem for all transitive groups of
+     these degrees: minimal transitive groups that are not regular were not enumerated, except A4 on 6 points.
+     Dihedral groups (natural action) contain Z_n, and affine groups contain their translation subgroup (Z_n, or
+     Z_p^k over F_{p^k}, which is in the list), so these searches already cover them.
+(F2) Extremal functions.
+     - n = 9, s = 3: exactly 3 functions for Z_9 (f(0) = 0): OR3∘AND3, AND3∘OR3 and AND3∘NAE3. For Z_3^2 there are
+       12: the same three types on each of its 4 block systems. All of them are 3-block compositions.
+     - n = 7, s = 3: "contains a line of the Fano plane" (difference set {0,2,3} mod 7), its dual, and
+       non-monotone functions with m0 = m1 = 2.
+     - s <= 4 exists for n = 8..12, 14 and 16 (cyclic):
+       - n = 12: OR3∘AND4 and OR4∘AND3, among others;
+       - n = 14: g∘AND2, where g = "contains an edge of the 7-cycle {i, i+3}" on Z_7 (monotone, 7 minterms
+         {i, i+3, i+7, i+10});
+       - n = 16: OR4∘AND4 and (x0x2∨x1x3)∘(x0x2∨x1x3).
+       For n = 13, 15, 17–20 (cyclic) the solver timed out, so these are undecided.
+     - Do they generalize? Every example has log n / log s <= 2 (n = 9 at s = 3 gives exactly 2; n = 14 and 16 at
+       s = 4 give 1.90 and 2; n = 7 at s = 3 gives 1.77), and composition preserves this exponent. Their families (OR_a∘AND_b, iterated compositions) give
+       n <= s^2, which is worse than Chakraborty's family: that one has n ≈ s^3/36, which overtakes s^2 only for
+       s > 36. So nothing here beats Chakraborty's constant, and no family with s^3 < n appears. In this range
+       N(s) is about s^2, far below s^3. This is consistent with the conjecture but says nothing about the cubic
+       regime, which starts only near s ≈ 36.
+(F3) Lemma P (partition lemma), proved. Suppose s(f) <= m, f = 0 on all inputs of weight < m, and the weight-m
+     1-inputs are exactly the blocks of a partition of [n] into m-sets. Then f = OR∘AND_m, so n <= m^2.
+     This lemma removes the only branch that needed truncation depth 9 in the computation.
+(F4) Lemma L (the class s1 = m0), proved. If f(0) = 0 and s1(f) = m0(f) = m, let H be the minimum 1-sets. Then:
+       - f(X) = 0 for every X that contains no member of H;
+       - f(X) = 1 for every X that contains exactly one member of H, and also for all X + y with such X;
+       - f(X + y) = 1 whenever X is H-free and X + y contains exactly two members.
+     Consequently s0 >= #{y : X + y contains 1 or 2 members} for every H-free X. This is the kind of structure
+     that Chakraborty's minterm-transitive argument uses (as the brief summarizes it), here under the different
+     hypothesis s1 = m0. I did not turn it into a packing bound: cross-members are not controlled.
+(F5) Proposition M, proved. If s(f) <= 3 and m0 = 3, and no pair lies in 3 members of H, then f = OR over H.
+     So f is monotone and n <= 9. The same holds with m1 in place of m0.
+     Proposition M' (same proof): if s <= 3, m0 = 3 and n >= 10, then some 5-set that contains a member has
+     f = 0, and every such 5-set is a "full fan" I ∪ N(I) with |N(I)| = 3.
+(F6) Proposition D, proved. If m0 = 2 and the graph of minimum 1-pairs has degree d with 2d > s0, then
+     (n-1-d)(2d-s0) <= d(d-1) + 2d(s1-2). For s <= 3 this gives n <= 9 (d = 2) and n <= 8 (d = 3).
+(F7) An explicit bound for N(3) (task 2): only partial.
+     - Simon's theorem (a known general result; I quote it from memory: a function of n relevant variables has
+       s >= (1/2)log2 n - O(log log n)) already gives N(3) <= about 200-256.
+     - (B) gives n <= 8·3·6 + 12 = 156 when m0 = 2.
+     - With (F3)-(F6), N(3) = 9 holds for every transitive f except when BOTH f and its dual f(1-x) are of one of
+       two types:
+         (i) m0 = 2 and the minimum 1-pairs form a perfect matching;
+         (ii) m0 = 3 and some pair I has codegree 3 and its "full fan" F = I ∪ N(I) has f(F) = 0.
+       AND3∘NAE3 at n = 9 is of type (ii), so type (ii) is not empty. I did not close (i) or (ii). So I have no
+       explicit C better than Simon's.
+
+PROOFS (follow-up). Throughout, f(∅) = 0, sets stand for inputs, and s <= S.
+ Basic rule (R). If f(X) = v and at least S+1 neighbours of X have value ≠ v, then s(f,X) > S. So if |X| >= S+1
+   and all down-neighbours X−x have the same value v, then f(X) = v. And if some neighbours already account for
+   S sensitive positions of X, all other neighbours have value f(X).
+ Lemma P. Let P be the partition into blocks.
+   (i) If X contains no block, then f(X) = 0. Induction on |X|: this holds for |X| <= m by hypothesis. For
+       |X| >= m+1 all down-neighbours contain no block, so they are 0, and (R) gives f(X) = 0.
+   (ii) If X contains exactly one block B, then f(X) = 1 and every t in B is sensitive at X. Induction on
+       |X \ B|. The base case is f(B) = 1, with B−t of weight m−1, so f(B−t) = 0. For the step, X = X' + e,
+       where X' ⊇ B contains exactly one block. The m points of B are sensitive at X', so e is not, and
+       f(X) = 1. Then X−t contains no block, so f(X−t) = 0 by (i).
+   (iii) If X contains at least two blocks, then f(X) = 1. Every down-neighbour still contains a block, so by
+       (ii) and induction it is 1. If f(X) were 0, then s(f,X) >= |X| >= 2m > m.
+   So f = OR∘AND_m. The input with m−1 points of every block is a 0-input sensitive at n/m points, so
+   n/m <= m. ∎
+ Lemma L. (a) H-free sets: induction as in P(i). A set of size <= m that is not in H is 0, and a set of size
+   >= m+1 whose down-neighbours are all 0 would have s1 >= m+1 > s1.
+   (b) Let X contain exactly one member T. Then the points of T are sensitive at X, because X−t is H-free, and
+   these m positions exhaust s1 = m. So every other neighbour of X equals f(X). Induction on |X \ T|, starting
+   from f(T) = 1, gives f(X) = 1 and f(X+y) = 1.
+   (c) Let X + y have exactly two members M1, M2, both containing y. Pick z in M1 \ M2. Then X + y − z contains
+   exactly one member (M2), so by (b) its up-neighbour X + y is 1. ∎
+ Proposition M. Here s1 = m0 = 3, so Lemma L applies, and every 4-set containing a member is 1.
+   Let Z be a 5-set containing members, and let I be the intersection of all members in Z.
+     - One member: f(Z) = 1 by L(b).
+     - |I| <= 1: at least 4 down-neighbours contain a member, so they are 1, and (R) gives f(Z) = 1.
+     - |I| = 2 and Z contains exactly 2 members I+w1, I+w2: Z − w1 has exactly one member, so f(Z) = 1 by L(b).
+     - |I| = 2 and Z contains 3 members I+w: then N(I) = Z \ I is a full fan, which needs codegree 3.
+   So without codegree-3 pairs, every 5-set containing a member is 1. More generally this holds whenever
+   every full fan is a 1-input. For |Z| >= 6, at least |Z| − 2 >= 4 down-neighbours contain a member, and by
+   induction f(Z) = 1. So f = OR over H. This also proves M': if every 5-set containing a member were 1, f
+   would be OR over H, and the argument below would give n <= 9.
+   Let X be a maximal H-free set. Then f(X) = 0 and f(X+y) = 1 for every y outside X, so n − |X| <= s0 <= 3.
+   The complement D of X meets every member. Count incidences of members with points: each point lies in the
+   same number r of members, by transitivity. Then n·r/3 = |H| <= |D|·r, so n <= 9. ∎
+ Proposition D. Let G2 be the graph of minimum 1-pairs; it is d-regular by transitivity.
+   - At an edge ab (a 1-input), a and b are sensitive, so f(ab+c) = 0 for at most s1−2 points c (the
+     exceptions of ab).
+   - At a non-edge {a,c} (a 0-input), every b in N(a) ∪ N(c) is sensitive unless c is an exception of ab or a is
+     an exception of cb. So 2d − |N(a)∩N(c)| − e(a,c) <= s0.
+   - Summing over the n−1−d non-neighbours c of a: Σ_c |N(a)∩N(c)| <= d(d−1). By transitivity, each point is an
+     exception of the same number of edges, at most d(s1−2)/2, so Σ_c e(a,c) <= 2d(s1−2). ∎
+
+COMPUTATION (follow-up; new scripts in this folder):
+- groups.py: regular actions of cyclic, abelian, dihedral, dicyclic, semidihedral, modular, Pauli, Heisenberg and
+  semidirect-product groups, plus S4, SL(2,3), A4 (regular and on 6 points) and Z3⋊D4. The group axioms and
+  element-order statistics are checked.
+- lazy.py: lazy orbit generation, level by level up to weight W, with byte-table canonical forms over all group
+  elements.
+  - Constraints are complete below weight W and use only down-neighbours at weight W, so UNSAT at any W is a
+    proof.
+  - It adds the clause "some orbit of weight <= S is 1" (m0 <= s1 <= S). For n > S^2, the clause excl_part3
+    removes the branch of Lemma P.
+  - Option propm encodes Proposition M' as a clause, using auxiliary variables z_F: "some weight-2 orbit is 1,
+    or some 5-orbit F containing a member has f(F) = 0".
+  - test_propm.py checks that encoding at n = 9, with the n >= 10 guard lowered. Of the three Z_9 solutions,
+    exactly AND3∘NAE3 survives, the one with exceptional fans, as it should.
+  - validate_lazy.py: it agrees with brute force over all invariant functions (cyc 4-7, Z2^2, S3, A4 on 6)
+    for S = 1..4.
+- sweep.py, with logs in sweep_cyc_s3.log, sweep_other_s3.log and sweep_cyc_s4.log, raw output in sweep.jsonl:
+  - every s <= 3 instance with n >= 10 is UNSAT at W = 5 or 6, with the partition branch removed by Lemma P;
+  - without Lemma P, multiples of 3 need W = 9: verified directly for n = 12, 15, 18, 21, 24, 27;
+  - Z_42 and Z_49 also needed Proposition M'. Their surviving W = 5 branch was a linear 3-uniform H, namely
+    {i, i+12, i+18} and {i, i+14, i+21}, which Proposition M excludes;
+  - n = 8 and n = 10 were checked by full search (W = n);
+  - cover.py prints the per-group summary of all of this.
+- enum_sol.py, summ_enum.py, enum_*.json: all solutions for n = 5, 6, 7 and 9. show_sol.py: the n = 14, s = 4
+  example.
+- s <= 4, n = 13 (full search, 160k conflicts, 560 s) is UNKNOWN; n = 18 and 20 are also UNKNOWN. The CDCL
+  solver is too weak for these.
+
+STILL MISSING (follow-up):
+- Close types (i) and (ii) of (F7). That would give N(3) = 9 for all transitive groups.
+  - For (ii) I derived (not written out in full): if f(F) = 0, then every pair inside N(I) has codegree 0, and
+    every outside completion w of a pair {u,v} with u in I and v in N(I) has N(uw) = N(I).
+  - Type (i) looks amenable to the counting of Proposition D, extended to weight 4.
+- Decide s <= 4 for n = 13, 15 and 17–20, using a stronger solver or the analogue of Lemma P for m0 = 3 with
+  slack 1.
+- None of this reaches the asymptotic question. Small s cannot distinguish s^2 from s^3/36.
